@@ -5,6 +5,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import App from './App';
 import { ConfirmProvider } from './lib/confirm';
 import { BrowserStore } from './lib/store';
+import { openScreenLink, type ScreenMessage } from './lib/screens';
+import { act, waitFor } from '@testing-library/react';
 
 const STORAGE_KEY = 'og-lesson-app:v1';
 
@@ -381,5 +383,40 @@ describe('lesson plan', () => {
     expect(within(plan).getByText('Dictation')).toBeTruthy();
     fireEvent.click(within(plan).getByRole('button', { name: 'Back to the lesson' }));
     expect(screen.queryByRole('dialog', { name: 'Lesson plan' })).toBeNull();
+  });
+});
+
+describe('student screens', () => {
+  it('sends the visual drill card to a student screen once screens are on', async () => {
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Student screens' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Turn screens on' }));
+    const code = document.querySelector('.vault-code')!.textContent!;
+    const got: ScreenMessage[] = [];
+    const student = await openScreenLink({ code }, (m) => got.push(m), () => {});
+    await waitFor(() => expect(screen.getByText(/On\. 0 screens joined/)).toBeTruthy());
+    await act(() => student.send({ type: 'hello', screen: 'Screen 2' }));
+    await waitFor(() => expect(screen.getByText(/1 screen joined: Screen 2/)).toBeTruthy());
+
+    fireEvent.click(screen.getByRole('button', { name: 'Visual drill' }));
+    fireEvent.click(screen.getByLabelText(/Mix up the card order/));
+    fireEvent.click(screen.getByRole('button', { name: 'Start drill' }));
+    await waitFor(() => expect(got.some((m) => m.type === 'show' && m.text === 't')).toBe(true));
+    student.close();
+  });
+
+  it('a join link turns this device into a student screen', async () => {
+    window.location.hash = '#screen=ABCD-EFGH-JKMN-PQRS';
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: 'Screen 3' }));
+    const teacher = await openScreenLink({ code: 'ABCD-EFGH-JKMN-PQRS' }, () => {}, () => {});
+    await act(() => teacher.send({ type: 'show', to: 'Screen 4', text: 'nope', style: 'word' }));
+    await act(() => teacher.send({ type: 'show', to: 'Screen 3', text: 'fish', style: 'word' }));
+    await waitFor(() => expect(screen.getByText('fish')).toBeTruthy());
+    expect(screen.queryByText('nope')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Leave' }));
+    expect(screen.getByRole('button', { name: 'Make the lesson' })).toBeTruthy();
+    teacher.close();
   });
 });

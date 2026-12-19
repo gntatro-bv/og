@@ -9,13 +9,15 @@ import Backup from './Backup';
 import DrillSettings from './DrillSettings';
 import HandwritingSettings from './HandwritingSettings';
 import CloudSettings, { type CloudProps } from './CloudSettings';
+import ScreensSettings from './ScreensSettings';
+import type { JoinInfo } from '../lib/useScreens';
 
 export interface PageProps {
   data: AppData;
   update: (change: (d: AppData) => AppData) => void;
 }
 
-type Section = 'sequence' | 'people' | 'words' | 'sentences' | 'reasons' | 'drills' | 'handwriting' | 'cloud' | 'backup';
+type Section = 'sequence' | 'people' | 'words' | 'sentences' | 'reasons' | 'drills' | 'handwriting' | 'screens' | 'cloud' | 'backup';
 
 const SECTIONS: { id: Section; label: string }[] = [
   { id: 'sequence', label: 'Scope & sequence' },
@@ -25,11 +27,16 @@ const SECTIONS: { id: Section; label: string }[] = [
   { id: 'reasons', label: 'Miss checkboxes' },
   { id: 'drills', label: 'Drill order' },
   { id: 'handwriting', label: 'Handwriting' },
+  { id: 'screens', label: 'Student screens' },
   { id: 'cloud', label: 'Supabase' },
   { id: 'backup', label: 'Backup' },
 ];
 
-export default function SettingsPage({ cloud, ...props }: PageProps & { replace: (d: AppData) => void; cloud: CloudProps }) {
+export default function SettingsPage({
+  cloud,
+  onJoin = () => {},
+  ...props
+}: PageProps & { replace: (d: AppData) => void; cloud: CloudProps; onJoin?: (j: JoinInfo) => void }) {
   const [section, setSection] = useState<Section>('sequence');
   return (
     <div className="settings">
@@ -47,6 +54,7 @@ export default function SettingsPage({ cloud, ...props }: PageProps & { replace:
       {section === 'reasons' && <MissReasons {...props} />}
       {section === 'drills' && <DrillSettings {...props} />}
       {section === 'handwriting' && <HandwritingSettings {...props} />}
+      {section === 'screens' && <ScreensSettings onJoin={onJoin} />}
       {section === 'cloud' && <CloudSettings {...cloud} />}
       {section === 'backup' && <Backup data={props.data} replace={props.replace} />}
     </div>
