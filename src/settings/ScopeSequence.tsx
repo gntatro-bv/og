@@ -1,10 +1,13 @@
 import { useState } from 'react';
 import { sortedSkills } from '../lib/gating';
 import { newId } from '../lib/store';
+import { sampleSkills, withSequence } from '../lib/seed';
+import { useConfirm } from '../lib/confirm';
 import type { Card, Skill, SkillCategory } from '../lib/types';
 import type { PageProps } from './SettingsPage';
 
 const CATEGORIES: SkillCategory[] = [
+  'letter sounds',
   'consonant',
   'short vowel',
   'digraph',
@@ -14,6 +17,8 @@ const CATEGORIES: SkillCategory[] = [
   'r-controlled',
   'suffix',
   'syllable type',
+  'welded sound',
+  'spelling rule',
   'other',
 ];
 
@@ -33,6 +38,7 @@ function renumber(skills: Skill[]): Skill[] {
 export default function ScopeSequence({ data, update }: PageProps) {
   const skills = sortedSkills(data.skills);
   const [editing, setEditing] = useState<string | null>(null);
+  const confirm = useConfirm();
 
   const move = (index: number, delta: number) => {
     const target = index + delta;
@@ -42,7 +48,7 @@ export default function ScopeSequence({ data, update }: PageProps) {
     update((d) => ({ ...d, skills: renumber(next) }));
   };
 
-  const remove = (skill: Skill) => {
+  const remove = async (skill: Skill) => {
     const usedBy = data.words.filter((w) => w.skillIds.includes(skill.id)).length;
     const pointerUsers =
       data.groups.filter((g) => g.settings.pointerSkillId === skill.id).length +
@@ -55,7 +61,7 @@ export default function ScopeSequence({ data, update }: PageProps) {
     ]
       .filter(Boolean)
       .join('\n');
-    if (!window.confirm(warn)) return;
+    if (!(await confirm(warn, 'Remove'))) return;
     update((d) => {
       const clearPointer = <T extends { settings: { pointerSkillId: string | null; tickedSkillIds: string[] } }>(x: T): T => ({
         ...x,
@@ -136,6 +142,22 @@ export default function ScopeSequence({ data, update }: PageProps) {
           + Add skill at the end
         </button>
       )}
+      <div className="form-card">
+        <h3>Start over with your 95% sequence</h3>
+        <p className="hint">
+          Replaces the list above with the 97 skills from your 95% Scope and Sequence PDF (Colleen Zink's version,
+          updated 4-22-26), numbered like your Drive folders. Words keep their characteristics but get their skills guessed again. Any pointer on a
+          skill that isn't in the new list is cleared.
+        </p>
+        <button
+          onClick={async () => {
+            if (await confirm('Replace the whole scope and sequence with the 95% sequence?', 'Replace'))
+              update((d) => withSequence(d, sampleSkills()));
+          }}
+        >
+          Load the 95% sequence
+        </button>
+      </div>
     </section>
   );
 }

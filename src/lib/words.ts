@@ -6,7 +6,9 @@ import type { Skill } from './types';
 /**
  * Suggest which skills a word uses, by matching its spelling against the
  * cards in the scope and sequence. Longer graphemes win ("sh" before "s").
- * Split patterns written like "a_e" match a vowel, one consonant, then e.
+ * Split patterns written like "a_e" match a vowel, one consonant (not r,
+ * so care/here/more go to -are/-ere/-ore), then e. Suffix cards like "ed"
+ * only match at the end after a vowel (so "bed" is not b + -ed).
  * This is only a starting guess; the teacher can fix it on the word.
  */
 export function suggestSkillIds(text: string, skills: Skill[]): string[] {
@@ -21,7 +23,7 @@ export function suggestSkillIds(text: string, skills: Skill[]): string[] {
       const g = card.grapheme.toLowerCase();
       if (!g.includes('_')) continue;
       const [before, after] = g.split('_');
-      const re = new RegExp(`${escape(before)}([^aeiou])${escape(after)}`, 'g');
+      const re = new RegExp(`${escape(before)}([^aeiour])${escape(after)}`, 'g');
       let m: RegExpExecArray | null;
       while ((m = re.exec(word))) {
         found.add(skill.id);
@@ -36,7 +38,7 @@ export function suggestSkillIds(text: string, skills: Skill[]): string[] {
     .flatMap((skill) =>
       skill.cards
         .filter((c) => !c.grapheme.includes('_'))
-        .map((c) => ({ g: c.grapheme.toLowerCase(), skillId: skill.id })),
+        .map((c) => ({ g: c.grapheme.toLowerCase(), skillId: skill.id, suffix: skill.category === 'suffix' })),
     )
     .filter((p) => p.g.length > 0)
     .sort((a, b) => b.g.length - a.g.length);
@@ -47,7 +49,12 @@ export function suggestSkillIds(text: string, skills: Skill[]): string[] {
       i++;
       continue;
     }
-    const match = pieces.find((p) => word.startsWith(p.g, i) && !covered.slice(i, i + p.g.length).some(Boolean));
+    const match = pieces.find(
+      (p) =>
+        word.startsWith(p.g, i) &&
+        !covered.slice(i, i + p.g.length).some(Boolean) &&
+        (!p.suffix || (i + p.g.length === word.length && /[aeiouy]/.test(word.slice(0, i)))),
+    );
     if (match) {
       found.add(match.skillId);
       i += match.g.length;

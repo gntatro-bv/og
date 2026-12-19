@@ -10,8 +10,16 @@ drill. More lesson parts get added on top of it.
 
 - **Scope & sequence**: your ordered list of skills. Each skill has one or more
   cards (what shows in the visual drill), like `sh` or `ff, ll, ss`. Write split
-  patterns like `a_e`. Reorder with the arrows, edit, add, remove. A sample
-  sequence is loaded to start; replace it with yours.
+  patterns like `a_e`. Reorder with the arrows, edit, add, remove. It starts
+  with Garrett's 95% Scope and Sequence (Colleen Zink's version, digraphs before
+  blends, updated 4-22-26), numbered to match the 97 skill folders in Drive: the
+  first letters come in five bundles (1. t, p, n, a, m), the PDF's repeat `qu`
+  and "x in final position" are left out, and Wild Old Words is two skills. A spelling gets
+  its card the first time it's taught (ea at ea /ē/), so later sounds for the
+  same spelling (ea /ĕ/, ea /ā/) have no second card. Concept skills like
+  syllable types, blends and spelling rules have no cards but still count for
+  the pointer. **Load the 95% sequence** at the bottom of the page swaps it in
+  for data saved earlier.
 - **Groups & students**: each group has a **mastery pointer**. Everything from
   skill 1 through the pointer is "in play". You can switch to **Only the skills
   I tick** to narrow that set. Students follow their group's pointer unless you

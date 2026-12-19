@@ -3,12 +3,13 @@
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import App from './App';
+import { ConfirmProvider } from './lib/confirm';
+import { BrowserStore } from './lib/store';
 
 const STORAGE_KEY = 'og-lesson-app:v1';
 
 beforeEach(() => {
   localStorage.clear();
-  vi.spyOn(window, 'confirm').mockReturnValue(true);
 });
 afterEach(() => {
   cleanup();
@@ -23,7 +24,7 @@ describe('visual drill', () => {
     fireEvent.click(screen.getByLabelText(/Mix up the card order/)); // turn shuffle off
     fireEvent.click(screen.getByRole('button', { name: 'Start drill' }));
 
-    expect(document.querySelector('.big-card')!.textContent).toBe('m');
+    expect(document.querySelector('.big-card')!.textContent).toBe('t');
 
     fireEvent.click(screen.getByRole('button', { name: 'Missed' }));
     const dialog = screen.getByRole('dialog');
@@ -33,7 +34,7 @@ describe('visual drill', () => {
     fireEvent.click(within(dialog).getByRole('button', { name: 'Save miss' }));
 
     expect(saved().misses).toHaveLength(2);
-    expect(saved().misses[0]).toMatchObject({ grapheme: 'm', reasonIds: ['mr-schwa'], component: 'visual-drill' });
+    expect(saved().misses[0]).toMatchObject({ grapheme: 't', reasonIds: ['mr-schwa'], component: 'visual-drill' });
 
     // Grid: tap a card, then the student.
     fireEvent.click(screen.getByRole('button', { name: 'Show all cards' }));
@@ -70,17 +71,17 @@ describe('settings', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
     fireEvent.click(screen.getByRole('button', { name: 'Groups & students' }));
     const groupCard = document.querySelector('.form-card') as HTMLElement;
-    fireEvent.change(within(groupCard).getByLabelText('Mastery pointer'), { target: { value: 'sk-p' } });
-    expect(within(groupCard).getByText(/In play: 5 skills, 5 cards/)).toBeTruthy();
+    fireEvent.change(within(groupCard).getByLabelText('Mastery pointer'), { target: { value: 'sk-dgsih' } });
+    expect(within(groupCard).getByText(/In play: 2 skills, 10 cards/)).toBeTruthy();
 
     fireEvent.click(within(groupCard).getByLabelText('Only the skills I tick'));
-    fireEvent.click(within(groupCard).getByLabelText('short a'));
-    expect(within(groupCard).getByText(/In play: 4 skills/)).toBeTruthy();
+    fireEvent.click(within(groupCard).getByLabelText('t, p, n, a, m'));
+    expect(within(groupCard).getByText(/In play: 1 skill, 5 cards/)).toBeTruthy();
 
     fireEvent.click(screen.getByRole('button', { name: 'Visual drill' }));
     const hint = screen.getByText(/cards in play/);
-    expect(hint.textContent).toContain('4 cards');
-    expect(hint.textContent).not.toMatch(/\ba\b/);
+    expect(hint.textContent).toContain('5 cards');
+    expect(hint.textContent).not.toMatch(/\bt\b/);
   });
 
   it('adds a word with suggested skills and filters by skill', () => {
@@ -89,7 +90,7 @@ describe('settings', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Word bank' }));
     fireEvent.change(screen.getByLabelText('Word'), { target: { value: 'chip' } });
     const on = [...document.querySelectorAll('.chip.on')].map((b) => b.textContent);
-    expect(on.sort()).toEqual(['ch', 'p', 'short i'].sort());
+    expect(on.sort()).toEqual(['ch /ch/', 'd, g, s, i, h', 't, p, n, a, m'].sort());
     fireEvent.click(screen.getByRole('button', { name: '+ Add word' }));
     fireEvent.change(screen.getByLabelText('Uses skill'), { target: { value: 'sk-ch' } });
     const words = [...document.querySelectorAll('.word-table td.word')].map((td) => td.textContent);
@@ -106,5 +107,41 @@ describe('settings', () => {
     const last = saved().skills.at(-1);
     expect(last.cards.map((c: { grapheme: string }) => c.grapheme)).toEqual(['ai', 'ay']);
     expect(last.position).toBe(saved().skills.length);
+  });
+});
+
+describe('works inside an embedded page', () => {
+  it('asks with an in-page box before removing a word', async () => {
+    render(
+      <ConfirmProvider>
+        <App />
+      </ConfirmProvider>,
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Word bank' }));
+    const before = saved().words.length;
+    const row = screen.getByText('mat').closest('tr')!;
+    fireEvent.click(within(row).getByRole('button', { name: 'Remove' }));
+    const box = await screen.findByRole('alertdialog');
+    fireEvent.click(within(box).getByRole('button', { name: 'Cancel' }));
+    expect(saved().words.length).toBe(before);
+    fireEvent.click(within(row).getByRole('button', { name: 'Remove' }));
+    fireEvent.click(within(await screen.findByRole('alertdialog')).getByRole('button', { name: 'Remove' }));
+    await vi.waitFor(() => expect(saved().words.length).toBe(before - 1));
+  });
+
+  it('keeps working when the browser blocks storage', () => {
+    const blocked = {
+      getItem: () => {
+        throw new Error('blocked');
+      },
+      setItem: () => {
+        throw new Error('blocked');
+      },
+    } as unknown as Storage;
+    const store = new BrowserStore(blocked);
+    const data = store.load();
+    expect(data.skills.length).toBe(97);
+    expect(() => store.save(data)).not.toThrow();
   });
 });
