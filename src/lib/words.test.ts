@@ -12,7 +12,14 @@ describe('suggestSkillIds', () => {
     expect(suggestSkillIds('cake', skills).sort()).toEqual(['sk-a_e', 'sk-c', 'sk-k'].sort());
   });
   it('handles floss endings', () => {
-    expect(suggestSkillIds('bell', skills).sort()).toEqual(['sk-b', 'sk-e', 'sk-ff-ll-ss'].sort());
+    expect(suggestSkillIds('bell', skills).sort()).toEqual(['sk-b', 'sk-e', 'sk-floss'].sort());
+  });
+  it('only treats -ed as a suffix at the end after a vowel', () => {
+    expect(suggestSkillIds('bed', skills).sort()).toEqual(['sk-b', 'sk-d', 'sk-e'].sort());
+    expect(suggestSkillIds('jumped', skills)).toContain('sk-ed-ed');
+  });
+  it('sends care to -are, not a-e', () => {
+    expect(suggestSkillIds('care', skills).sort()).toEqual(['sk-are', 'sk-c'].sort());
   });
 });
 

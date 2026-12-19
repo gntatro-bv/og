@@ -23,7 +23,7 @@ describe('visual drill', () => {
     fireEvent.click(screen.getByLabelText(/Mix up the card order/)); // turn shuffle off
     fireEvent.click(screen.getByRole('button', { name: 'Start drill' }));
 
-    expect(document.querySelector('.big-card')!.textContent).toBe('m');
+    expect(document.querySelector('.big-card')!.textContent).toBe('t');
 
     fireEvent.click(screen.getByRole('button', { name: 'Missed' }));
     const dialog = screen.getByRole('dialog');
@@ -33,7 +33,7 @@ describe('visual drill', () => {
     fireEvent.click(within(dialog).getByRole('button', { name: 'Save miss' }));
 
     expect(saved().misses).toHaveLength(2);
-    expect(saved().misses[0]).toMatchObject({ grapheme: 'm', reasonIds: ['mr-schwa'], component: 'visual-drill' });
+    expect(saved().misses[0]).toMatchObject({ grapheme: 't', reasonIds: ['mr-schwa'], component: 'visual-drill' });
 
     // Grid: tap a card, then the student.
     fireEvent.click(screen.getByRole('button', { name: 'Show all cards' }));
@@ -70,16 +70,16 @@ describe('settings', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
     fireEvent.click(screen.getByRole('button', { name: 'Groups & students' }));
     const groupCard = document.querySelector('.form-card') as HTMLElement;
-    fireEvent.change(within(groupCard).getByLabelText('Mastery pointer'), { target: { value: 'sk-p' } });
-    expect(within(groupCard).getByText(/In play: 5 skills, 5 cards/)).toBeTruthy();
+    fireEvent.change(within(groupCard).getByLabelText('Mastery pointer'), { target: { value: 'sk-a' } });
+    expect(within(groupCard).getByText(/In play: 4 skills, 4 cards/)).toBeTruthy();
 
     fireEvent.click(within(groupCard).getByLabelText('Only the skills I tick'));
-    fireEvent.click(within(groupCard).getByLabelText('short a'));
-    expect(within(groupCard).getByText(/In play: 4 skills/)).toBeTruthy();
+    fireEvent.click(within(groupCard).getByLabelText('a /ă/'));
+    expect(within(groupCard).getByText(/In play: 3 skills/)).toBeTruthy();
 
     fireEvent.click(screen.getByRole('button', { name: 'Visual drill' }));
     const hint = screen.getByText(/cards in play/);
-    expect(hint.textContent).toContain('4 cards');
+    expect(hint.textContent).toContain('3 cards');
     expect(hint.textContent).not.toMatch(/\ba\b/);
   });
 
@@ -89,7 +89,7 @@ describe('settings', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Word bank' }));
     fireEvent.change(screen.getByLabelText('Word'), { target: { value: 'chip' } });
     const on = [...document.querySelectorAll('.chip.on')].map((b) => b.textContent);
-    expect(on.sort()).toEqual(['ch', 'p', 'short i'].sort());
+    expect(on.sort()).toEqual(['ch /ch/', 'i /ĭ/', 'p'].sort());
     fireEvent.click(screen.getByRole('button', { name: '+ Add word' }));
     fireEvent.change(screen.getByLabelText('Uses skill'), { target: { value: 'sk-ch' } });
     const words = [...document.querySelectorAll('.word-table td.word')].map((td) => td.textContent);

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { sortedSkills } from '../lib/gating';
 import { newId } from '../lib/store';
+import { sampleSkills, withSequence } from '../lib/seed';
 import type { Card, Skill, SkillCategory } from '../lib/types';
 import type { PageProps } from './SettingsPage';
 
@@ -14,6 +15,8 @@ const CATEGORIES: SkillCategory[] = [
   'r-controlled',
   'suffix',
   'syllable type',
+  'welded sound',
+  'spelling rule',
   'other',
 ];
 
@@ -136,6 +139,22 @@ export default function ScopeSequence({ data, update }: PageProps) {
           + Add skill at the end
         </button>
       )}
+      <div className="form-card">
+        <h3>Start over with your 95% sequence</h3>
+        <p className="hint">
+          Replaces the list above with the 119 skills from your 95% Scope and Sequence PDF (Colleen Zink's version,
+          updated 4-22-26). Words keep their characteristics but get their skills guessed again. Any pointer on a
+          skill that isn't in the new list is cleared.
+        </p>
+        <button
+          onClick={() => {
+            if (window.confirm('Replace the whole scope and sequence with the 95% sequence?'))
+              update((d) => withSequence(d, sampleSkills()));
+          }}
+        >
+          Load the 95% sequence
+        </button>
+      </div>
     </section>
   );
 }

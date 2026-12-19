@@ -38,6 +38,8 @@ export type SkillCategory =
   | 'r-controlled'
   | 'suffix'
   | 'syllable type'
+  | 'welded sound'
+  | 'spelling rule'
   | 'other';
 
 export interface Card {

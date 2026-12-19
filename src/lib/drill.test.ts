@@ -8,14 +8,14 @@ describe('visual drill', () => {
   it('group drill shows cards up to the group pointer (sh)', () => {
     const graphemes = drillCards(data, { kind: 'group', groupId: 'gr-1' }).map((c) => c.card.grapheme);
     expect(graphemes).toContain('sh');
-    expect(graphemes).not.toContain('ch');
-    expect(graphemes[0]).toBe('m');
+    expect(graphemes).not.toContain('ck');
+    expect(graphemes[0]).toBe('t');
   });
 
   it('a student with their own pointer gets their own cards (up to short o)', () => {
     const graphemes = drillCards(data, { kind: 'student', studentId: 'st-4' }).map((c) => c.card.grapheme);
     expect(graphemes.at(-1)).toBe('o');
-    expect(graphemes).not.toContain('d');
+    expect(graphemes).not.toContain('c');
   });
 
   it('a group member following the group gets the group cards', () => {
@@ -29,8 +29,8 @@ describe('visual drill', () => {
     expect(session.date).toBe('2026-12-18');
     const misses = buildMisses(session, cards[0], ['st-1', 'st-2'], ['mr-schwa'], now);
     expect(misses).toHaveLength(2);
-    expect(misses[0]).toMatchObject({ grapheme: 'm', component: 'visual-drill', reasonIds: ['mr-schwa'] });
+    expect(misses[0]).toMatchObject({ grapheme: 't', component: 'visual-drill', reasonIds: ['mr-schwa'] });
     const summary = summarizeMisses(misses);
-    expect(summary.get('st-2')?.get('m')).toHaveLength(1);
+    expect(summary.get('st-2')?.get('t')).toHaveLength(1);
   });
 });
