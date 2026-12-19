@@ -172,3 +172,5 @@ textarea {
 .say-hint { text-align: center; color: var(--muted); margin: 1rem 0 0; }
 .order-row { display: grid; grid-template-columns: 2.5rem 1fr auto; gap: 0.6rem; align-items: center; padding: 0.5rem; background: var(--card); border-bottom: 1px solid var(--line); }
 .inline-number { max-width: 260px; }
+.cloud-chip { font-size: 0.85rem; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 0.15rem 0.7rem; margin-right: auto; margin-left: 0.8rem; }
+.cloud-chip.error, .notice.error { color: var(--danger); border-color: #e9b9b6; background: var(--danger-soft); }

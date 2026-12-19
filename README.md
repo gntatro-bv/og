@@ -73,21 +73,36 @@ is on by default; turn it off to show cards in queue order. Misses are logged
 the same way as the visual drill, with the miss checkboxes marked for the
 auditory drill.
 
-## Where the data lives right now
+## Where the data lives
 
-For now, everything is saved **in the browser on the device you use**. Nothing
-is sent anywhere. That means:
+Everything is always saved in the browser on the device you use. When the app
+is connected to Supabase and you're signed in (**Settings → Supabase**), it is
+also saved to your Supabase project, about a second after each change, and
+shows up on any device where you sign in. The status at the top says where it
+was last saved.
 
-- A different device or browser starts empty. Use **Settings → Backup** to move
-  data or keep a copy.
-- Sample students are made up. Use first names or initials only.
+The test link has no Supabase connection and only made-up students.
 
-The plan is to move this into the **same Supabase project as the student data
-app**. The tables are written and waiting in
-`supabase/migrations/0001_og_first_slice.sql`. They all start with `og_`, so
-they can't touch the existing app's tables, and each row can only be seen by the
-teacher who owns it. That file has **not** been run against the live project. It
-gets run only after Garrett says yes.
+### Connecting to Supabase (one time)
+
+The OG app uses the **same Supabase project as the student data app**, but its
+own table, `og_app_state`. Nothing in the student app's tables is changed.
+
+1. **Add the table.** In the Supabase dashboard open **SQL Editor → New
+   query**, paste everything in `supabase/migrations/0001_og_first_slice.sql`,
+   and press **Run**. It only creates `og_app_state` and its access rules
+   (each signed-in teacher can only see their own row).
+2. **Tell the app where Supabase is.** Copy `.env.example` to a new file named
+   `.env.local` in this folder, and fill in the two values from **Project
+   Settings → API**: the Project URL, and the **anon public** key. Never use the
+   `service_role` key here. `.env.local` is never committed to GitHub.
+3. Run the app (`npm run dev`), open **Settings → Supabase**, and sign in with
+   the same email and password as the student data app (or have a sign-in link
+   emailed to you).
+
+The first time you sign in, if Supabase has no OG data yet, this device's data
+becomes the first copy. If Supabase already has your data, that copy is used,
+and this device's copy is set aside in the browser just in case.
 
 ## Running it on your computer
 
@@ -115,7 +130,7 @@ Other commands:
   Phonological awareness is marked as not limited by the pointer.
 - `src/lib/drill.ts`: which cards a drill shows and how misses are saved.
 - `src/lib/words.ts`: the word bank's spelling-to-skill guess.
-- `src/lib/store.ts`: saving and loading. The Supabase version plugs in here.
+- `src/lib/store.ts`: saving in the browser. `src/lib/cloud.ts` and `src/lib/useCloudSync.ts`: saving to Supabase.
 - `src/settings/`: the settings screens.
 - `src/drill/`: the visual drill screen.
 

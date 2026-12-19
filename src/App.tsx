@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { useAppData } from './lib/useAppData';
+import { useCloudSync } from './lib/useCloudSync';
+import { statusText } from './settings/CloudSettings';
 import Drill from './drill/Drill';
 import SettingsPage from './settings/SettingsPage';
 
@@ -7,12 +9,18 @@ type Page = 'drill' | 'auditory' | 'settings';
 
 export default function App() {
   const { data, update, replace, canSave } = useAppData();
+  const cloudSync = useCloudSync(data, replace);
   const [page, setPage] = useState<Page>('drill');
 
   return (
     <div className="app">
       <header className="topbar">
         <h1>OG Lessons</h1>
+        {cloudSync.status.kind !== 'off' && (
+          <span className={cloudSync.status.kind === 'error' ? 'cloud-chip error' : 'cloud-chip'}>
+            {statusText(cloudSync.status)}
+          </span>
+        )}
         <nav>
           <button className={page === 'drill' ? 'tab active' : 'tab'} onClick={() => setPage('drill')}>
             Visual drill
@@ -34,7 +42,7 @@ export default function App() {
       <main>
         {page === 'drill' && <Drill key="visual" kind="visual-drill" data={data} update={update} />}
         {page === 'auditory' && <Drill key="auditory" kind="auditory-drill" data={data} update={update} />}
-        {page === 'settings' && <SettingsPage data={data} update={update} replace={replace} />}
+        {page === 'settings' && <SettingsPage data={data} update={update} replace={replace} cloud={cloudSync} />}
       </main>
     </div>
   );

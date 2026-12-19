@@ -41,8 +41,8 @@ export default function Backup({ data, replace }: { data: AppData; replace: (d: 
     <section>
       <h2>Backup</h2>
       <p className="hint">
-        Right now everything is saved in this browser on this device only. Download a backup now and then. Once the
-        app is connected to Supabase, this moves to your account.
+        Everything is saved in this browser, and also to Supabase when you're signed in (Settings → Supabase). A
+        backup file is a copy you keep yourself.
       </p>
       <p className="hint">
         Saved here: {data.skills.length} skills, {data.groups.length} groups, {data.students.length} students,{' '}
