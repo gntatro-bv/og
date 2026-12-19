@@ -321,3 +321,51 @@ describe('phonological awareness', () => {
     expect(screen.getByText('Phonological awareness scores')).toBeTruthy();
   });
 });
+
+describe('reading and game', () => {
+  it('logs a miss on a word in a sentence', () => {
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: 'Make the lesson' }));
+    fireEvent.click(within(document.querySelector('.part-list') as HTMLElement).getByRole('button', { name: /Reading/ }));
+    const word = document.querySelector('.sentence-word') as HTMLElement;
+    const text = word.textContent!.toLowerCase().replace(/[^a-z']/g, '');
+    fireEvent.click(word);
+    const dialog = screen.getByRole('dialog');
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Whole word' }));
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Sam (sample)' }));
+    fireEvent.click(within(dialog).getByLabelText('Skipped a word'));
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Save miss' }));
+    expect(saved().misses[0]).toMatchObject({ component: 'reading', word: text, studentId: 'st-3', reasonIds: ['mr-read-skip'] });
+  });
+
+  it('takes turns, scores points, and logs a missed word for the player whose turn it is', () => {
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: 'Make the lesson' }));
+    fireEvent.click(within(document.querySelector('.part-list') as HTMLElement).getByRole('button', { name: /Game/ }));
+    expect(screen.getByText(/Avery \(sample\)'s turn/)).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Read it right' }));
+    expect(screen.getByText(/Jordan \(sample\)'s turn/)).toBeTruthy();
+    const word = document.querySelector('.game-word')!.textContent;
+    fireEvent.click(screen.getByRole('button', { name: 'Missed' }));
+    const dialog = screen.getByRole('dialog');
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Whole word' }));
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Save miss' }));
+    expect(saved().misses[0]).toMatchObject({ component: 'game', word, studentId: 'st-2' });
+    const game = saved().lessons[0].parts.find((p: { component: string }) => p.component === 'game');
+    expect(game).toMatchObject({ played: 2, scores: { 'st-1': 1 } });
+    expect(screen.getByText(/Sam \(sample\)'s turn/)).toBeTruthy();
+  });
+});
+
+describe('sentences settings', () => {
+  it('adds sentences and shows which are ready for a group', () => {
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Sentences' }));
+    fireEvent.change(screen.getByLabelText(/One sentence per line/), { target: { value: 'A fox ran to the shed. | x' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Add sentences' }));
+    expect(saved().sentences.some((s: { text: string }) => s.text === 'A fox ran to the shed.')).toBe(true);
+    fireEvent.change(screen.getByLabelText(/Show which are ready for/), { target: { value: 'g:gr-1' } });
+    expect(screen.getByText(/not yet: kate, rode, bike, home/)).toBeTruthy();
+  });
+});

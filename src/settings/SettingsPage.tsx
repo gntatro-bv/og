@@ -3,6 +3,7 @@ import type { AppData } from '../lib/types';
 import ScopeSequence from './ScopeSequence';
 import GroupsStudents from './GroupsStudents';
 import WordBank from './WordBank';
+import Sentences from './Sentences';
 import MissReasons from './MissReasons';
 import Backup from './Backup';
 import DrillSettings from './DrillSettings';
@@ -14,12 +15,13 @@ export interface PageProps {
   update: (change: (d: AppData) => AppData) => void;
 }
 
-type Section = 'sequence' | 'people' | 'words' | 'reasons' | 'drills' | 'handwriting' | 'cloud' | 'backup';
+type Section = 'sequence' | 'people' | 'words' | 'sentences' | 'reasons' | 'drills' | 'handwriting' | 'cloud' | 'backup';
 
 const SECTIONS: { id: Section; label: string }[] = [
   { id: 'sequence', label: 'Scope & sequence' },
   { id: 'people', label: 'Groups & students' },
   { id: 'words', label: 'Word bank' },
+  { id: 'sentences', label: 'Sentences' },
   { id: 'reasons', label: 'Miss checkboxes' },
   { id: 'drills', label: 'Drill order' },
   { id: 'handwriting', label: 'Handwriting' },
@@ -41,6 +43,7 @@ export default function SettingsPage({ cloud, ...props }: PageProps & { replace:
       {section === 'sequence' && <ScopeSequence {...props} />}
       {section === 'people' && <GroupsStudents {...props} />}
       {section === 'words' && <WordBank {...props} />}
+      {section === 'sentences' && <Sentences {...props} />}
       {section === 'reasons' && <MissReasons {...props} />}
       {section === 'drills' && <DrillSettings {...props} />}
       {section === 'handwriting' && <HandwritingSettings {...props} />}

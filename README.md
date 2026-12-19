@@ -92,8 +92,18 @@ concept, new words, new spelling, dictation, game, reading).
   Report tab, and **Copy PA scores** gives them to you to enter in the student
   app, since the student app keeps its data on your device where the OG app
   can't write to it.
-- Every part has a notes box. Parts without their own screen yet (game,
-  reading) just have notes for now.
+- **Reading:** sentences students can read, ones that use the new concept
+  first. A sentence comes up only when every word in it uses skills in play
+  (red words always count). Tap any word in a sentence to log what was missed.
+  Add sentences under **Settings → Sentences**, one per line, with
+  characteristics after a `|` if you want them. That screen can also show which
+  sentences are ready for a group or student, and which words hold the others
+  back.
+- **Game:** students take turns reading a mix of new and review words. **Read
+  it right** scores a point. **Missed** opens the miss box with that student
+  already picked, and the turn scores no point. Scores show at the top, and
+  **Play again** starts over.
+- Every part has a notes box.
 - **Recent lessons** shows the last 10, so you can reopen one.
 
 **Student view**
@@ -203,18 +213,16 @@ Other commands:
   Phonological awareness is marked as not limited by the pointer.
 - `src/lib/drill.ts`: which cards a drill shows and how misses are saved.
 - `src/lib/words.ts`: the word bank's spelling-to-skill guess.
+- `src/lib/lesson.ts`: what each lesson part gets when a lesson is made.
+- `src/lib/sentences.ts`: which reading sentences students can read.
 - `src/lib/store.ts`: saving in the browser. `src/lib/vault.ts` locks and unlocks data; `src/lib/cloud.ts` and `src/lib/useCloudSync.ts` save the locked copy to Supabase.
 - `src/settings/`: the settings screens.
 - `src/drill/`: the visual drill screen.
 
 ## Coming later (planned, not built yet)
 
-Auditory drill (same pointer and checkboxes, per-student card count, queue
-filled by priority: yesterday's misses, then chosen vowels, then visual misses,
-then even rotation), handwriting (letter of the day or alphabet, formation
-checkboxes, reporting only), phonological awareness linked to a goal in the
-data app, the other lesson parts, full lesson plans, and student iPads
-controlled from the teacher's device.
+Student iPads controlled from the teacher's device. That needs the Supabase
+copy set up first.
 
 ## Privacy
 
