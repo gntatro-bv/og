@@ -1,7 +1,7 @@
 // Sample starting data. Everything here is meant to be edited in Settings.
 // Student names are made up. Never put real student names in this file.
 
-import type { AppData, Card, MissReason, Skill, SkillCategory, Word } from './types';
+import { DEFAULT_QUEUE_ORDER, type AppData, type Card, type MissReason, type Skill, type SkillCategory, type Word } from './types';
 import { suggestSkillIds } from './words';
 
 type SeedSkill = [id: string, name: string, category: SkillCategory, graphemes: string[], vowel?: boolean];
@@ -214,7 +214,7 @@ export function sampleData(): AppData {
     missReasons: defaultMissReasons(),
     sessions: [],
     misses: [],
-    prefs: { shuffleVisualDrill: true },
+    prefs: { shuffleVisualDrill: true, shuffleAuditoryDrill: true, auditoryQueueOrder: [...DEFAULT_QUEUE_ORDER] },
   };
 }
 

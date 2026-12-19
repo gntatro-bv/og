@@ -54,6 +54,25 @@ drill. More lesson parts get added on top of it.
 Every miss is saved with the date, student, card, skill, and reasons, so the
 auditory drill can later pull "yesterday's misses" first.
 
+**Auditory drill**
+
+You say a sound, and students write or say the spelling. The screen shows you
+the spelling (and the skill's sound mark) for each card. Cards come from a
+queue, filled in this order until it reaches the card count:
+
+1. Yesterday's misses: cards missed in the last day of visual or auditory
+   drill (so Monday picks up Friday).
+2. Chosen vowels: the vowels ticked for the group or student.
+3. Visual drill misses from earlier days, most recent first.
+4. Even rotation: everything else in play, the cards given longest ago first,
+   so nothing gets skipped for long.
+
+Change the order under **Settings → Drill order**. Set the card count for a
+group or a student under **Groups & students** (10 if left blank). Mix-up order
+is on by default; turn it off to show cards in queue order. Misses are logged
+the same way as the visual drill, with the miss checkboxes marked for the
+auditory drill.
+
 ## Where the data lives right now
 
 For now, everything is saved **in the browser on the device you use**. Nothing

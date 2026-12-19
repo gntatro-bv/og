@@ -162,3 +162,13 @@ textarea {
 .file-button input { display: none; }
 .import-duplicate td { background: #fff7e0; }
 .import-skip td, .import-repeat td { color: var(--muted); text-decoration: line-through; }
+.queue { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.4rem 0 0.8rem; }
+.queue-item { border: 1px solid var(--line); border-radius: 10px; padding: 0.25rem 0.6rem; background: white; }
+.queue-item strong { font-size: 1.2rem; }
+.queue-item small { color: var(--muted); }
+.src-yesterday { border-color: var(--danger); }
+.src-vowels { background: var(--vowel); }
+.src-visual { border-color: #e9b9b6; }
+.say-hint { text-align: center; color: var(--muted); margin: 1rem 0 0; }
+.order-row { display: grid; grid-template-columns: 2.5rem 1fr auto; gap: 0.6rem; align-items: center; padding: 0.5rem; background: var(--card); border-bottom: 1px solid var(--line); }
+.inline-number { max-width: 260px; }
