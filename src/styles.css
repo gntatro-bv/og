@@ -210,3 +210,6 @@ textarea {
 .student-text { font-size: min(40vw, 60vh); font-weight: 600; line-height: 1; color: var(--ink); }
 .student-close { position: absolute; top: 12px; right: 12px; opacity: 0.6; }
 .vault-code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 1.2rem; letter-spacing: 0.05em; background: var(--accent-soft); padding: 0.6rem 0.8rem; border-radius: 8px; overflow-wrap: anywhere; }
+.pa-goal { border-top: 1px solid var(--line); margin-top: 0.8rem; padding-top: 0.4rem; }
+.tally { display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap; }
+.tally-score { font-size: 1.3rem; font-weight: 600; }

@@ -94,9 +94,31 @@ export interface HandwritingPrefs {
 export type QueueSource = 'yesterday' | 'vowels' | 'visual' | 'rotation';
 export const DEFAULT_QUEUE_ORDER: QueueSource[] = ['yesterday', 'vowels', 'visual', 'rotation'];
 
+/** The student's phonological awareness IEP goal, as it is named in the student data app. */
+export interface PaGoal {
+  label: string;
+  /** percent: score from a +/- tally; numeric: a number typed in (0 to max). */
+  kind: 'percent' | 'numeric';
+  max?: number;
+}
+
+/** One phonological awareness score from a lesson. PA is not gated by the pointer. */
+export interface PaScore {
+  id: string;
+  studentId: string;
+  date: string;
+  lessonId: string;
+  goalLabel: string;
+  value: number;
+  correct?: number;
+  total?: number;
+}
+
 export interface Student {
   id: string;
   name: string;
+  /** Linked once and kept: a goal, null for "no PA goal", missing for "not set yet". */
+  paGoal?: PaGoal | null;
   /**
    * When true, this student uses their own pointer and ticks.
    * When false, they follow their group's settings.
@@ -193,6 +215,7 @@ export interface AppData {
   sessions: DrillSession[];
   misses: MissRecord[];
   lessons: Lesson[];
+  paScores: PaScore[];
   prefs: {
     shuffleVisualDrill: boolean;
     /** true: mix up the auditory cards; false: show them in queue order. */

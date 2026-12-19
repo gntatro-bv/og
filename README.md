@@ -83,8 +83,17 @@ concept, new words, new spelling, dictation, game, reading).
   don't change what the drills or word lists pick. Set the letter order, the
   first day and days off under **Settings → Handwriting**. Weekends are
   skipped on their own.
-- Every part has a notes box. Parts without their own screen yet
-  (phonological awareness, game, reading) just have notes for now.
+- **Phonological awareness:** not limited by the mastery pointer, and it
+  doesn't feed into other parts. Each student's score goes to their own PA
+  goal, which you link once under **Settings → Groups & students** (pick it
+  from the student app's goal data CSV, or type its name). Percent goals get
+  **+ Correct / − Incorrect** buttons. Number goals get a box. A student with
+  "No PA goal" just gets notes, so a group can mix both. PA scores show in the
+  Report tab, and **Copy PA scores** gives them to you to enter in the student
+  app, since the student app keeps its data on your device where the OG app
+  can't write to it.
+- Every part has a notes box. Parts without their own screen yet (game,
+  reading) just have notes for now.
 - **Recent lessons** shows the last 10, so you can reopen one.
 
 **Student view**

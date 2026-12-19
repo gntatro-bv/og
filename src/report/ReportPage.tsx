@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { COMPONENT_LABEL } from '../lib/lesson';
 import { byPart, byReason, bySpelling, byStudent, filterMisses, missesCsv, sessionCount, summaryText, type CountRow } from '../lib/report';
 import { localDate } from '../lib/store';
+import { paScoresCsv } from '../lib/paGoals';
 import { LESSON_COMPONENTS, type LessonComponent } from '../lib/types';
 import type { PageProps } from '../settings/SettingsPage';
 
@@ -27,6 +28,9 @@ export default function ReportPage({ data }: Pick<PageProps, 'data'>) {
   const filter = { studentIds, from, to, components: part === 'all' ? ('all' as const) : [part] };
   const misses = useMemo(() => filterMisses(data, filter), [data, who, from, to, part]); // eslint-disable-line react-hooks/exhaustive-deps
   const sessions = sessionCount(data, filter);
+  const paScores = data.paScores
+    .filter((p) => studentIds.includes(p.studentId) && p.date >= from && p.date <= to)
+    .sort((a, b) => a.date.localeCompare(b.date));
 
   const copy = async (text: string, ok: string) => {
     try {
@@ -107,6 +111,38 @@ export default function ReportPage({ data }: Pick<PageProps, 'data'>) {
           <Bars title="Why" rows={byReason(data, misses)} />
           <Bars title="In which part" rows={byPart(misses)} />
           {studentIds.length > 1 && <Bars title="By student" rows={byStudent(data, misses)} />}
+        </div>
+      )}
+
+      {paScores.length > 0 && (
+        <div className="form-card">
+          <h3>Phonological awareness scores</h3>
+          <table className="word-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Student</th>
+                <th>Goal</th>
+                <th>Score</th>
+              </tr>
+            </thead>
+            <tbody>
+              {paScores.map((p) => (
+                <tr key={p.id}>
+                  <td>{p.date}</td>
+                  <td>{data.students.find((s) => s.id === p.studentId)?.name ?? 'Removed student'}</td>
+                  <td>{p.goalLabel}</td>
+                  <td>
+                    {p.value}
+                    {p.total !== undefined ? `% (${p.correct}/${p.total})` : ''}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <button onClick={() => copy(paScoresCsv(data, paScores), 'PA scores copied, ready to enter in the student app.')}>
+            Copy PA scores
+          </button>
         </div>
       )}
 

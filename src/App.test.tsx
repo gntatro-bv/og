@@ -292,3 +292,32 @@ describe('supabase settings', () => {
     vi.unstubAllGlobals();
   });
 });
+
+describe('phonological awareness', () => {
+  it('links a goal once, scores it in a lesson, and shows it in the report', () => {
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Groups & students' }));
+    const avery = screen.getByDisplayValue('Avery (sample)').closest('.form-card') as HTMLElement;
+    fireEvent.click(within(avery).getByLabelText(/Has a PA goal/));
+    fireEvent.change(within(avery).getByLabelText(/Goal \(as it's named/), { target: { value: 'Segments CVC words' } });
+    const jordan = screen.getByDisplayValue('Jordan (sample)').closest('.form-card') as HTMLElement;
+    fireEvent.click(within(jordan).getByLabelText(/No PA goal/));
+    expect(saved().students[0].paGoal).toEqual({ label: 'Segments CVC words', kind: 'percent' });
+    expect(saved().students[1].paGoal).toBeNull();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Lesson' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Make the lesson' }));
+    fireEvent.click(within(document.querySelector('.part-list') as HTMLElement).getByRole('button', { name: /Phonological awareness/ }));
+    fireEvent.click(screen.getByRole('button', { name: 'Correct for Avery (sample)' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Correct for Avery (sample)' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Incorrect for Avery (sample)' }));
+    expect(screen.getByText('2/3 = 67%')).toBeTruthy();
+    expect(screen.getByText(/No PA goal\. Use the notes box/)).toBeTruthy();
+    expect(screen.getByText(/No PA goal linked yet/)).toBeTruthy(); // Sam
+    expect(saved().paScores[0]).toMatchObject({ studentId: 'st-1', goalLabel: 'Segments CVC words', value: 67, correct: 2, total: 3 });
+
+    fireEvent.click(screen.getByRole('button', { name: 'Report' }));
+    expect(screen.getByText('Phonological awareness scores')).toBeTruthy();
+  });
+});
