@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { byReason, bySpelling, filterMisses, missesCsv, summaryText } from './report';
+import { byReason, bySpelling, filterMisses, missesCsv, practiceLists, practiceText, summaryText } from './report';
+import { inPlaySkillIds } from './lesson';
 import { sampleData } from './seed';
 import type { MissRecord } from './types';
 
@@ -52,5 +53,26 @@ describe('reports', () => {
     expect(csv[0]).toBe('date,student,part,spelling,skill number,word,reasons');
     expect(csv).toHaveLength(5);
     expect(csv.at(-1)).toBe('2026-12-17,Avery (sample),New words,sh,8,ship,');
+  });
+});
+
+describe('practice word lists', () => {
+  it('lists in-play words for the most-missed skills, most misses first', () => {
+    const data = sampleData();
+    const misses = [
+      m({}),
+      m({}),
+      m({ grapheme: 'ch', skillId: 'sk-ch', cardId: 'card-ch-ch' }),
+      m({ component: 'handwriting', skillId: '', grapheme: 'b' }),
+    ];
+    const lists = practiceLists(data, misses, inPlaySkillIds(data, { kind: 'group', groupId: 'gr-1' }));
+    expect(lists.map((l) => [l.skillId, l.misses])).toEqual([
+      ['sk-sh', 2],
+      ['sk-ch', 1],
+    ]);
+    expect(lists[0].words.map((w) => w.text)).toEqual(['fish', 'mash', 'ship', 'shop']);
+    expect(lists[1].words.map((w) => w.text)).toContain('chop');
+    expect(lists[1].words.map((w) => w.text)).not.toContain('the');
+    expect(practiceText(lists).split('\n')[0]).toMatch(/: fish, mash, ship, shop$/);
   });
 });

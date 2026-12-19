@@ -1,7 +1,9 @@
 // Summaries of logged misses, for checking progress and writing notes.
 
-import type { AppData, LessonComponent, MissRecord } from './types';
+import type { AppData, LessonComponent, MissRecord, Word } from './types';
 import { COMPONENT_LABEL } from './lesson';
+import { wordsForSkill } from './gating';
+import { isRedWord } from './words';
 
 export interface ReportFilter {
   studentIds: string[];
@@ -106,4 +108,38 @@ export function missesCsv(data: AppData, misses: MissRecord[]): string {
       m.reasonIds.map((id) => data.missReasons.find((r) => r.id === id)?.label ?? 'Removed reason').join('; '),
     ]);
   return [header, ...rows].map((r) => r.map(esc).join(',')).join('\n');
+}
+
+export interface PracticeList {
+  skillId: string;
+  label: string;
+  misses: number;
+  words: Word[];
+}
+
+/**
+ * Word lists for the most-missed skills, e.g. SH words after a student misses
+ * SH. Only words that use skills in play for this group or student. Misses
+ * with no skill (handwriting, whole words) are left out.
+ */
+export function practiceLists(data: AppData, misses: MissRecord[], inPlay: Set<string>, limit = 5): PracticeList[] {
+  const counts = new Map<string, number>();
+  for (const m of misses) if (m.skillId && m.component !== 'handwriting') counts.set(m.skillId, (counts.get(m.skillId) ?? 0) + 1);
+  const words = data.words.filter((w) => !isRedWord(w));
+  return [...counts.entries()]
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, limit)
+    .map(([skillId, n]) => {
+      const skill = data.skills.find((s) => s.id === skillId);
+      return {
+        skillId,
+        label: skill ? `${skill.position}. ${skill.name}` : 'Removed skill',
+        misses: n,
+        words: wordsForSkill(words, skillId, inPlay).sort((a, b) => a.text.localeCompare(b.text)),
+      };
+    });
+}
+
+export function practiceText(lists: PracticeList[]): string {
+  return lists.map((l) => `${l.label}: ${l.words.map((w) => w.text).join(', ') || '(no words yet)'}`).join('\n');
 }

@@ -143,6 +143,11 @@ a group, each student. **Copy a short summary** gives a few lines to paste into
 notes. **Copy every miss for a spreadsheet** gives every miss as CSV (date,
 student, part, spelling, skill number, word, reasons).
 
+**Practice words for the most-missed skills** lists, for the top five missed
+skills, the words in your bank that use that skill and only skills in play for
+that group or student (for example, SH words after SH misses).
+**Copy practice word lists** copies them.
+
 ## Where the data lives
 
 Everything is always saved in the browser on the device you use. When the app

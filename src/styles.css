@@ -230,3 +230,4 @@ textarea {
 .score strong { font-size: 2rem; }
 .score.on { border-color: #2a6fdb; background: #eef4ff; }
 .game-word { font-size: 4rem; font-weight: 700; text-align: center; padding: 1.2rem; margin: 0.6rem 0; border: 2px solid #ddd; border-radius: 16px; }
+.practice-row { margin: 0.5rem 0; } .practice-row p { margin: 0.2rem 0 0; font-size: 1.2rem; }
