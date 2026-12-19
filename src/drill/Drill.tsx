@@ -1,20 +1,35 @@
 import { useMemo, useState } from 'react';
 import { buildMisses, drillCards, startSession, summarizeMisses, type DrillCard, type DrillTarget } from '../lib/drill';
+import { auditoryCount, buildAuditoryQueue, SOURCE_LABEL, type QueuedCard } from '../lib/auditory';
 import type { AppData, DrillSession } from '../lib/types';
+
+export type DrillKind = 'visual-drill' | 'auditory-drill';
+
+const TITLE: Record<DrillKind, string> = { 'visual-drill': 'Visual drill', 'auditory-drill': 'Auditory drill' };
+
+function cardsFor(data: AppData, kind: DrillKind, target: DrillTarget): DrillCard[] {
+  return kind === 'auditory-drill' ? buildAuditoryQueue(data, target) : drillCards(data, target);
+}
+
+function shuffleOn(data: AppData, kind: DrillKind): boolean {
+  return kind === 'auditory-drill' ? data.prefs.shuffleAuditoryDrill : data.prefs.shuffleVisualDrill;
+}
 import type { PageProps } from '../settings/SettingsPage';
 
 /**
- * Visual drill. Pick a group or student, then flip through the cards.
- * Only misses are logged: tap "Missed" (or tap a card in the grid), tap who
- * missed it, tick why, save.
+ * Visual or auditory drill. Pick a group or student, then flip through the
+ * cards. Only misses are logged: tap "Missed" (or tap a card in the grid), tap
+ * who missed it, tick why, save. The auditory drill shows the teacher the
+ * spelling to say the sound for, picked by the priority queue.
  */
-export default function VisualDrill({ data, update }: PageProps) {
+export default function Drill({ data, update, kind = 'visual-drill' }: PageProps & { kind?: DrillKind }) {
   const [active, setActive] = useState<{ session: DrillSession; cards: DrillCard[] } | null>(null);
   const [finished, setFinished] = useState<DrillSession | null>(null);
 
   if (active) {
     return (
       <DrillRun
+        kind={kind}
         data={data}
         update={update}
         session={active.session}
@@ -32,10 +47,15 @@ export default function VisualDrill({ data, update }: PageProps) {
       {finished && <Summary data={data} session={finished} onClose={() => setFinished(null)} />}
       {!finished && (
         <Setup
+          kind={kind}
           data={data}
           update={update}
           onStart={(target) => {
-            const started = startSession(data, target, { shuffle: data.prefs.shuffleVisualDrill });
+            const started = startSession(data, target, {
+              shuffle: shuffleOn(data, kind),
+              component: kind,
+              cards: cardsFor(data, kind, target),
+            });
             update((d) => ({ ...d, sessions: [...d.sessions, started.session] }));
             setActive(started);
           }}
@@ -45,18 +65,19 @@ export default function VisualDrill({ data, update }: PageProps) {
   );
 }
 
-function Setup({ data, update, onStart }: PageProps & { onStart: (t: DrillTarget) => void }) {
+function Setup({ kind, data, update, onStart }: PageProps & { kind: DrillKind; onStart: (t: DrillTarget) => void }) {
   const [choice, setChoice] = useState(data.groups[0] ? `g:${data.groups[0].id}` : data.students[0] ? `s:${data.students[0].id}` : '');
   const target: DrillTarget | null = choice.startsWith('g:')
     ? { kind: 'group', groupId: choice.slice(2) }
     : choice.startsWith('s:')
       ? { kind: 'student', studentId: choice.slice(2) }
       : null;
-  const preview = target ? drillCards(data, target) : [];
+  const preview = target ? cardsFor(data, kind, target) : [];
+  const prefKey = kind === 'auditory-drill' ? 'shuffleAuditoryDrill' : 'shuffleVisualDrill';
 
   return (
     <section className="drill-setup">
-      <h2>Visual drill</h2>
+      <h2>{TITLE[kind]}</h2>
       <label>
         Who is this drill for?
         <select value={choice} onChange={(e) => setChoice(e.target.value)}>
@@ -83,15 +104,33 @@ function Setup({ data, update, onStart }: PageProps & { onStart: (t: DrillTarget
       <label className="check">
         <input
           type="checkbox"
-          checked={data.prefs.shuffleVisualDrill}
-          onChange={(e) => update((d) => ({ ...d, prefs: { ...d.prefs, shuffleVisualDrill: e.target.checked } }))}
+          checked={shuffleOn(data, kind)}
+          onChange={(e) => update((d) => ({ ...d, prefs: { ...d.prefs, [prefKey]: e.target.checked } }))}
         />
-        Mix up the card order (off = scope and sequence order)
+        {kind === 'auditory-drill'
+          ? 'Mix up the card order (off = priority order)'
+          : 'Mix up the card order (off = scope and sequence order)'}
       </label>
-      <p className="hint">
-        {preview.length} card{preview.length === 1 ? '' : 's'} in play:{' '}
-        {preview.map((c) => c.card.grapheme).join('  ')}
-      </p>
+      {kind === 'auditory-drill' && target ? (
+        <>
+          <p className="hint">
+            {preview.length} of {auditoryCount(data, target)} cards, filled by priority (change the order and count in
+            Settings):
+          </p>
+          <div className="queue">
+            {(preview as QueuedCard[]).map((c) => (
+              <span key={c.card.id} className={`queue-item src-${c.source}`} title={SOURCE_LABEL[c.source]}>
+                <strong>{c.card.grapheme}</strong> <small>{SOURCE_LABEL[c.source]}</small>
+              </span>
+            ))}
+          </div>
+        </>
+      ) : (
+        <p className="hint">
+          {preview.length} card{preview.length === 1 ? '' : 's'} in play:{' '}
+          {preview.map((c) => c.card.grapheme).join('  ')}
+        </p>
+      )}
       {preview.length === 0 && (
         <p className="notice">No cards yet. Set a mastery pointer under Settings → Groups &amp; students.</p>
       )}
@@ -103,12 +142,13 @@ function Setup({ data, update, onStart }: PageProps & { onStart: (t: DrillTarget
 }
 
 function DrillRun({
+  kind,
   data,
   update,
   session,
   cards,
   onFinish,
-}: PageProps & { session: DrillSession; cards: DrillCard[]; onFinish: () => void }) {
+}: PageProps & { kind: DrillKind; session: DrillSession; cards: DrillCard[]; onFinish: () => void }) {
   const [index, setIndex] = useState(0);
   const [missCard, setMissCard] = useState<DrillCard | null>(null);
   const [showGrid, setShowGrid] = useState(false);
@@ -146,6 +186,12 @@ function DrillRun({
 
       {!showGrid && current && (
         <>
+          {kind === 'auditory-drill' && (
+            <p className="say-hint">
+              Say the sound{current.skill.name !== current.card.grapheme ? ` (${current.skill.name})` : ''}. Students
+              write or say the spelling:
+            </p>
+          )}
           <div className={current.card.isVowel ? 'big-card vowel' : 'big-card'}>
             {current.card.grapheme}
             {missCountFor(current.card.id) > 0 && <span className="miss-badge">{missCountFor(current.card.id)}</span>}
@@ -201,6 +247,7 @@ function DrillRun({
 
       {missCard && (
         <MissPanel
+          kind={kind}
           data={data}
           session={session}
           card={missCard}
@@ -217,12 +264,14 @@ function DrillRun({
 }
 
 function MissPanel({
+  kind,
   data,
   session,
   card,
   onCancel,
   onSave,
 }: {
+  kind: DrillKind;
   data: AppData;
   session: DrillSession;
   card: DrillCard;
@@ -232,7 +281,7 @@ function MissPanel({
   const single = session.studentIds.length === 1;
   const [who, setWho] = useState<string[]>(single ? [...session.studentIds] : []);
   const [why, setWhy] = useState<string[]>([]);
-  const reasons = data.missReasons.filter((r) => r.active && r.components.includes('visual-drill'));
+  const reasons = data.missReasons.filter((r) => r.active && r.components.includes(kind));
   const toggle = (list: string[], id: string) => (list.includes(id) ? list.filter((x) => x !== id) : [...list, id]);
 
   return (

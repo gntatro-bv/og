@@ -4,7 +4,7 @@ import { blankSettings } from '../lib/seed';
 import { newId } from '../lib/store';
 import type { Group, Student } from '../lib/types';
 import type { PageProps } from './SettingsPage';
-import SkillSettingsEditor from './SkillSettingsEditor';
+import SkillSettingsEditor, { AuditoryCountField } from './SkillSettingsEditor';
 import { useConfirm } from '../lib/confirm';
 
 export default function GroupsStudents({ data, update }: PageProps) {
@@ -152,7 +152,15 @@ export default function GroupsStudents({ data, update }: PageProps) {
                 onChange={(settings) => saveStudent({ ...student, settings })}
               />
             ) : (
-              <p className="hint">Following {group.name}'s pointer.</p>
+              <>
+                <p className="hint">Following {group.name}'s pointer.</p>
+                <AuditoryCountField
+                  value={student.settings.auditoryCount}
+                  onChange={(auditoryCount) =>
+                    saveStudent({ ...student, settings: { ...student.settings, auditoryCount } })
+                  }
+                />
+              </>
             )}
           </div>
         );

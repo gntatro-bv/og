@@ -163,3 +163,20 @@ describe('word import', () => {
     expect(saved().words.find((w: { text: string }) => w.text === 'ship').tags).toContain('digraph');
   });
 });
+
+describe('auditory drill', () => {
+  it('shows the priority queue and logs misses as auditory', () => {
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: 'Auditory drill' }));
+    expect(screen.getByText(/10 of 10 cards, filled by priority/)).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Start drill' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Missed' }));
+    const dialog = screen.getByRole('dialog');
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Everyone' }));
+    expect(within(dialog).queryByLabelText(/Visually similar/)).toBeNull(); // visual-only reason hidden
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Save miss' }));
+    expect(saved().misses).toHaveLength(3);
+    expect(saved().misses[0].component).toBe('auditory-drill');
+    expect(saved().sessions[0].component).toBe('auditory-drill');
+  });
+});

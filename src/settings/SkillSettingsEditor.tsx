@@ -1,5 +1,6 @@
 import { activeSkills, cardsForSkills, skillsThroughPointer, sortedSkills } from '../lib/gating';
 import type { Skill, SkillSettings } from '../lib/types';
+import { DEFAULT_AUDITORY_COUNT } from '../lib/auditory';
 
 /** Mastery pointer + "all through pointer" or "only ticked skills". Used for groups and students. */
 export default function SkillSettingsEditor({
@@ -16,6 +17,15 @@ export default function SkillSettingsEditor({
   const active = activeSkills(skills, value);
   const cardCount = cardsForSkills(active).length;
   const ticked = new Set(value.tickedSkillIds);
+
+  const vowelCards = active.flatMap((s) => s.cards).filter((c) => c.isVowel);
+  const priorityVowels = new Set(value.priorityVowelCardIds ?? []);
+  const toggleVowel = (id: string) => {
+    const next = new Set(priorityVowels);
+    if (next.has(id)) next.delete(id);
+    else next.add(id);
+    onChange({ ...value, priorityVowelCardIds: [...next] });
+  };
 
   const toggle = (id: string) => {
     const next = new Set(ticked);
@@ -85,6 +95,41 @@ export default function SkillSettingsEditor({
       <p className="hint">
         In play: {active.length} skill{active.length === 1 ? '' : 's'}, {cardCount} card{cardCount === 1 ? '' : 's'}.
       </p>
+      <AuditoryCountField value={value.auditoryCount} onChange={(auditoryCount) => onChange({ ...value, auditoryCount })} />
+      {vowelCards.length > 0 && (
+        <>
+          <p className="label">Vowels to put first in the auditory drill</p>
+          <div className="tick-grid">
+            {vowelCards.map((c) => (
+              <label key={c.id} className={priorityVowels.has(c.id) ? 'tick on' : 'tick'}>
+                <input type="checkbox" checked={priorityVowels.has(c.id)} onChange={() => toggleVowel(c.id)} />
+                {c.grapheme}
+              </label>
+            ))}
+          </div>
+        </>
+      )}
     </div>
+  );
+}
+
+/** Cards per auditory drill. Blank means the default. */
+export function AuditoryCountField({ value, onChange }: { value?: number; onChange: (n: number | undefined) => void }) {
+  return (
+    <label className="inline-number">
+      Auditory drill: cards each day
+      <input
+        type="number"
+        min={1}
+        max={60}
+        inputMode="numeric"
+        value={value ?? ''}
+        placeholder={String(DEFAULT_AUDITORY_COUNT)}
+        onChange={(e) => {
+          const n = parseInt(e.target.value, 10);
+          onChange(Number.isFinite(n) && n > 0 ? Math.min(n, 60) : undefined);
+        }}
+      />
+    </label>
   );
 }

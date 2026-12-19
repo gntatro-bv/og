@@ -1,9 +1,9 @@
-// Visual drill: which cards to show, and how misses are recorded.
+// Drills: which cards to show, and how misses are recorded.
 // Only misses are recorded, never right answers.
 
 import { activeSkills, cardsForSkills, effectiveStudentSettings, shuffle } from './gating';
 import { localDate, newId } from './store';
-import type { AppData, Card, DrillSession, MissRecord, Skill } from './types';
+import type { AppData, Card, DrillSession, LessonComponent, MissRecord, Skill, SkillSettings } from './types';
 
 export type DrillTarget = { kind: 'group'; groupId: string } | { kind: 'student'; studentId: string };
 
@@ -12,16 +12,17 @@ export interface DrillCard {
   skill: Skill;
 }
 
+/** The settings that drive a drill: the group's, or the student's effective ones. */
+export function targetSettings(data: AppData, target: DrillTarget): SkillSettings | null {
+  if (target.kind === 'group') return data.groups.find((g) => g.id === target.groupId)?.settings ?? null;
+  const student = data.students.find((s) => s.id === target.studentId);
+  return student ? effectiveStudentSettings(data, student) : null;
+}
+
 /** Cards in play for a group (group settings) or a single student (their effective settings). */
 export function drillCards(data: AppData, target: DrillTarget): DrillCard[] {
-  if (target.kind === 'group') {
-    const group = data.groups.find((g) => g.id === target.groupId);
-    if (!group) return [];
-    return cardsForSkills(activeSkills(data.skills, group.settings));
-  }
-  const student = data.students.find((s) => s.id === target.studentId);
-  if (!student) return [];
-  return cardsForSkills(activeSkills(data.skills, effectiveStudentSettings(data, student)));
+  const settings = targetSettings(data, target);
+  return settings ? cardsForSkills(activeSkills(data.skills, settings)) : [];
 }
 
 export function targetStudentIds(data: AppData, target: DrillTarget): string[] {
@@ -32,14 +33,21 @@ export function targetStudentIds(data: AppData, target: DrillTarget): string[] {
 export function startSession(
   data: AppData,
   target: DrillTarget,
-  options: { shuffle: boolean; now?: Date; random?: () => number } = { shuffle: true },
+  options: {
+    shuffle: boolean;
+    now?: Date;
+    random?: () => number;
+    component?: LessonComponent;
+    /** Use these cards instead of every card in play (the auditory queue). */
+    cards?: DrillCard[];
+  } = { shuffle: true },
 ): { session: DrillSession; cards: DrillCard[] } {
   const now = options.now ?? new Date();
-  const base = drillCards(data, target);
+  const base = options.cards ?? drillCards(data, target);
   const cards = options.shuffle ? shuffle(base, options.random) : base;
   const session: DrillSession = {
     id: newId('ses'),
-    component: 'visual-drill',
+    component: options.component ?? 'visual-drill',
     startedAt: now.toISOString(),
     date: localDate(now),
     groupId: target.kind === 'group' ? target.groupId : null,

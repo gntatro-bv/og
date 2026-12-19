@@ -73,7 +73,15 @@ export interface SkillSettings {
   pointerSkillId: string | null;
   mode: SkillMode;
   tickedSkillIds: string[];
+  /** How many cards the auditory drill gives. Missing means the default (10). */
+  auditoryCount?: number;
+  /** Vowel cards to put near the front of the auditory drill. */
+  priorityVowelCardIds?: string[];
 }
+
+/** Where auditory drill cards come from, in the order they are filled. */
+export type QueueSource = 'yesterday' | 'vowels' | 'visual' | 'rotation';
+export const DEFAULT_QUEUE_ORDER: QueueSource[] = ['yesterday', 'vowels', 'visual', 'rotation'];
 
 export interface Student {
   id: string;
@@ -148,5 +156,8 @@ export interface AppData {
   misses: MissRecord[];
   prefs: {
     shuffleVisualDrill: boolean;
+    /** true: mix up the auditory cards; false: show them in queue order. */
+    shuffleAuditoryDrill: boolean;
+    auditoryQueueOrder: QueueSource[];
   };
 }
