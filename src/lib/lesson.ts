@@ -8,10 +8,14 @@
 //     in play, not the new skill; words with a recently missed skill first
 //   red words - words tagged "red word" (or "heart word")
 //   blending drill - made-up syllables from the cards in play
+//   game - a mix of new and review words to read for points
+//   reading - sentences students can read, ones with the new concept first
 
 import { activeSkills, cardsForSkills, isWordInPlay, shuffle, sortedSkills } from './gating';
 import { targetSettings, targetStudentIds, type DrillTarget } from './drill';
 import { localDate, newId } from './store';
+import { isRedWord } from './words';
+import { pickSentences } from './sentences';
 import { LESSON_COMPONENTS, type AppData, type Lesson, type LessonComponent, type LessonPart, type Word } from './types';
 
 export const COMPONENT_LABEL: Record<LessonComponent, string> = {
@@ -48,16 +52,14 @@ export const SPELLING_PARTS: LessonComponent[] = ['review-spelling', 'new-spelli
 export interface LessonOptions {
   parts: LessonComponent[];
   newSkillId: string | null;
-  counts: { review: number; fresh: number; red: number; dictation: number; blending: number };
+  counts: { review: number; fresh: number; red: number; dictation: number; blending: number; game: number; sentences: number };
   date?: string;
   random?: () => number;
 }
 
-export const DEFAULT_COUNTS: LessonOptions['counts'] = { review: 8, fresh: 6, red: 3, dictation: 4, blending: 8 };
+export const DEFAULT_COUNTS: LessonOptions['counts'] = { review: 8, fresh: 6, red: 3, dictation: 4, blending: 8, game: 12, sentences: 4 };
 
-export function isRedWord(w: Word): boolean {
-  return w.tags.some((t) => /^(red|heart)[ -]?words?$/i.test(t.trim()));
-}
+export { isRedWord };
 
 /** The newest skill in play: the default new concept. */
 export function defaultNewSkill(data: AppData, target: DrillTarget): string | null {
@@ -153,6 +155,18 @@ export function buildLesson(data: AppData, target: DrillTarget, opts: LessonOpti
     ...pickReviewWords(data, target, opts.newSkillId, opts.counts.dictation, date, random, taken),
   ].slice(0, opts.counts.dictation);
 
+  // The game mixes the new words with review words, shuffled.
+  const gameWords = shuffle(
+    [
+      ...pickNewWords(data, target, opts.newSkillId, Math.ceil(opts.counts.game / 2), random),
+      ...pickReviewWords(data, target, opts.newSkillId, opts.counts.game, date, random),
+    ].filter((w, i, all) => all.findIndex((x) => x.id === w.id) === i),
+    random,
+  ).slice(0, opts.counts.game);
+  const readingInPlay = inPlaySkillIds(data, target);
+  if (opts.newSkillId) readingInPlay.add(opts.newSkillId);
+  const sentences = pickSentences(data, readingInPlay, opts.newSkillId, opts.counts.sentences, random).map((s) => s.text);
+
   const words: Partial<Record<LessonComponent, Word[]>> = {
     'new-words': fresh,
     'new-spelling': pickNewWords(data, target, opts.newSkillId, opts.counts.fresh, random),
@@ -160,6 +174,7 @@ export function buildLesson(data: AppData, target: DrillTarget, opts: LessonOpti
     'review-spelling': reviewSpelling,
     'red-words': pickRedWords(data, opts.counts.red, random),
     dictation,
+    game: gameWords,
   };
 
   const parts: LessonPart[] = LESSON_COMPONENTS.filter((c) => chosen.has(c)).map((component) => ({
@@ -168,6 +183,8 @@ export function buildLesson(data: AppData, target: DrillTarget, opts: LessonOpti
     notes: '',
     ...(words[component] ? { wordIds: words[component]!.map((w) => w.id) } : {}),
     ...(component === 'blending-drill' ? { items: blendingItems(data, target, opts.counts.blending, random) } : {}),
+    ...(component === 'reading' ? { items: sentences } : {}),
+    ...(component === 'game' ? { scores: {}, played: 0 } : {}),
   }));
 
   return {

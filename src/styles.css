@@ -213,3 +213,20 @@ textarea {
 .pa-goal { border-top: 1px solid var(--line); margin-top: 0.8rem; padding-top: 0.4rem; }
 .tally { display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap; }
 .tally-score { font-size: 1.3rem; font-weight: 600; }
+
+/* Reading part */
+.sentence-list { padding-left: 1.6rem; }
+.sentence { font-size: 1.8rem; line-height: 2.6rem; margin: 0.4rem 0 0.9rem; }
+.sentence-word { position: relative; font-size: inherit; padding: 0.1rem 0.35rem; margin: 0 0.05rem; border-radius: 8px; }
+.sentence-bank { list-style: none; padding: 0; }
+.sentence-row { display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; padding: 0.5rem 0; border-bottom: 1px solid #e3e3e3; }
+.sentence-row .row-actions { display: flex; gap: 0.4rem; flex-shrink: 0; }
+.not-ready { color: #a15c00; }
+.ready { color: #2b7a3d; }
+
+/* Game part */
+.scoreboard { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0.6rem 0; }
+.score { display: flex; flex-direction: column; align-items: center; min-width: 110px; padding: 0.5rem 0.8rem; border: 2px solid #ddd; border-radius: 12px; }
+.score strong { font-size: 2rem; }
+.score.on { border-color: #2a6fdb; background: #eef4ff; }
+.game-word { font-size: 4rem; font-weight: 700; text-align: center; padding: 1.2rem; margin: 0.6rem 0; border: 2px solid #ddd; border-radius: 16px; }

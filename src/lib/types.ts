@@ -143,6 +143,16 @@ export interface Word {
   tags: string[];
 }
 
+/**
+ * A sentence for the reading part. Words are checked against the word bank
+ * (or guessed from the sequence), so only sentences students can decode come up.
+ */
+export interface Sentence {
+  id: string;
+  text: string;
+  tags: string[];
+}
+
 /** A preset reason for a miss, shown as a checkbox while teaching. */
 export interface MissReason {
   id: string;
@@ -192,6 +202,10 @@ export interface LessonPart {
   items?: string[];
   /** The drill session this part ran, if any. */
   sessionId?: string;
+  /** Game part: points per student id. */
+  scores?: Record<string, number>;
+  /** Game part: how many words have been played. */
+  played?: number;
 }
 
 export interface Lesson {
@@ -211,6 +225,7 @@ export interface AppData {
   students: Student[];
   groups: Group[];
   words: Word[];
+  sentences: Sentence[];
   missReasons: MissReason[];
   sessions: DrillSession[];
   misses: MissRecord[];

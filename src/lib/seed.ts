@@ -1,7 +1,7 @@
 // Sample starting data. Everything here is meant to be edited in Settings.
 // Student names are made up. Never put real student names in this file.
 
-import { DEFAULT_QUEUE_ORDER, type AppData, type Card, type MissReason, type Skill, type SkillCategory, type Word } from './types';
+import { DEFAULT_QUEUE_ORDER, type AppData, type Card, type MissReason, type Sentence, type Skill, type SkillCategory, type Word } from './types';
 import { suggestSkillIds } from './words';
 
 type SeedSkill = [id: string, name: string, category: SkillCategory, graphemes: string[], vowel?: boolean];
@@ -176,6 +176,25 @@ export function sampleWords(skills: Skill[]): Word[] {
   }));
 }
 
+const SAMPLE_SENTENCES: [string, string[]][] = [
+  ['The cat sat on the mat.', ['short a']],
+  ['Sam had a red hat.', ['short a', 'short e']],
+  ['Can Pam sit in the van?', ['short a', 'short i']],
+  ['The dog got wet in the fog.', ['short o', 'short e']],
+  ['Ted fed the pup.', ['short e', 'short u']],
+  ['The fish is in the dish.', ['digraph']],
+  ['Did the ship sink?', ['digraph']],
+  ['Shan had a nap on the rug.', ['digraph']],
+  ['Chad can chop the log.', ['digraph']],
+  ['Beth said to get the bell.', ['digraph', 'floss']],
+  ['The duck was in the mud.', ['digraph']],
+  ['Kate rode the bike home.', ['silent e']],
+];
+
+export function sampleSentences(): Sentence[] {
+  return SAMPLE_SENTENCES.map(([text, tags], i) => ({ id: `sen-${i + 1}`, text, tags }));
+}
+
 export function defaultMissReasons(): MissReason[] {
   const both: MissReason['components'] = ['visual-drill', 'auditory-drill'];
   return [
@@ -194,6 +213,12 @@ export function defaultMissReasons(): MissReason[] {
     { id: 'mr-spelling-choice', label: 'Used the wrong spelling for the sound', components: ['review-spelling', 'new-spelling', 'dictation'], active: true },
     { id: 'mr-reversal', label: 'Reversed a letter (b/d)', components: ['review-spelling', 'new-spelling', 'dictation'], active: true },
     { id: 'mr-red-word', label: 'Read or spelled it as it sounds', components: ['red-words'], active: true },
+    { id: 'mr-read-skip', label: 'Skipped a word', components: ['reading'], active: true },
+    { id: 'mr-read-other', label: 'Read a different word', components: ['reading', 'game'], active: true },
+    { id: 'mr-read-guess', label: 'Guessed from the first letter', components: ['reading', 'game'], active: true },
+    { id: 'mr-read-no-blend', label: "Said the sounds but didn't blend", components: ['reading', 'game'], active: true },
+    { id: 'mr-read-sound', label: 'Left out or added a sound', components: ['reading', 'game'], active: true },
+    { id: 'mr-read-red', label: 'Read a red word as it sounds', components: ['reading'], active: true },
     { id: 'mr-hw-reversal', label: 'Reversed the letter', components: ['handwriting'], active: true },
     { id: 'mr-hw-start', label: 'Started in the wrong place', components: ['handwriting'], active: true },
     { id: 'mr-hw-direction', label: 'Went the wrong direction', components: ['handwriting'], active: true },
@@ -230,6 +255,7 @@ export function sampleData(): AppData {
       },
     ],
     words: sampleWords(skills),
+    sentences: sampleSentences(),
     missReasons: defaultMissReasons(),
     sessions: [],
     misses: [],

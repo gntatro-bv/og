@@ -70,6 +70,8 @@ export function migrate(input: Partial<AppData>): AppData {
     students: input.students ?? [],
     groups: input.groups ?? [],
     words: input.words ?? [],
+    // Data saved before the reading part had no sentences: start with the samples.
+    sentences: input.sentences ?? base.sentences,
     // Keep the teacher's reasons, and add any new built-in ones they don't have yet.
     missReasons: input.missReasons
       ? [...input.missReasons, ...base.missReasons.filter((r) => !input.missReasons!.some((x) => x.id === r.id))]

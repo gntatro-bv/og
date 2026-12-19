@@ -16,13 +16,23 @@ import {
 import { localDate, newId } from '../lib/store';
 import { LESSON_COMPONENTS, type AppData, type Lesson, type LessonComponent, type LessonPart, type MissRecord } from '../lib/types';
 import { segmentWord, type Segment } from '../lib/words';
+import { sentenceTokens } from '../lib/sentences';
 import { letterOfTheDay } from '../lib/handwriting';
 import { percentScore } from '../lib/paGoals';
 import { targetSettings } from '../lib/drill';
 import type { PageProps } from '../settings/SettingsPage';
 
 /** Parts that have their own screen today; the rest get a notes box for now. */
-const BUILT: LessonComponent[] = ['phonological-awareness', 'handwriting', 'visual-drill', 'auditory-drill', 'new-concept', ...WORD_PARTS];
+const BUILT: LessonComponent[] = [
+  'phonological-awareness',
+  'handwriting',
+  'visual-drill',
+  'auditory-drill',
+  'new-concept',
+  'game',
+  'reading',
+  ...WORD_PARTS,
+];
 
 export default function LessonPage({ data, update }: PageProps) {
   const [openId, setOpenId] = useState<string | null>(null);
@@ -169,6 +179,8 @@ function LessonSetup({ data, onMake }: { data: AppData; onMake: (l: Lesson) => v
           {countField('red', 'Red words')}
           {countField('dictation', 'Dictation words')}
           {countField('blending', 'Blending items')}
+          {countField('game', 'Game words')}
+          {countField('sentences', 'Reading sentences')}
         </div>
         <div className="form-actions">
           <button
@@ -317,6 +329,8 @@ function PartBody({
   }
   if (c === 'phonological-awareness') return <PaPart data={data} update={update} lesson={lesson} />;
   if (c === 'handwriting') return <HandwritingPart data={data} update={update} lesson={lesson} part={part} target={target} savePart={savePart} />;
+  if (c === 'reading') return <ReadingPart data={data} update={update} lesson={lesson} part={part} savePart={savePart} />;
+  if (c === 'game') return <GamePart data={data} update={update} lesson={lesson} part={part} savePart={savePart} />;
   if (WORD_PARTS.includes(c)) return <WordPart data={data} update={update} lesson={lesson} part={part} savePart={savePart} />;
   return (
     <p className="hint">
@@ -385,26 +399,197 @@ function WordPart({
           word={open}
           onCancel={() => setOpen(null)}
           onSave={(records) => {
-            const sessionId = part.sessionId ?? newId('ses');
-            const newSession = part.sessionId
-              ? null
-              : {
-                  id: sessionId,
-                  component: part.component,
-                  startedAt: new Date().toISOString(),
-                  date: lesson.date,
-                  groupId: lesson.groupId,
-                  studentIds: lesson.studentIds,
-                  cardIds: [],
-                  lessonId: lesson.id,
-                };
-            if (newSession) savePart({ sessionId });
-            update((d) => ({
-              ...d,
-              sessions: newSession ? [...d.sessions, newSession] : d.sessions,
-              misses: [...d.misses, ...records.map((r) => ({ ...r, sessionId }))],
-            }));
+            saveLessonMisses(update, lesson, part, savePart, records);
             setOpen(null);
+          }}
+        />
+      )}
+    </>
+  );
+}
+
+/** Log misses from a lesson part, making the part's session the first time. */
+function saveLessonMisses(
+  update: PageProps['update'],
+  lesson: Lesson,
+  part: LessonPart,
+  savePart: (c: Partial<LessonPart>) => void,
+  records: MissRecord[],
+) {
+  const sessionId = part.sessionId ?? newId('ses');
+  const newSession = part.sessionId
+    ? null
+    : {
+        id: sessionId,
+        component: part.component,
+        startedAt: new Date().toISOString(),
+        date: lesson.date,
+        groupId: lesson.groupId,
+        studentIds: lesson.studentIds,
+        cardIds: [],
+        lessonId: lesson.id,
+      };
+  if (newSession) savePart({ sessionId });
+  update((d) => ({
+    ...d,
+    sessions: newSession ? [...d.sessions, newSession] : d.sessions,
+    misses: [...d.misses, ...records.map((r) => ({ ...r, sessionId }))],
+  }));
+}
+
+function ReadingPart({
+  data,
+  update,
+  lesson,
+  part,
+  savePart,
+}: PageProps & { lesson: Lesson; part: LessonPart; savePart: (c: Partial<LessonPart>) => void }) {
+  const [open, setOpen] = useState<string | null>(null);
+  const [showing, setShowing] = useState<number | null>(null);
+  const sentences = part.items ?? [];
+  const misses = data.misses.filter((m) => part.sessionId && m.sessionId === part.sessionId);
+  const missCount = (word: string) => misses.filter((m) => m.word === word).length;
+
+  if (sentences.length === 0) {
+    return (
+      <p className="hint">
+        No sentences fit what these students can read yet. Add sentences in Settings → Sentences. A sentence comes up once
+        every word in it uses skills in play (red words are fine).
+      </p>
+    );
+  }
+
+  return (
+    <>
+      <p className="hint">Students read each sentence. Tap a word to log what was missed.</p>
+      <button onClick={() => setShowing(0)} className="student-view-button">
+        Student view
+      </button>
+      {showing !== null && (
+        <StudentView
+          text={sentences[showing]}
+          onBack={() => setShowing((i) => Math.max(0, (i ?? 0) - 1))}
+          onNext={() => setShowing((i) => Math.min(sentences.length - 1, (i ?? 0) + 1))}
+          onClose={() => setShowing(null)}
+        />
+      )}
+      <ol className="sentence-list">
+        {sentences.map((text, i) => (
+          <li key={i} className="sentence">
+            {sentenceTokens(text).map((t, j) =>
+              t.word ? (
+                <button key={j} className="sentence-word" onClick={() => setOpen(t.word)}>
+                  {t.text}
+                  {missCount(t.word) > 0 && <span className="miss-badge">{missCount(t.word)}</span>}
+                </button>
+              ) : (
+                <span key={j}>{t.text}</span>
+              ),
+            )}
+          </li>
+        ))}
+      </ol>
+      {open && (
+        <WordMissPanel
+          data={data}
+          lesson={lesson}
+          component="reading"
+          word={open}
+          onCancel={() => setOpen(null)}
+          onSave={(records) => {
+            saveLessonMisses(update, lesson, part, savePart, records);
+            setOpen(null);
+          }}
+        />
+      )}
+    </>
+  );
+}
+
+function GamePart({
+  data,
+  update,
+  lesson,
+  part,
+  savePart,
+}: PageProps & { lesson: Lesson; part: LessonPart; savePart: (c: Partial<LessonPart>) => void }) {
+  const words = (part.wordIds ?? []).map((id) => data.words.find((w) => w.id === id)?.text ?? '').filter(Boolean);
+  const players = lesson.studentIds;
+  const played = part.played ?? 0;
+  const scores = part.scores ?? {};
+  const [missing, setMissing] = useState(false);
+  const [showing, setShowing] = useState(false);
+  const name = (id: string) => data.students.find((s) => s.id === id)?.name ?? 'Unknown';
+
+  if (words.length === 0) {
+    return <p className="hint">No words in your bank fit this game yet. Add words in Settings → Word bank.</p>;
+  }
+
+  const over = played >= words.length;
+  const turn = players[played % players.length];
+  const word = words[played % words.length];
+  const next = (point: boolean) =>
+    savePart({ played: played + 1, scores: point ? { ...scores, [turn]: (scores[turn] ?? 0) + 1 } : scores });
+  const best = Math.max(0, ...players.map((id) => scores[id] ?? 0));
+
+  return (
+    <>
+      <p className="hint">
+        Take turns reading a word. A word read right scores a point. Tap Missed to log what was missed; that turn scores no
+        point.
+      </p>
+      <div className="scoreboard" aria-label="Scores">
+        {players.map((id) => (
+          <div key={id} className={!over && id === turn ? 'score on' : 'score'}>
+            <span>{name(id)}</span>
+            <strong>{scores[id] ?? 0}</strong>
+          </div>
+        ))}
+      </div>
+      {over ? (
+        <>
+          <p className="concept-name">
+            Game over.{' '}
+            {best > 0
+              ? `Top score: ${players.filter((id) => (scores[id] ?? 0) === best).map(name).join(' and ')}.`
+              : ''}
+          </p>
+          <button onClick={() => savePart({ played: 0, scores: {} })}>Play again</button>
+        </>
+      ) : (
+        <>
+          <p className="label">
+            Word {played + 1} of {words.length} · {name(turn)}'s turn
+          </p>
+          <div className="game-word">{word}</div>
+          <div className="form-actions">
+            <button className="primary big" onClick={() => next(true)}>
+              Read it right
+            </button>
+            <button className="big" onClick={() => setMissing(true)}>
+              Missed
+            </button>
+            <button className="big" onClick={() => setShowing(true)}>
+              Student view
+            </button>
+          </div>
+        </>
+      )}
+      {showing && !over && (
+        <StudentView text={word} onBack={() => {}} onNext={() => setShowing(false)} onClose={() => setShowing(false)} />
+      )}
+      {missing && !over && (
+        <WordMissPanel
+          data={data}
+          lesson={lesson}
+          component="game"
+          word={word}
+          presetWho={[turn]}
+          onCancel={() => setMissing(false)}
+          onSave={(records) => {
+            saveLessonMisses(update, lesson, part, savePart, records);
+            setMissing(false);
+            next(false);
           }}
         />
       )}
@@ -418,6 +603,7 @@ function WordMissPanel({
   component,
   word,
   wholeOnly = false,
+  presetWho,
   onCancel,
   onSave,
 }: {
@@ -427,6 +613,8 @@ function WordMissPanel({
   word: string;
   /** Handwriting: the letter is the whole thing, so don't ask which part. */
   wholeOnly?: boolean;
+  /** Who is picked to start with (the player whose turn it is). */
+  presetWho?: string[];
   onCancel: () => void;
   onSave: (records: MissRecord[]) => void;
 }) {
@@ -434,7 +622,7 @@ function WordMissPanel({
   const single = lesson.studentIds.length === 1;
   const [picked, setPicked] = useState<number[]>([]);
   const [whole, setWhole] = useState(wholeOnly);
-  const [who, setWho] = useState<string[]>(single ? [...lesson.studentIds] : []);
+  const [who, setWho] = useState<string[]>(presetWho ?? (single ? [...lesson.studentIds] : []));
   const [why, setWhy] = useState<string[]>([]);
   const reasons = data.missReasons.filter((r) => r.active && r.components.includes(component));
   const toggle = <T,>(list: T[], x: T) => (list.includes(x) ? list.filter((y) => y !== x) : [...list, x]);

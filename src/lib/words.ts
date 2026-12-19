@@ -1,7 +1,7 @@
 // Helpers for the word bank.
 
 import { sortedSkills } from './gating';
-import type { Skill } from './types';
+import type { Skill, Word } from './types';
 
 /** One piece of a word, matched to a card in the scope and sequence when possible. */
 export interface Segment {
@@ -93,4 +93,9 @@ function escape(s: string): string {
 /** Parse a comma-separated tag string into clean, unique tags. */
 export function parseTags(input: string): string[] {
   return [...new Set(input.split(',').map((t) => t.trim()).filter(Boolean))];
+}
+
+/** Red (heart) words are tagged "red word" or "heart word". */
+export function isRedWord(w: Word): boolean {
+  return w.tags.some((t) => /^(red|heart)[ -]?words?$/i.test(t.trim()));
 }
