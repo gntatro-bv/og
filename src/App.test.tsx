@@ -70,17 +70,17 @@ describe('settings', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
     fireEvent.click(screen.getByRole('button', { name: 'Groups & students' }));
     const groupCard = document.querySelector('.form-card') as HTMLElement;
-    fireEvent.change(within(groupCard).getByLabelText('Mastery pointer'), { target: { value: 'sk-a' } });
-    expect(within(groupCard).getByText(/In play: 4 skills, 4 cards/)).toBeTruthy();
+    fireEvent.change(within(groupCard).getByLabelText('Mastery pointer'), { target: { value: 'sk-dgsih' } });
+    expect(within(groupCard).getByText(/In play: 2 skills, 10 cards/)).toBeTruthy();
 
     fireEvent.click(within(groupCard).getByLabelText('Only the skills I tick'));
-    fireEvent.click(within(groupCard).getByLabelText('a /ă/'));
-    expect(within(groupCard).getByText(/In play: 3 skills/)).toBeTruthy();
+    fireEvent.click(within(groupCard).getByLabelText('t, p, n, a, m'));
+    expect(within(groupCard).getByText(/In play: 1 skill, 5 cards/)).toBeTruthy();
 
     fireEvent.click(screen.getByRole('button', { name: 'Visual drill' }));
     const hint = screen.getByText(/cards in play/);
-    expect(hint.textContent).toContain('3 cards');
-    expect(hint.textContent).not.toMatch(/\ba\b/);
+    expect(hint.textContent).toContain('5 cards');
+    expect(hint.textContent).not.toMatch(/\bt\b/);
   });
 
   it('adds a word with suggested skills and filters by skill', () => {
@@ -89,7 +89,7 @@ describe('settings', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Word bank' }));
     fireEvent.change(screen.getByLabelText('Word'), { target: { value: 'chip' } });
     const on = [...document.querySelectorAll('.chip.on')].map((b) => b.textContent);
-    expect(on.sort()).toEqual(['ch /ch/', 'i /ĭ/', 'p'].sort());
+    expect(on.sort()).toEqual(['ch /ch/', 'd, g, s, i, h', 't, p, n, a, m'].sort());
     fireEvent.click(screen.getByRole('button', { name: '+ Add word' }));
     fireEvent.change(screen.getByLabelText('Uses skill'), { target: { value: 'sk-ch' } });
     const words = [...document.querySelectorAll('.word-table td.word')].map((td) => td.textContent);

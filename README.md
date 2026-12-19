@@ -12,7 +12,9 @@ drill. More lesson parts get added on top of it.
   cards (what shows in the visual drill), like `sh` or `ff, ll, ss`. Write split
   patterns like `a_e`. Reorder with the arrows, edit, add, remove. It starts
   with Garrett's 95% Scope and Sequence (Colleen Zink's version, digraphs before
-  blends, updated 4-22-26): all 119 skills in the PDF's order. A spelling gets
+  blends, updated 4-22-26), numbered to match the 97 skill folders in Drive: the
+  first letters come in five bundles (1. t, p, n, a, m), the PDF's repeat `qu`
+  and "x in final position" are left out, and Wild Old Words is two skills. A spelling gets
   its card the first time it's taught (ea at ea /ē/), so later sounds for the
   same spelling (ea /ĕ/, ea /ā/) have no second card. Concept skills like
   syllable types, blends and spelling rules have no cards but still count for

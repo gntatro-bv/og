@@ -8,38 +8,20 @@ type SeedSkill = [id: string, name: string, category: SkillCategory, graphemes: 
 
 // Garrett's scope and sequence: Colleen Zink's version of the 95% Phonics
 // sequence (digraphs before blends), revised Fall 2025, file dated 4-22-26.
-// Names follow the PDF. A grapheme gets its card the first time it is taught;
+// Numbered to match his 97 skill folders in Drive (Dec 2026 choice): the first
+// 26 letters come in his five bundles, the PDF's repeat qu (#39) and
+// "x in final position" (#40) are left out, and Wild Old Words is two skills.
+// Names otherwise follow the PDF. A grapheme gets its card the first time it is taught;
 // later skills that add a sound to the same spelling (ea, ow, y, -ed, ch...)
 // have no card of their own, so the drill shows each spelling once.
 // Concept skills (syllable types, division, blends, spelling rules, schwa)
 // have no cards; they still count for the mastery pointer and word lists.
 const SAMPLE_SEQUENCE: SeedSkill[] = [
-  ['t', 't', 'consonant', ['t']],
-  ['p', 'p', 'consonant', ['p']],
-  ['n', 'n', 'consonant', ['n']],
-  ['a', 'a /ă/', 'short vowel', ['a'], true],
-  ['m', 'm', 'consonant', ['m']],
-  ['d', 'd', 'consonant', ['d']],
-  ['g', 'g /g/', 'consonant', ['g']],
-  ['s', 's', 'consonant', ['s']],
-  ['i', 'i /ĭ/', 'short vowel', ['i'], true],
-  ['h', 'h', 'consonant', ['h']],
-  ['b', 'b', 'consonant', ['b']],
-  ['l', 'l', 'consonant', ['l']],
-  ['r', 'r', 'consonant', ['r']],
-  ['o', 'o /ŏ/', 'short vowel', ['o'], true],
-  ['c', 'c /k/', 'consonant', ['c']],
-  ['f', 'f', 'consonant', ['f']],
-  ['j', 'j', 'consonant', ['j']],
-  ['w', 'w', 'consonant', ['w']],
-  ['z', 'z', 'consonant', ['z']],
-  ['k', 'k', 'consonant', ['k']],
-  ['e', 'e /ĕ/', 'short vowel', ['e'], true],
-  ['y', 'y /y/', 'consonant', ['y']],
-  ['v', 'v', 'consonant', ['v']],
-  ['q', 'q (qu)', 'consonant', ['qu']],
-  ['x', 'x', 'consonant', ['x']],
-  ['u', 'u /ŭ/', 'short vowel', ['u'], true],
+  ['tpnam', 't, p, n, a, m', 'letter sounds', ['t', 'p', 'n', 'a', 'm']],
+  ['dgsih', 'd, g, s, i, h', 'letter sounds', ['d', 'g', 's', 'i', 'h']],
+  ['blroc', 'b, l, r, o, c', 'letter sounds', ['b', 'l', 'r', 'o', 'c']],
+  ['fjwzke', 'f, j, w, z, k, e', 'letter sounds', ['f', 'j', 'w', 'z', 'k', 'e']],
+  ['yvqux', 'y, v, q, u, x', 'letter sounds', ['y', 'v', 'qu', 'u', 'x']],
   ['closed-syllable', 'Closed Syllable', 'syllable type', []],
   ['ch', 'ch /ch/', 'digraph', ['ch']],
   ['sh', 'sh /sh/', 'digraph', ['sh']],
@@ -52,10 +34,8 @@ const SAMPLE_SEQUENCE: SeedSkill[] = [
   ['initial-3-blends', 'initial 3-letter blends', 'blend', []],
   ['ck', 'ck /k/ (LSRASV generalization)', 'digraph', ['ck']],
   ['floss', 'FLOSS rule', 'spelling rule', ['ff', 'll', 'ss', 'zz']],
-  ['qu', 'qu', 'consonant', []],
-  ['x-final', 'x (in final position; fox, tax)', 'consonant', []],
-  ['vc-cv', 'VC/CV Syllable Division', 'syllable type', []],
-  ['vcccv', 'VCCCV Syllable Division', 'syllable type', []],
+  ['vc-cv', 'VC/CV Syllable Division (rabbit)', 'syllable type', []],
+  ['vcccv', 'VCCCV Syllable Division (ostrich)', 'syllable type', []],
   ['a_e', 'a-e', 'long vowel', ['a_e'], true],
   ['i_e', 'i-e', 'long vowel', ['i_e'], true],
   ['e_e', 'e-e', 'long vowel', ['e_e'], true],
@@ -64,7 +44,8 @@ const SAMPLE_SEQUENCE: SeedSkill[] = [
   ['vce-syllable', 'Vowel-Consonant-e Syllable', 'syllable type', []],
   ['ng', 'ing, ang, ong, (ung)', 'welded sound', ['ing', 'ang', 'ong', 'ung']],
   ['nk', 'ink, ank, onk, (unk)', 'welded sound', ['ink', 'ank', 'onk', 'unk']],
-  ['wild-old', 'Wild Old Words: ild, ind, old, olt, ost, oll', 'welded sound', ['ild', 'ind', 'old', 'olt', 'ost', 'oll']],
+  ['wild-old-1', 'Wild Old Words: ild, ind, old', 'welded sound', ['ild', 'ind', 'old']],
+  ['wild-old-2', 'Wild Old Words: olt, ost, oll', 'welded sound', ['olt', 'ost', 'oll']],
   ['all', '-all (a sounds like /ŏ/ before l)', 'welded sound', ['all']],
   ['open-syllable', 'Open Syllable', 'syllable type', []],
   ['y-long-i', 'y /ī/', 'long vowel', [], true],
@@ -141,7 +122,12 @@ export function sampleSkills(): Skill[] {
     position: index + 1,
     name,
     category,
-    cards: graphemes.map<Card>((g) => ({ id: `card-${id}-${g}`, grapheme: g, isVowel: Boolean(vowel) })),
+    cards: graphemes.map<Card>((g) => ({
+      id: `card-${id}-${g}`,
+      grapheme: g,
+      // Letter bundles mix consonants and vowels, so mark single vowel letters by themselves.
+      isVowel: Boolean(vowel) || (category === 'letter sounds' && /^[aeiou]$/.test(g)),
+    })),
   }));
 }
 
@@ -201,7 +187,7 @@ export function defaultMissReasons(): MissReason[] {
 export function sampleData(): AppData {
   const skills = sampleSkills();
   const pointer = skills.find((s) => s.id === 'sk-sh')!.id;
-  const ownPointer = skills.find((s) => s.id === 'sk-o')!.id;
+  const ownPointer = skills.find((s) => s.id === 'sk-blroc')!.id;
   return {
     version: 1,
     skills,

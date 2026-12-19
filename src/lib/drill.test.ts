@@ -12,10 +12,10 @@ describe('visual drill', () => {
     expect(graphemes[0]).toBe('t');
   });
 
-  it('a student with their own pointer gets their own cards (up to short o)', () => {
+  it('a student with their own pointer gets their own cards (up to b, l, r, o, c)', () => {
     const graphemes = drillCards(data, { kind: 'student', studentId: 'st-4' }).map((c) => c.card.grapheme);
-    expect(graphemes.at(-1)).toBe('o');
-    expect(graphemes).not.toContain('c');
+    expect(graphemes.at(-1)).toBe('c');
+    expect(graphemes).not.toContain('f');
   });
 
   it('a group member following the group gets the group cards', () => {

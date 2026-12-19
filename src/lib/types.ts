@@ -29,6 +29,7 @@ export type LessonComponent = (typeof LESSON_COMPONENTS)[number];
 export const UNGATED_COMPONENTS: readonly LessonComponent[] = ['phonological-awareness'];
 
 export type SkillCategory =
+  | 'letter sounds'
   | 'consonant'
   | 'short vowel'
   | 'digraph'
