@@ -1,0 +1,224 @@
+// Student screens: the teacher's device shows a card, word or sentence on
+// student iPads.
+//
+// A screen code links the teacher's device and the student screens. Messages
+// are locked with a key made from the code (AES-256-GCM, like the vault), so
+// only devices with the code can read them. Two ways to carry them:
+//   - Supabase: Supabase Realtime "broadcast" over a websocket. Nothing is
+//     stored and no table is needed; messages pass straight through.
+//   - This device only: other tabs or windows on the same device (for trying
+//     it out, or a second monitor). Uses the browser's BroadcastChannel.
+//
+// Only what's on the screen is sent (a card, a word or a sentence), never a
+// student's name.
+
+import { cleanUrl } from './cloud';
+
+const ALPHABET = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+
+export type ScreenStyle = 'card' | 'vowel' | 'word' | 'sentence';
+
+export type ScreenMessage =
+  | { type: 'show'; to: string; text: string; style: ScreenStyle }
+  | { type: 'clear'; to: string }
+  | { type: 'hello'; screen: string };
+
+export interface ScreenLinkConfig {
+  code: string;
+  /** Leave out to use this device only. */
+  cloud?: { url: string; anonKey: string } | null;
+}
+
+export type LinkStatus = 'connecting' | 'open' | 'closed' | 'error';
+
+export interface ScreenLink {
+  send(m: ScreenMessage): Promise<void>;
+  close(): void;
+}
+
+/** A new screen code: 10 random bytes as 16 letters and numbers, "ABCD-EFGH-JKMN-PQRS". */
+export function newScreenCode(random: Uint8Array = crypto.getRandomValues(new Uint8Array(10))): string {
+  let bits = 0;
+  let value = 0;
+  let out = '';
+  for (const byte of random) {
+    value = ((value << 8) | byte) & 0xffff;
+    bits += 8;
+    while (bits >= 5) {
+      out += ALPHABET[(value >>> (bits - 5)) & 31];
+      bits -= 5;
+    }
+  }
+  return out.match(/.{1,4}/g)!.join('-');
+}
+
+/** Tidy a typed code: uppercase, O as 0, I and L as 1, dashes every 4. Null if it isn't a code. */
+export function cleanScreenCode(code: string): string | null {
+  const clean = code.toUpperCase().replace(/[\s-]/g, '').replace(/O/g, '0').replace(/[IL]/g, '1');
+  if (clean.length !== 16 || [...clean].some((c) => !ALPHABET.includes(c))) return null;
+  return clean.match(/.{1,4}/g)!.join('-');
+}
+
+async function hash(label: string, code: string): Promise<Uint8Array<ArrayBuffer>> {
+  const bytes = new TextEncoder().encode(label + code);
+  return new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
+}
+
+/** The channel name: a one-way hash of the code, so the code itself is never sent. */
+export async function channelName(code: string): Promise<string> {
+  const h = await hash('og-screen-id:', code);
+  return 'og-screens-' + [...h.slice(0, 16)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+async function keyFor(code: string): Promise<CryptoKey> {
+  return crypto.subtle.importKey('raw', await hash('og-screen-key:', code), 'AES-GCM', false, ['encrypt', 'decrypt']);
+}
+
+const b64 = (b: Uint8Array) => btoa(String.fromCharCode(...b));
+const unb64 = (s: string) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+
+export async function lockMessage(key: CryptoKey, m: ScreenMessage): Promise<string> {
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, new TextEncoder().encode(JSON.stringify(m))));
+  return `v1.${b64(iv)}.${b64(ct)}`;
+}
+
+export async function unlockMessage(key: CryptoKey, sealed: string): Promise<ScreenMessage | null> {
+  try {
+    const [v, iv, ct] = sealed.split('.');
+    if (v !== 'v1') return null;
+    const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(iv) }, key, unb64(ct));
+    const m = JSON.parse(new TextDecoder().decode(plain)) as ScreenMessage;
+    return m && typeof m === 'object' && 'type' in m ? m : null;
+  } catch {
+    return null; // wrong code or damaged message
+  }
+}
+
+/** Does a message meant for `to` apply to this screen? */
+export function isForScreen(to: string, screen: string): boolean {
+  return to === 'all' || to === screen;
+}
+
+/**
+ * Open a link. `onMessage` gets each message from the other devices (never
+ * this device's own). `onStatus` reports the connection.
+ */
+export async function openScreenLink(
+  config: ScreenLinkConfig,
+  onMessage: (m: ScreenMessage) => void,
+  onStatus: (s: LinkStatus) => void,
+): Promise<ScreenLink> {
+  const key = await keyFor(config.code);
+  const channel = await channelName(config.code);
+  const receive = async (sealed: unknown) => {
+    if (typeof sealed !== 'string') return;
+    const m = await unlockMessage(key, sealed);
+    if (m) onMessage(m);
+  };
+  return config.cloud ? realtimeLink(config.cloud, channel, key, receive, onStatus) : localLink(channel, key, receive, onStatus);
+}
+
+function localLink(
+  channel: string,
+  key: CryptoKey,
+  receive: (sealed: unknown) => void,
+  onStatus: (s: LinkStatus) => void,
+): ScreenLink {
+  if (typeof BroadcastChannel === 'undefined') {
+    onStatus('error');
+    return { send: async () => {}, close: () => {} };
+  }
+  const bc = new BroadcastChannel(channel);
+  bc.onmessage = (e) => receive((e.data as { c?: unknown })?.c);
+  onStatus('open');
+  return {
+    send: async (m) => bc.postMessage({ c: await lockMessage(key, m) }),
+    close: () => {
+      bc.close();
+      onStatus('closed');
+    },
+  };
+}
+
+/** Supabase Realtime broadcast, spoken directly over its websocket (Phoenix channels). */
+function realtimeLink(
+  cloud: { url: string; anonKey: string },
+  channel: string,
+  key: CryptoKey,
+  receive: (sealed: unknown) => void,
+  onStatus: (s: LinkStatus) => void,
+): ScreenLink {
+  const topic = `realtime:${channel}`;
+  const wsUrl =
+    cleanUrl(cloud.url).replace(/^http/, 'ws') + `/realtime/v1/websocket?apikey=${encodeURIComponent(cloud.anonKey)}&vsn=1.0.0`;
+  let ref = 0;
+  let ws: WebSocket | null = null;
+  let heartbeat: ReturnType<typeof setInterval> | null = null;
+  let retry: ReturnType<typeof setTimeout> | null = null;
+  let closed = false;
+  let joined = false;
+  const queue: string[] = [];
+
+  const raw = (event: string, payload: unknown, t = topic) =>
+    JSON.stringify({ topic: t, event, payload, ref: String(++ref), join_ref: t === topic ? '1' : undefined });
+
+  const connect = () => {
+    onStatus('connecting');
+    joined = false;
+    ws = new WebSocket(wsUrl);
+    ws.onopen = () => {
+      ws!.send(
+        JSON.stringify({
+          topic,
+          event: 'phx_join',
+          payload: { config: { broadcast: { self: false, ack: false }, presence: { key: '' }, private: false }, access_token: cloud.anonKey },
+          ref: String(++ref),
+          join_ref: '1',
+        }),
+      );
+      heartbeat = setInterval(() => ws?.readyState === 1 && ws.send(raw('heartbeat', {}, 'phoenix')), 25000);
+    };
+    ws.onmessage = (e) => {
+      let msg: { topic?: string; event?: string; payload?: { status?: string; payload?: { c?: unknown } } };
+      try {
+        msg = JSON.parse(String(e.data));
+      } catch {
+        return;
+      }
+      if (msg.topic !== topic) return;
+      if (msg.event === 'phx_reply' && msg.payload?.status === 'ok' && !joined) {
+        joined = true;
+        onStatus('open');
+        while (queue.length) ws!.send(queue.shift()!);
+      } else if (msg.event === 'phx_reply' && msg.payload?.status === 'error') {
+        onStatus('error');
+      } else if (msg.event === 'broadcast') {
+        receive(msg.payload?.payload?.c);
+      }
+    };
+    ws.onclose = () => {
+      if (heartbeat) clearInterval(heartbeat);
+      heartbeat = null;
+      if (closed) return;
+      onStatus('error');
+      retry = setTimeout(connect, 3000); // try again until closed
+    };
+  };
+  connect();
+
+  return {
+    send: async (m) => {
+      const frame = raw('broadcast', { type: 'broadcast', event: 'screen', payload: { c: await lockMessage(key, m) } });
+      if (joined && ws?.readyState === 1) ws.send(frame);
+      else queue.splice(0, queue.length, frame); // keep only the newest while connecting
+    },
+    close: () => {
+      closed = true;
+      if (retry) clearTimeout(retry);
+      if (heartbeat) clearInterval(heartbeat);
+      ws?.close();
+      onStatus('closed');
+    },
+  };
+}

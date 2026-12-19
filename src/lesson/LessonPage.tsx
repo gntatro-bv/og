@@ -18,6 +18,7 @@ import { LESSON_COMPONENTS, type AppData, type Lesson, type LessonComponent, typ
 import { segmentWord, type Segment } from '../lib/words';
 import { sentenceTokens } from '../lib/sentences';
 import { lessonPlan, planText } from '../lib/lessonPlan';
+import { useSendToScreens } from '../lib/useScreens';
 import { letterOfTheDay } from '../lib/handwriting';
 import { percentScore } from '../lib/paGoals';
 import { targetSettings } from '../lib/drill';
@@ -580,13 +581,14 @@ function GamePart({
   const [showing, setShowing] = useState(false);
   const name = (id: string) => data.students.find((s) => s.id === id)?.name ?? 'Unknown';
 
-  if (words.length === 0) {
-    return <p className="hint">No words in your bank fit this game yet. Add words in Settings → Word bank.</p>;
-  }
-
   const over = played >= words.length;
   const turn = players[played % players.length];
   const word = words[played % words.length];
+  useSendToScreens(over ? null : word, 'word');
+
+  if (words.length === 0) {
+    return <p className="hint">No words in your bank fit this game yet. Add words in Settings → Word bank.</p>;
+  }
   const next = (point: boolean) =>
     savePart({ played: played + 1, scores: point ? { ...scores, [turn]: (scores[turn] ?? 0) + 1 } : scores });
   const best = Math.max(0, ...players.map((id) => scores[id] ?? 0));

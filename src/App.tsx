@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { loadJoin, parseJoinHash, saveJoin, ScreensProvider, useScreens, type JoinInfo } from './lib/useScreens';
+import StudentScreen, { SCREEN_NAMES } from './screens/StudentScreen';
 import { useAppData } from './lib/useAppData';
 import { useCloudSync } from './lib/useCloudSync';
 import { statusText } from './settings/CloudSettings';
@@ -10,6 +12,70 @@ import SettingsPage from './settings/SettingsPage';
 type Page = 'lesson' | 'drill' | 'auditory' | 'report' | 'settings';
 
 export default function App() {
+  // A join link ("#screen=...") or a saved join makes this device a student screen.
+  const [join, setJoin] = useState<JoinInfo | null>(() => {
+    const fromLink = typeof window !== 'undefined' ? parseJoinHash(window.location.hash) : null;
+    if (fromLink) saveJoin(fromLink);
+    return fromLink ?? loadJoin();
+  });
+  if (join) {
+    return (
+      <StudentScreen
+        join={join}
+        onLeave={() => {
+          saveJoin(null);
+          if (window.location.hash.includes('screen=')) history.replaceState(null, '', window.location.pathname + window.location.search);
+          setJoin(null);
+        }}
+      />
+    );
+  }
+  return (
+    <ScreensProvider>
+      <TeacherApp
+        onJoin={(j) => {
+          saveJoin(j);
+          setJoin(j);
+        }}
+      />
+    </ScreensProvider>
+  );
+}
+
+function ScreensBar() {
+  const screens = useScreens();
+  if (!screens || !screens.setup.on) return null;
+  const { status, target, setTarget } = screens;
+  return (
+    <div className="screens-bar">
+      <span>
+        Student screens:{' '}
+        {status === 'open'
+          ? `${screens.screens.length} joined`
+          : status === 'off'
+            ? 'waiting for Supabase'
+            : status === 'connecting'
+              ? 'connecting…'
+              : 'not reachable, trying again'}
+      </span>
+      <label>
+        Send to
+        <select value={target} onChange={(e) => setTarget(e.target.value)}>
+          <option value="all">All screens</option>
+          {[...new Set([...screens.screens, ...SCREEN_NAMES])].map((n) => (
+            <option key={n} value={n}>
+              {n}
+            </option>
+          ))}
+        </select>
+      </label>
+      <button onClick={screens.clear}>Clear screens</button>
+      <button onClick={() => screens.change({ on: false })}>Turn off</button>
+    </div>
+  );
+}
+
+function TeacherApp({ onJoin }: { onJoin: (j: JoinInfo) => void }) {
   const { data, update, replace, canSave } = useAppData();
   const cloudSync = useCloudSync(data, replace);
   const [page, setPage] = useState<Page>('lesson');
@@ -39,6 +105,7 @@ export default function App() {
           </button>
         </nav>
       </header>
+      <ScreensBar />
       {!canSave && (
         <p className="notice">
           This browser isn't letting the app save, so changes last only until you close this page. Use Settings → Backup
@@ -50,7 +117,7 @@ export default function App() {
         {page === 'drill' && <Drill key="visual" kind="visual-drill" data={data} update={update} />}
         {page === 'auditory' && <Drill key="auditory" kind="auditory-drill" data={data} update={update} />}
         {page === 'report' && <ReportPage data={data} />}
-        {page === 'settings' && <SettingsPage data={data} update={update} replace={replace} cloud={cloudSync} />}
+        {page === 'settings' && <SettingsPage data={data} update={update} replace={replace} cloud={cloudSync} onJoin={onJoin} />}
       </main>
     </div>
   );

@@ -152,6 +152,31 @@ skills, the words in your bank that use that skill and only skills in play for
 that group or student (for example, SH words after SH misses).
 **Copy practice word lists** copies them.
 
+**Student screens**
+
+Student iPads can show the card, word or sentence you're on, big, with nothing
+else on the screen. Set it up under **Settings → Student screens**:
+
+1. Pick how the screens connect. **Other tabs or windows on this device** is
+   for trying it out, or a second monitor. **Student iPads, through Supabase**
+   uses the Supabase project you connected under Settings → Supabase. It needs
+   no new table: messages pass through Supabase Realtime and aren't stored.
+2. Press **Turn screens on**, then **Copy join link** and open the link on each
+   iPad (or type the screen code under "Use this device as a student screen").
+3. Each iPad picks a number (Screen 1 to 8).
+
+While screens are on, a bar under the tabs shows how many screens joined, lets
+you send to all screens or one, and has **Clear screens** and **Turn off**. The
+visual drill sends each card, **Student view** sends what it shows (words,
+blending items, sentences), and the game sends each word. The auditory drill
+sends nothing, since students write the spelling.
+
+Only the text on the screen is sent, never a student's name, and it's locked
+with a key made from the screen code. The join link holds the screen code and
+your Supabase address and public key, but not your vault code, so a student
+screen can't open your data. **New screen code** stops old screens from getting
+anything.
+
 ## Where the data lives
 
 Everything is always saved in the browser on the device you use. When the app
@@ -224,14 +249,17 @@ Other commands:
 - `src/lib/words.ts`: the word bank's spelling-to-skill guess.
 - `src/lib/lesson.ts`: what each lesson part gets when a lesson is made.
 - `src/lib/sentences.ts`: which reading sentences students can read.
+- `src/lib/lessonPlan.ts`: a lesson written out as a plan to print or copy.
+- `src/lib/screens.ts` and `src/lib/useScreens.tsx`: student screens.
 - `src/lib/store.ts`: saving in the browser. `src/lib/vault.ts` locks and unlocks data; `src/lib/cloud.ts` and `src/lib/useCloudSync.ts` save the locked copy to Supabase.
 - `src/settings/`: the settings screens.
 - `src/drill/`: the visual drill screen.
 
-## Coming later (planned, not built yet)
+## Not tried yet
 
-Student iPads controlled from the teacher's device. That needs the Supabase
-copy set up first.
+Student screens through Supabase are built to Supabase Realtime's published
+message format and checked with a stand-in, but haven't run against a real
+Supabase project yet.
 
 ## Privacy
 

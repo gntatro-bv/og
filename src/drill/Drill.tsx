@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { useSendToScreens } from '../lib/useScreens';
 import { buildMisses, drillCards, startSession, summarizeMisses, type DrillCard, type DrillTarget } from '../lib/drill';
 import { auditoryCount, buildAuditoryQueue, SOURCE_LABEL, type QueuedCard } from '../lib/auditory';
 import type { AppData, DrillSession } from '../lib/types';
@@ -198,6 +199,8 @@ function DrillRun({
   const [studentView, setStudentView] = useState(false);
 
   const current = cards[index];
+  // Visual drill only: in the auditory drill students write the spelling, so the screens stay blank.
+  useSendToScreens(kind === 'visual-drill' ? current?.card.grapheme : null, current?.card.isVowel ? 'vowel' : 'card');
   const sessionMisses = data.misses.filter((m) => m.sessionId === session.id);
   const missCountFor = (cardId: string) => sessionMisses.filter((m) => m.cardId === cardId).length;
   const studentName = (id: string) => data.students.find((s) => s.id === id)?.name ?? 'Unknown';
@@ -452,6 +455,7 @@ export function StudentView({
   onNext: () => void;
   onClose: () => void;
 }) {
+  useSendToScreens(text, vowel ? 'vowel' : text.length <= 3 ? 'card' : text.includes(' ') ? 'sentence' : 'word');
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'ArrowRight' || e.key === ' ') onNext();
