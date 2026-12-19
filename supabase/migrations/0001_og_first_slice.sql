@@ -1,31 +1,61 @@
--- OG lesson app: its own table in the Supabase project it shares with the
+-- OG lesson app: its own storage in the Supabase project it shares with the
 -- student data app.
 --
--- This ONLY ADDS one new table, og_app_state. It does not change, rename or
--- drop anything that already exists. Run it once in the Supabase dashboard:
+-- This ONLY ADDS one new table (og_vault) and two functions (og_vault_get,
+-- og_vault_put). It does not change, rename or drop anything that already
+-- exists. Safe to run twice. Run it in the Supabase dashboard:
 -- SQL Editor -> New query -> paste -> Run.
 --
--- Each teacher gets one row holding their whole OG app setup (scope and
--- sequence, groups, students, word bank, miss checkboxes, drill sessions and
--- misses) as JSON. Row level security means a signed-in teacher can only
--- read and write their own row.
+-- Like the student data app, the OG app locks (encrypts) its data on the
+-- device before sending it, so this table only ever holds scrambled text.
+-- Each row is named by a one-way hash of the teacher's vault code, so a row
+-- can't be found or read without the code.
+--
+-- Nobody can read or list the table directly: row level security is on with
+-- no policies. The app goes through the two functions, which only ever
+-- return or replace the one row whose id it already knows.
 
-create table if not exists public.og_app_state (
-  owner_id uuid primary key default auth.uid() references auth.users (id) on delete cascade,
-  data jsonb not null,
+create table if not exists public.og_vault (
+  id text primary key check (id ~ '^[0-9a-f]{64}$'),
+  payload text not null check (length(payload) < 20000000),
   updated_at timestamptz not null default now()
 );
 
-alter table public.og_app_state enable row level security;
+alter table public.og_vault enable row level security;
+revoke all on public.og_vault from anon, authenticated;
 
-drop policy if exists "og_app_state: owner reads" on public.og_app_state;
-create policy "og_app_state: owner reads" on public.og_app_state
-  for select to authenticated using (owner_id = auth.uid());
+create or replace function public.og_vault_get(p_id text)
+returns table (payload text, updated_at timestamptz)
+language sql
+security definer
+set search_path = public
+as $$
+  select v.payload, v.updated_at from public.og_vault v where v.id = p_id;
+$$;
 
-drop policy if exists "og_app_state: owner inserts" on public.og_app_state;
-create policy "og_app_state: owner inserts" on public.og_app_state
-  for insert to authenticated with check (owner_id = auth.uid());
+create or replace function public.og_vault_put(p_id text, p_payload text)
+returns timestamptz
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  saved timestamptz := now();
+begin
+  if p_id !~ '^[0-9a-f]{64}$' then
+    raise exception 'bad vault id';
+  end if;
+  if p_payload is null or p_payload !~ '^v1\.' then
+    raise exception 'only locked data can be saved';
+  end if;
+  insert into public.og_vault (id, payload, updated_at)
+  values (p_id, p_payload, saved)
+  on conflict (id) do update set payload = excluded.payload, updated_at = excluded.updated_at;
+  return saved;
+end;
+$$;
 
-drop policy if exists "og_app_state: owner updates" on public.og_app_state;
-create policy "og_app_state: owner updates" on public.og_app_state
-  for update to authenticated using (owner_id = auth.uid()) with check (owner_id = auth.uid());
+revoke all on function public.og_vault_get(text) from public;
+revoke all on function public.og_vault_put(text, text) from public;
+grant execute on function public.og_vault_get(text) to anon, authenticated;
+grant execute on function public.og_vault_put(text, text) to anon, authenticated;

@@ -127,33 +127,46 @@ student, part, spelling, skill number, word, reasons).
 ## Where the data lives
 
 Everything is always saved in the browser on the device you use. When the app
-is connected to Supabase and you're signed in (**Settings → Supabase**), it is
-also saved to your Supabase project, about a second after each change, and
-shows up on any device where you sign in. The status at the top says where it
+is connected to Supabase (**Settings → Supabase**), a **locked** copy is also
+saved to your Supabase project about a second after each change, so it's
+backed up and opens on your other devices. The status at the top says where it
 was last saved.
 
-The test link has no Supabase connection and only made-up students.
+The test link only has made-up students.
+
+### How the Supabase copy is protected
+
+The OG app works like your student data app: data is locked (AES-256-GCM
+encryption) on the device **before** it is sent, so Supabase only ever holds
+scrambled text. The key comes from your **vault code**, 13 groups of 4 letters
+and numbers that the app makes for you. The code stays on your devices and is
+never sent anywhere. The Supabase row is named by a one-way hash of the code,
+so the row can't be found or read without it. Keep the code somewhere safe,
+like a password manager. If it's lost, the Supabase copy can't be opened (the
+copy on each device is still there).
 
 ### Connecting to Supabase (one time)
 
 The OG app uses the **same Supabase project as the student data app**, but its
-own table, `og_app_state`. Nothing in the student app's tables is changed.
+own table, `og_vault`. Nothing in the student app's tables is changed.
 
 1. **Add the table.** In the Supabase dashboard open **SQL Editor → New
    query**, paste everything in `supabase/migrations/0001_og_first_slice.sql`,
-   and press **Run**. It only creates `og_app_state` and its access rules
-   (each signed-in teacher can only see their own row).
-2. **Tell the app where Supabase is.** Copy `.env.example` to a new file named
-   `.env.local` in this folder, and fill in the two values from **Project
-   Settings → API**: the Project URL, and the **anon public** key. Never use the
-   `service_role` key here. `.env.local` is never committed to GitHub.
-3. Run the app (`npm run dev`), open **Settings → Supabase**, and sign in with
-   the same email and password as the student data app (or have a sign-in link
-   emailed to you).
+   and press **Run**. It only adds the `og_vault` table and two functions the
+   app uses to read and write one row by its hashed name. Nobody can list or
+   read the table directly. It's safe to run twice.
+2. In the app, open **Settings → Supabase**. Enter the project address and
+   the **anon public** key (Project Settings → API; never the
+   `service_role` key). These are the same two values the student app's sync
+   uses.
+3. **First device:** press **Make a new vault code**, save the code, tick
+   "I've saved this code", and press **Start saving to Supabase**.
+   **Other devices:** enter the same address, key and vault code under
+   "Another device", and press **Open my OG data**. That device's own copy is
+   set aside in the browser first, just in case.
 
-The first time you sign in, if Supabase has no OG data yet, this device's data
-becomes the first copy. If Supabase already has your data, that copy is used,
-and this device's copy is set aside in the browser just in case.
+You can also put the address and key in a `.env.local` file (see
+`.env.example`) so they're filled in already. That file is never committed.
 
 ## Running it on your computer
 
@@ -181,7 +194,7 @@ Other commands:
   Phonological awareness is marked as not limited by the pointer.
 - `src/lib/drill.ts`: which cards a drill shows and how misses are saved.
 - `src/lib/words.ts`: the word bank's spelling-to-skill guess.
-- `src/lib/store.ts`: saving in the browser. `src/lib/cloud.ts` and `src/lib/useCloudSync.ts`: saving to Supabase.
+- `src/lib/store.ts`: saving in the browser. `src/lib/vault.ts` locks and unlocks data; `src/lib/cloud.ts` and `src/lib/useCloudSync.ts` save the locked copy to Supabase.
 - `src/settings/`: the settings screens.
 - `src/drill/`: the visual drill screen.
 

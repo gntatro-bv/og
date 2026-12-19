@@ -264,3 +264,31 @@ describe('student view', () => {
     expect(document.querySelector('.big-card')!.textContent).toBe('p');
   });
 });
+
+describe('supabase settings', () => {
+  it('makes a vault code, then saves locked data', async () => {
+    const puts: string[] = [];
+    vi.stubGlobal('fetch', async (url: string, init: RequestInit) => {
+      const body = JSON.parse(init.body as string);
+      if (url.endsWith('og_vault_get')) return new Response('[]', { status: 200 });
+      puts.push(body.p_payload);
+      return new Response(JSON.stringify('2026-12-19T03:00:00Z'), { status: 200 });
+    });
+    render(<App />);
+    expect(screen.getByText('Saved on this device only')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Supabase' }));
+    fireEvent.change(screen.getByLabelText('Supabase project address'), { target: { value: 'https://abc.supabase.co' } });
+    fireEvent.change(screen.getByLabelText('Anon public key'), { target: { value: 'anon-key-for-tests-only-xxxxxxxx' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Make a new vault code' }));
+    expect(document.querySelector('.vault-code')!.textContent).toMatch(/^([0-9A-Z]{4}-){12}[0-9A-Z]{4}$/);
+    const start = screen.getByRole('button', { name: 'Start saving to Supabase' }) as HTMLButtonElement;
+    expect(start.disabled).toBe(true);
+    fireEvent.click(screen.getByLabelText(/I've saved this/));
+    fireEvent.click(start);
+    await screen.findByText(/^Saved to Supabase/, { selector: '.cloud-chip' });
+    expect(puts[0].startsWith('v1.')).toBe(true);
+    expect(puts[0]).not.toContain('Avery');
+    vi.unstubAllGlobals();
+  });
+});

@@ -1,35 +1,77 @@
-// Saving to Supabase (the same project as the student data app).
+// Saving to Supabase (the same project as the student data app), locked.
 //
-// The app only talks to Supabase when the project's address and public
-// (anon) key are set in a .env.local file on the computer that runs it:
-//   VITE_SUPABASE_URL=https://xxxx.supabase.co
-//   VITE_SUPABASE_ANON_KEY=...
-// Without them (like the test link), everything stays in the browser.
-// Each teacher's data is one row in og_app_state; row level security means
-// only the signed-in teacher can see their row.
+// Like the student data app, this talks to Supabase's REST API with plain
+// fetch, using the project address and its public (anon) key, which the
+// teacher types into Settings -> Supabase. The data is locked on the device
+// with the vault code (see vault.ts) before it is sent, so Supabase only ever
+// holds scrambled text.
 
-import { createClient, type Session, type SupabaseClient } from '@supabase/supabase-js';
 import { migrate } from './store';
 import type { AppData } from './types';
+import { parseCode, seal, unseal, vaultId } from './vault';
 
-const url = import.meta.env.VITE_SUPABASE_URL as string | undefined;
-const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined;
-
-let client: SupabaseClient | null = null;
-
-export function cloud(): SupabaseClient | null {
-  if (!url || !anonKey) return null;
-  if (!client) {
-    client = createClient(url, anonKey, {
-      // A separate storage key so signing in here never touches the student app's sign-in.
-      auth: { storageKey: 'og-lesson-app-auth', persistSession: true, autoRefreshToken: true },
-    });
-  }
-  return client;
+export interface CloudConfig {
+  url: string;
+  anonKey: string;
+  /** The vault code, kept on this device only. */
+  code: string;
 }
 
-export function cloudConfigured(): boolean {
-  return Boolean(url && anonKey);
+const CONFIG_KEY = 'og-lesson-app:cloud';
+
+export function loadConfig(): CloudConfig | null {
+  try {
+    const raw = localStorage.getItem(CONFIG_KEY);
+    if (!raw) return null;
+    const c = JSON.parse(raw) as CloudConfig;
+    return c.url && c.anonKey && c.code ? c : null;
+  } catch {
+    return null;
+  }
+}
+
+export function saveConfig(c: CloudConfig | null): void {
+  try {
+    if (c) localStorage.setItem(CONFIG_KEY, JSON.stringify(c));
+    else localStorage.removeItem(CONFIG_KEY);
+  } catch {
+    /* storage blocked: the connection lasts until the page closes */
+  }
+}
+
+export function cleanUrl(url: string): string {
+  return url.trim().replace(/\/+$/, '').replace(/\/rest\/v1$/, '');
+}
+
+async function rpc<T>(c: CloudConfig, fn: string, body: Record<string, string>): Promise<T> {
+  let res: Response;
+  try {
+    res = await fetch(`${cleanUrl(c.url)}/rest/v1/rpc/${fn}`, {
+      method: 'POST',
+      headers: {
+        apikey: c.anonKey.trim(),
+        Authorization: `Bearer ${c.anonKey.trim()}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(body),
+    });
+  } catch {
+    throw new Error("Couldn't reach Supabase. Check the address and the internet connection.");
+  }
+  if (!res.ok) {
+    const text = await res.text().catch(() => '');
+    if (res.status === 404 || /og_vault|function .* does not exist|Could not find the function/i.test(text))
+      throw new Error('The OG tables are not in Supabase yet. Run supabase/migrations/0001_og_first_slice.sql first.');
+    if (res.status === 401 || /Invalid API key|JWT/i.test(text)) throw new Error('Supabase did not accept that anon key.');
+    throw new Error(`Supabase said: ${text.slice(0, 200) || res.statusText}`);
+  }
+  return (await res.json()) as T;
+}
+
+function secretOf(c: CloudConfig): Uint8Array<ArrayBuffer> {
+  const s = parseCode(c.code);
+  if (!s) throw new Error("That vault code isn't complete. It should be 13 groups of 4 letters and numbers.");
+  return s;
 }
 
 export interface Remote {
@@ -37,32 +79,15 @@ export interface Remote {
   updatedAt: string;
 }
 
-export async function loadRemote(session: Session): Promise<Remote | null> {
-  const sb = cloud();
-  if (!sb) return null;
-  const { data, error } = await sb
-    .from('og_app_state')
-    .select('data, updated_at')
-    .eq('owner_id', session.user.id)
-    .maybeSingle();
-  if (error) throw new Error(friendly(error.message));
-  if (!data) return null;
-  return { data: migrate(data.data as Partial<AppData>), updatedAt: data.updated_at as string };
+export async function loadRemote(c: CloudConfig): Promise<Remote | null> {
+  const secret = secretOf(c);
+  const rows = await rpc<{ payload: string; updated_at: string }[]>(c, 'og_vault_get', { p_id: await vaultId(secret) });
+  if (!rows.length) return null;
+  const data = await unseal<Partial<AppData>>(secret, rows[0].payload);
+  return { data: migrate(data), updatedAt: rows[0].updated_at };
 }
 
-export async function saveRemote(session: Session, appData: AppData): Promise<string> {
-  const sb = cloud();
-  if (!sb) throw new Error('Supabase is not set up on this computer.');
-  const updatedAt = new Date().toISOString();
-  const { error } = await sb
-    .from('og_app_state')
-    .upsert({ owner_id: session.user.id, data: appData, updated_at: updatedAt }, { onConflict: 'owner_id' });
-  if (error) throw new Error(friendly(error.message));
-  return updatedAt;
-}
-
-function friendly(message: string): string {
-  if (/relation .*og_app_state.* does not exist|Could not find the table/i.test(message))
-    return 'The og_app_state table is not in Supabase yet. Run supabase/migrations/0001_og_first_slice.sql first.';
-  return message;
+export async function saveRemote(c: CloudConfig, appData: AppData): Promise<string> {
+  const secret = secretOf(c);
+  return rpc<string>(c, 'og_vault_put', { p_id: await vaultId(secret), p_payload: await seal(secret, appData) });
 }
