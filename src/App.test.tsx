@@ -1,0 +1,110 @@
+// @vitest-environment jsdom
+// Clicks through the real screens in a simulated browser.
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import App from './App';
+
+const STORAGE_KEY = 'og-lesson-app:v1';
+
+beforeEach(() => {
+  localStorage.clear();
+  vi.spyOn(window, 'confirm').mockReturnValue(true);
+});
+afterEach(() => {
+  cleanup();
+  vi.restoreAllMocks();
+});
+
+const saved = () => JSON.parse(localStorage.getItem(STORAGE_KEY)!);
+
+describe('visual drill', () => {
+  it('logs misses for chosen students with reasons, and shows them in the summary', () => {
+    render(<App />);
+    fireEvent.click(screen.getByLabelText(/Mix up the card order/)); // turn shuffle off
+    fireEvent.click(screen.getByRole('button', { name: 'Start drill' }));
+
+    expect(document.querySelector('.big-card')!.textContent).toBe('m');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Missed' }));
+    const dialog = screen.getByRole('dialog');
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Avery (sample)' }));
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Jordan (sample)' }));
+    fireEvent.click(within(dialog).getByLabelText(/Added schwa/));
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Save miss' }));
+
+    expect(saved().misses).toHaveLength(2);
+    expect(saved().misses[0]).toMatchObject({ grapheme: 'm', reasonIds: ['mr-schwa'], component: 'visual-drill' });
+
+    // Grid: tap a card, then the student.
+    fireEvent.click(screen.getByRole('button', { name: 'Show all cards' }));
+    const sh = [...document.querySelectorAll('.grid-card')].find((b) => b.textContent?.startsWith('sh'))!;
+    fireEvent.click(sh);
+    const dialog2 = screen.getByRole('dialog');
+    fireEvent.click(within(dialog2).getByRole('button', { name: 'Sam (sample)' }));
+    fireEvent.click(within(dialog2).getByRole('button', { name: 'Save miss' }));
+    expect(saved().misses).toHaveLength(3);
+
+    // Undo removes the last save only.
+    fireEvent.click(screen.getByRole('button', { name: 'Undo last miss' }));
+    expect(saved().misses).toHaveLength(2);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Finish' }));
+    expect(screen.getByText('Drill finished')).toBeTruthy();
+    expect(screen.getAllByText('No misses.')).toHaveLength(1); // Sam, after the undo
+    expect(saved().sessions).toHaveLength(1);
+  });
+
+  it('a one-student drill saves a miss without asking who', () => {
+    render(<App />);
+    fireEvent.change(screen.getByLabelText('Who is this drill for?'), { target: { value: 's:st-4' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Start drill' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Missed' }));
+    fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Save miss' }));
+    expect(saved().misses[0].studentId).toBe('st-4');
+  });
+});
+
+describe('settings', () => {
+  it('moving the group pointer changes the cards in play', () => {
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Groups & students' }));
+    const groupCard = document.querySelector('.form-card') as HTMLElement;
+    fireEvent.change(within(groupCard).getByLabelText('Mastery pointer'), { target: { value: 'sk-p' } });
+    expect(within(groupCard).getByText(/In play: 5 skills, 5 cards/)).toBeTruthy();
+
+    fireEvent.click(within(groupCard).getByLabelText('Only the skills I tick'));
+    fireEvent.click(within(groupCard).getByLabelText('short a'));
+    expect(within(groupCard).getByText(/In play: 4 skills/)).toBeTruthy();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Visual drill' }));
+    const hint = screen.getByText(/cards in play/);
+    expect(hint.textContent).toContain('4 cards');
+    expect(hint.textContent).not.toMatch(/\ba\b/);
+  });
+
+  it('adds a word with suggested skills and filters by skill', () => {
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Word bank' }));
+    fireEvent.change(screen.getByLabelText('Word'), { target: { value: 'chip' } });
+    const on = [...document.querySelectorAll('.chip.on')].map((b) => b.textContent);
+    expect(on.sort()).toEqual(['ch', 'p', 'short i'].sort());
+    fireEvent.click(screen.getByRole('button', { name: '+ Add word' }));
+    fireEvent.change(screen.getByLabelText('Uses skill'), { target: { value: 'sk-ch' } });
+    const words = [...document.querySelectorAll('.word-table td.word')].map((td) => td.textContent);
+    expect(words).toEqual(['chin', 'chip', 'chop']);
+  });
+
+  it('adds a skill to the end of the scope and sequence', () => {
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
+    fireEvent.click(screen.getByRole('button', { name: '+ Add skill at the end' }));
+    fireEvent.change(screen.getByLabelText('Skill name'), { target: { value: 'ai, ay' } });
+    fireEvent.change(screen.getByLabelText(/Cards/), { target: { value: 'ai, ay' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Save' }));
+    const last = saved().skills.at(-1);
+    expect(last.cards.map((c: { grapheme: string }) => c.grapheme)).toEqual(['ai', 'ay']);
+    expect(last.position).toBe(saved().skills.length);
+  });
+});
