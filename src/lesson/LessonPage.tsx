@@ -17,6 +17,7 @@ import { localDate, newId } from '../lib/store';
 import { LESSON_COMPONENTS, type AppData, type Lesson, type LessonComponent, type LessonPart, type MissRecord } from '../lib/types';
 import { segmentWord, type Segment } from '../lib/words';
 import { sentenceTokens } from '../lib/sentences';
+import { lessonPlan, planText } from '../lib/lessonPlan';
 import { letterOfTheDay } from '../lib/handwriting';
 import { percentScore } from '../lib/paGoals';
 import { targetSettings } from '../lib/drill';
@@ -206,6 +207,7 @@ function LessonRun({
   onClose: () => void;
 }) {
   const [index, setIndex] = useState(() => Math.max(0, lesson.parts.findIndex((p) => !p.done)));
+  const [showPlan, setShowPlan] = useState(false);
   const part = lesson.parts[index];
   const target = lessonTarget(lesson);
 
@@ -229,10 +231,12 @@ function LessonRun({
           {whoName(data, lesson)} · {lesson.date}
         </strong>
         <span>New concept: {skillName(data, lesson.newSkillId)}</span>
+        <button onClick={() => setShowPlan(true)}>Lesson plan</button>
         <button className="primary" onClick={onClose}>
           Close lesson
         </button>
       </div>
+      {showPlan && <PlanView data={data} lesson={lesson} onClose={() => setShowPlan(false)} />}
       <div className="lesson-layout">
         <ol className="part-list">
           {lesson.parts.map((p, i) => (
@@ -405,6 +409,61 @@ function WordPart({
         />
       )}
     </>
+  );
+}
+
+function PlanView({ data, lesson, onClose }: { data: AppData; lesson: Lesson; onClose: () => void }) {
+  const plan = lessonPlan(data, lesson);
+  const [message, setMessage] = useState('');
+  const print = () => {
+    try {
+      window.print();
+    } catch {
+      setMessage("This page can't print here. Use Copy as text and paste it into a document.");
+    }
+  };
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(planText(plan));
+      setMessage('Plan copied. Paste it into a document or your notes.');
+    } catch {
+      setMessage('This browser would not let me copy.');
+    }
+  };
+  return (
+    <div className="plan-page" role="dialog" aria-label="Lesson plan">
+      <div className="form-actions no-print">
+        <button className="primary" onClick={print}>
+          Print
+        </button>
+        <button onClick={copy}>Copy as text</button>
+        <button onClick={onClose}>Back to the lesson</button>
+      </div>
+      {message && <p className="notice no-print">{message}</p>}
+      <div className="print-plan">
+        <h2>{plan.heading}</h2>
+        <p className="hint">{plan.sub}</p>
+        <ol className="plan-sections">
+          {plan.sections.map((s) => (
+            <li key={s.title}>
+              <strong>{s.title}</strong>
+              {s.note && <span className="hint"> · {s.note}</span>}
+              {s.items.length > 0 &&
+                (s.asList ? (
+                  <ul className="plan-list">
+                    {s.items.map((x, i) => (
+                      <li key={i}>{x}</li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="plan-items">{s.items.join('   ')}</p>
+                ))}
+              {s.notes && <p className="hint">Notes: {s.notes}</p>}
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
   );
 }
 

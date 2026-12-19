@@ -104,6 +104,10 @@ concept, new words, new spelling, dictation, game, reading).
   already picked, and the turn scores no point. Scores show at the top, and
   **Play again** starts over.
 - Every part has a notes box.
+- **Lesson plan** (top of an open lesson) shows the whole lesson on one page:
+  the handwriting letter, drill cards, auditory queue, each part's words and
+  sentences, PA goals and any notes. **Print** prints just the plan, and
+  **Copy as text** gives it to you to paste into a document.
 - **Recent lessons** shows the last 10, so you can reopen one.
 
 **Student view**

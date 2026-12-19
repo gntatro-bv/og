@@ -231,3 +231,16 @@ textarea {
 .score.on { border-color: #2a6fdb; background: #eef4ff; }
 .game-word { font-size: 4rem; font-weight: 700; text-align: center; padding: 1.2rem; margin: 0.6rem 0; border: 2px solid #ddd; border-radius: 16px; }
 .practice-row { margin: 0.5rem 0; } .practice-row p { margin: 0.2rem 0 0; font-size: 1.2rem; }
+
+/* Lesson plan to print */
+.plan-page { position: fixed; inset: 0; z-index: 50; overflow: auto; padding: 1rem 1.2rem; background: #fff; }
+.plan-sections > li { margin: 0.7rem 0; break-inside: avoid; }
+.plan-items { font-size: 1.4rem; margin: 0.2rem 0; word-spacing: 0.3rem; }
+.plan-list { margin: 0.2rem 0; font-size: 1.15rem; }
+@media print {
+  body * { visibility: hidden; }
+  .print-plan, .print-plan * { visibility: visible; }
+  .plan-page { position: absolute; inset: 0; overflow: visible; }
+  .print-plan { position: absolute; left: 0; top: 0; width: 100%; }
+  .no-print { display: none; }
+}

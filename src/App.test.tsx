@@ -370,3 +370,16 @@ describe('sentences settings', () => {
     expect(screen.getByText(/not yet: kate, rode, bike, home/)).toBeTruthy();
   });
 });
+
+describe('lesson plan', () => {
+  it('shows the whole lesson as a plan to print or copy', () => {
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: 'Make the lesson' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Lesson plan' }));
+    const plan = screen.getByRole('dialog', { name: 'Lesson plan' });
+    expect(within(plan).getByText('Reading')).toBeTruthy();
+    expect(within(plan).getByText('Dictation')).toBeTruthy();
+    fireEvent.click(within(plan).getByRole('button', { name: 'Back to the lesson' }));
+    expect(screen.queryByRole('dialog', { name: 'Lesson plan' })).toBeNull();
+  });
+});
