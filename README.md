@@ -76,8 +76,15 @@ concept, new words, new spelling, dictation, game, reading).
   or "whole word"), tap who, tick why, and save. Each miss is saved with the
   word, the spelling, the skill and the student, so the next lessons' review
   words and the auditory drill pick it up.
+- **Handwriting:** shows the letter of the day (or the whole alphabet for a
+  group or student set to "whole alphabet"). Tap the letter, pick who, and tick
+  formation errors (reversed, wrong start, wrong direction, size or line,
+  spacing, made in pieces). Handwriting misses are for reporting only: they
+  don't change what the drills or word lists pick. Set the letter order, the
+  first day and days off under **Settings → Handwriting**. Weekends are
+  skipped on their own.
 - Every part has a notes box. Parts without their own screen yet
-  (handwriting, phonological awareness, game, reading) just have notes for now.
+  (phonological awareness, game, reading) just have notes for now.
 - **Recent lessons** shows the last 10, so you can reopen one.
 
 **Auditory drill**

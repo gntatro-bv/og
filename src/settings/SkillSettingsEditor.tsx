@@ -96,6 +96,25 @@ export default function SkillSettingsEditor({
         In play: {active.length} skill{active.length === 1 ? '' : 's'}, {cardCount} card{cardCount === 1 ? '' : 's'}.
       </p>
       <AuditoryCountField value={value.auditoryCount} onChange={(auditoryCount) => onChange({ ...value, auditoryCount })} />
+      <div className="mode">
+        <p className="label">Handwriting</p>
+        <label className="check">
+          <input
+            type="radio"
+            checked={(value.handwritingMode ?? 'letter-of-day') === 'letter-of-day'}
+            onChange={() => onChange({ ...value, handwritingMode: 'letter-of-day' })}
+          />
+          Letter of the day
+        </label>
+        <label className="check">
+          <input
+            type="radio"
+            checked={value.handwritingMode === 'alphabet'}
+            onChange={() => onChange({ ...value, handwritingMode: 'alphabet' })}
+          />
+          Whole alphabet in order (letters mastered)
+        </label>
+      </div>
       {vowelCards.length > 0 && (
         <>
           <p className="label">Vowels to put first in the auditory drill</p>

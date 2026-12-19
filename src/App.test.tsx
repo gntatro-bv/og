@@ -228,3 +228,21 @@ describe('report', () => {
     expect(screen.getByText('By student')).toBeTruthy();
   });
 });
+
+describe('handwriting', () => {
+  it('logs a formation error on the letter of the day, for reporting only', () => {
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: 'Lesson' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Make the lesson' }));
+    // Handwriting is the first part.
+    const tile = document.querySelector('.hw-letter') as HTMLElement;
+    const letter = tile.textContent!;
+    fireEvent.click(tile);
+    const dialog = screen.getByRole('dialog');
+    expect(within(dialog).getByText('Formation error on')).toBeTruthy();
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Avery (sample)' }));
+    fireEvent.click(within(dialog).getByLabelText('Started in the wrong place'));
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Save miss' }));
+    expect(saved().misses[0]).toMatchObject({ component: 'handwriting', grapheme: letter, skillId: '', reasonIds: ['mr-hw-start'] });
+  });
+});

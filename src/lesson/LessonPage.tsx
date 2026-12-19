@@ -16,10 +16,12 @@ import {
 import { localDate, newId } from '../lib/store';
 import { LESSON_COMPONENTS, type AppData, type Lesson, type LessonComponent, type LessonPart, type MissRecord } from '../lib/types';
 import { segmentWord, type Segment } from '../lib/words';
+import { letterOfTheDay } from '../lib/handwriting';
+import { targetSettings } from '../lib/drill';
 import type { PageProps } from '../settings/SettingsPage';
 
 /** Parts that have their own screen today; the rest get a notes box for now. */
-const BUILT: LessonComponent[] = ['visual-drill', 'auditory-drill', 'new-concept', ...WORD_PARTS];
+const BUILT: LessonComponent[] = ['handwriting', 'visual-drill', 'auditory-drill', 'new-concept', ...WORD_PARTS];
 
 export default function LessonPage({ data, update }: PageProps) {
   const [openId, setOpenId] = useState<string | null>(null);
@@ -312,6 +314,7 @@ function PartBody({
       </>
     );
   }
+  if (c === 'handwriting') return <HandwritingPart data={data} update={update} lesson={lesson} part={part} target={target} savePart={savePart} />;
   if (WORD_PARTS.includes(c)) return <WordPart data={data} update={update} lesson={lesson} part={part} savePart={savePart} />;
   return (
     <p className="hint">
@@ -398,6 +401,7 @@ function WordMissPanel({
   lesson,
   component,
   word,
+  wholeOnly = false,
   onCancel,
   onSave,
 }: {
@@ -405,13 +409,15 @@ function WordMissPanel({
   lesson: Lesson;
   component: LessonComponent;
   word: string;
+  /** Handwriting: the letter is the whole thing, so don't ask which part. */
+  wholeOnly?: boolean;
   onCancel: () => void;
   onSave: (records: MissRecord[]) => void;
 }) {
   const segments = segmentWord(word, data.skills);
   const single = lesson.studentIds.length === 1;
   const [picked, setPicked] = useState<number[]>([]);
-  const [whole, setWhole] = useState(false);
+  const [whole, setWhole] = useState(wholeOnly);
   const [who, setWho] = useState<string[]>(single ? [...lesson.studentIds] : []);
   const [why, setWhy] = useState<string[]>([]);
   const reasons = data.missReasons.filter((r) => r.active && r.components.includes(component));
@@ -452,10 +458,10 @@ function WordMissPanel({
     <div className="overlay" role="dialog" aria-label={`Log a miss on ${word}`}>
       <div className="panel">
         <h3>
-          Missed in <span className="panel-card">{word}</span>
+          {wholeOnly ? 'Formation error on' : 'Missed in'} <span className="panel-card">{word}</span>
         </h3>
-        <p className="label">Which part? (tap one or more)</p>
-        <div className="chip-row">
+        {!wholeOnly && <p className="label">Which part? (tap one or more)</p>}
+        <div className="chip-row" hidden={wholeOnly}>
           {segments.map((s, i) => (
             <button key={i} className={picked.includes(i) ? 'chip big on' : 'chip big'} onClick={() => pickSegment(i)}>
               {s.text}
@@ -509,5 +515,76 @@ function WordMissPanel({
         </div>
       </div>
     </div>
+  );
+}
+
+function HandwritingPart({
+  data,
+  update,
+  lesson,
+  part,
+  target,
+  savePart,
+}: PageProps & { lesson: Lesson; part: LessonPart; target: DrillTarget; savePart: (c: Partial<LessonPart>) => void }) {
+  const mode = targetSettings(data, target)?.handwritingMode ?? 'letter-of-day';
+  const hw = data.prefs.handwriting;
+  const letters = mode === 'alphabet' ? hw.sequence.slice().sort() : [letterOfTheDay(lesson.date, hw)].filter((x): x is string => !!x);
+  const [open, setOpen] = useState<string | null>(null);
+  const misses = data.misses.filter((m) => part.sessionId && m.sessionId === part.sessionId);
+
+  if (!letters.length) return <p className="hint">Set the letter order in Settings → Handwriting.</p>;
+
+  return (
+    <>
+      <p className="hint">
+        {mode === 'alphabet'
+          ? 'Students write the whole alphabet. Tap a letter to log a formation error.'
+          : "Today's letter. Tap it to log a formation error."}{' '}
+        Handwriting misses are for reporting only.
+      </p>
+      <div className={mode === 'alphabet' ? 'card-grid' : 'word-grid'}>
+        {letters.map((l) => {
+          const n = misses.filter((m) => m.grapheme === l).length;
+          return (
+            <button key={l} className={mode === 'alphabet' ? 'grid-card' : 'word-tile hw-letter'} onClick={() => setOpen(l)}>
+              {l}
+              {n > 0 && <span className="miss-badge">{n}</span>}
+            </button>
+          );
+        })}
+      </div>
+      {open && (
+        <WordMissPanel
+          data={data}
+          lesson={lesson}
+          component="handwriting"
+          word={open}
+          wholeOnly
+          onCancel={() => setOpen(null)}
+          onSave={(records) => {
+            const sessionId = part.sessionId ?? newId('ses');
+            const newSession = part.sessionId
+              ? null
+              : {
+                  id: sessionId,
+                  component: 'handwriting' as const,
+                  startedAt: new Date().toISOString(),
+                  date: lesson.date,
+                  groupId: lesson.groupId,
+                  studentIds: lesson.studentIds,
+                  cardIds: [],
+                  lessonId: lesson.id,
+                };
+            if (newSession) savePart({ sessionId });
+            update((d) => ({
+              ...d,
+              sessions: newSession ? [...d.sessions, newSession] : d.sessions,
+              misses: [...d.misses, ...records.map((r) => ({ ...r, sessionId, word: undefined }))],
+            }));
+            setOpen(null);
+          }}
+        />
+      )}
+    </>
   );
 }
