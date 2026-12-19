@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { buildMisses, drillCards, startSession, summarizeMisses, type DrillCard, type DrillTarget } from '../lib/drill';
 import { auditoryCount, buildAuditoryQueue, SOURCE_LABEL, type QueuedCard } from '../lib/auditory';
 import type { AppData, DrillSession } from '../lib/types';
@@ -195,6 +195,7 @@ function DrillRun({
   const [index, setIndex] = useState(0);
   const [missCard, setMissCard] = useState<DrillCard | null>(null);
   const [showGrid, setShowGrid] = useState(false);
+  const [studentView, setStudentView] = useState(false);
 
   const current = cards[index];
   const sessionMisses = data.misses.filter((m) => m.sessionId === session.id);
@@ -222,6 +223,7 @@ function DrillRun({
           Undo last miss
         </button>
         <button onClick={() => setShowGrid((v) => !v)}>{showGrid ? 'Hide all cards' : 'Show all cards'}</button>
+        <button onClick={() => setStudentView(true)}>Student view</button>
         <button className="primary" onClick={onFinish}>
           Finish
         </button>
@@ -286,6 +288,16 @@ function DrillRun({
             ))}
           </ul>
         </div>
+      )}
+
+      {studentView && current && (
+        <StudentView
+          text={current.card.grapheme}
+          vowel={current.card.isVowel}
+          onBack={() => setIndex((i) => Math.max(0, i - 1))}
+          onNext={() => setIndex((i) => Math.min(cards.length - 1, i + 1))}
+          onClose={() => setStudentView(false)}
+        />
       )}
 
       {missCard && (
@@ -420,4 +432,57 @@ function Summary({
 
 function reasonLabels(data: AppData, ids: string[]): string {
   return ids.map((id) => data.missReasons.find((r) => r.id === id)?.label ?? 'removed reason').join('; ');
+}
+
+/**
+ * Just the card, filling the screen, for students to look at (or for mirroring
+ * the screen to a TV). Tap the right side for the next card, the left side to
+ * go back; arrow keys work too. Esc or the corner button closes it.
+ */
+export function StudentView({
+  text,
+  vowel,
+  onBack,
+  onNext,
+  onClose,
+}: {
+  text: string;
+  vowel?: boolean;
+  onBack: () => void;
+  onNext: () => void;
+  onClose: () => void;
+}) {
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') onNext();
+      else if (e.key === 'ArrowLeft') onBack();
+      else if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [onBack, onNext, onClose]);
+
+  return (
+    <div
+      className={vowel ? 'student-view vowel' : 'student-view'}
+      role="dialog"
+      aria-label="Student view"
+      onClick={(e) => {
+        const r = (e.currentTarget as HTMLElement).getBoundingClientRect();
+        if (e.clientX - r.left > r.width / 2) onNext();
+        else onBack();
+      }}
+    >
+      <span className="student-text">{text}</span>
+      <button
+        className="student-close"
+        onClick={(e) => {
+          e.stopPropagation();
+          onClose();
+        }}
+      >
+        Close
+      </button>
+    </div>
+  );
 }
