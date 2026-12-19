@@ -65,7 +65,7 @@ export default function ReportPage({ data }: Pick<PageProps, 'data'>) {
 
   return (
     <section>
-      <h2>Misses report</h2>
+      <h2 className="page-title">Report</h2>
       <div className="filters">
         <label>
           Who
@@ -126,7 +126,7 @@ export default function ReportPage({ data }: Pick<PageProps, 'data'>) {
       </div>
 
       {misses.length === 0 ? (
-        <p className="hint">No misses logged for this choice yet.</p>
+        <p className="empty">No misses logged for these dates yet. Misses show up here as you log them in drills and lessons.</p>
       ) : (
         <div className="report-grid">
           <Bars title="Most missed spellings" rows={bySpelling(data, misses).slice(0, 15)} />

@@ -21,6 +21,7 @@ import { lessonPlan, planText } from '../lib/lessonPlan';
 import { useSendToScreens } from '../lib/useScreens';
 import { letterOfTheDay } from '../lib/handwriting';
 import { percentScore } from '../lib/paGoals';
+import WhoPicker from '../ui/WhoPicker';
 import { targetSettings } from '../lib/drill';
 import type { PageProps } from '../settings/SettingsPage';
 
@@ -54,19 +55,26 @@ export default function LessonPage({ data, update }: PageProps) {
       />
       {recent.length > 0 && (
         <section>
-          <h2>Recent lessons</h2>
-          {recent.map((l) => (
-            <div key={l.id} className="form-card lesson-row">
-              <span>
-                <strong>{l.date}</strong> · {whoName(data, l)} · new concept {skillName(data, l.newSkillId)}
-                <br />
-                <span className="hint">
-                  {l.parts.filter((p) => p.done).length} of {l.parts.length} parts done
-                </span>
-              </span>
-              <button onClick={() => setOpenId(l.id)}>Open</button>
-            </div>
-          ))}
+          <h2 className="section-title">Recent lessons</h2>
+          <ul className="list-card">
+            {recent.map((l) => {
+              const done = l.parts.filter((p) => p.done).length;
+              return (
+                <li key={l.id} className="list-row">
+                  <span className="list-main">
+                    <strong>{whoName(data, l)}</strong>
+                    <span className="hint">
+                      {l.date} · {skillName(data, l.newSkillId)}
+                    </span>
+                  </span>
+                  <span className="mini-progress" aria-label={`${done} of ${l.parts.length} parts done`}>
+                    <span style={{ width: `${(done / Math.max(1, l.parts.length)) * 100}%` }} />
+                  </span>
+                  <button onClick={() => setOpenId(l.id)}>{done === l.parts.length ? 'Open' : 'Continue'}</button>
+                </li>
+              );
+            })}
+          </ul>
         </section>
       )}
     </>
@@ -111,45 +119,17 @@ function LessonSetup({ data, onMake }: { data: AppData; onMake: (l: Lesson) => v
     </label>
   );
 
+  const pick = (v: string) => {
+    setChoice(v);
+    const t: DrillTarget = v.startsWith('g:') ? { kind: 'group', groupId: v.slice(2) } : { kind: 'student', studentId: v.slice(2) };
+    setNewSkill(defaultNewSkill(data, t));
+  };
+
   return (
     <section>
-      <h2>Plan a lesson</h2>
+      <h2 className="page-title">New lesson</h2>
       <div className="form-card">
-        <label>
-          Who is this lesson for?
-          <select
-            value={choice}
-            onChange={(e) => {
-              setChoice(e.target.value);
-              const v = e.target.value;
-              const t: DrillTarget = v.startsWith('g:') ? { kind: 'group', groupId: v.slice(2) } : { kind: 'student', studentId: v.slice(2) };
-              setNewSkill(defaultNewSkill(data, t));
-            }}
-          >
-            {data.groups.length > 0 && (
-              <optgroup label="Groups">
-                {data.groups.map((g) => (
-                  <option key={g.id} value={`g:${g.id}`}>
-                    {g.name}
-                  </option>
-                ))}
-              </optgroup>
-            )}
-            {data.students.length > 0 && (
-              <optgroup label="One student">
-                {data.students.map((s) => (
-                  <option key={s.id} value={`s:${s.id}`}>
-                    {s.name}
-                  </option>
-                ))}
-              </optgroup>
-            )}
-          </select>
-        </label>
-        <label>
-          Date
-          <input type="date" value={date} onChange={(e) => setDate(e.target.value || localDate())} />
-        </label>
+        <WhoPicker data={data} value={choice} onChange={pick} label="Who is this lesson for?" />
         <label>
           New concept
           <select value={newSkill ?? ''} onChange={(e) => setNewSkill(e.target.value || null)}>
@@ -166,33 +146,45 @@ function LessonSetup({ data, onMake }: { data: AppData; onMake: (l: Lesson) => v
             ? `${newWordCount} word${newWordCount === 1 ? '' : 's'} in your bank use this skill and are ready for them.`
             : 'No new concept: new words and new spelling will be empty.'}
         </p>
-        <p className="label">Parts of the lesson</p>
-        <div className="tick-grid">
-          {LESSON_COMPONENTS.map((c) => (
-            <label key={c} className={parts.includes(c) ? 'tick on' : 'tick'}>
-              <input type="checkbox" checked={parts.includes(c)} onChange={() => toggle(c)} />
-              {COMPONENT_LABEL[c]}
-            </label>
-          ))}
-        </div>
-        <div className="count-row">
-          {countField('review', 'Review words')}
-          {countField('fresh', 'New words')}
-          {countField('red', 'Red words')}
-          {countField('dictation', 'Dictation words')}
-          {countField('blending', 'Blending items')}
-          {countField('game', 'Game words')}
-          {countField('sentences', 'Reading sentences')}
-        </div>
-        <div className="form-actions">
-          <button
-            className="primary big"
-            disabled={!target || parts.length === 0}
-            onClick={() => target && onMake(buildLesson(data, target, { parts, newSkillId: newSkill, counts, date }))}
-          >
-            Make the lesson
-          </button>
-        </div>
+        <details className="more">
+          <summary>
+            Date, parts and word counts
+            <span className="hint">
+              {' '}
+              · {date === localDate() ? 'today' : date} · {parts.length} of {LESSON_COMPONENTS.length} parts
+            </span>
+          </summary>
+          <label>
+            Date
+            <input type="date" value={date} onChange={(e) => setDate(e.target.value || localDate())} />
+          </label>
+          <p className="field-label">Parts of the lesson</p>
+          <div className="tick-grid">
+            {LESSON_COMPONENTS.map((c) => (
+              <label key={c} className={parts.includes(c) ? 'tick on' : 'tick'}>
+                <input type="checkbox" checked={parts.includes(c)} onChange={() => toggle(c)} />
+                {COMPONENT_LABEL[c]}
+              </label>
+            ))}
+          </div>
+          <p className="field-label">How many</p>
+          <div className="count-row">
+            {countField('review', 'Review words')}
+            {countField('fresh', 'New words')}
+            {countField('red', 'Red words')}
+            {countField('dictation', 'Dictation words')}
+            {countField('blending', 'Blending items')}
+            {countField('game', 'Game words')}
+            {countField('sentences', 'Reading sentences')}
+          </div>
+        </details>
+        <button
+          className="primary big wide"
+          disabled={!target || parts.length === 0}
+          onClick={() => target && onMake(buildLesson(data, target, { parts, newSkillId: newSkill, counts, date }))}
+        >
+          Start the lesson
+        </button>
       </div>
     </section>
   );
@@ -225,24 +217,50 @@ function LessonRun({
     if (index < lesson.parts.length - 1) setIndex(index + 1);
   };
 
+  const doneCount = lesson.parts.filter((p) => p.done).length;
+  const nextPart = lesson.parts[index + 1];
+  const goTo = (i: number) => {
+    setIndex(i);
+    try {
+      window.scrollTo({ top: 0 });
+    } catch {
+      /* not available (tests) */
+    }
+  };
+  const finishPart = () => {
+    savePart({ done: true });
+    if (nextPart) goTo(index + 1);
+    else onClose();
+  };
+
   return (
     <section className="lesson">
-      <div className="drill-top">
-        <strong>
-          {whoName(data, lesson)} · {lesson.date}
-        </strong>
-        <span>New concept: {skillName(data, lesson.newSkillId)}</span>
+      <div className="lesson-head">
+        <div className="lesson-who">
+          <strong>{whoName(data, lesson)}</strong>
+          <span className="hint">
+            {lesson.date} · new concept {skillName(data, lesson.newSkillId)}
+          </span>
+        </div>
         <button onClick={() => setShowPlan(true)}>Lesson plan</button>
-        <button className="primary" onClick={onClose}>
-          Close lesson
-        </button>
+        <button onClick={onClose}>Close lesson</button>
+      </div>
+      <div className="progress" aria-label={`${doneCount} of ${lesson.parts.length} parts done`}>
+        <span style={{ width: `${(doneCount / lesson.parts.length) * 100}%` }} />
       </div>
       {showPlan && <PlanView data={data} lesson={lesson} onClose={() => setShowPlan(false)} />}
       <div className="lesson-layout">
         <ol className="part-list">
           {lesson.parts.map((p, i) => (
             <li key={p.component}>
-              <button className={i === index ? 'part active' : 'part'} onClick={() => setIndex(i)}>
+              <button
+                className={i === index ? 'part active' : p.done ? 'part done' : 'part'}
+                aria-current={i === index ? 'step' : undefined}
+                onClick={() => goTo(i)}
+                ref={(el) => {
+                  if (i === index) el?.scrollIntoView?.({ block: 'nearest', inline: 'center' });
+                }}
+              >
                 <span className={p.done ? 'tickmark on' : 'tickmark'}>{p.done ? '✓' : i + 1}</span>
                 {COMPONENT_LABEL[p.component]}
               </button>
@@ -250,23 +268,32 @@ function LessonRun({
           ))}
         </ol>
         <div className="part-body">
-          <h2>{COMPONENT_LABEL[part.component]}</h2>
+          <p className="part-step">
+            Part {index + 1} of {lesson.parts.length}
+          </p>
+          <h2 className="part-title">{COMPONENT_LABEL[part.component]}</h2>
           <PartBody key={part.component} data={data} update={update} lesson={lesson} part={part} target={target} savePart={savePart} onNext={next} />
-          <label>
-            Notes
-            <textarea
-              rows={2}
-              value={part.notes}
-              onChange={(e) => savePart({ notes: e.target.value })}
-              placeholder="Anything to remember about this part"
-            />
-          </label>
-          <div className="form-actions">
-            <button className="primary big" onClick={next}>
-              {index < lesson.parts.length - 1 ? 'Done, next part' : 'Done'}
-            </button>
-          </div>
+          <details className="more notes" open={part.notes ? true : undefined}>
+            <summary>{part.notes ? 'Notes' : 'Add a note'}</summary>
+            <label>
+              Notes
+              <textarea
+                rows={2}
+                value={part.notes}
+                onChange={(e) => savePart({ notes: e.target.value })}
+                placeholder="Anything to remember about this part"
+              />
+            </label>
+          </details>
         </div>
+      </div>
+      <div className="action-bar">
+        <button onClick={() => goTo(Math.max(0, index - 1))} disabled={index === 0}>
+          ← Back
+        </button>
+        <button className="primary big" onClick={finishPart}>
+          {nextPart ? `Done · next: ${COMPONENT_LABEL[nextPart.component]}` : 'Done · finish lesson'}
+        </button>
       </div>
     </section>
   );
@@ -309,7 +336,7 @@ function PartBody({
   }
   if (c === 'new-concept') {
     const skill = data.skills.find((s) => s.id === lesson.newSkillId);
-    if (!skill) return <p className="hint">No new concept chosen for this lesson.</p>;
+    if (!skill) return <p className="empty">No new concept chosen for this lesson.</p>;
     const newWords = lesson.parts.find((p) => p.component === 'new-words')?.wordIds ?? [];
     return (
       <>
@@ -360,7 +387,7 @@ function WordPart({
 
   if (items.length === 0) {
     return (
-      <p className="hint">
+      <p className="empty">
         {part.component === 'red-words'
           ? 'No red words yet. Tag words "red word" in the word bank (or put an x in a red word column when importing).'
           : 'No words in your bank fit this part yet. Add words in Settings → Word bank.'}
@@ -512,7 +539,7 @@ function ReadingPart({
 
   if (sentences.length === 0) {
     return (
-      <p className="hint">
+      <p className="empty">
         No sentences fit what these students can read yet. Add sentences in Settings → Sentences. A sentence comes up once
         every word in it uses skills in play (red words are fine).
       </p>
@@ -587,7 +614,7 @@ function GamePart({
   useSendToScreens(over ? null : word, 'word');
 
   if (words.length === 0) {
-    return <p className="hint">No words in your bank fit this game yet. Add words in Settings → Word bank.</p>;
+    return <p className="empty">No words in your bank fit this game yet. Add words in Settings → Word bank.</p>;
   }
   const next = (point: boolean) =>
     savePart({ played: played + 1, scores: point ? { ...scores, [turn]: (scores[turn] ?? 0) + 1 } : scores });
@@ -797,7 +824,7 @@ function HandwritingPart({
   const [open, setOpen] = useState<string | null>(null);
   const misses = data.misses.filter((m) => part.sessionId && m.sessionId === part.sessionId);
 
-  if (!letters.length) return <p className="hint">Set the letter order in Settings → Handwriting.</p>;
+  if (!letters.length) return <p className="empty">Set the letter order in Settings → Handwriting.</p>;
 
   return (
     <>
