@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useSendToScreens } from '../lib/useScreens';
+import WhoPicker from '../ui/WhoPicker';
 import { buildMisses, drillCards, startSession, summarizeMisses, type DrillCard, type DrillTarget } from '../lib/drill';
 import { auditoryCount, buildAuditoryQueue, SOURCE_LABEL, type QueuedCard } from '../lib/auditory';
 import type { AppData, DrillSession } from '../lib/types';
@@ -119,32 +120,8 @@ function Setup({
 
   return (
     <section className="drill-setup">
-      <h2>{TITLE[kind]}</h2>
-      {!fixedTarget && (
-      <label>
-        Who is this drill for?
-        <select value={choice} onChange={(e) => setChoice(e.target.value)}>
-          {data.groups.length > 0 && (
-            <optgroup label="Groups">
-              {data.groups.map((g) => (
-                <option key={g.id} value={`g:${g.id}`}>
-                  {g.name}
-                </option>
-              ))}
-            </optgroup>
-          )}
-          {data.students.length > 0 && (
-            <optgroup label="One student">
-              {data.students.map((s) => (
-                <option key={s.id} value={`s:${s.id}`}>
-                  {s.name}
-                </option>
-              ))}
-            </optgroup>
-          )}
-        </select>
-      </label>
-      )}
+      {!fixedTarget && <h2 className="page-title">{TITLE[kind]}</h2>}
+      {!fixedTarget && <WhoPicker data={data} value={choice} onChange={setChoice} label="Who is this drill for?" />}
       <label className="check">
         <input
           type="checkbox"
@@ -170,15 +147,23 @@ function Setup({
           </div>
         </>
       ) : (
-        <p className="hint">
-          {preview.length} card{preview.length === 1 ? '' : 's'} in play:{' '}
-          {preview.map((c) => c.card.grapheme).join('  ')}
-        </p>
+        <>
+          <p className="hint">
+            {preview.length} card{preview.length === 1 ? '' : 's'} in play
+          </p>
+          <div className="cards preview-cards">
+            {preview.map((c) => (
+              <span key={c.card.id} className={c.card.isVowel ? 'mini-card vowel' : 'mini-card'}>
+                {c.card.grapheme}
+              </span>
+            ))}
+          </div>
+        </>
       )}
       {preview.length === 0 && (
-        <p className="notice">No cards yet. Set a mastery pointer under Settings → Groups &amp; students.</p>
+        <p className="empty">No cards yet. Set a mastery pointer under Settings → Groups &amp; students.</p>
       )}
-      <button className="primary big" disabled={!target || preview.length === 0} onClick={() => target && onStart(target)}>
+      <button className="primary big wide" disabled={!target || preview.length === 0} onClick={() => target && onStart(target)}>
         Start drill
       </button>
     </section>
@@ -218,15 +203,21 @@ function DrillRun({
   return (
     <section className="drill-run">
       <div className="drill-top">
-        <span>
-          Card {index + 1} of {cards.length}
+        <span className="drill-count">
+          <strong>
+            Card {index + 1} of {cards.length}
+          </strong>{' '}
+          · {sessionMisses.length} miss{sessionMisses.length === 1 ? '' : 'es'}
         </span>
-        <span>{sessionMisses.length} miss{sessionMisses.length === 1 ? '' : 'es'} logged</span>
-        <button onClick={undoLast} disabled={sessionMisses.length === 0}>
+        <button className="quiet" onClick={undoLast} disabled={sessionMisses.length === 0}>
           Undo last miss
         </button>
-        <button onClick={() => setShowGrid((v) => !v)}>{showGrid ? 'Hide all cards' : 'Show all cards'}</button>
-        <button onClick={() => setStudentView(true)}>Student view</button>
+        <button className="quiet" onClick={() => setShowGrid((v) => !v)}>
+          {showGrid ? 'Back to one card' : 'Show all cards'}
+        </button>
+        <button className="quiet" onClick={() => setStudentView(true)}>
+          Student view
+        </button>
         <button className="primary" onClick={onFinish}>
           Finish
         </button>

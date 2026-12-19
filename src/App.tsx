@@ -11,6 +11,14 @@ import SettingsPage from './settings/SettingsPage';
 
 type Page = 'lesson' | 'drill' | 'auditory' | 'report' | 'settings';
 
+const PAGES: { id: Page; label: string }[] = [
+  { id: 'lesson', label: 'Lesson' },
+  { id: 'drill', label: 'Visual drill' },
+  { id: 'auditory', label: 'Auditory drill' },
+  { id: 'report', label: 'Report' },
+  { id: 'settings', label: 'Settings' },
+];
+
 export default function App() {
   // A join link ("#screen=...") or a saved join makes this device a student screen.
   const [join, setJoin] = useState<JoinInfo | null>(() => {
@@ -83,27 +91,24 @@ function TeacherApp({ onJoin }: { onJoin: (j: JoinInfo) => void }) {
   return (
     <div className="app">
       <header className="topbar">
-        <h1>OG Lessons</h1>
-        <span className={cloudSync.status.kind === 'error' ? 'cloud-chip error' : 'cloud-chip'}>
-          {statusText(cloudSync.status)}
-        </span>
-        <nav>
-          <button className={page === 'lesson' ? 'tab active' : 'tab'} onClick={() => setPage('lesson')}>
-            Lesson
-          </button>
-          <button className={page === 'drill' ? 'tab active' : 'tab'} onClick={() => setPage('drill')}>
-            Visual drill
-          </button>
-          <button className={page === 'auditory' ? 'tab active' : 'tab'} onClick={() => setPage('auditory')}>
-            Auditory drill
-          </button>
-          <button className={page === 'report' ? 'tab active' : 'tab'} onClick={() => setPage('report')}>
-            Report
-          </button>
-          <button className={page === 'settings' ? 'tab active' : 'tab'} onClick={() => setPage('settings')}>
-            Settings
-          </button>
-        </nav>
+        <div className="topbar-inner">
+          <h1>OG Lessons</h1>
+          {cloudSync.status.kind !== 'off' && (
+            <span className={cloudSync.status.kind === 'error' ? 'cloud-chip error' : 'cloud-chip'}>{statusText(cloudSync.status)}</span>
+          )}
+          <nav className="main-nav" aria-label="Main">
+            {PAGES.map((p) => (
+              <button
+                key={p.id}
+                className={page === p.id ? 'tab active' : 'tab'}
+                aria-current={page === p.id ? 'page' : undefined}
+                onClick={() => setPage(p.id)}
+              >
+                {p.label}
+              </button>
+            ))}
+          </nav>
+        </div>
       </header>
       <ScreensBar />
       {!canSave && (

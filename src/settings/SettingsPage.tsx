@@ -19,17 +19,17 @@ export interface PageProps {
 
 type Section = 'sequence' | 'people' | 'words' | 'sentences' | 'reasons' | 'drills' | 'handwriting' | 'screens' | 'cloud' | 'backup';
 
-const SECTIONS: { id: Section; label: string }[] = [
-  { id: 'sequence', label: 'Scope & sequence' },
-  { id: 'people', label: 'Groups & students' },
-  { id: 'words', label: 'Word bank' },
-  { id: 'sentences', label: 'Sentences' },
-  { id: 'reasons', label: 'Miss checkboxes' },
-  { id: 'drills', label: 'Drill order' },
-  { id: 'handwriting', label: 'Handwriting' },
-  { id: 'screens', label: 'Student screens' },
-  { id: 'cloud', label: 'Supabase' },
-  { id: 'backup', label: 'Backup' },
+const SECTIONS: { id: Section; label: string; group: string }[] = [
+  { id: 'people', label: 'Groups & students', group: 'Students' },
+  { id: 'sequence', label: 'Scope & sequence', group: 'Teaching' },
+  { id: 'words', label: 'Word bank', group: 'Teaching' },
+  { id: 'sentences', label: 'Sentences', group: 'Teaching' },
+  { id: 'reasons', label: 'Miss checkboxes', group: 'Teaching' },
+  { id: 'drills', label: 'Drill order', group: 'Teaching' },
+  { id: 'handwriting', label: 'Handwriting', group: 'Teaching' },
+  { id: 'screens', label: 'Student screens', group: 'Devices & data' },
+  { id: 'cloud', label: 'Supabase', group: 'Devices & data' },
+  { id: 'backup', label: 'Backup', group: 'Devices & data' },
 ];
 
 export default function SettingsPage({
@@ -37,16 +37,28 @@ export default function SettingsPage({
   onJoin = () => {},
   ...props
 }: PageProps & { replace: (d: AppData) => void; cloud: CloudProps; onJoin?: (j: JoinInfo) => void }) {
-  const [section, setSection] = useState<Section>('sequence');
+  const [section, setSection] = useState<Section>('people');
+  const groups = [...new Set(SECTIONS.map((x) => x.group))];
   return (
     <div className="settings">
-      <nav className="subtabs">
-        {SECTIONS.map((s) => (
-          <button key={s.id} className={section === s.id ? 'tab active' : 'tab'} onClick={() => setSection(s.id)}>
-            {s.label}
-          </button>
+      <nav className="settings-nav" aria-label="Settings sections">
+        {groups.map((g) => (
+          <div key={g} className="settings-nav-group">
+            <p className="settings-nav-label">{g}</p>
+            {SECTIONS.filter((x) => x.group === g).map((x) => (
+              <button
+                key={x.id}
+                className={section === x.id ? 'settings-link active' : 'settings-link'}
+                aria-current={section === x.id ? 'page' : undefined}
+                onClick={() => setSection(x.id)}
+              >
+                {x.label}
+              </button>
+            ))}
+          </div>
         ))}
       </nav>
+      <div className="settings-body">
       {section === 'sequence' && <ScopeSequence {...props} />}
       {section === 'people' && <GroupsStudents {...props} />}
       {section === 'words' && <WordBank {...props} />}
@@ -57,6 +69,7 @@ export default function SettingsPage({
       {section === 'screens' && <ScreensSettings onJoin={onJoin} />}
       {section === 'cloud' && <CloudSettings {...cloud} />}
       {section === 'backup' && <Backup data={props.data} replace={props.replace} />}
+      </div>
     </div>
   );
 }

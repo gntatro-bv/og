@@ -61,7 +61,7 @@ describe('visual drill', () => {
   it('a one-student drill saves a miss without asking who', () => {
     render(<App />);
     fireEvent.click(screen.getByRole('button', { name: 'Visual drill' }));
-    fireEvent.change(screen.getByLabelText('Who is this drill for?'), { target: { value: 's:st-4' } });
+    fireEvent.click(screen.getByRole('radio', { name: 'Riley (sample)' }));
     fireEvent.click(screen.getByRole('button', { name: 'Start drill' }));
     fireEvent.click(screen.getByRole('button', { name: 'Missed' }));
     fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Save miss' }));
@@ -104,6 +104,7 @@ describe('settings', () => {
   it('adds a skill to the end of the scope and sequence', () => {
     render(<App />);
     fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Scope & sequence' }));
     fireEvent.click(screen.getByRole('button', { name: '+ Add skill at the end' }));
     fireEvent.change(screen.getByLabelText('Skill name'), { target: { value: 'ai, ay' } });
     fireEvent.change(screen.getByLabelText(/Cards/), { target: { value: 'ai, ay' } });
@@ -189,7 +190,7 @@ describe('lesson', () => {
   it('makes a lesson, logs a miss inside a word, and runs a drill inside the lesson', () => {
     render(<App />);
     expect((screen.getByRole('combobox', { name: 'New concept' }) as HTMLSelectElement).value).toBe('sk-sh');
-    fireEvent.click(screen.getByRole('button', { name: 'Make the lesson' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Start the lesson' }));
     expect(saved().lessons).toHaveLength(1);
 
     // Jump to New words and log a miss on the sh in one of them.
@@ -237,7 +238,7 @@ describe('report', () => {
 describe('handwriting', () => {
   it('logs a formation error on the letter of the day, for reporting only', () => {
     render(<App />);
-    fireEvent.click(screen.getByRole('button', { name: 'Make the lesson' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Start the lesson' }));
     // Handwriting is the first part.
     const tile = document.querySelector('.hw-letter') as HTMLElement;
     const letter = tile.textContent!;
@@ -278,7 +279,7 @@ describe('supabase settings', () => {
       return new Response(JSON.stringify('2026-12-19T03:00:00Z'), { status: 200 });
     });
     render(<App />);
-    expect(screen.getByText('Saved on this device only')).toBeTruthy();
+    expect(document.querySelector('.cloud-chip')).toBeNull(); // nothing to show while Supabase is off
     fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
     fireEvent.click(screen.getByRole('button', { name: 'Supabase' }));
     fireEvent.change(screen.getByLabelText('Supabase project address'), { target: { value: 'https://abc.supabase.co' } });
@@ -310,7 +311,7 @@ describe('phonological awareness', () => {
     expect(saved().students[1].paGoal).toBeNull();
 
     fireEvent.click(screen.getByRole('button', { name: 'Lesson' }));
-    fireEvent.click(screen.getByRole('button', { name: 'Make the lesson' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Start the lesson' }));
     fireEvent.click(within(document.querySelector('.part-list') as HTMLElement).getByRole('button', { name: /Phonological awareness/ }));
     fireEvent.click(screen.getByRole('button', { name: 'Correct for Avery (sample)' }));
     fireEvent.click(screen.getByRole('button', { name: 'Correct for Avery (sample)' }));
@@ -328,7 +329,7 @@ describe('phonological awareness', () => {
 describe('reading and game', () => {
   it('logs a miss on a word in a sentence', () => {
     render(<App />);
-    fireEvent.click(screen.getByRole('button', { name: 'Make the lesson' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Start the lesson' }));
     fireEvent.click(within(document.querySelector('.part-list') as HTMLElement).getByRole('button', { name: /Reading/ }));
     const word = document.querySelector('.sentence-word') as HTMLElement;
     const text = word.textContent!.toLowerCase().replace(/[^a-z']/g, '');
@@ -343,7 +344,7 @@ describe('reading and game', () => {
 
   it('takes turns, scores points, and logs a missed word for the player whose turn it is', () => {
     render(<App />);
-    fireEvent.click(screen.getByRole('button', { name: 'Make the lesson' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Start the lesson' }));
     fireEvent.click(within(document.querySelector('.part-list') as HTMLElement).getByRole('button', { name: /Game/ }));
     expect(screen.getByText(/Avery \(sample\)'s turn/)).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Read it right' }));
@@ -376,7 +377,7 @@ describe('sentences settings', () => {
 describe('lesson plan', () => {
   it('shows the whole lesson as a plan to print or copy', () => {
     render(<App />);
-    fireEvent.click(screen.getByRole('button', { name: 'Make the lesson' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Start the lesson' }));
     fireEvent.click(screen.getByRole('button', { name: 'Lesson plan' }));
     const plan = screen.getByRole('dialog', { name: 'Lesson plan' });
     expect(within(plan).getByText('Reading')).toBeTruthy();
@@ -416,7 +417,7 @@ describe('student screens', () => {
     await waitFor(() => expect(screen.getByText('fish')).toBeTruthy());
     expect(screen.queryByText('nope')).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: 'Leave' }));
-    expect(screen.getByRole('button', { name: 'Make the lesson' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Start the lesson' })).toBeTruthy();
     teacher.close();
   });
 });
