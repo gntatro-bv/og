@@ -228,6 +228,7 @@ describe('report', () => {
     expect(screen.getByText('Most missed spellings')).toBeTruthy();
     expect(screen.getByText(/3/, { selector: '.stat-num' })).toBeTruthy();
     expect(screen.getByText('By student')).toBeTruthy();
+    expect(screen.getByText('Practice words for the most-missed skills')).toBeTruthy();
   });
 });
 

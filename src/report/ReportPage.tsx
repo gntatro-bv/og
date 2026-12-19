@@ -1,6 +1,20 @@
 import { useMemo, useState } from 'react';
 import { COMPONENT_LABEL } from '../lib/lesson';
-import { byPart, byReason, bySpelling, byStudent, filterMisses, missesCsv, sessionCount, summaryText, type CountRow } from '../lib/report';
+import {
+  byPart,
+  byReason,
+  bySpelling,
+  byStudent,
+  filterMisses,
+  missesCsv,
+  practiceLists,
+  practiceText,
+  sessionCount,
+  summaryText,
+  type CountRow,
+} from '../lib/report';
+import { activeSkills } from '../lib/gating';
+import { targetSettings, type DrillTarget } from '../lib/drill';
 import { localDate } from '../lib/store';
 import { paScoresCsv } from '../lib/paGoals';
 import { LESSON_COMPONENTS, type LessonComponent } from '../lib/types';
@@ -28,6 +42,14 @@ export default function ReportPage({ data }: Pick<PageProps, 'data'>) {
   const filter = { studentIds, from, to, components: part === 'all' ? ('all' as const) : [part] };
   const misses = useMemo(() => filterMisses(data, filter), [data, who, from, to, part]); // eslint-disable-line react-hooks/exhaustive-deps
   const sessions = sessionCount(data, filter);
+  const target: DrillTarget | null = who.startsWith('g:')
+    ? { kind: 'group', groupId: who.slice(2) }
+    : who.startsWith('s:')
+      ? { kind: 'student', studentId: who.slice(2) }
+      : null;
+  const settings = target ? targetSettings(data, target) : null;
+  const inPlay = new Set(settings ? activeSkills(data.skills, settings).map((s) => s.id) : []);
+  const practice = practiceLists(data, misses, inPlay);
   const paScores = data.paScores
     .filter((p) => studentIds.includes(p.studentId) && p.date >= from && p.date <= to)
     .sort((a, b) => a.date.localeCompare(b.date));
@@ -111,6 +133,22 @@ export default function ReportPage({ data }: Pick<PageProps, 'data'>) {
           <Bars title="Why" rows={byReason(data, misses)} />
           <Bars title="In which part" rows={byPart(misses)} />
           {studentIds.length > 1 && <Bars title="By student" rows={byStudent(data, misses)} />}
+        </div>
+      )}
+
+      {practice.length > 0 && (
+        <div className="form-card">
+          <h3>Practice words for the most-missed skills</h3>
+          <p className="hint">Words from your bank that use the missed skill and only skills in play here.</p>
+          {practice.map((l) => (
+            <div key={l.skillId} className="practice-row">
+              <strong>
+                {l.label} · {l.misses} miss{l.misses === 1 ? '' : 'es'}
+              </strong>
+              <p>{l.words.length ? l.words.map((w) => w.text).join(', ') : 'No words in your bank for this skill yet.'}</p>
+            </div>
+          ))}
+          <button onClick={() => copy(practiceText(practice), 'Practice word lists copied.')}>Copy practice word lists</button>
         </div>
       )}
 
