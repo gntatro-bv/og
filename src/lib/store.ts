@@ -70,9 +70,13 @@ export function migrate(input: Partial<AppData>): AppData {
     students: input.students ?? [],
     groups: input.groups ?? [],
     words: input.words ?? [],
-    missReasons: input.missReasons ?? base.missReasons,
+    // Keep the teacher's reasons, and add any new built-in ones they don't have yet.
+    missReasons: input.missReasons
+      ? [...input.missReasons, ...base.missReasons.filter((r) => !input.missReasons!.some((x) => x.id === r.id))]
+      : base.missReasons,
     sessions: input.sessions ?? [],
     misses: input.misses ?? [],
+    lessons: input.lessons ?? [],
     prefs: { ...base.prefs, ...(input.prefs ?? {}) },
   };
 }

@@ -22,7 +22,21 @@ import type { PageProps } from '../settings/SettingsPage';
  * who missed it, tick why, save. The auditory drill shows the teacher the
  * spelling to say the sound for, picked by the priority queue.
  */
-export default function Drill({ data, update, kind = 'visual-drill' }: PageProps & { kind?: DrillKind }) {
+export default function Drill({
+  data,
+  update,
+  kind = 'visual-drill',
+  target: fixedTarget,
+  lessonId,
+  onDone,
+}: PageProps & {
+  kind?: DrillKind;
+  /** Inside a lesson: the group or student is already chosen. */
+  target?: DrillTarget;
+  lessonId?: string;
+  /** Inside a lesson: called with the session when the drill's summary is closed. */
+  onDone?: (sessionId: string) => void;
+}) {
   const [active, setActive] = useState<{ session: DrillSession; cards: DrillCard[] } | null>(null);
   const [finished, setFinished] = useState<DrillSession | null>(null);
 
@@ -44,18 +58,30 @@ export default function Drill({ data, update, kind = 'visual-drill' }: PageProps
 
   return (
     <>
-      {finished && <Summary data={data} session={finished} onClose={() => setFinished(null)} />}
+      {finished && (
+        <Summary
+          data={data}
+          session={finished}
+          closeLabel={onDone ? 'Back to the lesson' : 'Back to start'}
+          onClose={() => {
+            setFinished(null);
+            onDone?.(finished.id);
+          }}
+        />
+      )}
       {!finished && (
         <Setup
           kind={kind}
           data={data}
           update={update}
+          fixedTarget={fixedTarget}
           onStart={(target) => {
             const started = startSession(data, target, {
               shuffle: shuffleOn(data, kind),
               component: kind,
               cards: cardsFor(data, kind, target),
             });
+            if (lessonId) started.session.lessonId = lessonId;
             update((d) => ({ ...d, sessions: [...d.sessions, started.session] }));
             setActive(started);
           }}
@@ -65,8 +91,23 @@ export default function Drill({ data, update, kind = 'visual-drill' }: PageProps
   );
 }
 
-function Setup({ kind, data, update, onStart }: PageProps & { kind: DrillKind; onStart: (t: DrillTarget) => void }) {
-  const [choice, setChoice] = useState(data.groups[0] ? `g:${data.groups[0].id}` : data.students[0] ? `s:${data.students[0].id}` : '');
+function Setup({
+  kind,
+  data,
+  update,
+  onStart,
+  fixedTarget,
+}: PageProps & { kind: DrillKind; onStart: (t: DrillTarget) => void; fixedTarget?: DrillTarget }) {
+  const initial = fixedTarget
+    ? fixedTarget.kind === 'group'
+      ? `g:${fixedTarget.groupId}`
+      : `s:${fixedTarget.studentId}`
+    : data.groups[0]
+      ? `g:${data.groups[0].id}`
+      : data.students[0]
+        ? `s:${data.students[0].id}`
+        : '';
+  const [choice, setChoice] = useState(initial);
   const target: DrillTarget | null = choice.startsWith('g:')
     ? { kind: 'group', groupId: choice.slice(2) }
     : choice.startsWith('s:')
@@ -78,6 +119,7 @@ function Setup({ kind, data, update, onStart }: PageProps & { kind: DrillKind; o
   return (
     <section className="drill-setup">
       <h2>{TITLE[kind]}</h2>
+      {!fixedTarget && (
       <label>
         Who is this drill for?
         <select value={choice} onChange={(e) => setChoice(e.target.value)}>
@@ -101,6 +143,7 @@ function Setup({ kind, data, update, onStart }: PageProps & { kind: DrillKind; o
           )}
         </select>
       </label>
+      )}
       <label className="check">
         <input
           type="checkbox"
@@ -327,7 +370,17 @@ function MissPanel({
   );
 }
 
-function Summary({ data, session, onClose }: { data: AppData; session: DrillSession; onClose: () => void }) {
+function Summary({
+  data,
+  session,
+  onClose,
+  closeLabel = 'Back to start',
+}: {
+  data: AppData;
+  session: DrillSession;
+  onClose: () => void;
+  closeLabel?: string;
+}) {
   const misses = useMemo(() => data.misses.filter((m) => m.sessionId === session.id), [data.misses, session.id]);
   const byStudent = summarizeMisses(misses);
   return (
@@ -359,7 +412,7 @@ function Summary({ data, session, onClose }: { data: AppData; session: DrillSess
         );
       })}
       <button className="primary big" onClick={onClose}>
-        Back to start
+        {closeLabel}
       </button>
     </section>
   );

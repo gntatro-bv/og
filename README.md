@@ -54,6 +54,32 @@ drill. More lesson parts get added on top of it.
 Every miss is saved with the date, student, card, skill, and reasons, so the
 auditory drill can later pull "yesterday's misses" first.
 
+**Lesson**
+
+Plan a lesson for a group or one student and teach from it, part by part, in
+the usual order (handwriting, visual drill, auditory drill, blending drill,
+phonological awareness, review words, review spelling, red words, new
+concept, new words, new spelling, dictation, game, reading).
+
+- **Planning:** pick who it's for, the date and the new concept (it starts on
+  their pointer skill), untick parts you're skipping, and set how many words
+  each part gets. Words are picked when the lesson is made, so the plan stays
+  put while you teach:
+  - New words and new spelling use words with the new concept skill.
+  - Review words, review spelling and dictation use words that only need
+    skills in play. Words with a skill the students missed in the last two
+    weeks come first.
+  - Red words are words tagged "red word" (or "heart word").
+  - The blending drill gets made-up syllables from the cards in play.
+- **Teaching:** the visual and auditory drills run right inside the lesson.
+  In word parts, tap a word, tap the part of it that was missed (like the `sh`,
+  or "whole word"), tap who, tick why, and save. Each miss is saved with the
+  word, the spelling, the skill and the student, so the next lessons' review
+  words and the auditory drill pick it up.
+- Every part has a notes box. Parts without their own screen yet
+  (handwriting, phonological awareness, game, reading) just have notes for now.
+- **Recent lessons** shows the last 10, so you can reopen one.
+
 **Auditory drill**
 
 You say a sound, and students write or say the spelling. The screen shows you
