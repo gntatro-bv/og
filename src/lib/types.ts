@@ -1,0 +1,149 @@
+// Core data shapes for the OG lesson app.
+//
+// The model is built around the scope and sequence: an ordered list of
+// skills. Each skill introduces one or more cards (graphemes like "sh").
+// A mastery pointer marks how far a group or student has gone; everything
+// at or before the pointer is "in play" for drills and word lists.
+
+/** Lesson components, in the order they run in a lesson. */
+export const LESSON_COMPONENTS = [
+  'handwriting',
+  'visual-drill',
+  'auditory-drill',
+  'blending-drill',
+  'phonological-awareness',
+  'review-words',
+  'review-spelling',
+  'red-words',
+  'new-concept',
+  'new-words',
+  'new-spelling',
+  'dictation',
+  'game',
+  'reading',
+] as const;
+
+export type LessonComponent = (typeof LESSON_COMPONENTS)[number];
+
+/** Components that are NOT limited by the mastery pointer. */
+export const UNGATED_COMPONENTS: readonly LessonComponent[] = ['phonological-awareness'];
+
+export type SkillCategory =
+  | 'consonant'
+  | 'short vowel'
+  | 'digraph'
+  | 'blend'
+  | 'long vowel'
+  | 'vowel team'
+  | 'r-controlled'
+  | 'suffix'
+  | 'syllable type'
+  | 'other';
+
+export interface Card {
+  id: string;
+  /** What shows on the card, e.g. "sh" or "a". */
+  grapheme: string;
+  /** Optional key word / sound note for the teacher, e.g. "ship /sh/". */
+  note?: string;
+  isVowel: boolean;
+}
+
+export interface Skill {
+  id: string;
+  /** Position in the scope and sequence (1, 2, 3...). Lower comes first. */
+  position: number;
+  name: string;
+  category: SkillCategory;
+  cards: Card[];
+}
+
+/**
+ * How a group's or student's skill set is chosen:
+ * - "through-pointer": every skill from the first one up to the pointer.
+ * - "ticked": only the ticked skills (still never past the pointer).
+ */
+export type SkillMode = 'through-pointer' | 'ticked';
+
+export interface SkillSettings {
+  /** Skill id of the mastery pointer. null means nothing taught yet. */
+  pointerSkillId: string | null;
+  mode: SkillMode;
+  tickedSkillIds: string[];
+}
+
+export interface Student {
+  id: string;
+  name: string;
+  /**
+   * When true, this student uses their own pointer and ticks.
+   * When false, they follow their group's settings.
+   */
+  useOwnSettings: boolean;
+  settings: SkillSettings;
+}
+
+export interface Group {
+  id: string;
+  name: string;
+  studentIds: string[];
+  settings: SkillSettings;
+}
+
+export interface Word {
+  id: string;
+  text: string;
+  /** Skills the word needs. It is only usable once all of these are in play. */
+  skillIds: string[];
+  /** Free-form characteristics to sort and filter by, e.g. "closed syllable", "CVC", "2 syllables". */
+  tags: string[];
+}
+
+/** A preset reason for a miss, shown as a checkbox while teaching. */
+export interface MissReason {
+  id: string;
+  label: string;
+  /** Which components show this checkbox. */
+  components: LessonComponent[];
+  active: boolean;
+}
+
+export interface DrillSession {
+  id: string;
+  component: LessonComponent;
+  /** ISO timestamp the session started. */
+  startedAt: string;
+  /** Local calendar date (YYYY-MM-DD), so "yesterday's misses" is easy later. */
+  date: string;
+  groupId: string | null;
+  studentIds: string[];
+  /** Card ids shown in this session. */
+  cardIds: string[];
+}
+
+export interface MissRecord {
+  id: string;
+  sessionId: string;
+  component: LessonComponent;
+  date: string;
+  studentId: string;
+  cardId: string;
+  skillId: string;
+  grapheme: string;
+  reasonIds: string[];
+  createdAt: string;
+}
+
+export interface AppData {
+  version: 1;
+  skills: Skill[];
+  students: Student[];
+  groups: Group[];
+  words: Word[];
+  missReasons: MissReason[];
+  sessions: DrillSession[];
+  misses: MissRecord[];
+  prefs: {
+    shuffleVisualDrill: boolean;
+  };
+}

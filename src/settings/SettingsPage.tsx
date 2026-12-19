@@ -1,0 +1,42 @@
+import { useState } from 'react';
+import type { AppData } from '../lib/types';
+import ScopeSequence from './ScopeSequence';
+import GroupsStudents from './GroupsStudents';
+import WordBank from './WordBank';
+import MissReasons from './MissReasons';
+import Backup from './Backup';
+
+export interface PageProps {
+  data: AppData;
+  update: (change: (d: AppData) => AppData) => void;
+}
+
+type Section = 'sequence' | 'people' | 'words' | 'reasons' | 'backup';
+
+const SECTIONS: { id: Section; label: string }[] = [
+  { id: 'sequence', label: 'Scope & sequence' },
+  { id: 'people', label: 'Groups & students' },
+  { id: 'words', label: 'Word bank' },
+  { id: 'reasons', label: 'Miss checkboxes' },
+  { id: 'backup', label: 'Backup' },
+];
+
+export default function SettingsPage(props: PageProps & { replace: (d: AppData) => void }) {
+  const [section, setSection] = useState<Section>('sequence');
+  return (
+    <div className="settings">
+      <nav className="subtabs">
+        {SECTIONS.map((s) => (
+          <button key={s.id} className={section === s.id ? 'tab active' : 'tab'} onClick={() => setSection(s.id)}>
+            {s.label}
+          </button>
+        ))}
+      </nav>
+      {section === 'sequence' && <ScopeSequence {...props} />}
+      {section === 'people' && <GroupsStudents {...props} />}
+      {section === 'words' && <WordBank {...props} />}
+      {section === 'reasons' && <MissReasons {...props} />}
+      {section === 'backup' && <Backup data={props.data} replace={props.replace} />}
+    </div>
+  );
+}
