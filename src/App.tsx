@@ -18,11 +18,9 @@ export default function App() {
     <div className="app">
       <header className="topbar">
         <h1>OG Lessons</h1>
-        {cloudSync.status.kind !== 'off' && (
-          <span className={cloudSync.status.kind === 'error' ? 'cloud-chip error' : 'cloud-chip'}>
-            {statusText(cloudSync.status)}
-          </span>
-        )}
+        <span className={cloudSync.status.kind === 'error' ? 'cloud-chip error' : 'cloud-chip'}>
+          {statusText(cloudSync.status)}
+        </span>
         <nav>
           <button className={page === 'lesson' ? 'tab active' : 'tab'} onClick={() => setPage('lesson')}>
             Lesson

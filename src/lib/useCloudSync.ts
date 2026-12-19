@@ -1,11 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import type { Session } from '@supabase/supabase-js';
-import { cloud, cloudConfigured, loadRemote, saveRemote } from './cloud';
+import { loadConfig, loadRemote, saveConfig, saveRemote, type CloudConfig } from './cloud';
 import type { AppData } from './types';
 
 export type CloudStatus =
-  | { kind: 'off' } // no Supabase settings on this computer
-  | { kind: 'signed-out' }
+  | { kind: 'off' } // not connected on this device
   | { kind: 'loading' }
   | { kind: 'saved'; at: string }
   | { kind: 'saving' }
@@ -14,52 +12,47 @@ export type CloudStatus =
 const BEFORE_SYNC_KEY = 'og-lesson-app:v1:before-first-sync';
 
 /**
- * Keeps the app's data in Supabase while signed in.
- * On sign-in: if Supabase already has this teacher's data, that is used (and
- * this device's copy is set aside in the browser, just in case). If not, this
- * device's data is saved up as the first copy. After that, every change is
- * saved about a second later.
+ * Keeps a locked copy of the app's data in Supabase while connected.
+ * On connecting (and each time the app opens): if Supabase already has data
+ * for this vault code, that is used, and this device's copy is set aside in
+ * the browser just in case. If not, this device's data becomes the first copy.
+ * After that, every change is saved about a second later.
  */
 export function useCloudSync(data: AppData, replace: (d: AppData) => void) {
-  const [session, setSession] = useState<Session | null>(null);
-  const [status, setStatus] = useState<CloudStatus>(cloudConfigured() ? { kind: 'signed-out' } : { kind: 'off' });
-  const ready = useRef(false); // true once the first load after sign-in is done
+  const [config, setConfig] = useState<CloudConfig | null>(() => loadConfig());
+  const [status, setStatus] = useState<CloudStatus>(config ? { kind: 'loading' } : { kind: 'off' });
+  const ready = useRef(false); // true once the first load for this config is done
   const skipNext = useRef(false); // don't save straight back what we just loaded
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const latest = useRef(data);
+  latest.current = data;
+  const replaceRef = useRef(replace);
+  replaceRef.current = replace;
 
+  // First load whenever the connection changes.
   useEffect(() => {
-    const sb = cloud();
-    if (!sb) return;
-    sb.auth.getSession().then(({ data: d }) => setSession(d.session));
-    const { data: sub } = sb.auth.onAuthStateChange((_event, s) => setSession(s));
-    return () => sub.subscription.unsubscribe();
-  }, []);
-
-  // First load after signing in.
-  const userId = session?.user.id;
-  useEffect(() => {
-    if (!session) {
-      ready.current = false;
-      if (cloudConfigured()) setStatus({ kind: 'signed-out' });
+    ready.current = false;
+    if (!config) {
+      setStatus({ kind: 'off' });
       return;
     }
     let cancelled = false;
     setStatus({ kind: 'loading' });
     (async () => {
       try {
-        const remote = await loadRemote(session);
+        const remote = await loadRemote(config);
         if (cancelled) return;
         if (remote) {
           try {
-            localStorage.setItem(BEFORE_SYNC_KEY, JSON.stringify(data));
+            localStorage.setItem(BEFORE_SYNC_KEY, JSON.stringify(latest.current));
           } catch {
             /* storage blocked: nothing to set aside */
           }
           skipNext.current = true;
-          replace(remote.data);
+          replaceRef.current(remote.data);
           setStatus({ kind: 'saved', at: remote.updatedAt });
         } else {
-          const at = await saveRemote(session, data);
+          const at = await saveRemote(config, latest.current);
           if (!cancelled) setStatus({ kind: 'saved', at });
         }
         ready.current = true;
@@ -70,13 +63,11 @@ export function useCloudSync(data: AppData, replace: (d: AppData) => void) {
     return () => {
       cancelled = true;
     };
-    // Only when the signed-in teacher changes.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [userId]);
+  }, [config]);
 
   // Save changes about a second after they stop.
   useEffect(() => {
-    if (!session || !ready.current) return;
+    if (!config || !ready.current) return;
     if (skipNext.current) {
       skipNext.current = false;
       return;
@@ -85,8 +76,7 @@ export function useCloudSync(data: AppData, replace: (d: AppData) => void) {
     setStatus({ kind: 'saving' });
     timer.current = setTimeout(async () => {
       try {
-        const at = await saveRemote(session, data);
-        setStatus({ kind: 'saved', at });
+        setStatus({ kind: 'saved', at: await saveRemote(config, data) });
       } catch (e) {
         setStatus({ kind: 'error', message: (e as Error).message });
       }
@@ -94,28 +84,22 @@ export function useCloudSync(data: AppData, replace: (d: AppData) => void) {
     return () => {
       if (timer.current) clearTimeout(timer.current);
     };
-  }, [data, session]);
+  }, [data, config]);
 
-  const signIn = useCallback(async (email: string, password: string) => {
-    const sb = cloud();
-    if (!sb) return 'Supabase is not set up on this computer.';
-    const { error } = await sb.auth.signInWithPassword({ email, password });
-    return error ? error.message : null;
+  const connect = useCallback((c: CloudConfig) => {
+    saveConfig(c);
+    setConfig({ ...c });
   }, []);
 
-  const sendLink = useCallback(async (email: string) => {
-    const sb = cloud();
-    if (!sb) return 'Supabase is not set up on this computer.';
-    const { error } = await sb.auth.signInWithOtp({
-      email,
-      options: { shouldCreateUser: false, emailRedirectTo: window.location.href },
-    });
-    return error ? error.message : null;
+  const disconnect = useCallback(() => {
+    saveConfig(null);
+    setConfig(null);
   }, []);
 
-  const signOut = useCallback(async () => {
-    await cloud()?.auth.signOut();
-  }, []);
+  /** Load the newest copy from Supabase again (e.g. after using another device). */
+  const reload = useCallback(() => {
+    if (config) setConfig({ ...config });
+  }, [config]);
 
-  return { status, email: session?.user.email ?? null, signIn, sendLink, signOut };
+  return { status, config, connect, disconnect, reload };
 }
