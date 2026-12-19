@@ -29,6 +29,14 @@ drill. More lesson parts get added on top of it.
   Filter by skill, by characteristic, and by **Only words ready for** a group or
   student (every skill the word needs is in play for them). Example: pick
   `sh` + a student to get the SH words that student can read.
+- **Add words from a spreadsheet** (on the Word bank page): copy rows from
+  Google Sheets or Excel and paste them in, or pick a .csv file. Columns:
+  `word` (needed), `skill` (number 1–97 or name), `tags` (separated by commas),
+  plus any other column you like. An `x` under `red word` adds the tag
+  "red word", a number under `syllables` adds "syllables: 2", and other text is
+  added as it is. You see every row first (new, already in the bank, skipped),
+  then choose whether words already in the bank get the new tags.
+  **Copy a blank template** gives you the header row.
 - **Miss checkboxes**: the preset reasons you can tick when a card is missed
   (b/d/p/q confusion, added schwa, and so on). Edit, turn off, or add your own.
 - **Backup**: download everything as a file, load a backup, or start over.

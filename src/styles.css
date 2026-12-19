@@ -149,3 +149,16 @@ label.check { flex-direction: row; align-items: center; gap: 0.6rem; font-weight
   .skill-row .tag, .skill-row .cards { grid-column: 2; }
   .skill-row .row-actions { grid-column: 1 / -1; justify-content: flex-start; }
 }
+
+textarea {
+  font: inherit; width: 100%; padding: 0.5rem 0.6rem; border: 1px solid var(--line); border-radius: 8px;
+  font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 15px;
+}
+.scroll { overflow-x: auto; }
+.file-button {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0.4rem 0.9rem; margin: 0;
+  border: 1px solid var(--line); border-radius: 10px; background: var(--card); cursor: pointer; font-weight: 400;
+}
+.file-button input { display: none; }
+.import-duplicate td { background: #fff7e0; }
+.import-skip td, .import-repeat td { color: var(--muted); text-decoration: line-through; }

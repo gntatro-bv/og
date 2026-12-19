@@ -145,3 +145,21 @@ describe('works inside an embedded page', () => {
     expect(() => store.save(data)).not.toThrow();
   });
 });
+
+describe('word import', () => {
+  it('pastes rows from a spreadsheet, previews, and adds them', () => {
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Word bank' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Add words from a spreadsheet' }));
+    const before = saved().words.length;
+    fireEvent.change(screen.getByLabelText('Paste rows here'), {
+      target: { value: 'word\tskill\ttags\nchomp\t7\tblend\nship\t8\tdigraph' },
+    });
+    expect(screen.getByText(/1 new · 1 already in the bank/)).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Add to word bank' }));
+    expect(saved().words.length).toBe(before + 1);
+    expect(screen.getByText('Added 1 new word and updated 1 already in the bank.')).toBeTruthy();
+    expect(saved().words.find((w: { text: string }) => w.text === 'ship').tags).toContain('digraph');
+  });
+});
