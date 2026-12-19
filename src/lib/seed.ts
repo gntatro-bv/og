@@ -181,6 +181,14 @@ export function defaultMissReasons(): MissReason[] {
     { id: 'mr-other-sound', label: 'Said a different sound', components: both, active: true },
     { id: 'mr-none', label: 'No response', components: both, active: true },
     { id: 'mr-selfcorrect', label: 'Self-corrected', components: both, active: true },
+    { id: 'mr-no-blend', label: "Said the sounds but didn't blend", components: ['blending-drill', 'review-words', 'new-words'], active: true },
+    { id: 'mr-guess', label: 'Guessed from the first letter', components: ['review-words', 'new-words'], active: true },
+    { id: 'mr-skip-sound', label: 'Left out a sound', components: ['blending-drill', 'review-words', 'new-words', 'review-spelling', 'new-spelling', 'dictation'], active: true },
+    { id: 'mr-add-sound', label: 'Added a sound', components: ['blending-drill', 'review-words', 'new-words', 'review-spelling', 'new-spelling', 'dictation'], active: true },
+    { id: 'mr-wrong-vowel-word', label: 'Wrong vowel sound', components: ['blending-drill', 'review-words', 'new-words'], active: true },
+    { id: 'mr-spelling-choice', label: 'Used the wrong spelling for the sound', components: ['review-spelling', 'new-spelling', 'dictation'], active: true },
+    { id: 'mr-reversal', label: 'Reversed a letter (b/d)', components: ['review-spelling', 'new-spelling', 'dictation'], active: true },
+    { id: 'mr-red-word', label: 'Read or spelled it as it sounds', components: ['red-words'], active: true },
   ];
 }
 
@@ -214,6 +222,7 @@ export function sampleData(): AppData {
     missReasons: defaultMissReasons(),
     sessions: [],
     misses: [],
+    lessons: [],
     prefs: { shuffleVisualDrill: true, shuffleAuditoryDrill: true, auditoryQueueOrder: [...DEFAULT_QUEUE_ORDER] },
   };
 }

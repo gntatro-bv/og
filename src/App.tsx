@@ -3,9 +3,10 @@ import { useAppData } from './lib/useAppData';
 import { useCloudSync } from './lib/useCloudSync';
 import { statusText } from './settings/CloudSettings';
 import Drill from './drill/Drill';
+import LessonPage from './lesson/LessonPage';
 import SettingsPage from './settings/SettingsPage';
 
-type Page = 'drill' | 'auditory' | 'settings';
+type Page = 'lesson' | 'drill' | 'auditory' | 'settings';
 
 export default function App() {
   const { data, update, replace, canSave } = useAppData();
@@ -22,6 +23,9 @@ export default function App() {
           </span>
         )}
         <nav>
+          <button className={page === 'lesson' ? 'tab active' : 'tab'} onClick={() => setPage('lesson')}>
+            Lesson
+          </button>
           <button className={page === 'drill' ? 'tab active' : 'tab'} onClick={() => setPage('drill')}>
             Visual drill
           </button>
@@ -40,6 +44,7 @@ export default function App() {
         </p>
       )}
       <main>
+        {page === 'lesson' && <LessonPage data={data} update={update} />}
         {page === 'drill' && <Drill key="visual" kind="visual-drill" data={data} update={update} />}
         {page === 'auditory' && <Drill key="auditory" kind="auditory-drill" data={data} update={update} />}
         {page === 'settings' && <SettingsPage data={data} update={update} replace={replace} cloud={cloudSync} />}

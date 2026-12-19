@@ -28,3 +28,22 @@ describe('parseTags', () => {
     expect(parseTags(' CVC, closed syllable,,CVC ')).toEqual(['CVC', 'closed syllable']);
   });
 });
+
+import { segmentWord } from './words';
+
+describe('segmentWord', () => {
+  it('splits a word into its spellings in order', () => {
+    expect(segmentWord('shine', skills).map((s) => [s.text, s.grapheme])).toEqual([
+      ['sh', 'sh'],
+      ['i', 'i_e'],
+      ['n', 'n'],
+      ['e', 'i_e'],
+    ]);
+  });
+  it('keeps letters with no card', () => {
+    expect(segmentWord('ox', skills.filter((s) => s.id !== 'sk-yvqux')).map((s) => [s.text, s.cardId ?? null])).toEqual([
+      ['o', 'card-blroc-o'],
+      ['x', null],
+    ]);
+  });
+});

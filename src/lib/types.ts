@@ -130,6 +130,8 @@ export interface DrillSession {
   studentIds: string[];
   /** Card ids shown in this session. */
   cardIds: string[];
+  /** The lesson this was part of, if any. */
+  lessonId?: string;
 }
 
 export interface MissRecord {
@@ -141,8 +143,33 @@ export interface MissRecord {
   cardId: string;
   skillId: string;
   grapheme: string;
+  /** For word parts of a lesson: the word the missed spelling was in. */
+  word?: string;
   reasonIds: string[];
   createdAt: string;
+}
+
+export interface LessonPart {
+  component: LessonComponent;
+  done: boolean;
+  notes: string;
+  /** Words chosen for this part when the lesson was made (word parts only). */
+  wordIds?: string[];
+  /** Made-up practice items, like blending drill syllables. */
+  items?: string[];
+  /** The drill session this part ran, if any. */
+  sessionId?: string;
+}
+
+export interface Lesson {
+  id: string;
+  date: string;
+  createdAt: string;
+  groupId: string | null;
+  studentIds: string[];
+  /** The skill taught as the new concept. */
+  newSkillId: string | null;
+  parts: LessonPart[];
 }
 
 export interface AppData {
@@ -154,6 +181,7 @@ export interface AppData {
   missReasons: MissReason[];
   sessions: DrillSession[];
   misses: MissRecord[];
+  lessons: Lesson[];
   prefs: {
     shuffleVisualDrill: boolean;
     /** true: mix up the auditory cards; false: show them in queue order. */

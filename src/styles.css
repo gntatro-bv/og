@@ -174,3 +174,20 @@ textarea {
 .inline-number { max-width: 260px; }
 .cloud-chip { font-size: 0.85rem; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 0.15rem 0.7rem; margin-right: auto; margin-left: 0.8rem; }
 .cloud-chip.error, .notice.error { color: var(--danger); border-color: #e9b9b6; background: var(--danger-soft); }
+.lesson-row { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.count-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.6rem; }
+.lesson-layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 1rem; align-items: start; }
+.part-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.3rem; position: sticky; top: 0.5rem; }
+.part { width: 100%; text-align: left; display: flex; align-items: center; gap: 0.5rem; }
+.part.active { border-color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+.tickmark { display: inline-flex; width: 1.6rem; height: 1.6rem; border-radius: 999px; align-items: center; justify-content: center; font-size: 0.85rem; border: 1px solid var(--line); flex: none; }
+.tickmark.on { background: var(--accent); color: white; border-color: var(--accent); }
+.part-body { min-width: 0; }
+.word-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0.6rem; margin: 0.6rem 0; }
+.word-tile { position: relative; min-height: 90px; font-size: 2rem; font-weight: 600; border-radius: 14px; }
+.concept-name { font-size: 1.4rem; font-weight: 600; }
+@media (max-width: 760px) {
+  .lesson-layout { grid-template-columns: 1fr; }
+  .part-list { position: static; flex-direction: row; flex-wrap: wrap; }
+  .part { width: auto; }
+}

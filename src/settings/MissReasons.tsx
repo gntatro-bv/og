@@ -3,11 +3,17 @@ import { newId } from '../lib/store';
 import type { LessonComponent, MissReason } from '../lib/types';
 import type { PageProps } from './SettingsPage';
 
-// Components that use miss checkboxes. Only the visual drill is built so far;
-// the others are listed so presets can be set up ahead of time.
+// Lesson parts that use miss checkboxes.
 const COMPONENTS: { id: LessonComponent; label: string }[] = [
   { id: 'visual-drill', label: 'Visual drill' },
-  { id: 'auditory-drill', label: 'Auditory drill (coming later)' },
+  { id: 'auditory-drill', label: 'Auditory drill' },
+  { id: 'blending-drill', label: 'Blending drill' },
+  { id: 'review-words', label: 'Review words' },
+  { id: 'new-words', label: 'New words' },
+  { id: 'red-words', label: 'Red words' },
+  { id: 'review-spelling', label: 'Review spelling' },
+  { id: 'new-spelling', label: 'New spelling' },
+  { id: 'dictation', label: 'Dictation' },
   { id: 'handwriting', label: 'Handwriting (coming later)' },
 ];
 

@@ -180,3 +180,35 @@ describe('auditory drill', () => {
     expect(saved().sessions[0].component).toBe('auditory-drill');
   });
 });
+
+describe('lesson', () => {
+  it('makes a lesson, logs a miss inside a word, and runs a drill inside the lesson', () => {
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: 'Lesson' }));
+    expect((screen.getByRole('combobox', { name: 'New concept' }) as HTMLSelectElement).value).toBe('sk-sh');
+    fireEvent.click(screen.getByRole('button', { name: 'Make the lesson' }));
+    expect(saved().lessons).toHaveLength(1);
+
+    // Jump to New words and log a miss on the sh in one of them.
+    fireEvent.click(within(document.querySelector('.part-list') as HTMLElement).getByRole('button', { name: /New words/ }));
+    const tile = document.querySelector('.word-tile') as HTMLElement;
+    const word = tile.textContent!;
+    fireEvent.click(tile);
+    const dialog = screen.getByRole('dialog');
+    fireEvent.click(within(dialog).getByRole('button', { name: 'sh' }));
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Jordan (sample)' }));
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Save miss' }));
+    const miss = saved().misses[0];
+    expect(miss).toMatchObject({ component: 'new-words', grapheme: 'sh', word, studentId: 'st-2', skillId: 'sk-sh' });
+    expect(saved().sessions[0].lessonId).toBe(saved().lessons[0].id);
+
+    // Visual drill inside the lesson: no "who" picker, then back to the lesson.
+    fireEvent.click(within(document.querySelector('.part-list') as HTMLElement).getByRole('button', { name: /Visual drill/ }));
+    expect(screen.queryByLabelText('Who is this drill for?')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Start drill' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Finish' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Back to the lesson' }));
+    const parts = saved().lessons[0].parts;
+    expect(parts.find((p: { component: string }) => p.component === 'visual-drill')).toMatchObject({ done: true });
+  });
+});
