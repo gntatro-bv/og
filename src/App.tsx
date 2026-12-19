@@ -4,9 +4,10 @@ import { useCloudSync } from './lib/useCloudSync';
 import { statusText } from './settings/CloudSettings';
 import Drill from './drill/Drill';
 import LessonPage from './lesson/LessonPage';
+import ReportPage from './report/ReportPage';
 import SettingsPage from './settings/SettingsPage';
 
-type Page = 'lesson' | 'drill' | 'auditory' | 'settings';
+type Page = 'lesson' | 'drill' | 'auditory' | 'report' | 'settings';
 
 export default function App() {
   const { data, update, replace, canSave } = useAppData();
@@ -32,6 +33,9 @@ export default function App() {
           <button className={page === 'auditory' ? 'tab active' : 'tab'} onClick={() => setPage('auditory')}>
             Auditory drill
           </button>
+          <button className={page === 'report' ? 'tab active' : 'tab'} onClick={() => setPage('report')}>
+            Report
+          </button>
           <button className={page === 'settings' ? 'tab active' : 'tab'} onClick={() => setPage('settings')}>
             Settings
           </button>
@@ -47,6 +51,7 @@ export default function App() {
         {page === 'lesson' && <LessonPage data={data} update={update} />}
         {page === 'drill' && <Drill key="visual" kind="visual-drill" data={data} update={update} />}
         {page === 'auditory' && <Drill key="auditory" kind="auditory-drill" data={data} update={update} />}
+        {page === 'report' && <ReportPage data={data} />}
         {page === 'settings' && <SettingsPage data={data} update={update} replace={replace} cloud={cloudSync} />}
       </main>
     </div>

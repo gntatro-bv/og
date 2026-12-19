@@ -48,7 +48,7 @@ describe('previewImport and applyImport', () => {
     expect(rows.map((r) => [r.text, r.status])).toEqual([
       ['chomp', 'new'],
       ['ship', 'duplicate'],
-      ['said', 'new'],
+      ['said', 'duplicate'],
       ['chomp', 'repeat'],
       ['two words', 'skip'],
       ['shed', 'new'],
@@ -64,7 +64,7 @@ describe('previewImport and applyImport', () => {
     const rows = previewImport(sheet, data);
     const before = data.words.length;
     const merged = applyImport(data, rows, 'merge');
-    expect(merged.words.length).toBe(before + 3);
+    expect(merged.words.length).toBe(before + 2);
     const ship = merged.words.find((w) => w.text === 'ship')!;
     expect(ship.tags).toEqual(expect.arrayContaining(['digraph', 'closed syllable', 'syllables: 1', 'extra']));
     const skipped = applyImport(data, rows, 'skip');

@@ -212,3 +212,19 @@ describe('lesson', () => {
     expect(parts.find((p: { component: string }) => p.component === 'visual-drill')).toMatchObject({ done: true });
   });
 });
+
+describe('report', () => {
+  it('shows misses logged in a drill', () => {
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: 'Start drill' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Missed' }));
+    const dialog = screen.getByRole('dialog');
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Everyone' }));
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Save miss' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Finish' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Report' }));
+    expect(screen.getByText('Most missed spellings')).toBeTruthy();
+    expect(screen.getByText(/3/, { selector: '.stat-num' })).toBeTruthy();
+    expect(screen.getByText('By student')).toBeTruthy();
+  });
+});

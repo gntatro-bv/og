@@ -99,6 +99,16 @@ is on by default; turn it off to show cards in queue order. Misses are logged
 the same way as the visual drill, with the miss checkboxes marked for the
 auditory drill.
 
+**Report**
+
+Pick a group or student, dates (quick buttons for the last 7 days, 2 weeks or
+30 days) and a lesson part, and see how many drills or lesson parts they had,
+how many misses were logged, and bar charts of the most missed spellings (with
+skill numbers), the reasons ticked, which parts the misses came from and, for
+a group, each student. **Copy a short summary** gives a few lines to paste into
+notes. **Copy every miss for a spreadsheet** gives every miss as CSV (date,
+student, part, spelling, skill number, word, reasons).
+
 ## Where the data lives
 
 Everything is always saved in the browser on the device you use. When the app

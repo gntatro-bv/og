@@ -160,6 +160,11 @@ const SAMPLE_WORDS: [text: string, tags: string[]][] = [
   ['home', ['VCe', 'silent e']],
   ['cute', ['VCe', 'silent e']],
   ['shine', ['VCe', 'digraph', 'silent e']],
+  ['the', ['red word']],
+  ['said', ['red word']],
+  ['was', ['red word']],
+  ['of', ['red word']],
+  ['to', ['red word']],
 ];
 
 export function sampleWords(skills: Skill[]): Word[] {
