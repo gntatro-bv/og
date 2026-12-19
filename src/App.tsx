@@ -12,7 +12,7 @@ type Page = 'lesson' | 'drill' | 'auditory' | 'report' | 'settings';
 export default function App() {
   const { data, update, replace, canSave } = useAppData();
   const cloudSync = useCloudSync(data, replace);
-  const [page, setPage] = useState<Page>('drill');
+  const [page, setPage] = useState<Page>('lesson');
 
   return (
     <div className="app">

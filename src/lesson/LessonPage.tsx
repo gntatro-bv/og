@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import Drill from '../drill/Drill';
+import Drill, { StudentView } from '../drill/Drill';
 import { type DrillTarget } from '../lib/drill';
 import { sortedSkills } from '../lib/gating';
 import {
@@ -331,6 +331,7 @@ function WordPart({
   savePart,
 }: PageProps & { lesson: Lesson; part: LessonPart; savePart: (c: Partial<LessonPart>) => void }) {
   const [open, setOpen] = useState<string | null>(null);
+  const [showing, setShowing] = useState<number | null>(null);
   const items: string[] = part.items ?? (part.wordIds ?? []).map((id) => data.words.find((w) => w.id === id)?.text ?? '').filter(Boolean);
   const spelling = SPELLING_PARTS.includes(part.component);
   const misses = data.misses.filter((m) => part.sessionId && m.sessionId === part.sessionId);
@@ -353,6 +354,19 @@ function WordPart({
           ? 'Say each word. Students write it. Tap a word to log what was misspelled.'
           : 'Students read each word. Tap a word to log what was missed.'}
       </p>
+      {!spelling && (
+        <button onClick={() => setShowing(0)} className="student-view-button">
+          Student view
+        </button>
+      )}
+      {showing !== null && (
+        <StudentView
+          text={items[showing]}
+          onBack={() => setShowing((i) => Math.max(0, (i ?? 0) - 1))}
+          onNext={() => setShowing((i) => Math.min(items.length - 1, (i ?? 0) + 1))}
+          onClose={() => setShowing(null)}
+        />
+      )}
       <div className="word-grid">
         {items.map((w) => (
           <button key={w} className="word-tile" onClick={() => setOpen(w)}>

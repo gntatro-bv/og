@@ -54,7 +54,7 @@ drill. More lesson parts get added on top of it.
 Every miss is saved with the date, student, card, skill, and reasons, so the
 auditory drill can later pull "yesterday's misses" first.
 
-**Lesson**
+**Lesson** (the app opens here)
 
 Plan a lesson for a group or one student and teach from it, part by part, in
 the usual order (handwriting, visual drill, auditory drill, blending drill,
@@ -86,6 +86,14 @@ concept, new words, new spelling, dictation, game, reading).
 - Every part has a notes box. Parts without their own screen yet
   (phonological awareness, game, reading) just have notes for now.
 - **Recent lessons** shows the last 10, so you can reopen one.
+
+**Student view**
+
+In a drill, and in the word parts of a lesson where students read, **Student
+view** fills the screen with just the card or word, for students to look at or
+for mirroring to a TV. Tap the right side (or press the right arrow) for the
+next one, the left side to go back, and Close or Esc to get back to your
+controls.
 
 **Auditory drill**
 

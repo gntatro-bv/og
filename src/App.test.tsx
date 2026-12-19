@@ -21,6 +21,7 @@ const saved = () => JSON.parse(localStorage.getItem(STORAGE_KEY)!);
 describe('visual drill', () => {
   it('logs misses for chosen students with reasons, and shows them in the summary', () => {
     render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: 'Visual drill' }));
     fireEvent.click(screen.getByLabelText(/Mix up the card order/)); // turn shuffle off
     fireEvent.click(screen.getByRole('button', { name: 'Start drill' }));
 
@@ -57,6 +58,7 @@ describe('visual drill', () => {
 
   it('a one-student drill saves a miss without asking who', () => {
     render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: 'Visual drill' }));
     fireEvent.change(screen.getByLabelText('Who is this drill for?'), { target: { value: 's:st-4' } });
     fireEvent.click(screen.getByRole('button', { name: 'Start drill' }));
     fireEvent.click(screen.getByRole('button', { name: 'Missed' }));
@@ -184,7 +186,6 @@ describe('auditory drill', () => {
 describe('lesson', () => {
   it('makes a lesson, logs a miss inside a word, and runs a drill inside the lesson', () => {
     render(<App />);
-    fireEvent.click(screen.getByRole('button', { name: 'Lesson' }));
     expect((screen.getByRole('combobox', { name: 'New concept' }) as HTMLSelectElement).value).toBe('sk-sh');
     fireEvent.click(screen.getByRole('button', { name: 'Make the lesson' }));
     expect(saved().lessons).toHaveLength(1);
@@ -216,6 +217,7 @@ describe('lesson', () => {
 describe('report', () => {
   it('shows misses logged in a drill', () => {
     render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: 'Visual drill' }));
     fireEvent.click(screen.getByRole('button', { name: 'Start drill' }));
     fireEvent.click(screen.getByRole('button', { name: 'Missed' }));
     const dialog = screen.getByRole('dialog');
@@ -232,7 +234,6 @@ describe('report', () => {
 describe('handwriting', () => {
   it('logs a formation error on the letter of the day, for reporting only', () => {
     render(<App />);
-    fireEvent.click(screen.getByRole('button', { name: 'Lesson' }));
     fireEvent.click(screen.getByRole('button', { name: 'Make the lesson' }));
     // Handwriting is the first part.
     const tile = document.querySelector('.hw-letter') as HTMLElement;
@@ -244,5 +245,22 @@ describe('handwriting', () => {
     fireEvent.click(within(dialog).getByLabelText('Started in the wrong place'));
     fireEvent.click(within(dialog).getByRole('button', { name: 'Save miss' }));
     expect(saved().misses[0]).toMatchObject({ component: 'handwriting', grapheme: letter, skillId: '', reasonIds: ['mr-hw-start'] });
+  });
+});
+
+describe('student view', () => {
+  it('shows just the card, and moves on with a tap or arrow key', () => {
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: 'Visual drill' }));
+    fireEvent.click(screen.getByLabelText(/Mix up the card order/));
+    fireEvent.click(screen.getByRole('button', { name: 'Start drill' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Student view' }));
+    const view = screen.getByRole('dialog', { name: 'Student view' });
+    expect(view.querySelector('.student-text')!.textContent).toBe('t');
+    fireEvent.keyDown(window, { key: 'ArrowRight' });
+    expect(view.querySelector('.student-text')!.textContent).toBe('p');
+    fireEvent.keyDown(window, { key: 'Escape' });
+    expect(screen.queryByRole('dialog', { name: 'Student view' })).toBeNull();
+    expect(document.querySelector('.big-card')!.textContent).toBe('p');
   });
 });

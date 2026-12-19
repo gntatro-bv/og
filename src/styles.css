@@ -202,3 +202,10 @@ textarea {
 .bar { display: block; height: 100%; background: var(--accent); border-radius: 6px; }
 .bar-count { text-align: right; font-weight: 600; }
 .hw-letter { font-size: 5rem; min-height: 160px; max-width: 220px; }
+.student-view {
+  position: fixed; inset: 0; z-index: 20; background: white; display: flex; align-items: center; justify-content: center;
+  cursor: pointer; user-select: none;
+}
+.student-view.vowel { background: var(--vowel); }
+.student-text { font-size: min(40vw, 60vh); font-weight: 600; line-height: 1; color: var(--ink); }
+.student-close { position: absolute; top: 12px; right: 12px; opacity: 0.6; }
