@@ -6,6 +6,7 @@ import type { Group, Student } from '../lib/types';
 import type { PageProps } from './SettingsPage';
 import SkillSettingsEditor, { AuditoryCountField } from './SkillSettingsEditor';
 import { useConfirm } from '../lib/confirm';
+import PaGoalEditor from './PaGoalEditor';
 
 export default function GroupsStudents({ data, update }: PageProps) {
   const [newGroup, setNewGroup] = useState('');
@@ -162,6 +163,7 @@ export default function GroupsStudents({ data, update }: PageProps) {
                 />
               </>
             )}
+            <PaGoalEditor value={student.paGoal} onChange={(paGoal) => saveStudent({ ...student, paGoal })} />
           </div>
         );
       })}

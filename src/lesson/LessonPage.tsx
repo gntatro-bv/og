@@ -17,11 +17,12 @@ import { localDate, newId } from '../lib/store';
 import { LESSON_COMPONENTS, type AppData, type Lesson, type LessonComponent, type LessonPart, type MissRecord } from '../lib/types';
 import { segmentWord, type Segment } from '../lib/words';
 import { letterOfTheDay } from '../lib/handwriting';
+import { percentScore } from '../lib/paGoals';
 import { targetSettings } from '../lib/drill';
 import type { PageProps } from '../settings/SettingsPage';
 
 /** Parts that have their own screen today; the rest get a notes box for now. */
-const BUILT: LessonComponent[] = ['handwriting', 'visual-drill', 'auditory-drill', 'new-concept', ...WORD_PARTS];
+const BUILT: LessonComponent[] = ['phonological-awareness', 'handwriting', 'visual-drill', 'auditory-drill', 'new-concept', ...WORD_PARTS];
 
 export default function LessonPage({ data, update }: PageProps) {
   const [openId, setOpenId] = useState<string | null>(null);
@@ -314,6 +315,7 @@ function PartBody({
       </>
     );
   }
+  if (c === 'phonological-awareness') return <PaPart data={data} update={update} lesson={lesson} />;
   if (c === 'handwriting') return <HandwritingPart data={data} update={update} lesson={lesson} part={part} target={target} savePart={savePart} />;
   if (WORD_PARTS.includes(c)) return <WordPart data={data} update={update} lesson={lesson} part={part} savePart={savePart} />;
   return (
@@ -600,5 +602,114 @@ function HandwritingPart({
         />
       )}
     </>
+  );
+}
+
+/**
+ * Phonological awareness: each student's score goes to their own linked PA
+ * goal. It isn't limited by the mastery pointer and doesn't feed forward into
+ * other parts. A student with no PA goal gets the notes box only.
+ */
+function PaPart({ data, update, lesson }: PageProps & { lesson: Lesson }) {
+  const saveScore = (studentId: string, change: { value: number; correct?: number; total?: number }) => {
+    const goal = data.students.find((s) => s.id === studentId)?.paGoal;
+    if (!goal) return;
+    update((d) => {
+      const existing = d.paScores.find((p) => p.lessonId === lesson.id && p.studentId === studentId);
+      const score = {
+        id: existing?.id ?? newId('pa'),
+        studentId,
+        date: lesson.date,
+        lessonId: lesson.id,
+        goalLabel: goal.label,
+        ...change,
+      };
+      return {
+        ...d,
+        paScores: existing ? d.paScores.map((p) => (p.id === existing.id ? score : p)) : [...d.paScores, score],
+      };
+    });
+  };
+
+  return (
+    <div className="pa-list">
+      {lesson.studentIds.map((id) => {
+        const student = data.students.find((s) => s.id === id);
+        if (!student) return null;
+        const goal = student.paGoal;
+        const score = data.paScores.find((p) => p.lessonId === lesson.id && p.studentId === id);
+        return (
+          <div key={id} className="form-card">
+            <h3>{student.name}</h3>
+            {goal === undefined && (
+              <p className="hint">No PA goal linked yet. Link one (or mark "No PA goal") in Settings → Groups &amp; students.</p>
+            )}
+            {goal === null && <p className="hint">No PA goal. Use the notes box below for anything to remember.</p>}
+            {goal && (
+              <>
+                <p className="hint">Goal: {goal.label || '(no name yet)'}</p>
+                {goal.kind === 'percent' ? (
+                  <div className="tally">
+                    <button
+                      className="big"
+                      aria-label={`Correct for ${student.name}`}
+                      onClick={() => {
+                        const c = (score?.correct ?? 0) + 1;
+                        const t = (score?.total ?? 0) + 1;
+                        saveScore(id, { correct: c, total: t, value: percentScore(c, t) });
+                      }}
+                    >
+                      + Correct
+                    </button>
+                    <button
+                      className="big"
+                      aria-label={`Incorrect for ${student.name}`}
+                      onClick={() => {
+                        const c = score?.correct ?? 0;
+                        const t = (score?.total ?? 0) + 1;
+                        saveScore(id, { correct: c, total: t, value: percentScore(c, t) });
+                      }}
+                    >
+                      − Incorrect
+                    </button>
+                    <span className="tally-score">
+                      {score?.total ? `${score.correct}/${score.total} = ${score.value}%` : 'No tries yet'}
+                    </span>
+                    {score?.total ? (
+                      <button
+                        onClick={() => {
+                          update((d) => ({ ...d, paScores: d.paScores.filter((p) => p.id !== score.id) }));
+                        }}
+                      >
+                        Start over
+                      </button>
+                    ) : null}
+                  </div>
+                ) : (
+                  <label className="inline-number">
+                    Score{goal.max ? ` (out of ${goal.max})` : ''}
+                    <input
+                      type="number"
+                      min={0}
+                      max={goal.max}
+                      inputMode="numeric"
+                      aria-label={`PA score for ${student.name}`}
+                      value={score?.value ?? ''}
+                      onChange={(e) => {
+                        const n = Number(e.target.value);
+                        if (e.target.value === '') {
+                          if (score) update((d) => ({ ...d, paScores: d.paScores.filter((p) => p.id !== score.id) }));
+                        } else if (Number.isFinite(n)) saveScore(id, { value: n });
+                      }}
+                    />
+                  </label>
+                )}
+              </>
+            )}
+          </div>
+        );
+      })}
+      <p className="hint">PA scores are kept here for now. Copy them from the Report tab to enter in the student app.</p>
+    </div>
   );
 }
