@@ -14,7 +14,7 @@ const COMPONENTS: { id: LessonComponent; label: string }[] = [
   { id: 'review-spelling', label: 'Review spelling' },
   { id: 'new-spelling', label: 'New spelling' },
   { id: 'dictation', label: 'Dictation' },
-  { id: 'handwriting', label: 'Handwriting (coming later)' },
+  { id: 'handwriting', label: 'Handwriting' },
 ];
 
 export default function MissReasons({ data, update }: PageProps) {

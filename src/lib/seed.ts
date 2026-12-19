@@ -194,6 +194,12 @@ export function defaultMissReasons(): MissReason[] {
     { id: 'mr-spelling-choice', label: 'Used the wrong spelling for the sound', components: ['review-spelling', 'new-spelling', 'dictation'], active: true },
     { id: 'mr-reversal', label: 'Reversed a letter (b/d)', components: ['review-spelling', 'new-spelling', 'dictation'], active: true },
     { id: 'mr-red-word', label: 'Read or spelled it as it sounds', components: ['red-words'], active: true },
+    { id: 'mr-hw-reversal', label: 'Reversed the letter', components: ['handwriting'], active: true },
+    { id: 'mr-hw-start', label: 'Started in the wrong place', components: ['handwriting'], active: true },
+    { id: 'mr-hw-direction', label: 'Went the wrong direction', components: ['handwriting'], active: true },
+    { id: 'mr-hw-size', label: 'Wrong size or off the line', components: ['handwriting'], active: true },
+    { id: 'mr-hw-spacing', label: 'Spacing', components: ['handwriting'], active: true },
+    { id: 'mr-hw-parts', label: 'Made it in pieces (lifted the pencil)', components: ['handwriting'], active: true },
   ];
 }
 
@@ -228,7 +234,12 @@ export function sampleData(): AppData {
     sessions: [],
     misses: [],
     lessons: [],
-    prefs: { shuffleVisualDrill: true, shuffleAuditoryDrill: true, auditoryQueueOrder: [...DEFAULT_QUEUE_ORDER] },
+    prefs: {
+      shuffleVisualDrill: true,
+      shuffleAuditoryDrill: true,
+      auditoryQueueOrder: [...DEFAULT_QUEUE_ORDER],
+      handwriting: defaultHandwriting(),
+    },
   };
 }
 
@@ -258,4 +269,9 @@ export function withSequence(data: AppData, skills: Skill[]): AppData {
     groups: data.groups.map(fix),
     students: data.students.map(fix),
   };
+}
+
+/** Letter of the day starts with lowercase a to z; change the order in Settings > Handwriting. */
+export function defaultHandwriting() {
+  return { sequence: 'abcdefghijklmnopqrstuvwxyz'.split(''), startDate: '2027-01-04', daysOff: [] as string[] };
 }

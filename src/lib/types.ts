@@ -77,6 +77,17 @@ export interface SkillSettings {
   auditoryCount?: number;
   /** Vowel cards to put near the front of the auditory drill. */
   priorityVowelCardIds?: string[];
+  /** Handwriting: one letter a day, or the whole alphabet once the letters are mastered. */
+  handwritingMode?: 'letter-of-day' | 'alphabet';
+}
+
+export interface HandwritingPrefs {
+  /** Letters in the order they are taught for letter of the day. */
+  sequence: string[];
+  /** The school day the sequence starts on (its first letter). */
+  startDate: string;
+  /** Days with no school (YYYY-MM-DD); weekends are always skipped. */
+  daysOff: string[];
 }
 
 /** Where auditory drill cards come from, in the order they are filled. */
@@ -187,5 +198,6 @@ export interface AppData {
     /** true: mix up the auditory cards; false: show them in queue order. */
     shuffleAuditoryDrill: boolean;
     auditoryQueueOrder: QueueSource[];
+    handwriting: HandwritingPrefs;
   };
 }

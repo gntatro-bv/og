@@ -77,7 +77,7 @@ export function migrate(input: Partial<AppData>): AppData {
     sessions: input.sessions ?? [],
     misses: input.misses ?? [],
     lessons: input.lessons ?? [],
-    prefs: { ...base.prefs, ...(input.prefs ?? {}) },
+    prefs: { ...base.prefs, ...(input.prefs ?? {}), handwriting: { ...base.prefs.handwriting, ...(input.prefs?.handwriting ?? {}) } },
   };
 }
 

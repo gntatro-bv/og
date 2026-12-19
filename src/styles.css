@@ -201,3 +201,4 @@ textarea {
 .bar-track { background: #eef0f4; border-radius: 6px; height: 14px; overflow: hidden; }
 .bar { display: block; height: 100%; background: var(--accent); border-radius: 6px; }
 .bar-count { text-align: right; font-weight: 600; }
+.hw-letter { font-size: 5rem; min-height: 160px; max-width: 220px; }
