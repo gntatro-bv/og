@@ -14,11 +14,36 @@ export interface Store {
 
 const KEY = 'og-lesson-app:v1';
 
+/** This browser's storage, or null if the browser blocks it (some embedded pages do). */
+function browserStorage(): Storage | null {
+  try {
+    const s = window.localStorage;
+    const probe = `${KEY}:probe`;
+    s.setItem(probe, '1');
+    s.removeItem(probe);
+    return s;
+  } catch {
+    return null;
+  }
+}
+
 export class BrowserStore implements Store {
-  constructor(private storage: Storage = window.localStorage) {}
+  private storage: Storage | null;
+  /** False when nothing can be saved; the app still works until the page is closed. */
+  readonly canSave: boolean;
+
+  constructor(storage: Storage | null = browserStorage()) {
+    this.storage = storage;
+    this.canSave = storage !== null;
+  }
 
   load(): AppData {
-    const raw = this.storage.getItem(KEY);
+    let raw: string | null = null;
+    try {
+      raw = this.storage?.getItem(KEY) ?? null;
+    } catch {
+      raw = null;
+    }
     if (!raw) return sampleData();
     try {
       return migrate(JSON.parse(raw));
@@ -28,7 +53,11 @@ export class BrowserStore implements Store {
   }
 
   save(data: AppData): void {
-    this.storage.setItem(KEY, JSON.stringify(data));
+    try {
+      this.storage?.setItem(KEY, JSON.stringify(data));
+    } catch {
+      // Storage full or blocked: keep working with what's in memory.
+    }
   }
 }
 

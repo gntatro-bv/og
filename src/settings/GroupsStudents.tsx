@@ -5,10 +5,12 @@ import { newId } from '../lib/store';
 import type { Group, Student } from '../lib/types';
 import type { PageProps } from './SettingsPage';
 import SkillSettingsEditor from './SkillSettingsEditor';
+import { useConfirm } from '../lib/confirm';
 
 export default function GroupsStudents({ data, update }: PageProps) {
   const [newGroup, setNewGroup] = useState('');
   const [newStudent, setNewStudent] = useState('');
+  const confirm = useConfirm();
 
   const saveGroup = (group: Group) =>
     update((d) => ({ ...d, groups: d.groups.map((g) => (g.id === group.id ? group : g)) }));
@@ -46,13 +48,13 @@ export default function GroupsStudents({ data, update }: PageProps) {
       }),
     }));
 
-  const removeGroup = (group: Group) => {
-    if (!window.confirm(`Delete the group "${group.name}"? Students stay; past miss data is kept.`)) return;
+  const removeGroup = async (group: Group) => {
+    if (!(await confirm(`Delete the group "${group.name}"? Students stay; past miss data is kept.`, 'Delete'))) return;
     update((d) => ({ ...d, groups: d.groups.filter((g) => g.id !== group.id) }));
   };
 
-  const removeStudent = (student: Student) => {
-    if (!window.confirm(`Delete ${student.name}? Their past miss data is kept but will show as an unknown student.`))
+  const removeStudent = async (student: Student) => {
+    if (!(await confirm(`Delete ${student.name}? Their past miss data is kept but will show as an unknown student.`, 'Delete')))
       return;
     update((d) => ({
       ...d,

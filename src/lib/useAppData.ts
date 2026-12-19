@@ -15,5 +15,6 @@ export function useAppData(store: Store = new BrowserStore()) {
     setData((prev) => change(prev));
   }, []);
 
-  return { data, update, replace: setData };
+  const canSave = !(storeRef.current instanceof BrowserStore) || storeRef.current.canSave;
+  return { data, update, replace: setData, canSave };
 }

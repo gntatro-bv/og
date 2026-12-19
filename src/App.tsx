@@ -6,7 +6,7 @@ import SettingsPage from './settings/SettingsPage';
 type Page = 'drill' | 'settings';
 
 export default function App() {
-  const { data, update, replace } = useAppData();
+  const { data, update, replace, canSave } = useAppData();
   const [page, setPage] = useState<Page>('drill');
 
   return (
@@ -22,6 +22,12 @@ export default function App() {
           </button>
         </nav>
       </header>
+      {!canSave && (
+        <p className="notice">
+          This browser isn't letting the app save, so changes last only until you close this page. Use Settings → Backup
+          to copy your work out.
+        </p>
+      )}
       <main>
         {page === 'drill' && <VisualDrill data={data} update={update} />}
         {page === 'settings' && <SettingsPage data={data} update={update} replace={replace} />}

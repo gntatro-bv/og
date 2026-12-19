@@ -3,10 +3,12 @@ import { activeSkills, effectiveStudentSettings, isWordInPlay, sortedSkills } fr
 import { newId } from '../lib/store';
 import type { SkillSettings, Word } from '../lib/types';
 import { parseTags, suggestSkillIds } from '../lib/words';
+import { useConfirm } from '../lib/confirm';
 import type { PageProps } from './SettingsPage';
 
 export default function WordBank({ data, update }: PageProps) {
   const skills = sortedSkills(data.skills);
+  const confirm = useConfirm();
   const skillName = (id: string) => skills.find((s) => s.id === id)?.name ?? '?';
 
   const [text, setText] = useState('');
@@ -81,8 +83,8 @@ export default function WordBank({ data, update }: PageProps) {
     setChosenSkills([...set]);
   };
 
-  const removeWord = (w: Word) => {
-    if (!window.confirm(`Remove "${w.text}" from the word bank?`)) return;
+  const removeWord = async (w: Word) => {
+    if (!(await confirm(`Remove "${w.text}" from the word bank?`, 'Remove'))) return;
     update((d) => ({ ...d, words: d.words.filter((x) => x.id !== w.id) }));
   };
 

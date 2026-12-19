@@ -3,12 +3,13 @@
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import App from './App';
+import { ConfirmProvider } from './lib/confirm';
+import { BrowserStore } from './lib/store';
 
 const STORAGE_KEY = 'og-lesson-app:v1';
 
 beforeEach(() => {
   localStorage.clear();
-  vi.spyOn(window, 'confirm').mockReturnValue(true);
 });
 afterEach(() => {
   cleanup();
@@ -106,5 +107,41 @@ describe('settings', () => {
     const last = saved().skills.at(-1);
     expect(last.cards.map((c: { grapheme: string }) => c.grapheme)).toEqual(['ai', 'ay']);
     expect(last.position).toBe(saved().skills.length);
+  });
+});
+
+describe('works inside an embedded page', () => {
+  it('asks with an in-page box before removing a word', async () => {
+    render(
+      <ConfirmProvider>
+        <App />
+      </ConfirmProvider>,
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Word bank' }));
+    const before = saved().words.length;
+    const row = screen.getByText('mat').closest('tr')!;
+    fireEvent.click(within(row).getByRole('button', { name: 'Remove' }));
+    const box = await screen.findByRole('alertdialog');
+    fireEvent.click(within(box).getByRole('button', { name: 'Cancel' }));
+    expect(saved().words.length).toBe(before);
+    fireEvent.click(within(row).getByRole('button', { name: 'Remove' }));
+    fireEvent.click(within(await screen.findByRole('alertdialog')).getByRole('button', { name: 'Remove' }));
+    await vi.waitFor(() => expect(saved().words.length).toBe(before - 1));
+  });
+
+  it('keeps working when the browser blocks storage', () => {
+    const blocked = {
+      getItem: () => {
+        throw new Error('blocked');
+      },
+      setItem: () => {
+        throw new Error('blocked');
+      },
+    } as unknown as Storage;
+    const store = new BrowserStore(blocked);
+    const data = store.load();
+    expect(data.skills.length).toBe(97);
+    expect(() => store.save(data)).not.toThrow();
   });
 });

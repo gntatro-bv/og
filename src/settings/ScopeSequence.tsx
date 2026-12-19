@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { sortedSkills } from '../lib/gating';
 import { newId } from '../lib/store';
 import { sampleSkills, withSequence } from '../lib/seed';
+import { useConfirm } from '../lib/confirm';
 import type { Card, Skill, SkillCategory } from '../lib/types';
 import type { PageProps } from './SettingsPage';
 
@@ -37,6 +38,7 @@ function renumber(skills: Skill[]): Skill[] {
 export default function ScopeSequence({ data, update }: PageProps) {
   const skills = sortedSkills(data.skills);
   const [editing, setEditing] = useState<string | null>(null);
+  const confirm = useConfirm();
 
   const move = (index: number, delta: number) => {
     const target = index + delta;
@@ -46,7 +48,7 @@ export default function ScopeSequence({ data, update }: PageProps) {
     update((d) => ({ ...d, skills: renumber(next) }));
   };
 
-  const remove = (skill: Skill) => {
+  const remove = async (skill: Skill) => {
     const usedBy = data.words.filter((w) => w.skillIds.includes(skill.id)).length;
     const pointerUsers =
       data.groups.filter((g) => g.settings.pointerSkillId === skill.id).length +
@@ -59,7 +61,7 @@ export default function ScopeSequence({ data, update }: PageProps) {
     ]
       .filter(Boolean)
       .join('\n');
-    if (!window.confirm(warn)) return;
+    if (!(await confirm(warn, 'Remove'))) return;
     update((d) => {
       const clearPointer = <T extends { settings: { pointerSkillId: string | null; tickedSkillIds: string[] } }>(x: T): T => ({
         ...x,
@@ -148,8 +150,8 @@ export default function ScopeSequence({ data, update }: PageProps) {
           skill that isn't in the new list is cleared.
         </p>
         <button
-          onClick={() => {
-            if (window.confirm('Replace the whole scope and sequence with the 95% sequence?'))
+          onClick={async () => {
+            if (await confirm('Replace the whole scope and sequence with the 95% sequence?', 'Replace'))
               update((d) => withSequence(d, sampleSkills()));
           }}
         >

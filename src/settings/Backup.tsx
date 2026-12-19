@@ -2,10 +2,12 @@ import { useRef, useState } from 'react';
 import { localDate, migrate } from '../lib/store';
 import { sampleData } from '../lib/seed';
 import type { AppData } from '../lib/types';
+import { useConfirm } from '../lib/confirm';
 
 export default function Backup({ data, replace }: { data: AppData; replace: (d: AppData) => void }) {
   const fileRef = useRef<HTMLInputElement>(null);
   const [message, setMessage] = useState('');
+  const confirm = useConfirm();
 
   const download = () => {
     const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
@@ -20,7 +22,7 @@ export default function Backup({ data, replace }: { data: AppData; replace: (d: 
   const load = async (file: File) => {
     try {
       const parsed = JSON.parse(await file.text());
-      if (!window.confirm('Replace everything in the app with this backup?')) return;
+      if (!(await confirm('Replace everything in the app with this backup?', 'Replace'))) return;
       replace(migrate(parsed));
       setMessage('Backup loaded.');
     } catch {
@@ -28,8 +30,8 @@ export default function Backup({ data, replace }: { data: AppData; replace: (d: 
     }
   };
 
-  const reset = () => {
-    if (!window.confirm('Erase everything and start over with the sample data? Download a backup first if unsure.'))
+  const reset = async () => {
+    if (!(await confirm('Erase everything and start over with the sample data? Download a backup first if unsure.', 'Start over')))
       return;
     replace(sampleData());
     setMessage('Reset to the sample data.');
@@ -49,6 +51,18 @@ export default function Backup({ data, replace }: { data: AppData; replace: (d: 
       <div className="form-actions">
         <button className="primary" onClick={download}>
           Download backup
+        </button>
+        <button
+          onClick={async () => {
+            try {
+              await navigator.clipboard.writeText(JSON.stringify(data));
+              setMessage('Backup copied. Paste it into a note or file to keep it.');
+            } catch {
+              setMessage('This browser would not let me copy. Try Download backup instead.');
+            }
+          }}
+        >
+          Copy backup
         </button>
         <button onClick={() => fileRef.current?.click()}>Load a backup file</button>
         <button className="danger" onClick={reset}>
