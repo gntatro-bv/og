@@ -4,6 +4,7 @@ import { newId } from '../lib/store';
 import type { SkillSettings, Word } from '../lib/types';
 import { parseTags, suggestSkillIds } from '../lib/words';
 import { useConfirm } from '../lib/confirm';
+import ImportWords from './ImportWords';
 import type { PageProps } from './SettingsPage';
 
 export default function WordBank({ data, update }: PageProps) {
@@ -15,6 +16,7 @@ export default function WordBank({ data, update }: PageProps) {
   const [tags, setTags] = useState('');
   const [chosenSkills, setChosenSkills] = useState<string[] | null>(null);
   const [editingId, setEditingId] = useState<string | null>(null);
+  const [importing, setImporting] = useState(false);
 
   const [filterSkill, setFilterSkill] = useState('');
   const [filterTag, setFilterTag] = useState('');
@@ -91,6 +93,13 @@ export default function WordBank({ data, update }: PageProps) {
   return (
     <section>
       <h2>Word bank</h2>
+      {importing ? (
+        <ImportWords data={data} update={update} onClose={() => setImporting(false)} />
+      ) : (
+        <button className="primary" onClick={() => setImporting(true)}>
+          Add words from a spreadsheet
+        </button>
+      )}
       <div className="form-card">
         <h3>{editingId ? 'Edit word' : 'Add a word'}</h3>
         <label>
