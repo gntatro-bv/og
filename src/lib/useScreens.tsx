@@ -118,6 +118,8 @@ interface ScreensApi {
   clear: () => void;
   /** Show a divider page (part name, reminder picture, schedule) on the student screens. */
   divider: (content: DividerContent) => void;
+  /** Sound boxes with letter tiles on the student screens. */
+  tiles: (task: { word: string; boxes: number; tiles: string[] }) => void;
   /** Show the token board on every student screen (total 0 takes it away). */
   tokens: (board: TokenBoard) => void;
   /** Supabase address and key, when the Supabase choice can be used. */
@@ -167,7 +169,7 @@ export function ScreensProvider({ children }: { children: ReactNode }) {
         // Catch a screen up on what's showing.
         for (const msg of [...last.current.values(), ...lastTokens.current.values()])
           if (
-            (msg.type === 'show' || msg.type === 'divider' || msg.type === 'tokens') &&
+            (msg.type === 'show' || msg.type === 'divider' || msg.type === 'tiles' || msg.type === 'tokens') &&
             (msg.to === 'all' || msg.to === m.screen)
           )
             void opened?.send(msg);
@@ -194,7 +196,7 @@ export function ScreensProvider({ children }: { children: ReactNode }) {
   }, [setup.on, setup.mode, setup.code, cloudKey]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const send = useCallback((m: ScreenMessage) => {
-    if (m.type === 'show' || m.type === 'clear' || m.type === 'divider') {
+    if (m.type === 'show' || m.type === 'clear' || m.type === 'divider' || m.type === 'tiles') {
       if (m.to === 'all') last.current.clear();
       last.current.set(m.to, m);
       setAnswers([]);
@@ -213,6 +215,10 @@ export function ScreensProvider({ children }: { children: ReactNode }) {
   );
   const clear = useCallback(() => send({ type: 'clear', to: target }), [send, target]);
   const divider = useCallback((content: DividerContent) => send({ type: 'divider', to: target, ...content }), [send, target]);
+  const tiles = useCallback(
+    (task: { word: string; boxes: number; tiles: string[] }) => send({ type: 'tiles', to: target, ...task }),
+    [send, target],
+  );
   const tokens = useCallback((board: TokenBoard) => send({ type: 'tokens', to: 'all', ...board }), [send]);
 
   const api: ScreensApi = {
@@ -226,6 +232,7 @@ export function ScreensProvider({ children }: { children: ReactNode }) {
     show,
     clear,
     divider,
+    tiles,
     tokens,
     cloud,
     answers,

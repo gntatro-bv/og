@@ -75,6 +75,8 @@ export type ScreenMessage =
   | { type: 'clear'; to: string }
   /** A page between lesson parts: the part's name, and a reminder picture if one is picked. */
   | ({ type: 'divider'; to: string } & DividerContent)
+  /** Sound boxes: the student puts letter tiles in the boxes to spell `word`. */
+  | { type: 'tiles'; to: string; word: string; boxes: number; tiles: string[] }
   /** The token board along the top of the screen; total 0 takes it away. */
   | ({ type: 'tokens'; to: string } & TokenBoard)
   | { type: 'hello'; screen: string }
