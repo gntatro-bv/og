@@ -12,6 +12,7 @@ import CloudSettings, { type CloudProps } from './CloudSettings';
 import ScreensSettings from './ScreensSettings';
 import DividerSettings from './DividerSettings';
 import ScriptSettings from './ScriptSettings';
+import RedWordSettings from './RedWordSettings';
 import type { JoinInfo } from '../lib/useScreens';
 
 export interface PageProps {
@@ -19,12 +20,13 @@ export interface PageProps {
   update: (change: (d: AppData) => AppData) => void;
 }
 
-type Section = 'sequence' | 'people' | 'words' | 'sentences' | 'reasons' | 'drills' | 'handwriting' | 'scripts' | 'screens' | 'dividers' | 'cloud' | 'backup';
+type Section = 'sequence' | 'people' | 'words' | 'red' | 'sentences' | 'reasons' | 'drills' | 'handwriting' | 'scripts' | 'screens' | 'dividers' | 'cloud' | 'backup';
 
 const SECTIONS: { id: Section; label: string; group: string }[] = [
   { id: 'people', label: 'Groups & students', group: 'Students' },
   { id: 'sequence', label: 'Scope & sequence', group: 'Teaching' },
   { id: 'words', label: 'Word bank', group: 'Teaching' },
+  { id: 'red', label: 'Red words', group: 'Teaching' },
   { id: 'sentences', label: 'Sentences', group: 'Teaching' },
   { id: 'reasons', label: 'Miss checkboxes', group: 'Teaching' },
   { id: 'drills', label: 'Drill order', group: 'Teaching' },
@@ -66,6 +68,7 @@ export default function SettingsPage({
       {section === 'sequence' && <ScopeSequence {...props} />}
       {section === 'people' && <GroupsStudents {...props} />}
       {section === 'words' && <WordBank {...props} />}
+      {section === 'red' && <RedWordSettings {...props} />}
       {section === 'sentences' && <Sentences {...props} />}
       {section === 'reasons' && <MissReasons {...props} />}
       {section === 'drills' && <DrillSettings {...props} />}

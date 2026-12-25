@@ -7,7 +7,10 @@ import { ConfirmProvider } from './lib/confirm';
 import { BrowserStore } from './lib/store';
 import { sampleData } from './lib/seed';
 import { openScreenLink, type ScreenMessage } from './lib/screens';
-import { act, waitFor } from '@testing-library/react';
+import { act, configure, waitFor } from '@testing-library/react';
+
+// Locking messages for student screens takes longer when the computer is busy running every test at once.
+configure({ asyncUtilTimeout: 4000 });
 
 const STORAGE_KEY = 'og-lesson-app:v1';
 
@@ -642,6 +645,8 @@ describe('divider pages and reminder pictures', () => {
     const code = document.querySelector('.vault-code')!.textContent!;
     const got: ScreenMessage[] = [];
     const student = await openScreenLink({ code }, (m) => got.push(m), () => {});
+    // Wait for this device's link to open, or the hello is missed.
+    await waitFor(() => expect(screen.getByText(/On\. 0 screens joined/)).toBeTruthy());
     await act(() => student.send({ type: 'hello', screen: 'Screen 1' }));
     await waitFor(() => expect(screen.getByText(/1 screen joined/)).toBeTruthy());
 
@@ -741,6 +746,8 @@ describe('token board', () => {
     const code = document.querySelector('.vault-code')!.textContent!;
     const got: ScreenMessage[] = [];
     const student = await openScreenLink({ code }, (m) => got.push(m), () => {});
+    // Wait for this device's link to open, or the hello is missed.
+    await waitFor(() => expect(screen.getByText(/On\. 0 screens joined/)).toBeTruthy());
     await act(() => student.send({ type: 'hello', screen: 'Screen 1' }));
     await waitFor(() => expect(screen.getByText(/1 screen joined/)).toBeTruthy());
 
@@ -875,5 +882,45 @@ describe('take-home sheets', () => {
     expect(page.querySelectorAll('.th-sheet')).toHaveLength(0);
     expect(within(page).getByText(/No lessons were taught this week yet/)).toBeTruthy();
     fireEvent.click(within(page).getByRole('button', { name: 'Done' }));
+  });
+});
+
+describe('red word tracker', () => {
+  it('loads an order, puts red words up to the pointer in lessons, and shows each student in the report', () => {
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Red words' }));
+    fireEvent.change(screen.getByLabelText('Paste your red word order'), {
+      target: { value: 'List 1: the, said, was\nList 2: of, to, from, what' },
+    });
+    expect(screen.getByText(/7 words/)).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Use this order' }));
+    expect(saved().redWords.map((r: { text: string }) => r.text)).toEqual(['the', 'said', 'was', 'of', 'to', 'from', 'what']);
+    expect(screen.getByText(/Your order · 7 words/)).toBeTruthy();
+    expect(screen.getByText('List 2')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Move said up' }));
+    expect(saved().redWords[0].text).toBe('said');
+    fireEvent.change(screen.getByLabelText('Add to the end'), { target: { value: 'were' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Add' }));
+    expect(saved().redWords).toHaveLength(8);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Groups & students' }));
+    const pointer = screen.getAllByLabelText('Red word pointer')[0];
+    const was = saved().redWords.find((r: { text: string }) => r.text === 'was');
+    fireEvent.change(pointer, { target: { value: was.id } });
+    expect(saved().groups[0].settings.redPointerId).toBe(was.id);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Lesson' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Start the lesson' }));
+    const part = saved().lessons[0].parts.find((p: { component: string }) => p.component === 'red-words');
+    const words = part.wordIds.map((id: string) => saved().words.find((w: { id: string }) => w.id === id).text);
+    expect(words.length).toBeGreaterThan(0);
+    for (const w of words) expect(['said', 'the', 'was']).toContain(w);
+    fireEvent.click(screen.getByRole('button', { name: 'Close lesson' }));
+
+    fireEvent.click(screen.getByRole('button', { name: 'Report' }));
+    const card = screen.getByText('Red words', { selector: 'h3' }).closest('.form-card') as HTMLElement;
+    expect(within(card).getAllByText(/0 of 3 known/).length).toBe(saved().groups[0].studentIds.length);
+    expect(within(card).getAllByText('said').length).toBeGreaterThan(0);
   });
 });

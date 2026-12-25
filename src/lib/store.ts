@@ -90,6 +90,9 @@ export function migrate(raw: unknown): AppData {
     paScores: list(input.paScores, []),
     serviceLog: list(input.serviceLog, []),
     pictures: list(input.pictures, []),
+    redWords: list(input.redWords, []).filter(
+      (r): r is AppData['redWords'][number] => !!r && typeof r.id === 'string' && typeof r.text === 'string' && !!r.text.trim(),
+    ),
     prefs: { ...base.prefs, ...prefs, handwriting: { ...base.prefs.handwriting, ...(prefs.handwriting ?? {}) } },
   };
 }

@@ -198,7 +198,17 @@ export async function openScreenLink(
     const m = await unlockMessage(key, sealed);
     if (m) onMessage(m);
   };
-  return config.cloud ? realtimeLink(config.cloud, channel, key, receive, onStatus) : localLink(channel, key, receive, onStatus);
+  const link = config.cloud ? realtimeLink(config.cloud, channel, key, receive, onStatus) : localLink(channel, key, receive, onStatus);
+  // Locking takes a moment and can finish out of turn, so send one at a time, in order.
+  let last: Promise<void> = Promise.resolve();
+  return {
+    ...link,
+    send: (m) => {
+      const next = last.then(() => link.send(m));
+      last = next.catch(() => {});
+      return next;
+    },
+  };
 }
 
 function localLink(
@@ -246,7 +256,8 @@ function realtimeLink(
   let retry: ReturnType<typeof setTimeout> | null = null;
   let closed = false;
   let joined = false;
-  const queue: string[] = [];
+  // While connecting, keep the newest frame of each kind (what's showing, the token board, an answer...).
+  const queue = new Map<string, string>();
 
   const raw = (event: string, payload: unknown, t = topic) =>
     JSON.stringify({ topic: t, event, payload, ref: String(++ref), join_ref: t === topic ? '1' : undefined });
@@ -278,7 +289,8 @@ function realtimeLink(
       if (msg.event === 'phx_reply' && msg.payload?.status === 'ok' && !joined) {
         joined = true;
         onStatus('open');
-        while (queue.length) ws!.send(queue.shift()!);
+        for (const f of queue.values()) ws!.send(f);
+        queue.clear();
       } else if (msg.event === 'phx_reply' && msg.payload?.status === 'error') {
         onStatus('error');
       } else if (msg.event === 'broadcast') {
@@ -299,7 +311,11 @@ function realtimeLink(
     send: async (m) => {
       const frame = raw('broadcast', { type: 'broadcast', event: 'screen', payload: { c: await lockMessage(key, m) } });
       if (joined && ws?.readyState === 1) ws.send(frame);
-      else queue.splice(0, queue.length, frame); // keep only the newest while connecting
+      else {
+        const kind = m.type === 'show' || m.type === 'divider' || m.type === 'tiles' || m.type === 'clear' ? 'screen' : m.type;
+        queue.delete(kind);
+        queue.set(kind, frame);
+      }
     },
     close: () => {
       closed = true;

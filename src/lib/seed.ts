@@ -263,6 +263,7 @@ export function sampleData(): AppData {
     paScores: [],
     serviceLog: [],
     pictures: [],
+    redWords: [],
     prefs: {
       shuffleVisualDrill: true,
       shuffleAuditoryDrill: true,

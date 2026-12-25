@@ -71,6 +71,8 @@ export type SkillMode = 'through-pointer' | 'ticked';
 export interface SkillSettings {
   /** Skill id of the mastery pointer (reading). null means nothing taught yet. */
   pointerSkillId: string | null;
+  /** The last red word in play, in the red word order (unset: the first few). */
+  redPointerId?: string;
   /**
    * Spelling mastery pointer, when spelling is behind (or ahead of) reading.
    * Missing means spelling follows the reading pointer.
@@ -137,6 +139,14 @@ export interface Group {
   name: string;
   studentIds: string[];
   settings: SkillSettings;
+}
+
+/** A red (heart) word in the teacher's own order. */
+export interface RedWord {
+  id: string;
+  text: string;
+  /** The list or set it belongs to in the teacher's order, if any. */
+  list?: string;
 }
 
 export interface Word {
@@ -276,6 +286,8 @@ export interface AppData {
   paScores: PaScore[];
   serviceLog: ServiceEntry[];
   pictures: Picture[];
+  /** The teacher's red word order (empty: lessons use any red words in the bank). */
+  redWords: RedWord[];
   prefs: {
     shuffleVisualDrill: boolean;
     /** true: mix up the auditory cards; false: show them in queue order. */

@@ -89,6 +89,7 @@ export default function GroupsStudents({ data, update }: PageProps) {
           </p>
           <SkillSettingsEditor
             skills={data.skills}
+              redWords={data.redWords}
             value={group.settings}
             onChange={(settings) => saveGroup({ ...group, settings })}
           />
@@ -149,6 +150,7 @@ export default function GroupsStudents({ data, update }: PageProps) {
             {!group || student.useOwnSettings ? (
               <SkillSettingsEditor
                 skills={data.skills}
+              redWords={data.redWords}
                 value={student.settings}
                 onChange={(settings) => saveStudent({ ...student, settings })}
               />

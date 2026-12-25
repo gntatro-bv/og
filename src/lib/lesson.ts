@@ -17,6 +17,7 @@ import { localDate, newId } from './store';
 import { isRedWord } from './words';
 import { pickSentences } from './sentences';
 import { makeSentences } from './makeSentences';
+import { pickRedWords } from './redWords';
 import { LESSON_COMPONENTS, type AppData, type Lesson, type LessonComponent, type LessonPart, type Word } from './types';
 
 export const COMPONENT_LABEL: Record<LessonComponent, string> = {
@@ -127,9 +128,6 @@ export function pickReviewWords(
   return words.sort((a, b) => weight(a) - weight(b)).slice(0, count);
 }
 
-export function pickRedWords(data: AppData, count: number, random = Math.random): Word[] {
-  return shuffle(data.words.filter(isRedWord), random).slice(0, count);
-}
 
 /** Made-up consonant-vowel-consonant syllables from the cards in play. */
 export function blendingItems(data: AppData, target: DrillTarget, count: number, random = Math.random): string[] {
@@ -203,7 +201,7 @@ export function buildLesson(data: AppData, target: DrillTarget, opts: LessonOpti
     'new-spelling': pickNewWords(data, target, spellingNew, opts.counts.fresh, random, 'spelling'),
     'review-words': review,
     'review-spelling': reviewSpelling,
-    'red-words': pickRedWords(data, opts.counts.red, random),
+    'red-words': pickRedWords(data, target, opts.counts.red, random),
     dictation,
     game: gameWords,
   };
