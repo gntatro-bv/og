@@ -122,3 +122,31 @@ describe('the starting HFW list', () => {
     for (const r of data.redWords) expect(data.words.some((w) => w.text.toLowerCase() === r.text.toLowerCase())).toBe(true);
   });
 });
+
+describe('red only until the skill is taught', () => {
+  it('leaves a word to phonics once its skill is in play, and keeps irregular words red', async () => {
+    const { decodableNow, isRedFor, moveRedPointer, redWordsInPlay } = await import('./redWords');
+    let data = sampleData();
+    const target = { kind: 'group' as const, groupId: data.groups[0].id };
+    const play = data.redWords.find((r) => r.text === 'play')!;
+    const the = data.redWords.find((r) => r.text === 'the')!;
+    expect(play.skillId).toBe('sk-ay');
+    expect(the.skillId).toBeNull();
+    expect(isRedFor(the, new Set(data.skills.map((s) => s.id)))).toBe(true);
+    // The sample group's pointer is at sh, before ay: play is still a red word.
+    expect(redWordsInPlay(data, target).map((r) => r.text)).toEqual(['I', 'a', 'the', 'to', 'play']);
+    data = {
+      ...data,
+      groups: data.groups.map((g) => (g.id === target.groupId ? { ...g, settings: { ...g.settings, pointerSkillId: 'sk-ay' } } : g)),
+    };
+    expect(redWordsInPlay(data, target).map((r) => r.text)).toEqual(['I', 'a', 'the', 'to']);
+    expect(decodableNow(data, target).map((r) => r.text)).toEqual(['play']);
+    // The bank word for play has its skills, so phonics can use it.
+    expect(data.words.find((w) => w.text === 'play')!.skillIds).toContain('sk-ay');
+    // Moving the pointer on counts only words still red for them.
+    // Through "you": see (ee) and like (i-e) come before ay, so they're phonics now; for (or) comes after.
+    data = moveRedPointer(data, target, data.redWords[9].id);
+    const red = redWordsInPlay(data, target).map((r) => r.text);
+    expect(red).toEqual(['I', 'a', 'the', 'to', 'for', 'have', 'you']);
+  });
+});

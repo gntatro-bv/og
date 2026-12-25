@@ -289,6 +289,16 @@ not yet known first, plus one known word to review. A red word is known once
 it's read right 3 lessons in a row. **Report → Red words** shows each
 student's words as known, practicing or not given yet, with the last 3
 results, and offers **Add the next 5** once everyone knows every word in play.
+**A word is a red word only until its skill is taught.** Each word on the
+order has the phonics skill that makes it decodable ("play" needs 43. ay), or
+is always red ("said"). For a group whose reading pointer hasn't reached that
+skill, it's a red word; once the skill is in play, it drops off their red
+words and comes up in the phonics parts instead (the report lists these as
+"decodable now"). Tap the "until …" or "always red" label by any word in
+Settings → Red words to change it. Of the 205 HFW words, 151 have a skill and
+54 are always red; these are a best reading against the 97-skill sequence,
+so check any you'd teach differently.
+
 The app starts with your HFW Scope & Sequence (205 words in your order,
 grouped Kindergarten, 1st, 2nd and 3rd grade); **Use my HFW list** under
 Replace the whole order goes back to it. Words on it that aren't in the word

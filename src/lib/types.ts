@@ -147,6 +147,11 @@ export interface RedWord {
   text: string;
   /** The list or set it belongs to in the teacher's order, if any. */
   list?: string;
+  /**
+   * The phonics skill that makes it decodable: it's a red word only until that
+   * skill is in play. null (or unset): always a red word.
+   */
+  skillId?: string | null;
 }
 
 export interface Word {

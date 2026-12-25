@@ -2,11 +2,11 @@
 // mastery check, apart from the phonics skills.
 
 import { targetSettings, targetStudentIds, type DrillTarget } from './drill';
-import { shuffle } from './gating';
+import { activeSkills, shuffle } from './gating';
 import { newId } from './store';
 import type { AppData, Lesson, RedWord, SkillSettings, Word } from './types';
 import { isRedWord } from './words';
-import { addRedWordsToBank } from './hfw';
+import { addRedWordsToBank, hfwSkill } from './hfw';
 
 /** Read right this many times in a row (in lessons) and a red word is known. */
 export const KNOWN_AFTER = 3;
@@ -61,12 +61,14 @@ export function parseRedWords(text: string): { text: string; list?: string }[] {
  * Make the order, keeping ids for words already in it. Words not in the word
  * bank yet are added, tagged red word; words already there stay as they are.
  */
-export function setRedOrder(data: AppData, words: { text: string; list?: string }[]): AppData {
+export function setRedOrder(data: AppData, words: { text: string; list?: string; skillId?: string | null }[]): AppData {
   const redWords: RedWord[] = words.map((w) => {
     const old = data.redWords.find((r) => same(r.text, w.text));
-    return { id: old?.id ?? newId('red'), text: w.text, ...(w.list ? { list: w.list } : {}) };
+    // Keep a skill the word already has; else take it from the HFW list; else it's always red.
+    const skillId = 'skillId' in w ? w.skillId : old && old.skillId !== undefined ? old.skillId : (hfwSkill(w.text) ?? null);
+    return { id: old?.id ?? newId('red'), text: w.text, ...(w.list ? { list: w.list } : {}), skillId: skillId ?? null };
   });
-  return { ...data, redWords, words: addRedWordsToBank(data.words, redWords, () => newId('word')) };
+  return { ...data, redWords, words: addRedWordsToBank(data.words, redWords, () => newId('word'), data.skills) };
 }
 
 /** How far the red word pointer reaches: its place in the order, counting from 1. */
@@ -76,8 +78,27 @@ export function redReach(data: Pick<AppData, 'redWords'>, settings: Pick<SkillSe
   return at >= 0 ? at + 1 : Math.min(START_COUNT, data.redWords.length);
 }
 
+/** The phonics skills in play for a group or student (their reading pointer). */
+export function skillsInPlay(data: AppData, target: DrillTarget): Set<string> {
+  const settings = targetSettings(data, target);
+  return new Set(settings ? activeSkills(data.skills, settings).map((s) => s.id) : []);
+}
+
+/** A word is a red word until the skill that makes it decodable is in play; some are always red. */
+export function isRedFor(word: RedWord, inPlay: Set<string>): boolean {
+  return !word.skillId || !inPlay.has(word.skillId);
+}
+
+/** Red words in play for this target: up to the red word pointer, leaving out words they can now decode. */
 export function redWordsInPlay(data: AppData, target: DrillTarget): RedWord[] {
-  return data.redWords.slice(0, redReach(data, targetSettings(data, target)));
+  const inPlay = skillsInPlay(data, target);
+  return data.redWords.slice(0, redReach(data, targetSettings(data, target))).filter((r) => isRedFor(r, inPlay));
+}
+
+/** Words up to the red word pointer that are decodable now, so phonics has them. */
+export function decodableNow(data: AppData, target: DrillTarget): RedWord[] {
+  const inPlay = skillsInPlay(data, target);
+  return data.redWords.slice(0, redReach(data, targetSettings(data, target))).filter((r) => !isRedFor(r, inPlay));
 }
 
 function byDate(a: Lesson, b: Lesson) {
@@ -142,12 +163,14 @@ export function pickRedWords(data: AppData, target: DrillTarget, count: number, 
 export function redAdvice(data: AppData, target: DrillTarget, step = START_COUNT): { ready: boolean; next: RedWord[] } {
   const reach = redReach(data, targetSettings(data, target));
   const students = targetStudentIds(data, target);
-  const inPlay = data.redWords.slice(0, reach);
+  const skills = skillsInPlay(data, target);
+  const inPlay = redWordsInPlay(data, target);
   const ready =
-    inPlay.length > 0 &&
+    reach > 0 &&
     students.length > 0 &&
     inPlay.every((r) => students.every((s) => redStatus(redResults(data, s, r.text)) === 'known'));
-  return { ready, next: data.redWords.slice(reach, reach + step) };
+  // The next few words that are still red words for them (decodable ones are left to phonics).
+  return { ready, next: data.redWords.slice(reach).filter((r) => isRedFor(r, skills)).slice(0, step) };
 }
 
 /** Set the red word pointer for a group, or a student who has their own settings. */

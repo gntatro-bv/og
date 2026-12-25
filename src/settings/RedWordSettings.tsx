@@ -4,6 +4,7 @@ import { KNOWN_AFTER, parseRedWords, setRedOrder, START_COUNT } from '../lib/red
 import type { RedWord } from '../lib/types';
 import { defaultRedWords, HFW_LIST } from '../lib/hfw';
 import type { PageProps } from './SettingsPage';
+import { sortedSkills } from '../lib/gating';
 
 /** Group the order into its lists, keeping each word's place in the whole order. */
 function byList(words: RedWord[]): { list: string; items: { word: RedWord; n: number }[] }[] {
@@ -70,6 +71,14 @@ function LoadOrder({ onUse, replacing }: { onUse: (text: string) => void; replac
 export default function RedWordSettings({ data, update }: PageProps) {
   const confirm = useConfirm();
   const [adding, setAdding] = useState('');
+  const [editing, setEditing] = useState<RedWord | null>(null);
+  const skills = sortedSkills(data.skills);
+  const skillLabel = (id: string | null | undefined) => {
+    const s = id ? skills.find((k) => k.id === id) : undefined;
+    return s ? `until ${s.position}. ${s.name}` : 'always red';
+  };
+  const setSkill = (r: RedWord, skillId: string | null) =>
+    update((d) => ({ ...d, redWords: d.redWords.map((x) => (x.id === r.id ? { ...x, skillId } : x)) }));
   const [message, setMessage] = useState('');
   const order = data.redWords;
 
@@ -119,6 +128,11 @@ export default function RedWordSettings({ data, update }: PageProps) {
         </div>
       ) : (
         <>
+          <p className="hint">
+            A word is a red word only until its phonics skill is taught: "until 43. ay" means it's red until skill 43 is in
+            play for the group, then it comes up in phonics instead. "Always red" words never become decodable. Tap either to
+            change it.
+          </p>
           <div className="form-card">
             <div className="red-order-head">
               <h3>
@@ -133,6 +147,13 @@ export default function RedWordSettings({ data, update }: PageProps) {
                     <li key={word.id}>
                       <span className="red-n">{n}</span>
                       <span className="red-text">{word.text}</span>
+                      <button
+                        className="red-skill"
+                        aria-label={`When ${word.text} stops being a red word`}
+                        onClick={() => setEditing(word)}
+                      >
+                        {skillLabel(word.skillId)}
+                      </button>
                       <span className="red-row-tools">
                         <button className="quiet" aria-label={`Move ${word.text} up`} disabled={n === 1} onClick={() => move(n - 1, -1)}>
                           ↑
@@ -185,6 +206,41 @@ export default function RedWordSettings({ data, update }: PageProps) {
             </button>
           </details>
         </>
+      )}
+      {editing && (
+        <div className="overlay" role="dialog" aria-label={`When ${editing.text} stops being a red word`}>
+          <div className="panel">
+            <h3>
+              When is <span className="panel-card">{editing.text}</span> decodable?
+            </h3>
+            <p className="hint">
+              It's a red word for a group until this skill is in play for them. After that it comes up in phonics instead.
+            </p>
+            <label>
+              Skill
+              <select
+                value={editing.skillId ?? ''}
+                onChange={(e) => {
+                  const v = e.target.value || null;
+                  setSkill(editing, v);
+                  setEditing({ ...editing, skillId: v });
+                }}
+              >
+                <option value="">Always a red word</option>
+                {skills.map((s) => (
+                  <option key={s.id} value={s.id}>
+                    {s.position}. {s.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <div className="form-actions">
+              <button className="primary big" onClick={() => setEditing(null)}>
+                Done
+              </button>
+            </div>
+          </div>
+        </div>
       )}
       {message && <p className="notice">{message}</p>}
     </section>

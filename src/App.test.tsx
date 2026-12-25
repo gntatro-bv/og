@@ -102,7 +102,8 @@ describe('settings', () => {
     fireEvent.click(screen.getByRole('button', { name: '+ Add word' }));
     fireEvent.change(screen.getByLabelText('Uses skill'), { target: { value: 'sk-ch' } });
     const words = [...document.querySelectorAll('.word-table td.word')].map((td) => td.textContent);
-    expect(words).toEqual(['chin', 'chip', 'chop']);
+    expect(words).toEqual(expect.arrayContaining(['chin', 'chip', 'chop']));
+    expect(words.every((w) => w!.includes('ch'))).toBe(true);
   });
 
   it('adds a skill to the end of the scope and sequence', () => {
@@ -932,5 +933,15 @@ describe('red word tracker', () => {
     const card = screen.getByText('Red words', { selector: 'h3' }).closest('.form-card') as HTMLElement;
     expect(within(card).getAllByText(/0 of 3 known/).length).toBe(saved().groups[0].studentIds.length);
     expect(within(card).getAllByText('said').length).toBeGreaterThan(0);
+
+    // Each word shows when it stops being a red word, and that can be changed.
+    fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Red words' }));
+    fireEvent.click(screen.getByRole('button', { name: 'When the stops being a red word' }));
+    const panel = screen.getByRole('dialog', { name: 'When the stops being a red word' });
+    fireEvent.change(within(panel).getByLabelText('Skill'), { target: { value: 'sk-th' } });
+    expect(saved().redWords.find((r: { text: string }) => r.text === 'the').skillId).toBe('sk-th');
+    fireEvent.click(within(panel).getByRole('button', { name: 'Done' }));
+    expect(screen.getByRole('button', { name: 'When the stops being a red word' }).textContent).toMatch(/until 9\./);
   });
 });

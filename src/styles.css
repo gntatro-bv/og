@@ -563,3 +563,5 @@ textarea {
 .red-dots .dot { width: 7px; height: 7px; border-radius: 50%; background: #d3d8df; }
 .red-dots .dot.right { background: var(--ok); }
 .red-dots .dot.wrong { background: var(--danger); }
+.red-skill { max-width: 10rem; overflow: hidden; text-overflow: ellipsis; min-height: 32px; padding: 0 0.5rem; font-size: 0.78rem; border-radius: 999px; color: var(--muted); background: var(--bg); border: 1px solid var(--line); white-space: nowrap; }
+.red-decodable { margin: 0.3rem 0 0; font-size: 0.9rem; color: var(--muted); }
