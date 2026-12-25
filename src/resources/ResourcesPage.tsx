@@ -44,7 +44,8 @@ export default function ResourcesPage() {
     <div className="resources">
       <h2>Resources</h2>
       <p className="hint">
-        Printables in Tatro Print, ready to print. {SKILLS.length} of {TOTAL_SKILLS} skills have them so far. A download
+        Printables in Tatro Print, ready to print.{' '}
+        {SKILLS.length >= TOTAL_SKILLS ? `All ${TOTAL_SKILLS} skills have them.` : `${SKILLS.length} of ${TOTAL_SKILLS} skills have them so far.`} A download
         of more than one comes as one PDF, so it's a single file to print.
       </p>
       <div className="chip-row" role="group" aria-label="Show">
