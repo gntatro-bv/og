@@ -178,6 +178,15 @@ visual drill sends each card, **Student view** sends what it shows (words,
 blending items, sentences), and the game sends each word. The auditory drill
 sends nothing, since students write the spelling.
 
+**Pick from 2, 3 or 4** (Settings → Student screens, the bar at the top, or
+the buttons in Student view) turns any screen into a field of big choices
+instead of showing the answer: you say the sound or word, and the student
+points to or taps it, which works well for AAC users. The other choices come
+from the cards or words in play, the same size where possible. A student
+screen's pick comes back to the bar on your device with ✓ or ✗. On your own
+device's Student view, a tapped choice turns green or red. In this mode the
+auditory drill goes to the screens too.
+
 Only the text on the screen is sent, never a student's name, and it's locked
 with a key made from the screen code. The join link holds the screen code and
 your Supabase address and public key, but not your vault code, so a student

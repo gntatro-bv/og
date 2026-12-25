@@ -526,3 +526,34 @@ describe('service minutes', () => {
     expect(screen.getByText(/Jordan \(sample\) · 25 min · Testing/)).toBeTruthy();
   });
 });
+
+describe('pick from 2, 3 or 4', () => {
+  it('a student screen shows the field, and its pick comes back to the teacher', async () => {
+    window.location.hash = '#screen=ABCD-EFGH-JKMN-PQRS';
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: 'Screen 1' }));
+    const got: ScreenMessage[] = [];
+    const teacher = await openScreenLink({ code: 'ABCD-EFGH-JKMN-PQRS' }, (m) => got.push(m), () => {});
+    await act(() => teacher.send({ type: 'show', to: 'all', text: 'sh', style: 'card', choices: ['ch', 'sh', 'th'] }));
+    await waitFor(() => expect(screen.getByRole('button', { name: 'th' })).toBeTruthy());
+    expect(document.querySelector('.student-text')).toBeNull(); // the answer itself isn't shown
+    fireEvent.click(screen.getByRole('button', { name: 'th' }));
+    await waitFor(() => expect(got.some((m) => m.type === 'answer' && m.picked === 'th' && m.target === 'sh')).toBe(true));
+    fireEvent.click(screen.getByRole('button', { name: 'Leave' }));
+    teacher.close();
+  });
+
+  it('the teacher\'s student view can show a field to point at', () => {
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: 'Visual drill' }));
+    fireEvent.click(screen.getByLabelText(/Mix up the card order/));
+    fireEvent.click(screen.getByRole('button', { name: 'Start drill' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Student view' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Pick from 3' }));
+    const field = document.querySelector('.choice-field') as HTMLElement;
+    expect(within(field).getAllByRole('button')).toHaveLength(3);
+    fireEvent.click(within(field).getByRole('button', { name: 't' }));
+    expect(within(field).getByRole('button', { name: 't' }).className).toContain('right');
+    expect(JSON.parse(localStorage.getItem('og-lesson-app:screens')!).choices).toBe(3);
+  });
+});

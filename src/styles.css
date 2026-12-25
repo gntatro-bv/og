@@ -317,7 +317,6 @@ textarea {
 }
 .student-view.vowel { background: var(--vowel); }
 .student-text { font-size: min(40vw, 60vh); font-weight: 600; line-height: 1; color: var(--ink); }
-.student-close { position: absolute; top: 12px; right: 12px; opacity: 0.5; }
 .vault-code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 1.2rem; letter-spacing: 0.05em; background: var(--accent-soft); padding: 0.6rem 0.8rem; border-radius: 8px; overflow-wrap: anywhere; }
 .pa-goal { border-top: 1px solid var(--line); margin-top: 0.8rem; padding-top: 0.4rem; }
 .tally { display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap; }
@@ -374,3 +373,23 @@ textarea {
 @media (hover: none) { .keys-hint { display: none; } }
 .ready-box p { margin: 0 0 0.6rem; }
 .word-table tr.low td, .word-table td.low { background: var(--danger-soft); }
+
+/* Pick from 2, 3 or 4 */
+.choice-field { display: grid; gap: 4vmin; width: min(94vw, 1100px); }
+.choice-field.n2 { grid-template-columns: 1fr 1fr; }
+.choice-field.n3 { grid-template-columns: 1fr 1fr 1fr; }
+.choice-field.n4 { grid-template-columns: 1fr 1fr; }
+.choice {
+  min-height: 34vh; font-size: clamp(3rem, 12vmin, 9rem); font-weight: 700; border-radius: 28px; border: 3px solid var(--line);
+  background: white; box-shadow: 0 8px 24px rgba(16, 24, 40, 0.08); overflow-wrap: anywhere; line-height: 1.05;
+}
+.choice-field.n4 .choice { min-height: 36vh; }
+.choice.picked { border-color: var(--accent); box-shadow: 0 0 0 6px #b9cff3; }
+.choice.right { border-color: var(--ok); background: #e7f5ea; }
+.choice.wrong { border-color: var(--danger); background: var(--danger-soft); }
+.student-tools { position: absolute; top: 12px; right: 12px; display: flex; gap: 0.4rem; flex-wrap: wrap; justify-content: flex-end; opacity: 0.7; }
+.student-tools:hover, .student-tools:focus-within { opacity: 1; }
+.answers { display: inline-flex; gap: 0.3rem; flex-wrap: wrap; }
+.answer { border-radius: 999px; padding: 0.1rem 0.6rem; font-weight: 600; background: white; border: 1px solid var(--line); }
+.answer.right { color: var(--ok); border-color: #a9d8b4; }
+.answer.wrong { color: var(--danger); border-color: #efc2bd; }

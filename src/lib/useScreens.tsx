@@ -1,15 +1,29 @@
 // The teacher's side of student screens: one link shared by the whole app, so
 // a drill, a game or the student view can send what's showing.
 
-import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { loadConfig } from './cloud';
-import { cleanScreenCode, newScreenCode, openScreenLink, type LinkStatus, type ScreenLink, type ScreenMessage, type ScreenStyle } from './screens';
+import {
+  choiceField,
+  cleanScreenCode,
+  newScreenCode,
+  openScreenLink,
+  type LinkStatus,
+  type ScreenLink,
+  type ScreenMessage,
+  type ScreenStyle,
+} from './screens';
 
 export interface ScreensSetup {
   code: string;
   /** 'device' = other tabs on this device; 'supabase' = Supabase Realtime. */
   mode: 'device' | 'supabase';
   on: boolean;
+  /**
+   * Choose mode: 0 shows the card or word itself; 2, 3 or 4 shows that many to
+   * pick from (you say it, the student points or taps), for AAC users.
+   */
+  choices?: 0 | 2 | 3 | 4;
 }
 
 const SETUP_KEY = 'og-lesson-app:screens';
@@ -79,6 +93,13 @@ export function saveJoin(info: JoinInfo | null) {
   }
 }
 
+export interface ScreenAnswer {
+  screen: string;
+  target: string;
+  picked: string;
+  at: number;
+}
+
 interface ScreensApi {
   setup: ScreensSetup;
   status: LinkStatus | 'off';
@@ -89,7 +110,9 @@ interface ScreensApi {
   setTarget: (t: string) => void;
   change: (s: Partial<ScreensSetup>) => void;
   newCode: () => void;
-  show: (text: string, style: ScreenStyle) => void;
+  show: (text: string, style: ScreenStyle, choices?: string[] | null) => void;
+  /** The newest pick from each student screen, newest first. */
+  answers: ScreenAnswer[];
   clear: () => void;
   /** Supabase address and key, when the Supabase choice can be used. */
   cloud: { url: string; anonKey: string } | null;
@@ -102,6 +125,7 @@ export function ScreensProvider({ children }: { children: ReactNode }) {
   const [status, setStatus] = useState<LinkStatus | 'off'>('off');
   const [screens, setScreens] = useState<string[]>([]);
   const [target, setTarget] = useState('all');
+  const [answers, setAnswers] = useState<ScreenAnswer[]>([]);
   const link = useRef<ScreenLink | null>(null);
   const last = useRef<Map<string, ScreenMessage>>(new Map()); // newest message per target
   const cloudConfig = loadConfig();
@@ -127,6 +151,10 @@ export function ScreensProvider({ children }: { children: ReactNode }) {
     openScreenLink(
       { code: setup.code, cloud: setup.mode === 'supabase' ? cloud : null },
       (m) => {
+        if (m.type === 'answer') {
+          setAnswers((list) => [{ ...m, at: Date.now() }, ...list.filter((a) => a.screen !== m.screen)].slice(0, 8));
+          return;
+        }
         if (m.type !== 'hello') return;
         setScreens((list) => (list.includes(m.screen) ? list : [...list, m.screen]));
         // Catch a screen up on what's showing.
@@ -154,14 +182,19 @@ export function ScreensProvider({ children }: { children: ReactNode }) {
   }, [setup.on, setup.mode, setup.code, cloudKey]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const send = useCallback((m: ScreenMessage) => {
-    if (m.type !== 'hello') {
+    if (m.type === 'show' || m.type === 'clear') {
       if (m.to === 'all') last.current.clear();
       last.current.set(m.to, m);
+      setAnswers([]);
     }
     void link.current?.send(m);
   }, []);
 
-  const show = useCallback((text: string, style: ScreenStyle) => send({ type: 'show', to: target, text, style }), [send, target]);
+  const show = useCallback(
+    (text: string, style: ScreenStyle, choices?: string[] | null) =>
+      send({ type: 'show', to: target, text, style, ...(choices ? { choices } : {}) }),
+    [send, target],
+  );
   const clear = useCallback(() => send({ type: 'clear', to: target }), [send, target]);
 
   const api: ScreensApi = {
@@ -175,6 +208,7 @@ export function ScreensProvider({ children }: { children: ReactNode }) {
     show,
     clear,
     cloud,
+    answers,
   };
   return <ScreensContext.Provider value={api}>{children}</ScreensContext.Provider>;
 }
@@ -183,12 +217,30 @@ export function useScreens(): ScreensApi | null {
   return useContext(ScreensContext);
 }
 
-/** Send `text` to the student screens whenever it changes, if screens are on. */
-export function useSendToScreens(text: string | null | undefined, style: ScreenStyle) {
+/**
+ * The choices to show for `text`, when choose mode is on and there's a pool to
+ * draw from. Stays the same while the text is the same.
+ */
+export function useChoiceField(text: string | null | undefined, pool: string[] | undefined): string[] | null {
+  const size = useScreens()?.setup.choices ?? 0;
+  const poolKey = pool?.join('\u0001') ?? '';
+  return useMemo(
+    () => (text && pool && size >= 2 ? choiceField(text, pool, size) : null),
+    // poolKey stands in for the pool array, which is new each render.
+    [text, poolKey, size], // eslint-disable-line react-hooks/exhaustive-deps
+  );
+}
+
+/**
+ * Send `text` to the student screens whenever it changes, if screens are on.
+ * With a pool and choose mode on, the screens show a field to pick from.
+ */
+export function useSendToScreens(text: string | null | undefined, style: ScreenStyle, pool?: string[]) {
   const screens = useScreens();
   const on = screens?.status === 'open';
   const show = screens?.show;
+  const choices = useChoiceField(text, pool);
   useEffect(() => {
-    if (on && show && text) show(text, style);
-  }, [on, show, text, style]);
+    if (on && show && text) show(text, style, choices);
+  }, [on, show, text, style, choices]);
 }

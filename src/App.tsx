@@ -77,6 +77,27 @@ function ScreensBar() {
           ))}
         </select>
       </label>
+      <label>
+        Show
+        <select
+          value={screens.setup.choices ?? 0}
+          onChange={(e) => screens.change({ choices: Number(e.target.value) as 0 | 2 | 3 | 4 })}
+        >
+          <option value={0}>The card or word</option>
+          <option value={2}>Pick from 2</option>
+          <option value={3}>Pick from 3</option>
+          <option value={4}>Pick from 4</option>
+        </select>
+      </label>
+      {screens.answers.length > 0 && (
+        <span className="answers" aria-live="polite">
+          {screens.answers.map((a) => (
+            <span key={a.screen} className={a.picked === a.target ? 'answer right' : 'answer wrong'}>
+              {a.screen.replace('Screen ', '#')}: {a.picked} {a.picked === a.target ? '✓' : '✗'}
+            </span>
+          ))}
+        </span>
+      )}
       <button onClick={screens.clear}>Clear screens</button>
       <button onClick={() => screens.change({ on: false })}>Turn off</button>
     </div>

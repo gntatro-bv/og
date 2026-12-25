@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { channelName, cleanScreenCode, newScreenCode, openScreenLink, type ScreenMessage } from './screens';
+import { channelName, choiceField, cleanScreenCode, newScreenCode, openScreenLink, type ScreenMessage } from './screens';
 import { joinLink, parseJoinHash } from './useScreens';
 
 const tick = (ms = 20) => new Promise((r) => setTimeout(r, ms));
@@ -100,5 +100,20 @@ describe('Supabase Realtime link', () => {
     expect(got).toEqual([{ type: 'show', to: 'all', text: 'ship', style: 'word' }]);
     link.close();
     expect(statuses.at(-1)).toBe('closed');
+  });
+});
+
+describe('pick from 2, 3 or 4', () => {
+  it('makes a field with the answer and others, same-length ones first', () => {
+    for (const size of [2, 3, 4]) {
+      const field = choiceField('sh', ['t', 'sh', 'ch', 'th', 'a', 'ck', 'shop'], size)!;
+      expect(field).toHaveLength(size);
+      expect(field).toContain('sh');
+      expect(new Set(field).size).toBe(size);
+      expect(field).not.toContain('shop'); // enough same-size cards without it
+    }
+    expect(choiceField('sh', ['sh'], 3)).toBeNull();
+    expect(choiceField('sh', ['ch'], 4)).toHaveLength(2);
+    expect(choiceField('sh', ['ch', 'th'], 0)).toBeNull();
   });
 });

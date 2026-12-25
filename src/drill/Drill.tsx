@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { useSendToScreens } from '../lib/useScreens';
+import { useChoiceField, useScreens, useSendToScreens } from '../lib/useScreens';
 import WhoPicker from '../ui/WhoPicker';
 import { buildMisses, drillCards, startSession, summarizeMisses, type DrillCard, type DrillTarget } from '../lib/drill';
 import { auditoryCount, buildAuditoryQueue, SOURCE_LABEL, type QueuedCard } from '../lib/auditory';
@@ -185,7 +185,14 @@ function DrillRun({
 
   const current = cards[index];
   // Visual drill only: in the auditory drill students write the spelling, so the screens stay blank.
-  useSendToScreens(kind === 'visual-drill' ? current?.card.grapheme : null, current?.card.isVowel ? 'vowel' : 'card');
+  const pool = useMemo(() => cards.map((c) => c.card.grapheme), [cards]);
+  // The auditory drill only goes to the screens in choose mode: students hear the sound and pick the spelling.
+  const choosing = (useScreens()?.setup.choices ?? 0) >= 2;
+  useSendToScreens(
+    kind === 'visual-drill' || choosing ? current?.card.grapheme : null,
+    current?.card.isVowel ? 'vowel' : 'card',
+    pool,
+  );
   const sessionMisses = data.misses.filter((m) => m.sessionId === session.id);
 
   // On a laptop: → or space for next, ← for back, M for missed.
@@ -307,6 +314,8 @@ function DrillRun({
         <StudentView
           text={current.card.grapheme}
           vowel={current.card.isVowel}
+          pool={pool}
+          sendToScreens={false}
           onBack={() => setIndex((i) => Math.max(0, i - 1))}
           onNext={() => setIndex((i) => Math.min(cards.length - 1, i + 1))}
           onClose={() => setStudentView(false)}
@@ -455,17 +464,28 @@ function reasonLabels(data: AppData, ids: string[]): string {
 export function StudentView({
   text,
   vowel,
+  pool,
+  sendToScreens = true,
   onBack,
   onNext,
   onClose,
 }: {
   text: string;
   vowel?: boolean;
+  /** Others to choose from in choose mode (cards or words in play). */
+  pool?: string[];
+  /** Off when the page around it already sends to the student screens. */
+  sendToScreens?: boolean;
   onBack: () => void;
   onNext: () => void;
   onClose: () => void;
 }) {
-  useSendToScreens(text, vowel ? 'vowel' : text.length <= 3 ? 'card' : text.includes(' ') ? 'sentence' : 'word');
+  const style = vowel ? 'vowel' : text.length <= 3 ? 'card' : text.includes(' ') ? 'sentence' : 'word';
+  useSendToScreens(sendToScreens ? text : null, style, pool);
+  const screens = useScreens();
+  const choices = useChoiceField(text, pool);
+  const [picked, setPicked] = useState<string | null>(null);
+  useEffect(() => setPicked(null), [text]);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'ArrowRight' || e.key === ' ') onNext();
@@ -478,7 +498,7 @@ export function StudentView({
 
   return (
     <div
-      className={vowel ? 'student-view vowel' : 'student-view'}
+      className={vowel && !choices ? 'student-view vowel' : 'student-view'}
       role="dialog"
       aria-label="Student view"
       onClick={(e) => {
@@ -487,16 +507,40 @@ export function StudentView({
         else onBack();
       }}
     >
-      <span className="student-text">{text}</span>
-      <button
-        className="student-close"
-        onClick={(e) => {
-          e.stopPropagation();
-          onClose();
-        }}
-      >
-        Close
-      </button>
+      {choices ? (
+        <div className={`choice-field n${choices.length}`} onClick={(e) => e.stopPropagation()}>
+          {choices.map((c) => (
+            <button
+              key={c}
+              className={picked === c ? (c === text ? 'choice right' : 'choice wrong') : 'choice'}
+              onClick={() => setPicked(c)}
+            >
+              {c}
+            </button>
+          ))}
+        </div>
+      ) : (
+        <span className="student-text">{text}</span>
+      )}
+      <div className="student-tools" onClick={(e) => e.stopPropagation()}>
+        {pool && screens && (
+          <span className="choice-size" role="group" aria-label="Choices to show">
+            {([0, 2, 3, 4] as const).map((n) => (
+              <button
+                key={n}
+                className={(screens.setup.choices ?? 0) === n ? 'chip on' : 'chip'}
+                aria-pressed={(screens.setup.choices ?? 0) === n}
+                onClick={() => screens.change({ choices: n })}
+              >
+                {n === 0 ? 'Show it' : `Pick from ${n}`}
+              </button>
+            ))}
+          </span>
+        )}
+        <button className="chip" onClick={onClose}>
+          Close
+        </button>
+      </div>
     </div>
   );
 }
