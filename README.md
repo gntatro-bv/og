@@ -99,6 +99,12 @@ concept, new words, new spelling, dictation, game, reading).
   characteristics after a `|` if you want them. That screen can also show which
   sentences are ready for a group or student, and which words hold the others
   back.
+  **Make sentences** (Settings → Sentences) builds short sentences from
+  patterns like "The big cat sat." using only words a group or student can
+  read, ones with the newest skill first. Tick the ones you like and add
+  them. Words in your bank tagged noun, adjective, verb, past verb, animal,
+  place or name join in. When the list runs short for a lesson, reading tops
+  itself up with made sentences.
 - **Game:** students take turns reading a mix of new and review words. **Read
   it right** scores a point. **Missed** opens the miss box with that student
   already picked, and the turn scores no point. Scores show at the top, and
