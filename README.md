@@ -289,6 +289,12 @@ not yet known first, plus one known word to review. A red word is known once
 it's read right 3 lessons in a row. **Report → Red words** shows each
 student's words as known, practicing or not given yet, with the last 3
 results, and offers **Add the next 5** once everyone knows every word in play.
+**Blends and -ed endings:** words with blends wait for the blend skills
+(frog for initial r-blends, nest for final s-blends). Final blends your
+sequence doesn't name, like mp, nd, nt, ft and pt (jump, sand, tent, soft),
+wait for final blends (skill 13), as you asked. Words ending in -ed wait for
+-ed /əd/, /d/ or /t/, and hopped-style words for the doubling rule.
+
 **A word is a red word only until its skill is taught.** Each word on the
 order has the phonics skill that makes it decodable ("play" needs 43. ay), or
 is always red ("said"). For a group whose reading pointer hasn't reached that
