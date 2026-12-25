@@ -403,3 +403,10 @@ textarea {
 .chart-legend { display: flex; gap: 1rem; flex-wrap: wrap; font-size: 0.9rem; color: var(--ink); margin-bottom: 0.3rem; }
 .chart-legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; }
 .snapshot-text { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 0.8rem 1rem; user-select: text; }
+
+/* Skipped words, sentences and parts */
+.word-tile.skipped { opacity: 0.5; text-decoration: line-through; font-size: 1.4rem; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.skip-note { font-size: 0.75rem; text-decoration: none; color: var(--muted); font-weight: 500; }
+.sentence .skip-button { font-size: 0.85rem; min-height: 40px; margin-right: 0.4rem; vertical-align: middle; }
+.sentence.skipped .skipped-text { color: var(--muted); text-decoration: line-through; }
+.part.skipped { color: var(--muted); text-decoration: line-through; }

@@ -589,3 +589,33 @@ describe('progress snapshot', () => {
     expect(screen.queryByRole('dialog', { name: 'Progress snapshot' })).toBeNull();
   });
 });
+
+describe('skipping from the teacher side', () => {
+  it('skips a word and puts it back, skips a whole part, and skips a drill card', () => {
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: 'Start the lesson' }));
+    fireEvent.click(within(document.querySelector('.part-list') as HTMLElement).getByRole('button', { name: /Review words/ }));
+    const tile = document.querySelector('.word-tile') as HTMLElement;
+    const word = tile.textContent!;
+    fireEvent.click(tile);
+    fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Skip this word' }));
+    const part = () => saved().lessons[0].parts.find((p: { component: string }) => p.component === 'review-words');
+    expect(part().skippedItems).toEqual([word]);
+    fireEvent.click(screen.getByRole('button', { name: `Put ${word} back` }));
+    expect(part().skippedItems).toEqual([]);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Skip part' }));
+    expect(part()).toMatchObject({ skipped: true, done: true });
+    expect(screen.getByText('Review spelling', { selector: '.part-title' })).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Close lesson' }));
+
+    fireEvent.click(screen.getByRole('button', { name: 'Visual drill' }));
+    fireEvent.click(screen.getByLabelText(/Mix up the card order/));
+    fireEvent.click(screen.getByRole('button', { name: 'Start drill' }));
+    const before = saved().sessions.at(-1).cardIds.length;
+    fireEvent.click(screen.getByRole('button', { name: 'Skip card' }));
+    expect(document.querySelector('.big-card')!.textContent).toBe('p');
+    expect(saved().sessions.at(-1).cardIds).toHaveLength(before - 1);
+    expect(saved().sessions.at(-1).cardIds).not.toContain('card-tpnam-t');
+  });
+});

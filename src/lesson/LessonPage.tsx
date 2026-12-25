@@ -295,14 +295,16 @@ function LessonRun({
           {lesson.parts.map((p, i) => (
             <li key={p.component}>
               <button
-                className={i === index ? 'part active' : p.done ? 'part done' : 'part'}
+                className={`${i === index ? 'part active' : p.done ? 'part done' : 'part'}${p.skipped ? ' skipped' : ''}`}
                 aria-current={i === index ? 'step' : undefined}
                 onClick={() => goTo(i)}
                 ref={(el) => {
                   if (i === index) el?.scrollIntoView?.({ block: 'nearest', inline: 'center' });
                 }}
               >
-                <span className={p.done ? 'tickmark on' : 'tickmark'}>{p.done ? '✓' : i + 1}</span>
+                <span className={p.skipped ? 'tickmark' : p.done ? 'tickmark on' : 'tickmark'}>
+                  {p.skipped ? '–' : p.done ? '✓' : i + 1}
+                </span>
                 {COMPONENT_LABEL[p.component]}
               </button>
             </li>
@@ -331,6 +333,18 @@ function LessonRun({
       <div className="action-bar">
         <button onClick={() => goTo(Math.max(0, index - 1))} disabled={index === 0}>
           ← Back
+        </button>
+        <button
+          className="quiet"
+          onClick={() => {
+            savePart({ skipped: !part.skipped, done: !part.skipped ? true : part.done });
+            if (!part.skipped) {
+              if (nextPart) goTo(index + 1);
+              else setService('finish');
+            }
+          }}
+        >
+          {part.skipped ? 'Un-skip part' : 'Skip part'}
         </button>
         <button className="primary big" onClick={finishPart}>
           {nextPart ? `Done · next: ${COMPONENT_LABEL[nextPart.component]}` : 'Done · finish lesson'}
@@ -425,6 +439,10 @@ function WordPart({
   const spelling = SPELLING_PARTS.includes(part.component);
   const misses = data.misses.filter((m) => part.sessionId && m.sessionId === part.sessionId);
   const missCount = (word: string) => misses.filter((m) => m.word === word).length;
+  const skipped = new Set(part.skippedItems ?? []);
+  const live = items.filter((w) => !skipped.has(w));
+  const toggleSkip = (w: string) =>
+    savePart({ skippedItems: skipped.has(w) ? [...skipped].filter((x) => x !== w) : [...skipped, w] });
 
   if (items.length === 0) {
     return (
@@ -444,29 +462,36 @@ function WordPart({
           : 'Students read each word. Tap a word to log what was missed.'}
       </p>
       <div className="part-tools">
-        {!spelling && (
+        {!spelling && live.length > 0 && (
           <button className="quiet" onClick={() => setShowing(0)}>
             Student view
           </button>
         )}
         <UndoMiss data={data} update={update} sessionId={part.sessionId} />
       </div>
-      {showing !== null && (
+      {showing !== null && live[showing] && (
         <StudentView
-          text={items[showing]}
-          pool={items}
+          text={live[showing]}
+          pool={live}
           onBack={() => setShowing((i) => Math.max(0, (i ?? 0) - 1))}
-          onNext={() => setShowing((i) => Math.min(items.length - 1, (i ?? 0) + 1))}
+          onNext={() => setShowing((i) => Math.min(live.length - 1, (i ?? 0) + 1))}
           onClose={() => setShowing(null)}
         />
       )}
       <div className="word-grid">
-        {items.map((w) => (
-          <button key={w} className="word-tile" onClick={() => setOpen(w)}>
-            {w}
-            {missCount(w) > 0 && <span className="miss-badge">{missCount(w)}</span>}
-          </button>
-        ))}
+        {items.map((w) =>
+          skipped.has(w) ? (
+            <button key={w} className="word-tile skipped" aria-label={`Put ${w} back`} onClick={() => toggleSkip(w)}>
+              {w}
+              <span className="skip-note">skipped · tap to put back</span>
+            </button>
+          ) : (
+            <button key={w} className="word-tile" onClick={() => setOpen(w)}>
+              {w}
+              {missCount(w) > 0 && <span className="miss-badge">{missCount(w)}</span>}
+            </button>
+          ),
+        )}
       </div>
       {open && (
         <WordMissPanel
@@ -474,6 +499,10 @@ function WordPart({
           lesson={lesson}
           component={part.component}
           word={open}
+          onSkip={() => {
+            toggleSkip(open);
+            setOpen(null);
+          }}
           onCancel={() => setOpen(null)}
           onSave={(records) => {
             saveLessonMisses(update, lesson, part, savePart, records);
@@ -693,6 +722,10 @@ function ReadingPart({
   const sentences = part.items ?? [];
   const misses = data.misses.filter((m) => part.sessionId && m.sessionId === part.sessionId);
   const missCount = (word: string) => misses.filter((m) => m.word === word).length;
+  const skipped = new Set(part.skippedItems ?? []);
+  const live = sentences.filter((t) => !skipped.has(t));
+  const toggleSkip = (t: string) =>
+    savePart({ skippedItems: skipped.has(t) ? [...skipped].filter((x) => x !== t) : [...skipped, t] });
 
   if (sentences.length === 0) {
     return (
@@ -707,23 +740,32 @@ function ReadingPart({
     <>
       <p className="hint">Students read each sentence. Tap a word to log what was missed.</p>
       <div className="part-tools">
-        <button className="quiet" onClick={() => setShowing(0)}>
-          Student view
-        </button>
+        {live.length > 0 && (
+          <button className="quiet" onClick={() => setShowing(0)}>
+            Student view
+          </button>
+        )}
         <UndoMiss data={data} update={update} sessionId={part.sessionId} />
       </div>
-      {showing !== null && (
+      {showing !== null && live[showing] && (
         <StudentView
-          text={sentences[showing]}
+          text={live[showing]}
           onBack={() => setShowing((i) => Math.max(0, (i ?? 0) - 1))}
-          onNext={() => setShowing((i) => Math.min(sentences.length - 1, (i ?? 0) + 1))}
+          onNext={() => setShowing((i) => Math.min(live.length - 1, (i ?? 0) + 1))}
           onClose={() => setShowing(null)}
         />
       )}
       <ol className="sentence-list">
         {sentences.map((text, i) => (
-          <li key={i} className="sentence">
-            {sentenceTokens(text).map((t, j) =>
+          <li key={i} className={skipped.has(text) ? 'sentence skipped' : 'sentence'}>
+            <button
+              className="quiet skip-button"
+              aria-label={skipped.has(text) ? `Put back: ${text}` : `Skip: ${text}`}
+              onClick={() => toggleSkip(text)}
+            >
+              {skipped.has(text) ? 'Put back' : 'Skip'}
+            </button>
+            {skipped.has(text) ? <span className="skipped-text">{text}</span> : sentenceTokens(text).map((t, j) =>
               t.word ? (
                 <button key={j} className="sentence-word" onClick={() => setOpen(t.word)}>
                   {t.text}
@@ -817,6 +859,9 @@ function GamePart({
             <button className="big" onClick={() => setMissing(true)}>
               Missed
             </button>
+            <button className="big quiet" onClick={() => savePart({ played: played + 1 })}>
+              Skip word
+            </button>
             <button className="big" onClick={() => setShowing(true)}>
               Student view
             </button>
@@ -859,6 +904,7 @@ function WordMissPanel({
   word,
   wholeOnly = false,
   presetWho,
+  onSkip,
   onCancel,
   onSave,
 }: {
@@ -870,6 +916,8 @@ function WordMissPanel({
   wholeOnly?: boolean;
   /** Who is picked to start with (the player whose turn it is). */
   presetWho?: string[];
+  /** Skip this word instead (word parts). */
+  onSkip?: () => void;
   onCancel: () => void;
   onSave: (records: MissRecord[]) => void;
 }) {
@@ -971,6 +1019,11 @@ function WordMissPanel({
           <button className="big" onClick={onCancel}>
             Cancel
           </button>
+          {onSkip && (
+            <button className="quiet" onClick={onSkip}>
+              Skip this word
+            </button>
+          )}
         </div>
       </div>
     </div>
