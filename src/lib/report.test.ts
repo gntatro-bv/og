@@ -70,9 +70,9 @@ describe('practice word lists', () => {
       ['sk-sh', 2],
       ['sk-ch', 1],
     ]);
-    expect(lists[0].words.map((w) => w.text)).toEqual(['fish', 'mash', 'ship', 'shop']);
+    expect(lists[0].words.map((w) => w.text)).toEqual(['fish', 'mash', 'ship', 'shop', 'wish']);
     expect(lists[1].words.map((w) => w.text)).toContain('chop');
     expect(lists[1].words.map((w) => w.text)).not.toContain('the');
-    expect(practiceText(lists).split('\n')[0]).toMatch(/: fish, mash, ship, shop$/);
+    expect(practiceText(lists).split('\n')[0]).toMatch(/: fish, mash, ship, shop, wish$/);
   });
 });

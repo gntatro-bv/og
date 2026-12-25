@@ -15,7 +15,7 @@ describe('lesson word picks', () => {
 
   it('new words use the new skill and nothing past the pointer', () => {
     const words = pickNewWords(data, target, 'sk-sh', 10, seq()).map((w) => w.text).sort();
-    expect(words).toEqual(['fish', 'mash', 'ship', 'shop']);
+    expect(words).toEqual(['fish', 'mash', 'ship', 'shop', 'wish']);
   });
 
   it('review words leave out the new skill and put recently missed skills first', () => {
@@ -36,8 +36,8 @@ describe('lesson word picks', () => {
     ];
     const words = pickReviewWords(d, target, 'sk-sh', 50, '2026-12-19', seq());
     expect(words.map((w) => w.text)).not.toContain('ship');
-    expect(words[0].text.startsWith('ch')).toBe(true);
-    expect(words[1].text.startsWith('ch')).toBe(true);
+    expect(words[0].text.includes('ch')).toBe(true);
+    expect(words[1].text.includes('ch')).toBe(true);
   });
 
   it('blending items are made from cards in play', () => {

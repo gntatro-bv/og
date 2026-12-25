@@ -1,5 +1,5 @@
 import type { DrillTarget } from '../lib/drill';
-import { KNOWN_AFTER, moveRedPointer, redAdvice, redRows, type RedRow } from '../lib/redWords';
+import { decodableNow, KNOWN_AFTER, moveRedPointer, redAdvice, redRows, type RedRow } from '../lib/redWords';
 import type { AppData } from '../lib/types';
 import type { PageProps } from '../settings/SettingsPage';
 
@@ -89,6 +89,14 @@ export default function RedWordCard({
       {studentIds.map((id) => (
         <StudentRow key={id} name={name(id)} rows={redRows(data, id, target)} />
       ))}
+      {(() => {
+        const now = decodableNow(data, target);
+        return now.length > 0 ? (
+          <p className="red-decodable">
+            Decodable now, so they come up in phonics instead: {now.map((r) => r.text).join(', ')}.
+          </p>
+        ) : null;
+      })()}
       <p className="hint">
         <span className="red-chip known inline">known</span> read right the last {KNOWN_AFTER} lessons ·{' '}
         <span className="red-chip practicing inline">practicing</span> · <span className="red-chip new inline">not given yet</span>.

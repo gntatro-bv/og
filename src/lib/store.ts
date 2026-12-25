@@ -5,7 +5,7 @@
 // (see supabase/migrations and the README), without changing the screens.
 
 import { sampleData } from './seed';
-import { addRedWordsToBank, defaultRedWords } from './hfw';
+import { addRedWordsToBank, defaultRedWords, fixHfwBankWords, hfwSkill } from './hfw';
 import type { AppData } from './types';
 
 export interface Store {
@@ -76,17 +76,21 @@ export function migrate(raw: unknown): AppData {
   const reasons = list(input.missReasons, base.missReasons);
   // Data from before the red word order gets Garrett's HFW list to start, with its words in the bank.
   const startRed = !Array.isArray(input.redWords);
-  const redWords = list(input.redWords, defaultRedWords()).filter(
-    (r): r is AppData['redWords'][number] => !!r && typeof r.id === 'string' && typeof r.text === 'string' && !!r.text.trim(),
-  );
-  const words = list(input.words, []);
+  const redWords = list(input.redWords, defaultRedWords())
+    .filter(
+      (r): r is AppData['redWords'][number] => !!r && typeof r.id === 'string' && typeof r.text === 'string' && !!r.text.trim(),
+    )
+    // Words from the HFW list saved before skills were added get theirs.
+    .map((r) => (r.skillId === undefined && /^hfw-\d+$/.test(r.id) ? { ...r, skillId: hfwSkill(r.text) ?? null } : r));
+  const skills = list(input.skills, base.skills);
+  const words = fixHfwBankWords(list(input.words, []), skills);
   const prefs = input.prefs && typeof input.prefs === 'object' ? input.prefs : ({} as Partial<AppData['prefs']>);
   return {
     version: 1,
-    skills: list(input.skills, base.skills),
+    skills,
     students: list(input.students, []),
     groups: list(input.groups, []),
-    words: startRed ? addRedWordsToBank(words, redWords, (r) => `word-${r.id}`) : words,
+    words: startRed ? addRedWordsToBank(words, redWords, (r) => `word-${r.id}`, skills) : words,
     // Data saved before the reading part had no sentences: start with the samples.
     sentences: list(input.sentences, base.sentences),
     // Keep the teacher's reasons, and add any new built-in ones they don't have yet.

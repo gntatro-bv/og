@@ -255,7 +255,7 @@ export function sampleData(): AppData {
         settings: { pointerSkillId: pointer, mode: 'through-pointer', tickedSkillIds: [] },
       },
     ],
-    words: addRedWordsToBank(sampleWords(skills), defaultRedWords(), (r) => `word-${r.id}`),
+    words: addRedWordsToBank(sampleWords(skills), defaultRedWords(), (r) => `word-${r.id}`, skills),
     sentences: sampleSentences(),
     missReasons: defaultMissReasons(),
     sessions: [],
