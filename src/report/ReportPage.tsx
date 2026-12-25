@@ -15,6 +15,7 @@ import {
 } from '../lib/report';
 import { activeSkills } from '../lib/gating';
 import { targetSettings, type DrillTarget } from '../lib/drill';
+import { movePointer, pointerAdvice, READY_ACCURACY, READY_DRILLS, skillChecks } from '../lib/mastery';
 import { localDate } from '../lib/store';
 import { paScoresCsv } from '../lib/paGoals';
 import { LESSON_COMPONENTS, type LessonComponent } from '../lib/types';
@@ -26,7 +27,7 @@ function daysAgo(n: number): string {
   return localDate(d);
 }
 
-export default function ReportPage({ data }: Pick<PageProps, 'data'>) {
+export default function ReportPage({ data, update }: Pick<PageProps, 'data'> & { update?: PageProps['update'] }) {
   const first = data.groups[0] ? `g:${data.groups[0].id}` : data.students[0] ? `s:${data.students[0].id}` : '';
   const [who, setWho] = useState(first);
   const [from, setFrom] = useState(daysAgo(13));
@@ -50,6 +51,17 @@ export default function ReportPage({ data }: Pick<PageProps, 'data'>) {
   const settings = target ? targetSettings(data, target) : null;
   const inPlay = new Set(settings ? activeSkills(data.skills, settings).map((s) => s.id) : []);
   const practice = practiceLists(data, misses, inPlay);
+  const advice = target ? pointerAdvice(data, target, from, to) : null;
+  const checks = target ? skillChecks(data, target, from, to).reverse() : [];
+  // A student who follows their group's pointer is moved on with the group, not here.
+  const ownPointer =
+    target?.kind === 'group' ||
+    (target?.kind === 'student' &&
+      (() => {
+        const st = data.students.find((x) => x.id === target.studentId);
+        return !!st && (st.useOwnSettings || !data.groups.some((g) => g.studentIds.includes(st.id)));
+      })());
+  const pct = (x: number | null) => (x === null ? '–' : `${Math.round(x * 100)}%`);
   const paScores = data.paScores
     .filter((p) => studentIds.includes(p.studentId) && p.date >= from && p.date <= to)
     .sort((a, b) => a.date.localeCompare(b.date));
@@ -133,6 +145,55 @@ export default function ReportPage({ data }: Pick<PageProps, 'data'>) {
           <Bars title="Why" rows={byReason(data, misses)} />
           <Bars title="In which part" rows={byPart(misses)} />
           {studentIds.length > 1 && <Bars title="By student" rows={byStudent(data, misses)} />}
+        </div>
+      )}
+
+      {checks.some((c) => c.drills > 0) && (
+        <div className="form-card">
+          <h3>Mastery check</h3>
+          {advice &&
+            (advice.ready && advice.next ? (
+              <div className="notice ready-box">
+                <p>
+                  <strong>Ready for skill {advice.next.position}: {advice.next.name}?</strong> They got {pct(advice.check.accuracy)} of{' '}
+                  {advice.current.name} right over {advice.check.drills} drills.
+                </p>
+                {ownPointer && update ? (
+                  <button className="primary" onClick={() => target && update((d) => movePointer(d, target, advice.next!.id))}>
+                    Move the pointer to {advice.next.name}
+                  </button>
+                ) : (
+                  <p className="hint">This student follows their group's pointer. Move it from the group.</p>
+                )}
+              </div>
+            ) : (
+              <p className="hint">
+                Pointer skill {advice.current.position}, {advice.current.name}: {advice.check.drills} drill
+                {advice.check.drills === 1 ? '' : 's'}, {pct(advice.check.accuracy)} right. Ready after {READY_DRILLS} drills at{' '}
+                {Math.round(READY_ACCURACY * 100)}% or better.
+              </p>
+            ))}
+          <table className="word-table">
+            <thead>
+              <tr>
+                <th>Skill</th>
+                <th>Drills</th>
+                <th>Right</th>
+              </tr>
+            </thead>
+            <tbody>
+              {checks.slice(0, 8).map((c) => (
+                <tr key={c.skill.id} className={c.accuracy !== null && c.accuracy < 0.8 ? 'low' : ''}>
+                  <td>
+                    {c.skill.position}. {c.skill.name}
+                  </td>
+                  <td>{c.drills}</td>
+                  <td>{pct(c.accuracy)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p className="hint">The newest 8 skills in play, from visual and auditory drills in these dates. Under 80% is marked.</p>
         </div>
       )}
 

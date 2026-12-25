@@ -121,7 +121,7 @@ function TeacherApp({ onJoin }: { onJoin: (j: JoinInfo) => void }) {
         {page === 'lesson' && <LessonPage data={data} update={update} />}
         {page === 'drill' && <Drill key="visual" kind="visual-drill" data={data} update={update} />}
         {page === 'auditory' && <Drill key="auditory" kind="auditory-drill" data={data} update={update} />}
-        {page === 'report' && <ReportPage data={data} />}
+        {page === 'report' && <ReportPage data={data} update={update} />}
         {page === 'settings' && <SettingsPage data={data} update={update} replace={replace} cloud={cloudSync} onJoin={onJoin} />}
       </main>
     </div>
