@@ -278,6 +278,19 @@ auditory drill, review and new spelling, and dictation. The mastery check
 looks at each one separately (visual drills for reading, auditory drills for
 spelling). Moving the reading pointer on there leaves spelling where it was.
 
+**Red words** have their own order, pointer and mastery check, apart from
+the phonics skills. Load your order under **Settings → Red words**: paste it
+(one word a line, "List 2: was, of, to", or rows copied from a spreadsheet)
+or choose a .csv or .txt file. Words can be moved, removed and added there,
+and every red word goes into the word bank tagged red word. Each group or
+student gets a **Red word pointer** (Groups & students); with none set, the
+first 5 words are in play. Lessons pick red words up to the pointer, words
+not yet known first, plus one known word to review. A red word is known once
+it's read right 3 lessons in a row. **Report → Red words** shows each
+student's words as known, practicing or not given yet, with the last 3
+results, and offers **Add the next 5** once everyone knows every word in play.
+Until an order is loaded, lessons use any red words in the bank, as before.
+
 **Take-home sheets** (Report → **Make take-home sheets**): one page per
 student in the report's group, with the words and sentences from that week's
 lessons, sorted into "Read these words", "Heart words", "Spell these words"

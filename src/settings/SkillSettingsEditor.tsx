@@ -1,5 +1,6 @@
 import { activeSkills, cardsForSkills, skillsThroughPointer, sortedSkills } from '../lib/gating';
-import type { Skill, SkillSettings } from '../lib/types';
+import type { RedWord, Skill, SkillSettings } from '../lib/types';
+import { START_COUNT } from '../lib/redWords';
 import { DEFAULT_AUDITORY_COUNT } from '../lib/auditory';
 
 const SAME = '__same';
@@ -7,10 +8,13 @@ const SAME = '__same';
 /** Mastery pointers (reading, and spelling if it differs) + "all through pointer" or "only ticked skills". Used for groups and students. */
 export default function SkillSettingsEditor({
   skills,
+  redWords = [],
   value,
   onChange,
 }: {
   skills: Skill[];
+  /** The red word order, for the red word pointer. */
+  redWords?: RedWord[];
   value: SkillSettings;
   onChange: (next: SkillSettings) => void;
 }) {
@@ -77,6 +81,31 @@ export default function SkillSettingsEditor({
       <p className="hint">
         Reading drives the visual drill and the reading parts. Spelling drives the auditory drill, spelling and dictation.
       </p>
+      {redWords.length > 0 && (
+        <label>
+          Red word pointer
+          <select
+            value={value.redPointerId && redWords.some((r) => r.id === value.redPointerId) ? value.redPointerId : ''}
+            onChange={(e) => {
+              const v = e.target.value;
+              if (v) onChange({ ...value, redPointerId: v });
+              else {
+                const { redPointerId: _drop, ...rest } = value;
+                void _drop;
+                onChange(rest);
+              }
+            }}
+          >
+            <option value="">The first {Math.min(START_COUNT, redWords.length)} words</option>
+            {redWords.map((r, i) => (
+              <option key={r.id} value={r.id}>
+                {i + 1}. {r.text}
+                {r.list ? ` (${r.list})` : ''}
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
       <div className="mode">
         <label className="check">
           <input

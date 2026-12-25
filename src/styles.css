@@ -532,3 +532,34 @@ textarea {
   .th-sheet { box-shadow: none; border-radius: 0; max-width: none; min-height: 0; padding: 0.5in 0.55in; break-after: page; }
   .th-sheet:last-child { break-after: auto; }
 }
+
+/* Red words */
+.red-load textarea { font-family: inherit; font-size: 1rem; }
+.red-preview { margin-top: 0.6rem; padding: 0.7rem 0.9rem; border-radius: 10px; background: var(--accent-soft); }
+.red-preview p { margin: 0 0 0.4rem; }
+.red-preview-words { font-size: 1.05rem; }
+.red-list { margin-top: 0.6rem; }
+.red-list-name { margin: 0.4rem 0 0.2rem; font-weight: 700; color: var(--muted); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.03em; }
+.red-order { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0.35rem; }
+.red-order li { display: flex; align-items: center; gap: 0.5rem; padding: 0.2rem 0.3rem 0.2rem 0.6rem; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+.red-n { color: var(--muted); font-size: 0.85rem; min-width: 1.6rem; }
+.red-text { flex: 1; font-size: 1.15rem; font-weight: 600; }
+.red-row-tools { display: flex; }
+.red-row-tools button { min-height: 36px; min-width: 36px; padding: 0 0.3rem; }
+.red-add { display: flex; align-items: flex-end; gap: 0.5rem; margin-top: 0.8rem; }
+.red-add label { flex: 1; margin: 0; }
+.red-student { margin: 0.8rem 0; }
+.red-student-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.6rem; }
+.red-bar { display: flex; height: 8px; border-radius: 4px; background: var(--bg); overflow: hidden; margin: 0.35rem 0; }
+.red-bar .known { background: var(--ok); }
+.red-bar .practicing { background: #e0a100; }
+.red-chips { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.red-chip { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.25rem 0.6rem; border-radius: 999px; border: 1px solid var(--line); background: var(--card); font-size: 1rem; }
+.red-chip.known { background: #e6f4ea; border-color: #b7dcc2; }
+.red-chip.practicing { background: #fff4cc; border-color: #f0d99a; }
+.red-chip.new { color: var(--muted); }
+.red-chip.inline { font-size: 0.8rem; padding: 0 0.4rem; }
+.red-dots { display: inline-flex; gap: 2px; }
+.red-dots .dot { width: 7px; height: 7px; border-radius: 50%; background: #d3d8df; }
+.red-dots .dot.right { background: var(--ok); }
+.red-dots .dot.wrong { background: var(--danger); }

@@ -15,16 +15,16 @@ describe('screen codes', () => {
   });
 
   it('names the channel with a hash, not the code', async () => {
-    const name = await channelName('ABCD-EFGH-JKMN-PQRS');
+    const name = await channelName('MNPQ-RSTV-WXYZ-2345');
     expect(name).toMatch(/^og-screens-[0-9a-f]{32}$/);
     expect(name).not.toContain('ABCD');
   });
 
   it('puts the code (and Supabase address and key, if given) in a join link', () => {
-    const link = joinLink('https://example.test/app#old', { code: 'ABCD-EFGH-JKMN-PQRS', url: 'https://x.supabase.co', anonKey: 'anon' });
-    expect(link.startsWith('https://example.test/app#screen=ABCD-EFGH-JKMN-PQRS')).toBe(true);
-    expect(parseJoinHash(link.slice(link.indexOf('#')))).toEqual({ code: 'ABCD-EFGH-JKMN-PQRS', url: 'https://x.supabase.co', anonKey: 'anon' });
-    expect(parseJoinHash('#screen=ABCD-EFGH-JKMN-PQRS')).toEqual({ code: 'ABCD-EFGH-JKMN-PQRS' });
+    const link = joinLink('https://example.test/app#old', { code: 'MNPQ-RSTV-WXYZ-2345', url: 'https://x.supabase.co', anonKey: 'anon' });
+    expect(link.startsWith('https://example.test/app#screen=MNPQ-RSTV-WXYZ-2345')).toBe(true);
+    expect(parseJoinHash(link.slice(link.indexOf('#')))).toEqual({ code: 'MNPQ-RSTV-WXYZ-2345', url: 'https://x.supabase.co', anonKey: 'anon' });
+    expect(parseJoinHash('#screen=MNPQ-RSTV-WXYZ-2345')).toEqual({ code: 'MNPQ-RSTV-WXYZ-2345' });
     expect(parseJoinHash('#nothing')).toBeNull();
   });
 });
@@ -33,8 +33,8 @@ describe('this-device link', () => {
   it('carries locked messages between tabs with the same code only', async () => {
     const got: ScreenMessage[] = [];
     const other: ScreenMessage[] = [];
-    const teacher = await openScreenLink({ code: 'ABCD-EFGH-JKMN-PQRS' }, () => {}, () => {});
-    const student = await openScreenLink({ code: 'ABCD-EFGH-JKMN-PQRS' }, (m) => got.push(m), () => {});
+    const teacher = await openScreenLink({ code: 'MNPQ-RSTV-WXYZ-2345' }, () => {}, () => {});
+    const student = await openScreenLink({ code: 'MNPQ-RSTV-WXYZ-2345' }, (m) => got.push(m), () => {});
     const stranger = await openScreenLink({ code: 'ZZZZ-ZZZZ-ZZZZ-ZZZZ' }, (m) => other.push(m), () => {});
     await teacher.send({ type: 'show', to: 'all', text: 'sh', style: 'card' });
     await tick(50);
@@ -75,7 +75,7 @@ describe('Supabase Realtime link', () => {
     vi.stubGlobal('WebSocket', FakeSocket);
     const statuses: string[] = [];
     const got: ScreenMessage[] = [];
-    const code = 'ABCD-EFGH-JKMN-PQRS';
+    const code = 'MNPQ-RSTV-WXYZ-2345';
     const link = await openScreenLink({ code, cloud: { url: 'https://x.supabase.co/', anonKey: 'anon-key' } }, (m) => got.push(m), (s) => statuses.push(s));
     await tick();
     const ws = sockets[0];

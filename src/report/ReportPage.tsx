@@ -22,6 +22,7 @@ import type { AppData } from '../lib/types';
 import { progressSnapshot } from '../lib/progress';
 import ProgressSnapshot from './ProgressSnapshot';
 import { TakeHomeCard } from './TakeHome';
+import RedWordCard from './RedWordCard';
 import { paScoresCsv } from '../lib/paGoals';
 import { LESSON_COMPONENTS, type LessonComponent } from '../lib/types';
 import type { PageProps } from '../settings/SettingsPage';
@@ -249,6 +250,8 @@ export default function ReportPage({ data, update }: Pick<PageProps, 'data'> & {
           <button onClick={() => copy(practiceText(practice), 'Practice word lists copied.')}>Copy practice word lists</button>
         </div>
       )}
+
+      {target && <RedWordCard data={data} update={update} target={target} studentIds={studentIds} ownPointer={ownPointer} />}
 
       <ServiceCard data={data} update={update} studentIds={studentIds} from={from} to={to} copy={copy} />
 
