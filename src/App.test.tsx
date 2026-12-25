@@ -685,3 +685,25 @@ describe('divider pages and reminder pictures', () => {
     teacher.close();
   });
 });
+
+describe('para view', () => {
+  it('shows the script for each part, stays on for the device, and uses a rewritten script', () => {
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Para scripts' }));
+    fireEvent.change(screen.getByLabelText('Script for Handwriting'), { target: { value: 'Big strokes in the air first.' } });
+    expect(saved().prefs.scripts.handwriting).toBe('Big strokes in the air first.');
+    fireEvent.click(screen.getByRole('button', { name: 'Lesson' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Start the lesson' }));
+    expect(screen.queryByLabelText('What to say and do')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Para view' }));
+    expect(screen.getByLabelText('What to say and do').textContent).toContain('Big strokes in the air first.');
+    expect(screen.queryByRole('button', { name: 'Lesson plan' })).toBeNull();
+    expect(localStorage.getItem('og-lesson-app:para-view')).toBe('on');
+    fireEvent.click(screen.getByRole('button', { name: /Done · next: Visual drill/ }));
+    expect(screen.getByLabelText('What to say and do').textContent).toContain('Show each card');
+    fireEvent.click(screen.getByRole('button', { name: 'Teacher view' }));
+    expect(screen.getByRole('button', { name: 'Lesson plan' })).toBeTruthy();
+    expect(localStorage.getItem('og-lesson-app:para-view')).toBeNull();
+  });
+});

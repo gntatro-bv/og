@@ -271,6 +271,8 @@ export interface AppData {
     shuffleAuditoryDrill: boolean;
     auditoryQueueOrder: QueueSource[];
     handwriting: HandwritingPrefs;
+    /** Para view scripts the teacher rewrote, by part. */
+    scripts?: Partial<Record<LessonComponent, string>>;
     /** Divider pages between lesson parts on student screens (on unless false). */
     dividers?: boolean;
     /** Divider pictures: one for every part, and any per-part choices. */

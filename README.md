@@ -120,6 +120,11 @@ concept, new words, new spelling, dictation, game, reading).
   and tapping it puts it back. Sentences have their own Skip button, the game
   has **Skip word**, and drills have **Skip card**, which also leaves that card
   out of the mastery check, since it wasn't given.
+- **Para view:** the **Para view** button in a lesson hides the planning
+  buttons and the list of parts and shows what to say and do at the top of
+  each part, so a para can run the lesson the way you set it up. It stays on
+  for that device until **Teacher view**. Rewrite any script under
+  **Settings → Para scripts**.
 - **Recent lessons** shows the last 10, so you can reopen one.
 
 **Student view**
