@@ -289,7 +289,12 @@ not yet known first, plus one known word to review. A red word is known once
 it's read right 3 lessons in a row. **Report → Red words** shows each
 student's words as known, practicing or not given yet, with the last 3
 results, and offers **Add the next 5** once everyone knows every word in play.
-Until an order is loaded, lessons use any red words in the bank, as before.
+The app starts with your HFW Scope & Sequence (205 words in your order,
+grouped Kindergarten, 1st, 2nd and 3rd grade); **Use my HFW list** under
+Replace the whole order goes back to it. Words on it that aren't in the word
+bank are added as red words; words already in the bank (like "black") stay as
+they are, so they still come up in the phonics parts too. With the order
+emptied, lessons use any red words in the bank, as before.
 
 **Take-home sheets** (Report → **Make take-home sheets**): one page per
 student in the report's group, with the words and sentences from that week's

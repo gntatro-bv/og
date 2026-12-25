@@ -6,6 +6,7 @@ import { shuffle } from './gating';
 import { newId } from './store';
 import type { AppData, Lesson, RedWord, SkillSettings, Word } from './types';
 import { isRedWord } from './words';
+import { addRedWordsToBank } from './hfw';
 
 /** Read right this many times in a row (in lessons) and a red word is known. */
 export const KNOWN_AFTER = 3;
@@ -56,19 +57,16 @@ export function parseRedWords(text: string): { text: string; list?: string }[] {
   return out;
 }
 
-/** Make the order, keeping ids for words already in it, and make sure each is in the word bank as a red word. */
+/**
+ * Make the order, keeping ids for words already in it. Words not in the word
+ * bank yet are added, tagged red word; words already there stay as they are.
+ */
 export function setRedOrder(data: AppData, words: { text: string; list?: string }[]): AppData {
   const redWords: RedWord[] = words.map((w) => {
     const old = data.redWords.find((r) => same(r.text, w.text));
     return { id: old?.id ?? newId('red'), text: w.text, ...(w.list ? { list: w.list } : {}) };
   });
-  const bank = data.words.map((w) =>
-    redWords.some((r) => same(r.text, w.text)) && !isRedWord(w) ? { ...w, tags: [...w.tags, 'red word'] } : w,
-  );
-  const missing: Word[] = redWords
-    .filter((r) => !bank.some((w) => same(w.text, r.text)))
-    .map((r) => ({ id: newId('word'), text: r.text, skillIds: [], tags: ['red word'] }));
-  return { ...data, redWords, words: [...bank, ...missing] };
+  return { ...data, redWords, words: addRedWordsToBank(data.words, redWords, () => newId('word')) };
 }
 
 /** How far the red word pointer reaches: its place in the order, counting from 1. */

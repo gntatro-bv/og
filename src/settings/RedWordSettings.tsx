@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useConfirm } from '../lib/confirm';
 import { KNOWN_AFTER, parseRedWords, setRedOrder, START_COUNT } from '../lib/redWords';
 import type { RedWord } from '../lib/types';
+import { defaultRedWords, HFW_LIST } from '../lib/hfw';
 import type { PageProps } from './SettingsPage';
 
 /** Group the order into its lists, keeping each word's place in the whole order. */
@@ -114,6 +115,7 @@ export default function RedWordSettings({ data, update }: PageProps) {
             {START_COUNT} words are in play.
           </p>
           <LoadOrder onUse={use} replacing={false} />
+          <button onClick={() => update((d) => setRedOrder(d, defaultRedWords()))}>Use my HFW list ({HFW_LIST.length} words)</button>
         </div>
       ) : (
         <>
@@ -170,6 +172,17 @@ export default function RedWordSettings({ data, update }: PageProps) {
           <details className="more form-card">
             <summary>Replace the whole order</summary>
             <LoadOrder onUse={use} replacing />
+            <p className="hint">Or go back to your HFW Scope &amp; Sequence ({HFW_LIST.length} words, K to 3rd grade).</p>
+            <button
+              onClick={async () => {
+                if (!(await confirm(`Go back to your HFW list of ${HFW_LIST.length} words? Changes you made to the order are replaced.`, 'Use the HFW list')))
+                  return;
+                update((d) => setRedOrder(d, defaultRedWords()));
+                setMessage(`Your HFW list is back: ${HFW_LIST.length} words.`);
+              }}
+            >
+              Use my HFW list
+            </button>
           </details>
         </>
       )}

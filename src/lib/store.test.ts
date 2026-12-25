@@ -5,7 +5,13 @@ import { sampleData } from './seed';
 describe('opening saved data', () => {
   it('fills in anything missing or damaged instead of breaking', () => {
     const d = migrate({ skills: sampleData().skills, words: 'oops', misses: null, prefs: 7 });
-    expect(d.words).toEqual([]);
+    // Older data gets the starting red word order, with its words added to the bank as red words.
+    expect(d.redWords).toHaveLength(205);
+    expect(d.words).toHaveLength(205);
+    expect(d.words.every((w) => w.tags.includes('red word'))).toBe(true);
+    const cleared = migrate({ skills: sampleData().skills, words: [], redWords: [] });
+    expect(cleared.redWords).toEqual([]);
+    expect(cleared.words).toEqual([]);
     expect(d.misses).toEqual([]);
     expect(d.sentences.length).toBeGreaterThan(0);
     expect(d.prefs.handwriting.sequence).toHaveLength(26);
