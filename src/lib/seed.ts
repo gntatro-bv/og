@@ -184,7 +184,7 @@ const SAMPLE_SENTENCES: [string, string[]][] = [
   ['The dog got wet in the fog.', ['short o', 'short e']],
   ['Ted fed the pup.', ['short e', 'short u']],
   ['The fish is in the dish.', ['digraph']],
-  ['Did the ship sink?', ['digraph']],
+  ['Did the ship tip?', ['digraph']],
   ['Shan had a nap on the rug.', ['digraph']],
   ['Chad can chop the log.', ['digraph']],
   ['Beth said to get the bell.', ['digraph', 'floss']],

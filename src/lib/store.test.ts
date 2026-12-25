@@ -33,6 +33,16 @@ describe('opening saved data', () => {
     expect(d.words[0].skillIds).toContain('sk-ee');
   });
 
+  it('drops wrongly guessed later skills from saved HFW words', () => {
+    const d = migrate({
+      skills: sampleData().skills,
+      words: [{ id: 'word-hfw-135', text: 'very', skillIds: ['sk-yvqux', 'sk-er', 'sk-y-long-e'], tags: ['hfw'] }],
+      redWords: [{ id: 'hfw-135', text: 'very', skillId: 'sk-y-long-e' }],
+    });
+    expect(d.words[0].skillIds).not.toContain('sk-er');
+    expect(d.words[0].skillIds).toContain('sk-y-long-e');
+  });
+
   it('keeps the teacher\'s miss reasons and adds new built-in ones', () => {
     const d = migrate({ skills: [], missReasons: [{ id: 'mine', label: 'Mine', components: ['visual-drill'], active: true }] });
     expect(d.missReasons[0].id).toBe('mine');

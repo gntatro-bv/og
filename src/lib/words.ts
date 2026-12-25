@@ -83,7 +83,56 @@ export function segmentWord(text: string, skills: Skill[]): Segment[] {
  * This is only a starting guess; the teacher can fix it on the word.
  */
 export function suggestSkillIds(text: string, skills: Skill[]): string[] {
-  return [...new Set(segmentWord(text, skills).flatMap((s) => (s.skillId ? [s.skillId] : [])))];
+  const fromCards = segmentWord(text, skills).flatMap((s) => (s.skillId ? [s.skillId] : []));
+  const ids = new Set(skills.map((k) => k.id));
+  const concepts = conceptSkillIds(text).filter((id) => ids.has(id));
+  // -ed only says /əd/ after t or d: drop that card's skill when another -ed skill applies.
+  const ed = concepts.some((id) => id === 'sk-ed-d' || id === 'sk-ed-t');
+  return [...new Set([...fromCards.filter((id) => !(ed && id === 'sk-ed-ed')), ...concepts])];
+}
+
+const VOWEL = /[aeiouy]/;
+const INITIAL_3 = ['scr', 'spl', 'spr', 'str', 'squ', 'thr', 'shr'];
+const INITIAL_S = ['sc', 'sk', 'sm', 'sn', 'sp', 'st', 'sw'];
+const INITIAL_L = ['bl', 'cl', 'fl', 'gl', 'pl', 'sl'];
+const INITIAL_R = ['br', 'cr', 'dr', 'fr', 'gr', 'pr', 'tr'];
+const FINAL_S = ['sk', 'sp', 'st'];
+const FINAL_L = ['ld', 'lf', 'lk', 'lp', 'lt'];
+const NOT_ED = new Set(['bed', 'red', 'fed', 'led', 'wed', 'shed', 'sled', 'fled', 'sped', 'bled', 'bred', 'ted', 'need', 'seed', 'feed', 'weed', 'reed', 'speed', 'greed', 'breed']);
+
+/**
+ * Skills a word needs that aren't one spelling, which the cards alone can't
+ * show: blends (fr in frog, st in nest), and -ed endings (/əd/, /d/ or /t/, with
+ * doubling as in hopped). Skill ids are the 97-skill sequence's.
+ */
+export function conceptSkillIds(text: string): string[] {
+  const word = text.trim().toLowerCase().replace(/[^a-z]/g, '');
+  const out: string[] = [];
+  if (word.length < 3) return out;
+  let base = word;
+  if (word.endsWith('ed') && word.length > 4 && !NOT_ED.has(word) && VOWEL.test(word.slice(0, -2))) {
+    base = word.slice(0, -2);
+    const last = base.slice(-1);
+    if (last === 't' || last === 'd') out.push('sk-ed-ed');
+    else if (/[pkfx]$|ss$|sh$|ch$|ck$|c$/.test(base)) out.push('sk-ed-t');
+    else out.push('sk-ed-d');
+    // Doubling: hopped, napped (but not -ll/-ss/-ff/-zz words like yelled).
+    if (/([bdgmnprt])\1$/.test(base)) {
+      out.push('sk-gsr-1');
+      base = base.slice(0, -1);
+    }
+  }
+  const start = base.slice(0, 3);
+  if (INITIAL_3.includes(start)) out.push('sk-initial-3-blends');
+  else if (INITIAL_S.includes(base.slice(0, 2))) out.push('sk-initial-s-blends');
+  else if (INITIAL_L.includes(base.slice(0, 2))) out.push('sk-initial-l-blends');
+  else if (INITIAL_R.includes(base.slice(0, 2))) out.push('sk-initial-r-blends');
+  // Final blend after the last vowel, in one-syllable words (no silent e).
+  const end = base.slice(-2);
+  const oneSyllable = (base.match(/[aeiou]+/g) ?? []).length === 1 && !base.endsWith('e');
+  if (oneSyllable && FINAL_S.includes(end)) out.push('sk-final-s-blends');
+  if (oneSyllable && FINAL_L.includes(end) && !/(ild|ind|old|olt|ost|oll)$/.test(base)) out.push('sk-final-l-blends');
+  return out;
 }
 
 function escape(s: string): string {
