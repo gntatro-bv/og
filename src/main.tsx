@@ -11,3 +11,12 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
     </ConfirmProvider>
   </React.StrictMode>,
 );
+
+// Works offline once opened, when served from its own web address (not inside another page).
+if ('serviceWorker' in navigator && location.protocol === 'https:' && window.top === window.self) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {
+      /* not allowed here: the app still works online */
+    });
+  });
+}
