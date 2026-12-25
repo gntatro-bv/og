@@ -1,0 +1,307 @@
+{
+  "num": 27,
+  "slug": "Skill 27",
+  "skillId": "sk-nk",
+  "label": "Skill 27 · ink, ank, onk, unk",
+  "words": [
+    "pink",
+    "link",
+    "sink",
+    "wink",
+    "think",
+    "drink",
+    "blink",
+    "clink",
+    "stink",
+    "brink",
+    "bank",
+    "rank",
+    "tank",
+    "blank",
+    "crank",
+    "drank",
+    "plank",
+    "prank",
+    "spank",
+    "thank",
+    "honk",
+    "junk",
+    "dunk",
+    "hunk",
+    "sunk"
+  ],
+  "nonsense": [
+    "zank",
+    "glink",
+    "vunk",
+    "shonk",
+    "prink"
+  ],
+  "red_words": [
+    "I",
+    "a",
+    "the",
+    "to",
+    "play",
+    "see",
+    "for",
+    "like",
+    "have",
+    "you",
+    "who",
+    "what",
+    "where",
+    "go",
+    "so",
+    "look",
+    "want",
+    "come",
+    "said",
+    "saw",
+    "be",
+    "he",
+    "she",
+    "me",
+    "we",
+    "black",
+    "blue",
+    "brown",
+    "yellow",
+    "are",
+    "little",
+    "with",
+    "find",
+    "no",
+    "they",
+    "help",
+    "jump",
+    "was",
+    "will",
+    "went",
+    "one",
+    "two",
+    "three",
+    "four",
+    "that",
+    "this",
+    "there",
+    "do",
+    "my",
+    "too",
+    "down",
+    "must",
+    "now",
+    "well",
+    "new",
+    "all",
+    "good",
+    "say",
+    "our",
+    "out",
+    "eat",
+    "soon",
+    "please",
+    "under",
+    "into",
+    "pretty",
+    "funny",
+    "away",
+    "of",
+    "his",
+    "her",
+    "him",
+    "had",
+    "some",
+    "as",
+    "then",
+    "could",
+    "when",
+    "were",
+    "them",
+    "put",
+    "take",
+    "ask",
+    "an",
+    "over",
+    "just",
+    "from",
+    "any",
+    "how",
+    "know",
+    "every",
+    "old",
+    "by",
+    "after",
+    "think",
+    "let",
+    "going",
+    "walk",
+    "again",
+    "may",
+    "stop",
+    "fly",
+    "round",
+    "give",
+    "once",
+    "open",
+    "pull",
+    "sit",
+    "tell",
+    "best",
+    "both",
+    "fast",
+    "wash",
+    "wish",
+    "six",
+    "seven",
+    "eight",
+    "much",
+    "together",
+    "ten",
+    "bring",
+    "drink",
+    "hold",
+    "full",
+    "people",
+    "cut",
+    "kind"
+  ],
+  "sort": {
+    "title": "Sort the Words",
+    "groups": [
+      [
+        "ink",
+        [
+          "pink",
+          "sink",
+          "wink",
+          "link"
+        ]
+      ],
+      [
+        "ank",
+        [
+          "bank",
+          "tank",
+          "thank",
+          "drank"
+        ]
+      ],
+      [
+        "onk",
+        [
+          "honk",
+          "bonk",
+          "conk"
+        ]
+      ],
+      [
+        "unk",
+        [
+          "junk",
+          "dunk",
+          "sunk",
+          "trunk"
+        ]
+      ]
+    ],
+    "directions": "Cut out the words. Read each one. Glue it under its ending."
+  },
+  "sentences": [
+    "The sink is pink.",
+    "Stop and think.",
+    "I drank a drink.",
+    "Thank you!",
+    "The skunk is black.",
+    "Put the junk in the trunk.",
+    "The ship sank.",
+    "Wink at me.",
+    "Honk, honk!",
+    "The bank is shut."
+  ],
+  "passages": [
+    {
+      "title": "The Skunk",
+      "lines": [
+        "A skunk went by.",
+        "The skunk was black.",
+        "It had a pink nose.",
+        "The skunk did not stink.",
+        "Then it went under a plank.",
+        "So long, skunk!"
+      ]
+    },
+    {
+      "title": "The Junk",
+      "lines": [
+        "Hank had a lot of junk.",
+        "He put the junk in a trunk.",
+        "The trunk was so big.",
+        "Then the trunk sank in the pond!",
+        "Plunk!"
+      ]
+    },
+    {
+      "title": "Thank You",
+      "lines": [
+        "Frank gave me a drink.",
+        "It was pink.",
+        "I drank it.",
+        "I said, Thank you, Frank!",
+        "Frank gave me a wink."
+      ]
+    }
+  ],
+  "dictation": {
+    "sounds": [
+      "/ink/",
+      "/ank/",
+      "/onk/",
+      "/unk/",
+      "/ngk/"
+    ],
+    "words": [
+      "pink",
+      "bank",
+      "honk",
+      "junk",
+      "think"
+    ],
+    "phrases": [
+      "a pink sink",
+      "thank you",
+      "junk in the trunk",
+      "stop and think",
+      "the skunk",
+      "a big drink"
+    ],
+    "sentences": [
+      "The sink is pink.",
+      "Thank you!",
+      "The skunk is black.",
+      "Put the junk in the trunk."
+    ]
+  },
+  "sound_cards": [
+    {
+      "card": "ink",
+      "sound": "/ink/",
+      "key": "pink"
+    },
+    {
+      "card": "ank",
+      "sound": "/ank/",
+      "key": "bank"
+    },
+    {
+      "card": "onk",
+      "sound": "/onk/",
+      "key": "honk"
+    },
+    {
+      "card": "unk",
+      "sound": "/unk/",
+      "key": "junk"
+    }
+  ]
+}

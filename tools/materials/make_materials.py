@@ -39,7 +39,7 @@ class Doc:
     def __init__(self, path, title, land=False, size=None):
         self.size = size or (landscape(letter) if land else letter)
         self.path = path
-        self.c = canvas.Canvas(path, pagesize=self.size)
+        self.c = canvas.Canvas(path, pagesize=self.size, invariant=1)  # same bytes every run
         self.c.setTitle(title)
         self.c.setAuthor('Mr. Tatro')
         self.W, self.H = self.size

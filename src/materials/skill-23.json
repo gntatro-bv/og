@@ -1,0 +1,259 @@
+{
+  "num": 23,
+  "slug": "Skill 23",
+  "skillId": "sk-o_e",
+  "label": "Skill 23 · o-e",
+  "words": [
+    "bone",
+    "hope",
+    "rope",
+    "home",
+    "stone",
+    "hole",
+    "nose",
+    "rode",
+    "code",
+    "mole",
+    "pole",
+    "rote",
+    "vote",
+    "cone",
+    "hose",
+    "mode",
+    "robe",
+    "coke",
+    "cope",
+    "dome",
+    "joke",
+    "lone",
+    "mope",
+    "poke",
+    "tone"
+  ],
+  "nonsense": [
+    "mobe",
+    "stope",
+    "plone",
+    "zote",
+    "grome"
+  ],
+  "red_words": [
+    "I",
+    "a",
+    "the",
+    "to",
+    "play",
+    "see",
+    "for",
+    "like",
+    "have",
+    "you",
+    "who",
+    "what",
+    "where",
+    "go",
+    "so",
+    "look",
+    "want",
+    "come",
+    "said",
+    "saw",
+    "be",
+    "he",
+    "she",
+    "me",
+    "we",
+    "black",
+    "blue",
+    "brown",
+    "yellow",
+    "are",
+    "little",
+    "with",
+    "find",
+    "no",
+    "they",
+    "help",
+    "jump",
+    "was",
+    "will",
+    "went",
+    "one",
+    "two",
+    "three",
+    "four",
+    "that",
+    "this",
+    "there",
+    "do",
+    "my",
+    "too",
+    "down",
+    "must",
+    "now",
+    "well",
+    "new",
+    "all",
+    "good",
+    "say",
+    "our",
+    "out",
+    "eat",
+    "soon",
+    "please",
+    "under",
+    "into",
+    "of",
+    "his",
+    "her",
+    "him",
+    "had",
+    "some",
+    "as",
+    "then",
+    "could",
+    "when",
+    "were",
+    "them",
+    "put",
+    "take",
+    "ask",
+    "an",
+    "over",
+    "just",
+    "from",
+    "any",
+    "how",
+    "know",
+    "every",
+    "old",
+    "by",
+    "after",
+    "think",
+    "let",
+    "going",
+    "walk",
+    "again",
+    "may",
+    "stop",
+    "fly",
+    "pull",
+    "sit",
+    "tell",
+    "best",
+    "both",
+    "fast",
+    "wash",
+    "wish",
+    "six",
+    "seven",
+    "eight",
+    "much"
+  ],
+  "sort": {
+    "title": "Sort the Words",
+    "groups": [
+      [
+        "short o",
+        [
+          "hop",
+          "rob",
+          "not",
+          "cod"
+        ]
+      ],
+      [
+        "o-e",
+        [
+          "hope",
+          "robe",
+          "note",
+          "code"
+        ]
+      ]
+    ],
+    "directions": "Cut out the words. Read each one. Glue it under the vowel sound."
+  },
+  "sentences": [
+    "The dog has a bone.",
+    "I hope we can go home.",
+    "Grab the rope.",
+    "The mole dug a hole.",
+    "We rode the bus home.",
+    "Smell the rose.",
+    "Jake made a joke.",
+    "The stone is in the hole.",
+    "We drove to the lake.",
+    "The cone fell under the bench."
+  ],
+  "passages": [
+    {
+      "title": "The Mole",
+      "lines": [
+        "A mole dug a hole.",
+        "The hole was by a big stone.",
+        "The mole went into the hole.",
+        "It is home for the mole.",
+        "The mole will doze in the hole."
+      ]
+    },
+    {
+      "title": "The Joke",
+      "lines": [
+        "Jake has a joke.",
+        "He tells it to Rose.",
+        "Rose smiles.",
+        "Then Rose has a joke.",
+        "Jake grins.",
+        "What fun jokes!"
+      ]
+    },
+    {
+      "title": "The Rope",
+      "lines": [
+        "We have a rope.",
+        "We hop on the rope.",
+        "Then the rope broke!",
+        "We fell on the grass.",
+        "We had to go home."
+      ]
+    }
+  ],
+  "dictation": {
+    "sounds": [
+      "/ō/",
+      "/ŏ/",
+      "/h/",
+      "/r/",
+      "/b/"
+    ],
+    "words": [
+      "bone",
+      "hope",
+      "rope",
+      "home",
+      "stone"
+    ],
+    "phrases": [
+      "a big bone",
+      "hope to go",
+      "the mole in the hole",
+      "drove home",
+      "a red rose",
+      "under the stone"
+    ],
+    "sentences": [
+      "The dog has a bone.",
+      "Grab the rope.",
+      "The mole dug a hole.",
+      "We drove to the lake."
+    ]
+  },
+  "sound_cards": [
+    {
+      "card": "o_e",
+      "sound": "/ō/",
+      "key": "bone"
+    }
+  ]
+}
