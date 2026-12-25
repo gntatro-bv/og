@@ -1,0 +1,1335 @@
+{
+ "_about": "Backs of the printable sound cards, by card|sound. Notes from Garrett Tatro's own OG Deck (Vowels and Consonants). Key words from 95 Percent Group's Sound-Spelling Card Lists (public Grade 1 and 2 sample packets), or the app's own where those lists have no card.",
+ "t|/t/": {
+  "concept": "Consonant",
+  "manner": "Stop",
+  "feature": "Unvoiced",
+  "cognate": "/d/",
+  "sounds": "/t/",
+  "key": "toe"
+ },
+ "p|/p/": {
+  "concept": "Consonant",
+  "manner": "Stop",
+  "feature": "Unvoiced",
+  "cognate": "/b/",
+  "sounds": "/p/",
+  "key": "pig"
+ },
+ "n|/n/": {
+  "concept": "Consonant",
+  "manner": "Nasal",
+  "feature": "Continuant, Voiced",
+  "sounds": "/n/",
+  "key": "nest"
+ },
+ "a|/ă/": {
+  "concept": "Vowel",
+  "action": "Hold up hand and pretend to bite an apple.",
+  "sounds": "/ă/ or /ā/",
+  "key": "apple"
+ },
+ "m|/m/": {
+  "concept": "Consonant",
+  "manner": "Nasal",
+  "feature": "Continuant, Voiced",
+  "sounds": "/m/",
+  "key": "mouse"
+ },
+ "d|/d/": {
+  "concept": "Consonant",
+  "manner": "Stop",
+  "feature": "Voiced",
+  "cognate": "/t/",
+  "sounds": "/d/",
+  "key": "dog"
+ },
+ "g|/g/": {
+  "concept": "Consonant",
+  "manner": "Stop",
+  "feature": "Voiced",
+  "cognate": "/k/",
+  "notes": [
+   "/j/ when used before e, i, y."
+  ],
+  "sounds": "/g/ or /j/",
+  "key": "goat"
+ },
+ "s|/s/": {
+  "concept": "Consonant",
+  "manner": "Fricative",
+  "feature": "Continuant, Unvoiced",
+  "cognate": "/z/",
+  "notes": [
+   "/z/ after a voiced consonant (pins)."
+  ],
+  "sounds": "/s/ or /z/",
+  "key": "sun"
+ },
+ "i|/ĭ/": {
+  "concept": "Vowel",
+  "action": "Scratch wrist or arm.",
+  "sounds": "/ĭ/ or /ī/",
+  "key": "itch"
+ },
+ "h|/h/": {
+  "concept": "Consonant",
+  "manner": "Fricative",
+  "feature": "Continuant, Unvoiced",
+  "sounds": "/h/",
+  "key": "hand"
+ },
+ "b|/b/": {
+  "concept": "Consonant",
+  "manner": "Stop",
+  "feature": "Voiced",
+  "cognate": "/p/",
+  "sounds": "/b/",
+  "key": "ball"
+ },
+ "l|/l/": {
+  "concept": "Consonant",
+  "manner": "Liquid Lateral",
+  "feature": "Continuant, Voiced",
+  "sounds": "/l/",
+  "key": "leaf"
+ },
+ "r|/r/": {
+  "concept": "Consonant",
+  "manner": "Retroflex Liquid",
+  "feature": "Continuant, Voiced",
+  "sounds": "/r/",
+  "key": "rug"
+ },
+ "o|/ŏ/": {
+  "concept": "Vowel",
+  "action": "Wiggle hand like an octopus or jellyfish.",
+  "sounds": "/ŏ/, /ō/, or /ōō/",
+  "key": "octopus"
+ },
+ "c|/k/": {
+  "concept": "Consonant",
+  "manner": "Stop",
+  "feature": "Unvoiced",
+  "cognate": "/g/",
+  "notes": [
+   "/s/ when used before e, i, y."
+  ],
+  "sounds": "/k/ or /s/",
+  "key": "cat"
+ },
+ "f|/f/": {
+  "concept": "Consonant",
+  "manner": "Fricative",
+  "feature": "Continuant, Unvoiced",
+  "cognate": "/v/",
+  "sounds": "/f/",
+  "key": "fish"
+ },
+ "j|/j/": {
+  "concept": "Consonant",
+  "manner": "Affricate",
+  "feature": "Voiced, Stop",
+  "cognate": "/ch/",
+  "sounds": "/j/",
+  "key": "jet"
+ },
+ "w|/w/": {
+  "concept": "Consonant",
+  "manner": "Glide",
+  "feature": "Continuant, Voiced",
+  "sounds": "/w/",
+  "key": "wig"
+ },
+ "z|/z/": {
+  "concept": "Consonant",
+  "manner": "Fricative",
+  "feature": "Voiced, Continuant",
+  "cognate": "/s/",
+  "sounds": "/z/",
+  "key": "zipper"
+ },
+ "k|/k/": {
+  "concept": "Consonant",
+  "manner": "Stop",
+  "feature": "Unvoiced",
+  "cognate": "/g/",
+  "notes": [
+   "Use c before a, o, u."
+  ],
+  "sounds": "/k/",
+  "key": "kite"
+ },
+ "e|/ĕ/": {
+  "concept": "Vowel",
+  "action": "Place hand by mouth like shouting.",
+  "sounds": "/ĕ/ or /ē/",
+  "key": "echo"
+ },
+ "y|/y/": {
+  "concept": "Consonant",
+  "manner": "Glide",
+  "feature": "Voiced",
+  "sounds": "/y/",
+  "key": "yo-yo"
+ },
+ "v|/v/": {
+  "concept": "Consonant",
+  "manner": "Fricative",
+  "feature": "Continuant, Voiced",
+  "cognate": "/f/",
+  "sounds": "/v/",
+  "key": "van"
+ },
+ "qu|/kw/": {
+  "concept": "Consonant",
+  "manner": "Stop-Glide",
+  "feature": "Unvoiced",
+  "sounds": "/kw/",
+  "key": "queen"
+ },
+ "x|/ks/": {
+  "concept": "Consonant",
+  "feature": "Unvoiced",
+  "notes": [
+   "/ks/ at the end of a syllable (box).",
+   "/gz/ in exact.",
+   "/z/ at the start (xylophone)."
+  ],
+  "sounds": "/ks/",
+  "key": "box"
+ },
+ "u|/ŭ/": {
+  "concept": "Vowel",
+  "action": "Point up.",
+  "notes": [
+   "/ōō/ at the end of an accented syllable."
+  ],
+  "sounds": "/ŭ/, /ū/, or /ōō/",
+  "key": "up"
+ },
+ "ch|/ch/": {
+  "concept": "Digraph",
+  "manner": "Affricate",
+  "feature": "Unvoiced",
+  "cognate": "/j/",
+  "sounds": "/ch/",
+  "key": "chair"
+ },
+ "sh|/sh/": {
+  "concept": "Digraph",
+  "manner": "Fricative",
+  "feature": "Unvoiced, Continuant",
+  "cognate": "/zh/",
+  "sounds": "/sh/",
+  "key": "shoe"
+ },
+ "th|/th/ unvoiced": {
+  "concept": "Digraph",
+  "manner": "Fricative",
+  "feature": "Continuant, Unvoiced",
+  "notes": [
+   "bath, with, thumb"
+  ],
+  "sounds": "/th/",
+  "key": "thumb"
+ },
+ "th|/th/ voiced": {
+  "concept": "Digraph",
+  "manner": "Fricative",
+  "feature": "Continuant, Voiced",
+  "notes": [
+   "that, them, this"
+  ],
+  "sounds": "/th/",
+  "key": "this"
+ },
+ "st|/st/": {
+  "sounds": "/st/",
+  "key": "stop",
+  "concept": "Consonant Blend"
+ },
+ "sp|/sp/": {
+  "sounds": "/sp/",
+  "key": "spin",
+  "concept": "Consonant Blend"
+ },
+ "sn|/sn/": {
+  "sounds": "/sn/",
+  "key": "snap",
+  "concept": "Consonant Blend"
+ },
+ "sm|/sm/": {
+  "sounds": "/sm/",
+  "key": "smog",
+  "concept": "Consonant Blend"
+ },
+ "sk|/sk/": {
+  "sounds": "/sk/",
+  "key": "skip",
+  "concept": "Consonant Blend"
+ },
+ "sc|/sk/": {
+  "sounds": "/sk/",
+  "key": "scab",
+  "concept": "Consonant Blend"
+ },
+ "sw|/sw/": {
+  "sounds": "/sw/",
+  "key": "swim",
+  "concept": "Consonant Blend"
+ },
+ "-st|/st/": {
+  "sounds": "/st/",
+  "key": "nest",
+  "concept": "Consonant Blend",
+  "notes": [
+   "Final blend: comes at the end of a word."
+  ]
+ },
+ "-sk|/sk/": {
+  "sounds": "/sk/",
+  "key": "desk",
+  "concept": "Consonant Blend",
+  "notes": [
+   "Final blend: comes at the end of a word."
+  ]
+ },
+ "-sp|/sp/": {
+  "sounds": "/sp/",
+  "key": "gasp",
+  "concept": "Consonant Blend",
+  "notes": [
+   "Final blend: comes at the end of a word."
+  ]
+ },
+ "bl|/bl/": {
+  "sounds": "/bl/",
+  "key": "blob",
+  "concept": "Consonant Blend"
+ },
+ "cl|/cl/": {
+  "sounds": "/cl/",
+  "key": "clap",
+  "concept": "Consonant Blend"
+ },
+ "fl|/fl/": {
+  "sounds": "/fl/",
+  "key": "flag",
+  "concept": "Consonant Blend"
+ },
+ "gl|/gl/": {
+  "sounds": "/gl/",
+  "key": "glad",
+  "concept": "Consonant Blend"
+ },
+ "pl|/pl/": {
+  "sounds": "/pl/",
+  "key": "plan",
+  "concept": "Consonant Blend"
+ },
+ "sl|/sl/": {
+  "sounds": "/sl/",
+  "key": "slip",
+  "concept": "Consonant Blend"
+ },
+ "ld|/ld/": {
+  "sounds": "/ld/",
+  "key": "held",
+  "concept": "Consonant Blend"
+ },
+ "lt|/lt/": {
+  "sounds": "/lt/",
+  "key": "belt",
+  "concept": "Consonant Blend"
+ },
+ "lp|/lp/": {
+  "sounds": "/lp/",
+  "key": "help",
+  "concept": "Consonant Blend"
+ },
+ "lk|/lk/": {
+  "sounds": "/lk/",
+  "key": "milk",
+  "concept": "Consonant Blend"
+ },
+ "lf|/lf/": {
+  "sounds": "/lf/",
+  "key": "elf",
+  "concept": "Consonant Blend"
+ },
+ "mp|/mp/": {
+  "sounds": "/mp/",
+  "key": "jump",
+  "concept": "Consonant Blend"
+ },
+ "nd|/nd/": {
+  "sounds": "/nd/",
+  "key": "hand",
+  "concept": "Consonant Blend"
+ },
+ "nt|/nt/": {
+  "sounds": "/nt/",
+  "key": "tent",
+  "concept": "Consonant Blend"
+ },
+ "ft|/ft/": {
+  "sounds": "/ft/",
+  "key": "raft",
+  "concept": "Consonant Blend"
+ },
+ "pt|/pt/": {
+  "sounds": "/pt/",
+  "key": "kept",
+  "concept": "Consonant Blend"
+ },
+ "br|/br/": {
+  "sounds": "/br/",
+  "key": "brag",
+  "concept": "Consonant Blend"
+ },
+ "cr|/cr/": {
+  "sounds": "/cr/",
+  "key": "crab",
+  "concept": "Consonant Blend"
+ },
+ "dr|/dr/": {
+  "sounds": "/dr/",
+  "key": "drum",
+  "concept": "Consonant Blend"
+ },
+ "fr|/fr/": {
+  "sounds": "/fr/",
+  "key": "frog",
+  "concept": "Consonant Blend"
+ },
+ "gr|/gr/": {
+  "sounds": "/gr/",
+  "key": "grab",
+  "concept": "Consonant Blend"
+ },
+ "pr|/pr/": {
+  "sounds": "/pr/",
+  "key": "prop",
+  "concept": "Consonant Blend"
+ },
+ "tr|/tr/": {
+  "sounds": "/tr/",
+  "key": "trip",
+  "concept": "Consonant Blend"
+ },
+ "str|/str/": {
+  "sounds": "/str/",
+  "key": "strap",
+  "concept": "Consonant Blend"
+ },
+ "scr|/scr/": {
+  "sounds": "/scr/",
+  "key": "scrub",
+  "concept": "Consonant Blend"
+ },
+ "spl|/spl/": {
+  "sounds": "/spl/",
+  "key": "split",
+  "concept": "Consonant Blend"
+ },
+ "spr|/spr/": {
+  "sounds": "/spr/",
+  "key": "sprint",
+  "concept": "Consonant Blend"
+ },
+ "squ|/skw/": {
+  "sounds": "/skw/",
+  "key": "squid",
+  "concept": "Consonant Blend"
+ },
+ "thr|/thr/": {
+  "sounds": "/thr/",
+  "key": "thrust",
+  "concept": "Consonant Blend"
+ },
+ "shr|/shr/": {
+  "sounds": "/shr/",
+  "key": "shrub",
+  "concept": "Consonant Blend"
+ },
+ "ck|/k/": {
+  "concept": "Digraph",
+  "notes": [
+   "One syllable word, after a short vowel, at the end of a word.",
+   "Long spelling right after a short vowel."
+  ],
+  "sounds": "/k/",
+  "key": "sock"
+ },
+ "ff|/f/": {
+  "concept": "Spelling Rule (FLOSS)",
+  "sounds": "/f/",
+  "key": "puff",
+  "notes": [
+   "One syllable word ending in /f/, /l/, /s/, or /z/ after one short vowel usually ends in a double letter."
+  ]
+ },
+ "ll|/l/": {
+  "concept": "Spelling Rule (FLOSS)",
+  "sounds": "/l/",
+  "key": "bell",
+  "notes": [
+   "One syllable word ending in /f/, /l/, /s/, or /z/ after one short vowel usually ends in a double letter."
+  ]
+ },
+ "ss|/s/": {
+  "concept": "Spelling Rule (FLOSS)",
+  "sounds": "/s/",
+  "key": "kiss",
+  "notes": [
+   "One syllable word ending in /f/, /l/, /s/, or /z/ after one short vowel usually ends in a double letter."
+  ]
+ },
+ "zz|/z/": {
+  "concept": "Spelling Rule (FLOSS)",
+  "sounds": "/z/",
+  "key": "buzz",
+  "notes": [
+   "One syllable word ending in /f/, /l/, /s/, or /z/ after one short vowel usually ends in a double letter."
+  ]
+ },
+ "VC|CV|split between the two consonants": {
+  "concept": "Syllable Division",
+  "notes": [
+   "Split between the two consonants."
+  ],
+  "sounds": "VC|CV",
+  "key": "rab|bit"
+ },
+ "closed|short vowel, ends with a consonant": {
+  "concept": "Syllable Type",
+  "notes": [
+   "Short vowel, ends with a consonant."
+  ],
+  "sounds": "closed",
+  "key": "nap"
+ },
+ "VC|CCV|split before the blend": {
+  "concept": "Syllable Division",
+  "notes": [
+   "Split before the blend."
+  ],
+  "sounds": "VC|CCV",
+  "key": "os|trich"
+ },
+ "VCC|CV|split after the blend": {
+  "concept": "Syllable Division",
+  "notes": [
+   "Split after the blend."
+  ],
+  "sounds": "VCC|CV",
+  "key": "pump|kin"
+ },
+ "a_e|/ā/": {
+  "concept": "Spelling Rule",
+  "sounds": "/ā/",
+  "key": "ape"
+ },
+ "i_e|/ī/": {
+  "concept": "Spelling Rule",
+  "sounds": "/ī/",
+  "key": "ice"
+ },
+ "e_e|/ē/": {
+  "concept": "Spelling Rule",
+  "sounds": "/ē/",
+  "key": "these"
+ },
+ "o_e|/ō/": {
+  "concept": "Spelling Rule",
+  "sounds": "/ō/",
+  "key": "bone"
+ },
+ "u_e|/ū/": {
+  "concept": "Spelling Rule",
+  "sounds": "/ū/",
+  "key": "cube"
+ },
+ "u_e|/ōō/": {
+  "concept": "Spelling Rule",
+  "sounds": "/ōō/",
+  "key": "flute"
+ },
+ "VCe|long vowel, silent e at the end": {
+  "concept": "Syllable Type",
+  "notes": [
+   "Long vowel, silent e at the end."
+  ],
+  "sounds": "VCe",
+  "key": "cake"
+ },
+ "cup|cake|split, then read each part": {
+  "concept": "Syllable Division",
+  "notes": [
+   "Split, then read each part."
+  ],
+  "sounds": "cup|cake",
+  "key": "cupcake"
+ },
+ "ing|/ing/": {
+  "concept": "Consonant (/ng/)",
+  "manner": "Nasal",
+  "feature": "Voiced",
+  "notes": [
+   "ing, ang, ong, ung"
+  ],
+  "sounds": "/ing/",
+  "key": "ring"
+ },
+ "ang|/ang/": {
+  "concept": "Consonant (/ng/)",
+  "manner": "Nasal",
+  "feature": "Voiced",
+  "notes": [
+   "ing, ang, ong, ung"
+  ],
+  "sounds": "/ang/",
+  "key": "hang"
+ },
+ "ong|/ong/": {
+  "concept": "Consonant (/ng/)",
+  "manner": "Nasal",
+  "feature": "Voiced",
+  "notes": [
+   "ing, ang, ong, ung"
+  ],
+  "sounds": "/ong/",
+  "key": "song"
+ },
+ "ung|/ung/": {
+  "concept": "Consonant (/ng/)",
+  "manner": "Nasal",
+  "feature": "Voiced",
+  "notes": [
+   "ing, ang, ong, ung"
+  ],
+  "sounds": "/ung/",
+  "key": "lung"
+ },
+ "ink|/ink/": {
+  "concept": "Consonant (/nk/)",
+  "manner": "Nasal",
+  "feature": "Voiced",
+  "notes": [
+   "ink, ank, onk, unk"
+  ],
+  "sounds": "/ink/",
+  "key": "wink"
+ },
+ "ank|/ank/": {
+  "concept": "Consonant (/nk/)",
+  "manner": "Nasal",
+  "feature": "Voiced",
+  "notes": [
+   "ink, ank, onk, unk"
+  ],
+  "sounds": "/ank/",
+  "key": "bank"
+ },
+ "onk|/onk/": {
+  "concept": "Consonant (/nk/)",
+  "manner": "Nasal",
+  "feature": "Voiced",
+  "notes": [
+   "ink, ank, onk, unk"
+  ],
+  "sounds": "/onk/",
+  "key": "honk"
+ },
+ "unk|/unk/": {
+  "concept": "Consonant (/nk/)",
+  "manner": "Nasal",
+  "feature": "Voiced",
+  "notes": [
+   "ink, ank, onk, unk"
+  ],
+  "sounds": "/unk/",
+  "key": "junk"
+ },
+ "ild|/īld/": {
+  "sounds": "/īld/",
+  "key": "child",
+  "concept": "Spelling Pattern",
+  "notes": [
+   "The vowel sound is long even though it is a closed syllable."
+  ]
+ },
+ "ind|/īnd/": {
+  "sounds": "/īnd/",
+  "key": "rind",
+  "concept": "Spelling Pattern",
+  "notes": [
+   "The vowel sound is long even though it is a closed syllable."
+  ]
+ },
+ "old|/ōld/": {
+  "sounds": "/ōld/",
+  "key": "gold",
+  "concept": "Spelling Pattern",
+  "notes": [
+   "The vowel sound is long even though it is a closed syllable."
+  ]
+ },
+ "olt|/ōlt/": {
+  "sounds": "/ōlt/",
+  "key": "bolt",
+  "concept": "Spelling Pattern",
+  "notes": [
+   "The vowel sound is long even though it is a closed syllable."
+  ]
+ },
+ "ost|/ōst/": {
+  "sounds": "/ōst/",
+  "key": "post",
+  "concept": "Spelling Pattern",
+  "notes": [
+   "The vowel sound is long even though it is a closed syllable."
+  ]
+ },
+ "oll|/ōl/": {
+  "sounds": "/ōl/",
+  "key": "troll",
+  "concept": "Spelling Pattern",
+  "notes": [
+   "The vowel sound is long even though it is a closed syllable."
+  ]
+ },
+ "all|/ŏl/": {
+  "concept": "Irregular Vowel Pattern",
+  "notes": [
+   "The vowel has an /aw/ sound before the l: call, talk, salt."
+  ],
+  "sounds": "/ŏl/",
+  "key": "ball"
+ },
+ "open|ends with a vowel, long sound": {
+  "concept": "Syllable Type",
+  "notes": [
+   "Ends with a vowel, long sound."
+  ],
+  "sounds": "open",
+  "key": "go"
+ },
+ "V|CV|split after the vowel": {
+  "concept": "Syllable Division",
+  "notes": [
+   "Split after the vowel."
+  ],
+  "sounds": "V|CV",
+  "key": "ro|bot"
+ },
+ "y|/ī/": {
+  "concept": "Vowel",
+  "notes": [
+   "/ī/ in an open syllable (cry)."
+  ],
+  "sounds": "/ī/",
+  "key": "fly"
+ },
+ "V/CV|open first part, long vowel": {
+  "concept": "Syllable Division",
+  "notes": [
+   "Open first part, long vowel."
+  ],
+  "sounds": "V/CV",
+  "key": "robot"
+ },
+ "VC/V|closed first part, short vowel": {
+  "concept": "Syllable Division",
+  "notes": [
+   "Closed first part, short vowel."
+  ],
+  "sounds": "VC/V",
+  "key": "lemon"
+ },
+ "y|/ē/": {
+  "concept": "Vowel",
+  "notes": [
+   "/ē/ at the end of a word with 2 or more syllables."
+  ],
+  "sounds": "/ē/",
+  "key": "baby"
+ },
+ "ee|/ē/": {
+  "concept": "Vowel Team",
+  "sounds": "/ē/",
+  "key": "eel"
+ },
+ "VT|two vowels team up for one sound": {
+  "concept": "Syllable Type",
+  "notes": [
+   "Two vowels team up for one sound."
+  ],
+  "sounds": "VT",
+  "key": "tree"
+ },
+ "fif|teen|split, then read each part": {
+  "concept": "Syllable Division",
+  "notes": [
+   "Split, then read each part."
+  ],
+  "sounds": "fif|teen",
+  "key": "fifteen"
+ },
+ "igh|/ī/": {
+  "concept": "Spelling Rule",
+  "notes": [
+   "Used at the end of a word or before a t."
+  ],
+  "sounds": "/ī/",
+  "key": "night"
+ },
+ "oa|/ō/": {
+  "concept": "Vowel Team",
+  "notes": [
+   "Tends to be at the beginning or middle of words."
+  ],
+  "sounds": "/ō/",
+  "key": "oat"
+ },
+ "oe|/ō/": {
+  "concept": "Vowel Team",
+  "notes": [
+   "Tends to be at the end of a syllable."
+  ],
+  "sounds": "/ō/",
+  "key": "toe"
+ },
+ "ai|/ā/": {
+  "concept": "Vowel Team",
+  "notes": [
+   "Tends to be before d, l, or n."
+  ],
+  "sounds": "/ā/",
+  "key": "mail"
+ },
+ "oi|/oi/": {
+  "concept": "Diphthong",
+  "notes": [
+   "Used at the beginning or middle of a word, often followed by l or n."
+  ],
+  "sounds": "/oi/",
+  "key": "oil"
+ },
+ "au|/aw/": {
+  "concept": "Diphthong",
+  "notes": [
+   "Used at the beginning or middle of words."
+  ],
+  "sounds": "/aw/",
+  "key": "sauce"
+ },
+ "ay|/ā/": {
+  "concept": "Vowel Team",
+  "notes": [
+   "Tends to be at the end of a syllable."
+  ],
+  "sounds": "/ā/",
+  "key": "hay"
+ },
+ "oy|/oi/": {
+  "concept": "Diphthong",
+  "notes": [
+   "Used at the end of a syllable."
+  ],
+  "sounds": "/oi/",
+  "key": "boy"
+ },
+ "aw|/aw/": {
+  "concept": "Diphthong",
+  "notes": [
+   "Tends to be used at the end of syllables."
+  ],
+  "sounds": "/aw/",
+  "key": "straw"
+ },
+ "ea|/ē/": {
+  "concept": "Vowel Team",
+  "notes": [
+   "Other sounds: /ĕ/ or /ā/."
+  ],
+  "sounds": "/ē/",
+  "key": "eagle"
+ },
+ "ow|/ō/": {
+  "concept": "Diphthong",
+  "notes": [
+   "/ou/ is used before l, n, d, t.",
+   "/ō/ at the end of a word or before n."
+  ],
+  "sounds": "/ō/",
+  "key": "snow"
+ },
+ "ar|/ar/": {
+  "concept": "R-Controlled",
+  "notes": [
+   "Second sound: /er/ at the end of a word (dollar, cellar)."
+  ],
+  "sounds": "/ar/",
+  "key": "car"
+ },
+ "or|/or/": {
+  "concept": "R-Controlled",
+  "notes": [
+   "Beginning or middle of a word.",
+   "Second sound: /er/ at the end of a word."
+  ],
+  "sounds": "/or/",
+  "key": "corn"
+ },
+ "V-r|vowel + r: a new sound": {
+  "concept": "Syllable Type",
+  "notes": [
+   "Vowel + r: a new sound."
+  ],
+  "sounds": "V-r",
+  "key": "car"
+ },
+ "gar|den|split, then read each part": {
+  "concept": "Syllable Division",
+  "notes": [
+   "Split, then read each part."
+  ],
+  "sounds": "gar|den",
+  "key": "garden"
+ },
+ "ea|/ĕ/": {
+  "concept": "Vowel Team",
+  "notes": [
+   "Other sounds: /ē/ or /ā/."
+  ],
+  "sounds": "/ĕ/",
+  "key": "bread"
+ },
+ "ow|/ou/": {
+  "concept": "Diphthong",
+  "notes": [
+   "/ou/ is used before l, n, d, t.",
+   "/ō/ at the end of a word or before n."
+  ],
+  "sounds": "/ou/",
+  "key": "owl"
+ },
+ "er|/er/": {
+  "concept": "R-Controlled",
+  "sounds": "/er/",
+  "key": "fern"
+ },
+ "ir|/er/": {
+  "concept": "R-Controlled",
+  "sounds": "/er/",
+  "key": "bird"
+ },
+ "ur|/er/": {
+  "concept": "R-Controlled",
+  "sounds": "/er/",
+  "key": "surf"
+ },
+ "-ed|/əd/ after t or d": {
+  "concept": "Suffix",
+  "notes": [
+   "Creates past tense.",
+   "/əd/ when the base word ends in d or t."
+  ],
+  "sounds": "/əd/",
+  "key": "planted"
+ },
+ "-ed|/d/": {
+  "concept": "Suffix",
+  "notes": [
+   "Creates past tense.",
+   "/d/ when the base word ends in a voiced sound."
+  ],
+  "sounds": "/d/",
+  "key": "played"
+ },
+ "-ed|/t/": {
+  "concept": "Suffix",
+  "notes": [
+   "Creates past tense.",
+   "/t/ when the base word ends in an unvoiced sound."
+  ],
+  "sounds": "/t/",
+  "key": "jumped"
+ },
+ "ie|/ī/": {
+  "concept": "Vowel Team",
+  "sounds": "/ī/",
+  "key": "tie"
+ },
+ "oo|/ōō/": {
+  "concept": "Diphthong",
+  "notes": [
+   "tool, school"
+  ],
+  "sounds": "/ōō/",
+  "key": "moon"
+ },
+ "ou|/ou/": {
+  "concept": "Diphthong",
+  "notes": [
+   "Other sounds: /ōō/ (soup), /ŭ/ (double), /ō/ (shoulder)."
+  ],
+  "sounds": "/ou/",
+  "key": "house"
+ },
+ "ie|/ē/": {
+  "concept": "Vowel Team",
+  "sounds": "/ē/",
+  "key": "chief"
+ },
+ "oo|/ŏŏ/": {
+  "concept": "Diphthong",
+  "notes": [
+   "look, book"
+  ],
+  "sounds": "/ŏŏ/",
+  "key": "book"
+ },
+ "ew|/ū/": {
+  "concept": "Diphthong",
+  "notes": [
+   "few, pew, curfew"
+  ],
+  "sounds": "/ū/",
+  "key": "mew"
+ },
+ "ew|/ōō/": {
+  "concept": "Diphthong",
+  "notes": [
+   "chew, new"
+  ],
+  "sounds": "/ōō/",
+  "key": "screw"
+ },
+ "war|/wor/": {
+  "concept": "R-Controlled",
+  "notes": [
+   "warn, warble, warm"
+  ],
+  "sounds": "/wor/",
+  "key": "warn"
+ },
+ "wor|/wer/": {
+  "concept": "R-Controlled",
+  "notes": [
+   "world, work, worm"
+  ],
+  "sounds": "/wer/",
+  "key": "worm"
+ },
+ "air|/air/": {
+  "concept": "R-Controlled",
+  "notes": [
+   "air, hair, chair, airplane"
+  ],
+  "sounds": "/air/",
+  "key": "hair"
+ },
+ "are|/air/": {
+  "concept": "R-Controlled",
+  "sounds": "/air/",
+  "key": "square"
+ },
+ "oar|/or/": {
+  "concept": "R-Controlled",
+  "notes": [
+   "Third choice for /or/ at the end of a word, after or and ore."
+  ],
+  "sounds": "/or/",
+  "key": "oar"
+ },
+ "ore|/or/": {
+  "concept": "R-Controlled",
+  "notes": [
+   "Second choice for /or/ at the end of a word, after or.",
+   "Order more!"
+  ],
+  "sounds": "/or/",
+  "key": "score"
+ },
+ "ear|/ear/": {
+  "concept": "R-Controlled",
+  "notes": [
+   "Other sounds: /er/ (earn), /air/ (bear)."
+  ],
+  "sounds": "/ear/",
+  "key": "ear"
+ },
+ "ere|/ear/": {
+  "concept": "R-Controlled",
+  "sounds": "/ear/",
+  "key": "here"
+ },
+ "gn|/n/": {
+  "concept": "Silent Letter",
+  "notes": [
+   "gnat, gnash, gnu"
+  ],
+  "sounds": "/n/",
+  "key": "gnome"
+ },
+ "kn|/n/": {
+  "concept": "Silent Letter",
+  "notes": [
+   "knot, knit, knew"
+  ],
+  "sounds": "/n/",
+  "key": "knight"
+ },
+ "mb|/m/": {
+  "concept": "Silent Letter",
+  "notes": [
+   "comb, thumb, lamb"
+  ],
+  "sounds": "/m/",
+  "key": "comb"
+ },
+ "wr|/r/": {
+  "concept": "Silent Letter",
+  "notes": [
+   "write, wrong, wrist"
+  ],
+  "sounds": "/r/",
+  "key": "wrist"
+ },
+ "tch|/ch/ after a short vowel": {
+  "concept": "Multiple Spelling",
+  "notes": [
+   "One syllable word after a short vowel: use -tch.",
+   "Long spelling right after a short vowel."
+  ],
+  "sounds": "/ch/ after a short vowel",
+  "key": "stitch"
+ },
+ "ce|/s/": {
+  "concept": "Alternate Sound",
+  "notes": [
+   "c says /s/ when used before e, i, y."
+  ],
+  "sounds": "/s/",
+  "key": "face"
+ },
+ "ci|/s/": {
+  "concept": "Alternate Sound",
+  "notes": [
+   "c says /s/ when used before e, i, y."
+  ],
+  "sounds": "/s/",
+  "key": "circus"
+ },
+ "cy|/s/": {
+  "concept": "Alternate Sound",
+  "notes": [
+   "c says /s/ when used before e, i, y."
+  ],
+  "sounds": "/s/",
+  "key": "fancy"
+ },
+ "ge|/j/": {
+  "concept": "Alternate Sound",
+  "notes": [
+   "g says /j/ when used before e, i, y."
+  ],
+  "sounds": "/j/",
+  "key": "page"
+ },
+ "gi|/j/": {
+  "concept": "Alternate Sound",
+  "notes": [
+   "g says /j/ when used before e, i, y."
+  ],
+  "sounds": "/j/",
+  "key": "giraffe"
+ },
+ "gy|/j/": {
+  "concept": "Alternate Sound",
+  "notes": [
+   "g says /j/ when used before e, i, y."
+  ],
+  "sounds": "/j/",
+  "key": "gym"
+ },
+ "dge|/j/ after a short vowel": {
+  "concept": "Multiple Spelling",
+  "notes": [
+   "One syllable word after a short vowel: use -dge.",
+   "Long spelling right after a short vowel."
+  ],
+  "sounds": "/j/ after a short vowel",
+  "key": "bridge"
+ },
+ "ge|/j/ after a long vowel": {
+  "concept": "Multiple Spelling",
+  "notes": [
+   "After a long vowel or a consonant, use -ge (cage, hinge)."
+  ],
+  "sounds": "/j/",
+  "key": "cage"
+ },
+ "C+le|/əl/ syllable at the end": {
+  "concept": "Syllable Type",
+  "notes": [
+   "/əl/ syllable at the end."
+  ],
+  "sounds": "C+le",
+  "key": "table"
+ },
+ "ap|ple|split before the consonant + le": {
+  "concept": "Syllable Division",
+  "notes": [
+   "Split before the consonant + le."
+  ],
+  "sounds": "ap|ple",
+  "key": "apple"
+ },
+ "tion|/shən/": {
+  "concept": "Suffix",
+  "sounds": "/shən/",
+  "key": "action"
+ },
+ "sion|/shən/": {
+  "concept": "Suffix",
+  "notes": [
+   "mansion, tension"
+  ],
+  "sounds": "/shən/",
+  "key": "mansion"
+ },
+ "sion|/zhən/": {
+  "concept": "Suffix",
+  "notes": [
+   "vision, fusion"
+  ],
+  "sounds": "/zhən/",
+  "key": "vision"
+ },
+ "a|/ə/ at the start": {
+  "concept": "Schwa",
+  "notes": [
+   "/ə/ at the start."
+  ],
+  "sounds": "/ə/",
+  "key": "alone"
+ },
+ "ey|/ē/": {
+  "concept": "Vowel Team",
+  "notes": [
+   "Tends to be at the end of a word: turkey, donkey.",
+   "Also /ā/: they, hey, prey."
+  ],
+  "sounds": "/ē/",
+  "key": "key"
+ },
+ "a|/ə/ at the end": {
+  "concept": "Schwa",
+  "notes": [
+   "/ə/ at the end."
+  ],
+  "sounds": "/ə/",
+  "key": "sofa"
+ },
+ "a|/ə/ in the middle": {
+  "concept": "Schwa",
+  "notes": [
+   "/ə/ in the middle."
+  ],
+  "sounds": "/ə/",
+  "key": "animal"
+ },
+ "1-1-1|one syllable, one vowel, one last consonant: double it": {
+  "concept": "Spelling Rule",
+  "notes": [
+   "One syllable word, ends in one consonant, after one vowel: double it.",
+   "rot + ed = rotted"
+  ],
+  "sounds": "1-1-1",
+  "key": "hopping"
+ },
+ "-e|drop the e before a vowel ending": {
+  "concept": "Spelling Rule",
+  "notes": [
+   "Drop the silent e before an ending that starts with a vowel.",
+   "make + ing = making"
+  ],
+  "sounds": "-e",
+  "key": "making"
+ },
+ "ue|/ū/": {
+  "concept": "Diphthong",
+  "notes": [
+   "argue, issue"
+  ],
+  "sounds": "/ū/",
+  "key": "rescue"
+ },
+ "ea|/ā/": {
+  "concept": "Vowel Team",
+  "notes": [
+   "Other sounds: /ē/ or /ĕ/."
+  ],
+  "sounds": "/ā/",
+  "key": "steak"
+ },
+ "ei|/ē/": {
+  "concept": "Vowel Team",
+  "notes": [
+   "Also /ā/: vein, rein.",
+   "either, ceiling"
+  ],
+  "sounds": "/ē/",
+  "key": "ceiling"
+ },
+ "ue|/ōō/": {
+  "concept": "Diphthong",
+  "notes": [
+   "glue, Tuesday"
+  ],
+  "sounds": "/ōō/",
+  "key": "glue"
+ },
+ "y to i|change y to i before an ending, not before -ing": {
+  "concept": "Spelling Rule",
+  "notes": [
+   "If a word ends in y after a consonant, change the y to i when adding a suffix, but not before -ing."
+  ],
+  "sounds": "y to i",
+  "key": "babies"
+ },
+ "V/V|two vowels, two sounds: split between them": {
+  "concept": "Syllable Division",
+  "notes": [
+   "Two vowels, two sounds: split between them."
+  ],
+  "sounds": "V/V",
+  "key": "lion"
+ },
+ "ui|/ōō/": {
+  "concept": "Diphthong",
+  "notes": [
+   "juice, fruit"
+  ],
+  "sounds": "/ōō/",
+  "key": "fruit"
+ },
+ "ph|/f/": {
+  "concept": "Digraph",
+  "sounds": "/f/",
+  "key": "phone"
+ },
+ "ch|/k/": {
+  "concept": "Digraph",
+  "notes": [
+   "/k/ is the 4th choice for /k/.",
+   "Ex. Christmas, school"
+  ],
+  "sounds": "/k/",
+  "key": "school"
+ }
+}
