@@ -169,14 +169,15 @@ def word_sort(cfg, out, rnd):
     d = Doc(os.path.join(out, f"{cfg['slug']} Word Sort.pdf"), f"{cfg['label']} Word Sort", land=True)
     W, H = d.W, d.H
     y = d.name_date(cfg['sort']['title'])
-    d.text(M, y, 'Cut out the words. Read each one. Glue it under the ending it has.', 18)
+    d.text(M, y, cfg['sort'].get('directions', 'Cut out the words. Read each one. Glue it under the ending it has.'), 18)
     top = y - 0.35 * IN
     col_w = (W - 2 * M) / len(fams)
     head_h = 0.85 * IN
     for i, (head, _) in enumerate(fams):
         x = M + i * col_w
         box(d.c, x, top - head_h, col_w, head_h)
-        d.text(x + col_w / 2, top - head_h / 2 - 14, head, 40, bold=True, align='center')
+        hs = fit(head, 'TatroB', 40, col_w - 16)
+        d.text(x + col_w / 2, top - head_h / 2 - hs * 0.35, head, hs, bold=True, align='center')
         box(d.c, x, M, col_w, top - head_h - M)
     space = top - head_h - M  # room under each heading
     d.footer_label(cfg['label'])
@@ -185,8 +186,9 @@ def word_sort(cfg, out, rnd):
     # The cards: as wide as a column (less a little room), short enough that the
     # biggest group still fits under its heading.
     most = max(len(ws) for _, ws in fams)
-    card_w = col_w - 0.2 * IN
+    card_w = min(col_w - 0.2 * IN, 3.0 * IN)
     card_h = min(0.95 * IN, (space - 0.15 * IN) / most - 0.08 * IN)
+    word_size = min(44, card_h * 0.62)
     assert card_h * most < space, 'cards would not fit the columns'
     cards = [w for _, ws in fams for w in ws]
     rnd.shuffle(cards)
@@ -198,7 +200,7 @@ def word_sort(cfg, out, rnd):
         r, c = divmod(i, cols)
         x = gx + c * card_w
         yy = H - M - 0.45 * IN - (r + 1) * card_h
-        cell_word(d2, x, yy, card_w, card_h, w, '', 44)
+        cell_word(d2, x, yy, card_w, card_h, w, '', word_size)
     d2.page()
     d.save()
 
@@ -403,13 +405,18 @@ def dictation(cfg, out):
     d.page()
     # Student pages: numbered triline writing lines (solid top, dashed middle,
     # solid base, darker), 5 to a page, with room between the lines and between items.
-    per = 5
+    # From skill 18 (VC/CV) on, the lines are smaller for older writers, with the
+    # same space between each set (Garrett, Dec 2026).
+    big = cfg['num'] < 18
+    hgt = (1.0 if big else 0.6) * IN  # top line to base line
+    room = d.H - M - 16 - 0.5 * IN - 0.45 * IN - M  # height under the header
+    gap = room / 5 - 1.0 * IN  # the space between sets on the big-line pages
+    per = int(room // (hgt + gap))
     pages = (len(items) + per - 1) // per
     for pg in range(pages):
         y = d.folder_header(f"Dictation · {cfg['label']}", f'Page {pg + 1} of {pages}')
-        slot = (y - M) / per
-        hgt = 1.0 * IN  # top line to base line: half an inch between each line
-        assert hgt < slot - 0.45 * IN, 'writing lines would crowd each other'
+        slot = hgt + gap  # the same space between sets at every size
+        assert gap > 0.45 * IN and y - per * slot >= M - 1, 'writing lines would crowd each other'
         for i in range(min(per, len(items) - pg * per)):
             top = y - i * slot - (slot - hgt) / 2
             base = top - hgt

@@ -1,0 +1,224 @@
+{
+  "num": 5,
+  "slug": "Skill 5",
+  "skillId": "sk-yvqux",
+  "label": "Skill 5 · y, v, qu, x, u",
+  "words": [
+    "yes",
+    "yet",
+    "yam",
+    "yum",
+    "van",
+    "vet",
+    "quit",
+    "box",
+    "fox",
+    "fix",
+    "mix",
+    "six",
+    "wax",
+    "bug",
+    "bun",
+    "bus",
+    "cub",
+    "cup",
+    "cut",
+    "fun",
+    "gum",
+    "hug",
+    "hut",
+    "mud",
+    "nut",
+    "pup",
+    "rug",
+    "run",
+    "sun",
+    "tub",
+    "up",
+    "us"
+  ],
+  "nonsense": [
+    "yub",
+    "vog",
+    "quam",
+    "lux",
+    "mup"
+  ],
+  "red_words": [
+    "I",
+    "a",
+    "the",
+    "to",
+    "play",
+    "see",
+    "for",
+    "like",
+    "have",
+    "you",
+    "who",
+    "what",
+    "where",
+    "go",
+    "so",
+    "look",
+    "want",
+    "come",
+    "said",
+    "saw",
+    "be",
+    "he",
+    "she",
+    "me",
+    "we",
+    "black",
+    "blue",
+    "brown",
+    "yellow",
+    "are",
+    "little",
+    "with",
+    "find",
+    "no",
+    "they",
+    "help",
+    "jump",
+    "was",
+    "will",
+    "went",
+    "one",
+    "two",
+    "three",
+    "four",
+    "that",
+    "this",
+    "there",
+    "do",
+    "my",
+    "too",
+    "down",
+    "must"
+  ],
+  "sort": {
+    "title": "Sort the Words",
+    "groups": [
+      [
+        "short a",
+        [
+          "yam",
+          "van",
+          "wax",
+          "cab",
+          "tag"
+        ]
+      ],
+      [
+        "short e",
+        [
+          "yes",
+          "vet",
+          "yet",
+          "web",
+          "leg"
+        ]
+      ],
+      [
+        "short o",
+        [
+          "box",
+          "fox",
+          "cot",
+          "job",
+          "hop"
+        ]
+      ],
+      [
+        "short u",
+        [
+          "bug",
+          "cup",
+          "mud",
+          "sun",
+          "tub"
+        ]
+      ]
+    ],
+    "directions": "Cut out the words. Read each one. Glue it under its vowel sound."
+  },
+  "sentences": [
+    "Gus has a red cup.",
+    "The fox ran to the box.",
+    "Yes, the pup is up!",
+    "Do you have a bug?",
+    "My van is in the mud.",
+    "Six pups sat in the sun.",
+    "Quit it, Max!",
+    "The vet must fix the cut.",
+    "Mix the mud in the tub.",
+    "Look up at the sun."
+  ],
+  "passages": [
+    {
+      "title": "The Pup",
+      "lines": [
+        "My pup is Gus.",
+        "Gus is a fun pup.",
+        "Gus can run in the sun.",
+        "Gus digs in the mud.",
+        "Gus is in the tub.",
+        "Rub, rub, rub!"
+      ]
+    },
+    {
+      "title": "The Fox",
+      "lines": [
+        "A fox is in a box.",
+        "The fox is red.",
+        "Can the fox get up?",
+        "Yes! The fox is up.",
+        "The fox runs to the den.",
+        "The fox naps in the den."
+      ]
+    },
+    {
+      "title": "Six Bugs",
+      "lines": [
+        "I see six bugs.",
+        "The bugs are on a rug.",
+        "Mom must get the bugs.",
+        "Mom gets a cup.",
+        "The bugs run!",
+        "Run, bugs, run!"
+      ]
+    }
+  ],
+  "dictation": {
+    "sounds": [
+      "/y/",
+      "/v/",
+      "/kw/",
+      "/ks/",
+      "/ŭ/"
+    ],
+    "words": [
+      "yes",
+      "van",
+      "quit",
+      "fox",
+      "cup"
+    ],
+    "phrases": [
+      "a red fox",
+      "six pups",
+      "fix the van",
+      "yes, you can",
+      "up in the sun",
+      "mud on the rug"
+    ],
+    "sentences": [
+      "The fox is in the box.",
+      "My pup can run.",
+      "Gus has a bug.",
+      "The vet must fix it."
+    ]
+  }
+}

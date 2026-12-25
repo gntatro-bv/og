@@ -1,0 +1,164 @@
+{
+  "num": 2,
+  "slug": "Skill 2",
+  "skillId": "sk-dgsih",
+  "label": "Skill 2 · d, g, s, i, h",
+  "words": [
+    "dig",
+    "did",
+    "dip",
+    "dad",
+    "sad",
+    "sip",
+    "sit",
+    "hid",
+    "hit",
+    "him",
+    "hip",
+    "hat",
+    "had",
+    "ham",
+    "gas",
+    "tag",
+    "pig",
+    "pin",
+    "tip",
+    "dim"
+  ],
+  "nonsense": [
+    "hig",
+    "dap",
+    "sim",
+    "dag"
+  ],
+  "red_words": [
+    "I",
+    "a",
+    "the",
+    "to",
+    "play",
+    "see",
+    "for",
+    "like",
+    "have",
+    "you",
+    "who",
+    "what",
+    "where",
+    "go",
+    "so",
+    "look",
+    "want",
+    "come",
+    "said",
+    "saw"
+  ],
+  "sort": {
+    "title": "Sort the Words",
+    "groups": [
+      [
+        "short a",
+        [
+          "dad",
+          "sad",
+          "hat",
+          "ham",
+          "gas",
+          "tag"
+        ]
+      ],
+      [
+        "short i",
+        [
+          "dig",
+          "sip",
+          "hid",
+          "pig",
+          "pin",
+          "tip"
+        ]
+      ]
+    ],
+    "directions": "Cut out the words. Read each one. Glue it under its vowel sound."
+  },
+  "sentences": [
+    "Sid hid the hat.",
+    "Dad had a ham.",
+    "I see a pig.",
+    "The pig digs.",
+    "Look at the tag.",
+    "Come see the pig.",
+    "I want a hat.",
+    "Did you dig a pit?",
+    "Go sit, Sid.",
+    "I saw a hat in the pit."
+  ],
+  "passages": [
+    {
+      "title": "The Pig",
+      "lines": [
+        "I see a pig.",
+        "The pig digs.",
+        "Dig, dig, dig!",
+        "The pig is sad.",
+        "Pam pats the pig.",
+        "Pat, pat, pat.",
+        "The pig sits."
+      ]
+    },
+    {
+      "title": "The Hat",
+      "lines": [
+        "Sid has a hat.",
+        "The hat is tan.",
+        "Sid hid the hat.",
+        "Where is the hat?",
+        "Look!",
+        "The hat is in a pit.",
+        "Sid has the hat!"
+      ]
+    },
+    {
+      "title": "Dad",
+      "lines": [
+        "Dad said, sit.",
+        "I sit.",
+        "Dad has a ham.",
+        "I want ham.",
+        "Dad said, have the ham.",
+        "I have the ham.",
+        "I like ham!"
+      ]
+    }
+  ],
+  "dictation": {
+    "sounds": [
+      "/d/",
+      "/g/",
+      "/s/",
+      "/ĭ/",
+      "/h/"
+    ],
+    "words": [
+      "dig",
+      "sit",
+      "hid",
+      "tag",
+      "him"
+    ],
+    "phrases": [
+      "dig a pit",
+      "his tan hat",
+      "a sad pig",
+      "sit in it",
+      "had a ham",
+      "hid the map"
+    ],
+    "sentences": [
+      "Sid hid the hat.",
+      "I see a pig.",
+      "Dad has a map.",
+      "The pig digs."
+    ]
+  }
+}

@@ -1,0 +1,240 @@
+{
+  "num": 6,
+  "slug": "Skill 6",
+  "skillId": "sk-closed-syllable",
+  "label": "Skill 6 · Closed Syllable",
+  "words": [
+    "cat",
+    "map",
+    "bag",
+    "sit",
+    "pig",
+    "win",
+    "hot",
+    "dog",
+    "top",
+    "bed",
+    "net",
+    "web",
+    "sun",
+    "cup",
+    "bus",
+    "fox",
+    "kid",
+    "jet",
+    "rug",
+    "hen",
+    "yes",
+    "fan",
+    "mop",
+    "lid",
+    "tub"
+  ],
+  "nonsense": [
+    "dib",
+    "vop",
+    "tem",
+    "lun",
+    "gax"
+  ],
+  "red_words": [
+    "I",
+    "a",
+    "the",
+    "to",
+    "play",
+    "see",
+    "for",
+    "like",
+    "have",
+    "you",
+    "who",
+    "what",
+    "where",
+    "go",
+    "so",
+    "look",
+    "want",
+    "come",
+    "said",
+    "saw",
+    "be",
+    "he",
+    "she",
+    "me",
+    "we",
+    "black",
+    "blue",
+    "brown",
+    "yellow",
+    "are",
+    "little",
+    "with",
+    "find",
+    "no",
+    "they",
+    "help",
+    "jump",
+    "was",
+    "will",
+    "went",
+    "one",
+    "two",
+    "three",
+    "four",
+    "that",
+    "this",
+    "there",
+    "do",
+    "my",
+    "too",
+    "down",
+    "must",
+    "now",
+    "well",
+    "new",
+    "all",
+    "good",
+    "say",
+    "of",
+    "his",
+    "her",
+    "him",
+    "had",
+    "some",
+    "as",
+    "then",
+    "could",
+    "when",
+    "were",
+    "them"
+  ],
+  "sort": {
+    "title": "Sort the Words",
+    "groups": [
+      [
+        "a",
+        [
+          "cat",
+          "map",
+          "bag",
+          "fan"
+        ]
+      ],
+      [
+        "e",
+        [
+          "bed",
+          "net",
+          "web",
+          "hen"
+        ]
+      ],
+      [
+        "i",
+        [
+          "sit",
+          "pig",
+          "win",
+          "lid"
+        ]
+      ],
+      [
+        "o",
+        [
+          "hot",
+          "dog",
+          "top",
+          "mop"
+        ]
+      ],
+      [
+        "u",
+        [
+          "sun",
+          "cup",
+          "bus",
+          "tub"
+        ]
+      ]
+    ],
+    "directions": "Cut out the words. Read each one. Glue it under its vowel sound."
+  },
+  "sentences": [
+    "Some kids were in the van.",
+    "Then the dog sat on the rug.",
+    "Her cat is fat.",
+    "When can we go?",
+    "All of them had fun.",
+    "His hat is new.",
+    "The pup could not get up.",
+    "Say yes to him.",
+    "Now the sun is up.",
+    "It is a good bed."
+  ],
+  "passages": [
+    {
+      "title": "The Bus",
+      "lines": [
+        "We got on the bus.",
+        "It was a big red bus.",
+        "Some kids sat up top.",
+        "The kids had fun.",
+        "Now we can run!"
+      ]
+    },
+    {
+      "title": "The Red Hen",
+      "lines": [
+        "Her hen is red.",
+        "The hen sat on a mat.",
+        "When the sun was up, the hen got up.",
+        "The hen ran to Peg.",
+        "Peg fed the hen.",
+        "It was a good hen.",
+        "Peg pets her hen."
+      ]
+    },
+    {
+      "title": "The Van",
+      "lines": [
+        "Dad has a new van.",
+        "The van is tan.",
+        "We all get in the van.",
+        "Dad said, we can go!",
+        "The van went to the lot.",
+        "We had fun in the van."
+      ]
+    }
+  ],
+  "dictation": {
+    "sounds": [
+      "/ă/",
+      "/ĕ/",
+      "/ĭ/",
+      "/ŏ/",
+      "/ŭ/"
+    ],
+    "words": [
+      "cat",
+      "bed",
+      "pig",
+      "dog",
+      "sun"
+    ],
+    "phrases": [
+      "a hot sun",
+      "his red bed",
+      "some fun",
+      "all of them",
+      "the new van",
+      "when the dog sat"
+    ],
+    "sentences": [
+      "Then the dog sat on the rug.",
+      "Her cat is fat.",
+      "We had fun.",
+      "His hat is new."
+    ]
+  }
+}

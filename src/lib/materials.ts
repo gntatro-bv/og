@@ -5,6 +5,11 @@
 // the red words allowed by then.
 
 import skill01 from '../materials/skill-01.json';
+import skill02 from '../materials/skill-02.json';
+import skill03 from '../materials/skill-03.json';
+import skill04 from '../materials/skill-04.json';
+import skill05 from '../materials/skill-05.json';
+import skill06 from '../materials/skill-06.json';
 import { shuffle, sortedSkills } from './gating';
 import type { Skill } from './types';
 
@@ -22,7 +27,7 @@ export interface SkillMaterials {
   dictation: { sounds: string[]; words: string[]; phrases: string[]; sentences: string[] };
 }
 
-export const MATERIALS: SkillMaterials[] = [skill01 as SkillMaterials];
+export const MATERIALS: SkillMaterials[] = [skill01, skill02, skill03, skill04, skill05, skill06] as SkillMaterials[];
 
 export function materialsFor(skillId: string | null | undefined): SkillMaterials | undefined {
   return skillId ? MATERIALS.find((m) => m.skillId === skillId) : undefined;

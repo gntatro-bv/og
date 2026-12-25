@@ -91,8 +91,19 @@ export function suggestSkillIds(text: string, skills: Skill[]): string[] {
   const w = text.trim().toLowerCase();
   // Silent gn and mb are only silent at the start or end (gnat, sign, lamb), not in magnet or number.
   const notHere = (id: string) =>
-    (id === 'sk-gn' && !/^gn|gn$/.test(w)) || (id === 'sk-mb' && !/mb$/.test(w)) || (ed && id === 'sk-ed-ed');
+    (id === 'sk-gn' && !/^gn|gn$/.test(w)) ||
+    (id === 'sk-mb' && !/mb$/.test(w)) ||
+    (id === 'sk-soft-g' && hardG(w)) ||
+    (ed && id === 'sk-ed-ed');
   return [...new Set([...fromCards.filter((id) => !notHere(id)), ...concepts])];
+}
+
+// Common words where g before e, i or y is still hard, as in get and girl.
+const HARD_G = new Set(['get', 'gets', 'give', 'gives', 'gift', 'gifts', 'girl', 'girls', 'gear', 'geese', 'gig', 'begin', 'target', 'forget', 'together', 'tiger', 'finger', 'hunger', 'anger', 'eager', 'gecko', 'girth', 'gild', 'gimp', 'giddy', 'giggle']);
+function hardG(w: string): boolean {
+  if (HARD_G.has(w)) return true;
+  // gg before e, i or y is hard too (bigger, foggy), when it's the only g that would be soft.
+  return /gg[eiy]/.test(w) && !/(^|[^g])g[eiy]/.test(w);
 }
 
 const VOWEL = /[aeiouy]/;
