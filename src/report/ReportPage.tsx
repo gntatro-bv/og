@@ -17,6 +17,8 @@ import { activeSkills } from '../lib/gating';
 import { targetSettings, type DrillTarget } from '../lib/drill';
 import { movePointer, pointerAdvice, READY_ACCURACY, READY_DRILLS, skillChecks } from '../lib/mastery';
 import { localDate } from '../lib/store';
+import { DEFAULT_MINUTES, logMissed, MISSED_REASONS, serviceCsv, serviceTotals } from '../lib/service';
+import type { AppData } from '../lib/types';
 import { paScoresCsv } from '../lib/paGoals';
 import { LESSON_COMPONENTS, type LessonComponent } from '../lib/types';
 import type { PageProps } from '../settings/SettingsPage';
@@ -229,6 +231,8 @@ export default function ReportPage({ data, update }: Pick<PageProps, 'data'> & {
         </div>
       )}
 
+      <ServiceCard data={data} update={update} studentIds={studentIds} from={from} to={to} copy={copy} />
+
       {paScores.length > 0 && (
         <div className="form-card">
           <h3>Phonological awareness scores</h3>
@@ -271,6 +275,151 @@ export default function ReportPage({ data, update }: Pick<PageProps, 'data'> & {
       </div>
       {message && <p className="notice">{message}</p>}
     </section>
+  );
+}
+
+function ServiceCard({
+  data,
+  update,
+  studentIds,
+  from,
+  to,
+  copy,
+}: {
+  data: AppData;
+  update?: PageProps['update'];
+  studentIds: string[];
+  from: string;
+  to: string;
+  copy: (text: string, ok: string) => void;
+}) {
+  const [adding, setAdding] = useState(false);
+  const [date, setDate] = useState(localDate());
+  const [minutes, setMinutes] = useState(DEFAULT_MINUTES);
+  const [reason, setReason] = useState(MISSED_REASONS[0]);
+  const [note, setNote] = useState('');
+  const [who, setWho] = useState<string[]>(studentIds);
+  const entries = data.serviceLog.filter((e) => studentIds.includes(e.studentId) && e.date >= from && e.date <= to);
+  const totals = serviceTotals(entries, studentIds);
+  const name = (id: string) => data.students.find((s) => s.id === id)?.name ?? 'Removed student';
+  const missed = entries.filter((e) => e.status === 'missed').sort((a, b) => b.date.localeCompare(a.date));
+  return (
+    <div className="form-card">
+      <h3>Service minutes</h3>
+      {entries.length === 0 ? (
+        <p className="hint">Nothing logged for these dates yet. Lessons ask for minutes and who was there when you finish them.</p>
+      ) : (
+        <>
+          <table className="word-table">
+            <thead>
+              <tr>
+                <th>Student</th>
+                <th>Minutes given</th>
+                <th>Missed</th>
+              </tr>
+            </thead>
+            <tbody>
+              {totals.map((t) => (
+                <tr key={t.studentId}>
+                  <td>{name(t.studentId)}</td>
+                  <td>
+                    {t.delivered} ({t.sessions} session{t.sessions === 1 ? '' : 's'})
+                  </td>
+                  <td className={t.missedSessions ? 'low' : ''}>
+                    {t.missed} ({t.missedSessions})
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          {missed.length > 0 && (
+            <ul className="plan-list">
+              {missed.slice(0, 8).map((e) => (
+                <li key={e.id}>
+                  {e.date} · {name(e.studentId)} · {e.minutes} min · {e.reason}
+                  {e.note ? ` (${e.note})` : ''}
+                </li>
+              ))}
+            </ul>
+          )}
+        </>
+      )}
+      <div className="form-actions">
+        {entries.length > 0 && (
+          <button onClick={() => copy(serviceCsv(data, entries), 'Service log copied for a spreadsheet.')}>Copy service log</button>
+        )}
+        {update && !adding && (
+          <button
+            onClick={() => {
+              setWho(studentIds);
+              setAdding(true);
+            }}
+          >
+            Log a missed session
+          </button>
+        )}
+      </div>
+      {adding && update && (
+        <div className="form-card">
+          <div className="filters">
+            <label>
+              Date
+              <input type="date" value={date} onChange={(e) => setDate(e.target.value || localDate())} />
+            </label>
+            <label>
+              Minutes missed
+              <input
+                type="number"
+                min={1}
+                max={240}
+                inputMode="numeric"
+                value={minutes}
+                onChange={(e) => setMinutes(Math.max(1, Math.min(240, parseInt(e.target.value, 10) || 1)))}
+              />
+            </label>
+            <label>
+              Why
+              <select value={reason} onChange={(e) => setReason(e.target.value)}>
+                {MISSED_REASONS.map((r) => (
+                  <option key={r}>{r}</option>
+                ))}
+              </select>
+            </label>
+          </div>
+          <p className="field-label">Who missed it?</p>
+          <div className="chip-row">
+            {studentIds.map((id) => (
+              <button
+                key={id}
+                className={who.includes(id) ? 'chip on' : 'chip'}
+                aria-pressed={who.includes(id)}
+                onClick={() => setWho(who.includes(id) ? who.filter((x) => x !== id) : [...who, id])}
+              >
+                {name(id)}
+              </button>
+            ))}
+          </div>
+          <label>
+            Note (optional)
+            <input value={note} onChange={(e) => setNote(e.target.value)} />
+          </label>
+          <div className="form-actions">
+            <button
+              className="primary"
+              disabled={who.length === 0}
+              onClick={() => {
+                update((d) => logMissed(d, date, who, minutes, reason, note));
+                setAdding(false);
+                setNote('');
+              }}
+            >
+              Save missed session
+            </button>
+            <button onClick={() => setAdding(false)}>Cancel</button>
+          </div>
+        </div>
+      )}
+    </div>
   );
 }
 

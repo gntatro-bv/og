@@ -184,6 +184,16 @@ your Supabase address and public key, but not your vault code, so a student
 screen can't open your data. **New screen code** stops old screens from getting
 anything.
 
+**Service minutes**
+
+When you finish a lesson, the app asks how many minutes it ran (it suggests
+the time since you started) and who was there. Anyone who wasn't gets a missed
+session with a reason, like "Student absent" or "School event or assembly".
+**Log service** at the top of a lesson does the same at any time. The Report's
+**Service minutes** card totals minutes given and missed per student for the
+chosen dates, lists recent missed sessions, has **Log a missed session** for
+days with no lesson, and **Copy service log** for a spreadsheet.
+
 **Reading and spelling pointers**
 
 Each group or student has a **reading pointer** and a **spelling pointer**

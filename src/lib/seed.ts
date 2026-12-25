@@ -261,6 +261,7 @@ export function sampleData(): AppData {
     misses: [],
     lessons: [],
     paScores: [],
+    serviceLog: [],
     prefs: {
       shuffleVisualDrill: true,
       shuffleAuditoryDrill: true,

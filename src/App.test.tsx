@@ -504,3 +504,25 @@ describe('backup', () => {
     await waitFor(() => expect(saved().words).toHaveLength(1));
   });
 });
+
+describe('service minutes', () => {
+  it('asks for minutes and who was there when a lesson is finished, and shows it in the report', () => {
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: 'Start the lesson' }));
+    const parts = within(document.querySelector('.part-list') as HTMLElement).getAllByRole('button');
+    fireEvent.click(parts[parts.length - 1]);
+    fireEvent.click(screen.getByRole('button', { name: /Done · finish lesson/ }));
+    const dialog = screen.getByRole('dialog', { name: 'Log service minutes' });
+    fireEvent.change(within(dialog).getByLabelText('Minutes'), { target: { value: '25' } });
+    const jordan = within(dialog).getByText('Jordan (sample)').closest('li') as HTMLElement;
+    fireEvent.click(within(jordan).getByRole('button', { name: 'Here' }));
+    fireEvent.change(within(jordan).getByLabelText(/Why Jordan/), { target: { value: 'Testing' } });
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Save service' }));
+    const log = saved().serviceLog;
+    expect(log).toHaveLength(3);
+    expect(log.find((e: { studentId: string }) => e.studentId === 'st-2')).toMatchObject({ status: 'missed', reason: 'Testing', minutes: 25 });
+    fireEvent.click(screen.getByRole('button', { name: 'Report' }));
+    expect(screen.getByText('Service minutes')).toBeTruthy();
+    expect(screen.getByText(/Jordan \(sample\) · 25 min · Testing/)).toBeTruthy();
+  });
+});

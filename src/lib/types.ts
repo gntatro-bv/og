@@ -224,6 +224,19 @@ export interface Lesson {
   parts: LessonPart[];
 }
 
+/** One student's service for one day: minutes given, or a missed session and why. */
+export interface ServiceEntry {
+  id: string;
+  date: string;
+  studentId: string;
+  minutes: number;
+  status: 'delivered' | 'missed';
+  reason?: string;
+  note?: string;
+  /** The lesson it came from, if any. */
+  lessonId?: string;
+}
+
 export interface AppData {
   version: 1;
   skills: Skill[];
@@ -236,6 +249,7 @@ export interface AppData {
   misses: MissRecord[];
   lessons: Lesson[];
   paScores: PaScore[];
+  serviceLog: ServiceEntry[];
   prefs: {
     shuffleVisualDrill: boolean;
     /** true: mix up the auditory cards; false: show them in queue order. */
