@@ -10,8 +10,15 @@ describe('resources', () => {
     const paths = [
       ...resources.kinds.map((k) => k.all),
       ...resources.skills.flatMap((s) => [s.all, ...Object.values(s.files)]),
+      resources.redWords.all,
+      ...resources.redWords.grades.map((g) => g.file),
     ];
     for (const p of paths) expect(inApp.has(p), p).toBe(true);
+  });
+
+  it('red word cards are their own section, by grade', () => {
+    expect(resources.redWords.grades.map((g) => g.grade)).toEqual(['K', '1', '2', '3']);
+    expect(resources.kinds.find((k) => k.id === 'word-cards')?.about).not.toMatch(/red/i);
   });
 
   it('every skill with materials has printables', () => {

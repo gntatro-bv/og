@@ -11,6 +11,7 @@ Run:  python3 tools/materials/publish.py
 import glob
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -25,7 +26,7 @@ PUBLIC = os.path.join(REPO, 'public', 'materials')
 # [id, file name the maker writes (after "Skill N "), name shown, one line on what it is]
 KINDS = [
     ['sound-cards', 'Sound Cards', 'Sound cards', 'The skill\'s sounds for the quick drill, 2 by 2, with a key page.'],
-    ['word-cards', 'Word Cards', 'Word cards', '3 by 3, no lines, for a paper cutter. Red words too.'],
+    ['word-cards', 'Word Cards', 'Word cards', '3 by 3, no lines, for a paper cutter.'],
     ['word-lists', 'Word Lists', 'Word lists', 'Eight random lists of 10.'],
     ['teacher-list', 'Word List - Teacher', 'Teacher word list', 'Every real, made-up and red word for the skill.'],
     ['word-sort', 'Word Sort', 'Word sort', 'Landscape page to glue onto, and cards to cut.'],
@@ -45,6 +46,37 @@ KINDS = [
 ]
 
 
+GRADES = [['K', 'Kindergarten', 'K'], ['1', '1st grade', '1st'], ['2', '2nd grade', '2nd'], ['3', '3rd grade', '3rd']]
+
+
+def red_words_by_grade():
+    """Garrett's HFW order (src/lib/hfw.ts), grouped by grade, in his order."""
+    src = open(os.path.join(REPO, 'src', 'lib', 'hfw.ts')).read()
+    found = re.findall(r"""^  \[(['"])(.+?)\1, '(K|1|2|3)'""", src, re.M)
+    return {g: [w for _, w, gr in found if gr == g] for g, _, _ in GRADES}
+
+
+def red_words(tmp):
+    """Red word cards, their own section: one PDF per grade and one with every grade."""
+    sys.path.insert(0, HERE)
+    import make_materials
+    folder = os.path.join(PUBLIC, 'red-words')
+    os.makedirs(folder)
+    words = red_words_by_grade()
+    grades, paths = [], []
+    for g, name, short in GRADES:
+        if not words[g]:
+            continue
+        dest = os.path.join(folder, f'grade-{g}.pdf')
+        made = os.path.join(tmp, f'red-{g}.pdf')
+        make_materials.red_word_cards(words[g], f'Red word · {short}', f'Red Words - {name}', made)
+        shutil.copy(made, dest)
+        paths.append(dest)
+        grades.append({'grade': g, 'name': name, 'count': len(words[g]), 'file': f'materials/red-words/grade-{g}.pdf'})
+    combine(paths, os.path.join(folder, 'all.pdf'))
+    return {'about': '3 by 3, no lines, for a paper cutter. Your HFW list in order, by grade.', 'grades': grades, 'all': 'materials/red-words/all.pdf'}
+
+
 def combine(paths, out):
     w = PdfWriter()
     for p in paths:
@@ -62,6 +94,7 @@ def main():
     skills = []
     by_kind = {k[0]: [] for k in KINDS}
     with tempfile.TemporaryDirectory() as tmp:
+        red = red_words(tmp)
         for path in configs:
             cfg = json.load(open(path))
             made = os.path.join(tmp, str(cfg['num']))
@@ -85,7 +118,7 @@ def main():
             continue
         combine(by_kind[kid], os.path.join(PUBLIC, 'kinds', f'{kid}.pdf'))
         kinds.append({'id': kid, 'name': name, 'about': about, 'all': f'materials/kinds/{kid}.pdf'})
-    manifest = {'kinds': kinds, 'skills': skills}
+    manifest = {'kinds': kinds, 'skills': skills, 'redWords': red}
     with open(os.path.join(REPO, 'src', 'materials', 'resources.json'), 'w') as f:
         json.dump(manifest, f, indent=2)
         f.write('\n')

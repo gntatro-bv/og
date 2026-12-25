@@ -342,6 +342,9 @@ describe('resources', () => {
     expect(screen.getByText('Dictation')).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'By kind' }));
     expect(screen.getByRole('link', { name: 'All dictation' }).getAttribute('href')).toMatch(/materials\/kinds\/dictation\.pdf$/);
+    fireEvent.click(screen.getByRole('button', { name: 'Red words' }));
+    expect(screen.getByText('Kindergarten')).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'All grades' }).getAttribute('href')).toMatch(/materials\/red-words\/all\.pdf$/);
   });
 });
 

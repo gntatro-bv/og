@@ -140,7 +140,13 @@ def word_cards(cfg, out):
     """3 by 3 on a landscape page, no lines, so the office can cut them on a paper cutter."""
     d = Doc(os.path.join(out, f"{cfg['slug']} Word Cards.pdf"), f"{cfg['label']} Word Cards", land=True)
     grid_cards(d, cfg['words'], 3, 3, cfg['label'], 80, lines=False)
-    grid_cards(d, cfg['red_words'], 3, 3, f"Red word · {cfg['slug']}", 80, lines=False)
+    d.save()
+
+
+def red_word_cards(words, label, title, path):
+    """Red word cards for one grade, in the same 3 by 3 format as the word cards."""
+    d = Doc(path, title, land=True)
+    grid_cards(d, words, 3, 3, label, 80, lines=False)
     d.save()
 
 
