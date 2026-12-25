@@ -1,0 +1,288 @@
+{
+  "num": 28,
+  "slug": "Skill 28",
+  "skillId": "sk-wild-old-1",
+  "label": "Skill 28 · Wild Old Words: ild, ind, old",
+  "words": [
+    "wild",
+    "mild",
+    "child",
+    "find",
+    "mind",
+    "kind",
+    "bind",
+    "blind",
+    "grind",
+    "behind",
+    "old",
+    "bold",
+    "cold",
+    "fold",
+    "gold",
+    "hold",
+    "told",
+    "scold",
+    "sold",
+    "mold"
+  ],
+  "nonsense": [
+    "bild",
+    "pind",
+    "zold",
+    "strold",
+    "vind"
+  ],
+  "red_words": [
+    "I",
+    "a",
+    "the",
+    "to",
+    "play",
+    "see",
+    "for",
+    "like",
+    "have",
+    "you",
+    "who",
+    "what",
+    "where",
+    "go",
+    "so",
+    "look",
+    "want",
+    "come",
+    "said",
+    "saw",
+    "be",
+    "he",
+    "she",
+    "me",
+    "we",
+    "black",
+    "blue",
+    "brown",
+    "yellow",
+    "are",
+    "little",
+    "with",
+    "find",
+    "no",
+    "they",
+    "help",
+    "jump",
+    "was",
+    "will",
+    "went",
+    "one",
+    "two",
+    "three",
+    "four",
+    "that",
+    "this",
+    "there",
+    "do",
+    "my",
+    "too",
+    "down",
+    "must",
+    "now",
+    "well",
+    "new",
+    "all",
+    "good",
+    "say",
+    "our",
+    "out",
+    "eat",
+    "soon",
+    "please",
+    "under",
+    "into",
+    "pretty",
+    "funny",
+    "away",
+    "of",
+    "his",
+    "her",
+    "him",
+    "had",
+    "some",
+    "as",
+    "then",
+    "could",
+    "when",
+    "were",
+    "them",
+    "put",
+    "take",
+    "ask",
+    "an",
+    "over",
+    "just",
+    "from",
+    "any",
+    "how",
+    "know",
+    "every",
+    "old",
+    "by",
+    "after",
+    "think",
+    "let",
+    "going",
+    "walk",
+    "again",
+    "may",
+    "stop",
+    "fly",
+    "round",
+    "give",
+    "once",
+    "open",
+    "pull",
+    "sit",
+    "tell",
+    "best",
+    "both",
+    "fast",
+    "wash",
+    "wish",
+    "six",
+    "seven",
+    "eight",
+    "much",
+    "together",
+    "ten",
+    "bring",
+    "drink",
+    "hold",
+    "full",
+    "people",
+    "cut",
+    "kind"
+  ],
+  "sort": {
+    "title": "Sort the Words",
+    "groups": [
+      [
+        "ild",
+        [
+          "wild",
+          "mild",
+          "child"
+        ]
+      ],
+      [
+        "ind",
+        [
+          "find",
+          "mind",
+          "kind",
+          "blind"
+        ]
+      ],
+      [
+        "old",
+        [
+          "old",
+          "cold",
+          "gold",
+          "hold"
+        ]
+      ]
+    ],
+    "directions": "Cut out the words. Read each one. Glue it under its ending."
+  },
+  "sentences": [
+    "The child is kind.",
+    "I can find my gold ring.",
+    "It is cold.",
+    "Hold my hand.",
+    "The wild cat ran.",
+    "Mind the step.",
+    "He told me a joke.",
+    "Fold the cape.",
+    "The old man is kind.",
+    "Go behind the shed."
+  ],
+  "passages": [
+    {
+      "title": "The Gold",
+      "lines": [
+        "An old man had gold.",
+        "He hid the gold behind a stone.",
+        "A child came by.",
+        "The child did not find the gold.",
+        "The man told the child where it was.",
+        "The child was glad."
+      ]
+    },
+    {
+      "title": "Cold",
+      "lines": [
+        "It is cold.",
+        "The wind is wild.",
+        "Hold my hand.",
+        "We will go inside.",
+        "It is not cold inside."
+      ]
+    },
+    {
+      "title": "The Kind Child",
+      "lines": [
+        "A child saw a blind pup.",
+        "The child was kind.",
+        "She held the pup.",
+        "She told her mom.",
+        "Now the pup is home."
+      ]
+    }
+  ],
+  "dictation": {
+    "sounds": [
+      "/īld/",
+      "/īnd/",
+      "/ōld/",
+      "/ī/",
+      "/ō/"
+    ],
+    "words": [
+      "wild",
+      "find",
+      "cold",
+      "kind",
+      "gold"
+    ],
+    "phrases": [
+      "a wild child",
+      "find the gold",
+      "so cold",
+      "hold my hand",
+      "an old man",
+      "behind the shed"
+    ],
+    "sentences": [
+      "The child is kind.",
+      "It is cold.",
+      "Hold my hand.",
+      "Go behind the shed."
+    ]
+  },
+  "sound_cards": [
+    {
+      "card": "ild",
+      "sound": "/īld/",
+      "key": "wild"
+    },
+    {
+      "card": "ind",
+      "sound": "/īnd/",
+      "key": "find"
+    },
+    {
+      "card": "old",
+      "sound": "/ōld/",
+      "key": "cold"
+    }
+  ]
+}

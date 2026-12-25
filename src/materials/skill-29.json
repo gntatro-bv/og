@@ -1,0 +1,283 @@
+{
+  "num": 29,
+  "slug": "Skill 29",
+  "skillId": "sk-wild-old-2",
+  "label": "Skill 29 · Wild Old Words: olt, ost, oll",
+  "words": [
+    "bolt",
+    "colt",
+    "jolt",
+    "volt",
+    "molt",
+    "most",
+    "host",
+    "post",
+    "roll",
+    "toll",
+    "poll",
+    "troll",
+    "stroll",
+    "scroll",
+    "droll"
+  ],
+  "nonsense": [
+    "zolt",
+    "drolt",
+    "nost",
+    "voll",
+    "spolt"
+  ],
+  "red_words": [
+    "I",
+    "a",
+    "the",
+    "to",
+    "play",
+    "see",
+    "for",
+    "like",
+    "have",
+    "you",
+    "who",
+    "what",
+    "where",
+    "go",
+    "so",
+    "look",
+    "want",
+    "come",
+    "said",
+    "saw",
+    "be",
+    "he",
+    "she",
+    "me",
+    "we",
+    "black",
+    "blue",
+    "brown",
+    "yellow",
+    "are",
+    "little",
+    "with",
+    "find",
+    "no",
+    "they",
+    "help",
+    "jump",
+    "was",
+    "will",
+    "went",
+    "one",
+    "two",
+    "three",
+    "four",
+    "that",
+    "this",
+    "there",
+    "do",
+    "my",
+    "too",
+    "down",
+    "must",
+    "now",
+    "well",
+    "new",
+    "all",
+    "good",
+    "say",
+    "our",
+    "out",
+    "eat",
+    "soon",
+    "please",
+    "under",
+    "into",
+    "pretty",
+    "funny",
+    "away",
+    "of",
+    "his",
+    "her",
+    "him",
+    "had",
+    "some",
+    "as",
+    "then",
+    "could",
+    "when",
+    "were",
+    "them",
+    "put",
+    "take",
+    "ask",
+    "an",
+    "over",
+    "just",
+    "from",
+    "any",
+    "how",
+    "know",
+    "every",
+    "old",
+    "by",
+    "after",
+    "think",
+    "let",
+    "going",
+    "walk",
+    "again",
+    "may",
+    "stop",
+    "fly",
+    "round",
+    "give",
+    "once",
+    "open",
+    "has",
+    "live",
+    "pull",
+    "sit",
+    "tell",
+    "best",
+    "both",
+    "fast",
+    "wash",
+    "wish",
+    "six",
+    "seven",
+    "eight",
+    "much",
+    "together",
+    "ten",
+    "bring",
+    "drink",
+    "hold",
+    "full",
+    "people",
+    "cut",
+    "kind"
+  ],
+  "sort": {
+    "title": "Sort the Words",
+    "groups": [
+      [
+        "olt",
+        [
+          "bolt",
+          "colt",
+          "jolt",
+          "volt"
+        ]
+      ],
+      [
+        "ost",
+        [
+          "most",
+          "host",
+          "post"
+        ]
+      ],
+      [
+        "oll",
+        [
+          "roll",
+          "toll",
+          "troll",
+          "stroll"
+        ]
+      ]
+    ],
+    "directions": "Cut out the words. Read each one. Glue it under its ending."
+  },
+  "sentences": [
+    "The colt can run.",
+    "Roll the log.",
+    "Most kids like to play.",
+    "The post is old.",
+    "The troll is big.",
+    "We had a jolt.",
+    "Stroll to the pond.",
+    "Bolt the gate.",
+    "The host has a scroll.",
+    "Where do you live?"
+  ],
+  "passages": [
+    {
+      "title": "The Colt",
+      "lines": [
+        "A colt was in the pen.",
+        "The colt was most fun.",
+        "It can roll in the grass.",
+        "It can jolt and run.",
+        "Then it naps by the post."
+      ]
+    },
+    {
+      "title": "The Troll",
+      "lines": [
+        "A troll lives under a rock.",
+        "The troll has a scroll.",
+        "The scroll is old.",
+        "Most kids think the troll is bad.",
+        "But the troll is kind!"
+      ]
+    },
+    {
+      "title": "The Stroll",
+      "lines": [
+        "We went on a stroll.",
+        "We went past the post.",
+        "We saw a colt.",
+        "Then it was cold, so we went home."
+      ]
+    }
+  ],
+  "dictation": {
+    "sounds": [
+      "/ōlt/",
+      "/ōst/",
+      "/ōl/",
+      "/ō/",
+      "/l/"
+    ],
+    "words": [
+      "colt",
+      "most",
+      "roll",
+      "bolt",
+      "post"
+    ],
+    "phrases": [
+      "a fast colt",
+      "roll the log",
+      "most of the kids",
+      "an old post",
+      "bolt the gate",
+      "the troll"
+    ],
+    "sentences": [
+      "The colt can run.",
+      "Roll the log.",
+      "Bolt the gate.",
+      "The post is old."
+    ]
+  },
+  "sound_cards": [
+    {
+      "card": "olt",
+      "sound": "/ōlt/",
+      "key": "colt"
+    },
+    {
+      "card": "ost",
+      "sound": "/ōst/",
+      "key": "most"
+    },
+    {
+      "card": "oll",
+      "sound": "/ōl/",
+      "key": "roll"
+    }
+  ]
+}

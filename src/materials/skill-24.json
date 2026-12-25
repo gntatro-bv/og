@@ -1,0 +1,262 @@
+{
+  "num": 24,
+  "slug": "Skill 24",
+  "skillId": "sk-u_e",
+  "label": "Skill 24 · u-e",
+  "words": [
+    "cube",
+    "mule",
+    "cute",
+    "tube",
+    "flute",
+    "tune",
+    "use",
+    "dude",
+    "fuse",
+    "duke",
+    "mute",
+    "rude",
+    "dune",
+    "fume",
+    "juke",
+    "rule",
+    "plume",
+    "prune",
+    "crude"
+  ],
+  "nonsense": [
+    "bute",
+    "mude",
+    "glune",
+    "tuke",
+    "frube"
+  ],
+  "red_words": [
+    "I",
+    "a",
+    "the",
+    "to",
+    "play",
+    "see",
+    "for",
+    "like",
+    "have",
+    "you",
+    "who",
+    "what",
+    "where",
+    "go",
+    "so",
+    "look",
+    "want",
+    "come",
+    "said",
+    "saw",
+    "be",
+    "he",
+    "she",
+    "me",
+    "we",
+    "black",
+    "blue",
+    "brown",
+    "yellow",
+    "are",
+    "little",
+    "with",
+    "find",
+    "no",
+    "they",
+    "help",
+    "jump",
+    "was",
+    "will",
+    "went",
+    "one",
+    "two",
+    "three",
+    "four",
+    "that",
+    "this",
+    "there",
+    "do",
+    "my",
+    "too",
+    "down",
+    "must",
+    "now",
+    "well",
+    "new",
+    "all",
+    "good",
+    "say",
+    "our",
+    "out",
+    "eat",
+    "soon",
+    "please",
+    "under",
+    "into",
+    "pretty",
+    "funny",
+    "away",
+    "of",
+    "his",
+    "her",
+    "him",
+    "had",
+    "some",
+    "as",
+    "then",
+    "could",
+    "when",
+    "were",
+    "them",
+    "put",
+    "take",
+    "ask",
+    "an",
+    "over",
+    "just",
+    "from",
+    "any",
+    "how",
+    "know",
+    "every",
+    "old",
+    "by",
+    "after",
+    "think",
+    "let",
+    "going",
+    "walk",
+    "again",
+    "may",
+    "stop",
+    "fly",
+    "round",
+    "give",
+    "pull",
+    "sit",
+    "tell",
+    "best",
+    "both",
+    "fast",
+    "wash",
+    "wish",
+    "six",
+    "seven",
+    "eight",
+    "much"
+  ],
+  "sort": {
+    "title": "Sort the Words",
+    "groups": [
+      [
+        "short u",
+        [
+          "cub",
+          "tub",
+          "cut",
+          "hug"
+        ]
+      ],
+      [
+        "u-e",
+        [
+          "cube",
+          "tube",
+          "cute",
+          "mule"
+        ]
+      ]
+    ],
+    "directions": "Cut out the words. Read each one. Glue it under the vowel sound."
+  },
+  "sentences": [
+    "The cube is blue.",
+    "The mule is cute.",
+    "Use the tube.",
+    "Play a tune on the flute.",
+    "Do not be rude.",
+    "Give me a prune.",
+    "The dune is so big.",
+    "That is the rule.",
+    "The cute pup ran away.",
+    "Funny Duke has a tube."
+  ],
+  "passages": [
+    {
+      "title": "The Mule",
+      "lines": [
+        "Luke has a mule.",
+        "The mule is cute.",
+        "The mule likes to nap.",
+        "Luke rides the mule.",
+        "Luke and the mule are pals."
+      ]
+    },
+    {
+      "title": "The Flute",
+      "lines": [
+        "June has a flute.",
+        "She can play a tune.",
+        "The tune is pretty.",
+        "June can play the flute at home.",
+        "Her mom likes the tune."
+      ]
+    },
+    {
+      "title": "The Dune",
+      "lines": [
+        "We went to the dunes.",
+        "The sand was hot.",
+        "We slid down a dune.",
+        "It was so much fun!",
+        "Then we went home."
+      ]
+    }
+  ],
+  "dictation": {
+    "sounds": [
+      "/ū/",
+      "/ōō/",
+      "/ŭ/",
+      "/k/",
+      "/t/"
+    ],
+    "words": [
+      "cube",
+      "mule",
+      "cute",
+      "tube",
+      "flute"
+    ],
+    "phrases": [
+      "a cute mule",
+      "use the tube",
+      "a pretty tune",
+      "the big dune",
+      "a rule to use",
+      "give me a cube"
+    ],
+    "sentences": [
+      "The mule is cute.",
+      "Use the tube.",
+      "Play a tune on the flute.",
+      "That is the rule."
+    ]
+  },
+  "sound_cards": [
+    {
+      "card": "u_e",
+      "sound": "/ū/",
+      "key": "cube"
+    },
+    {
+      "card": "u_e",
+      "sound": "/ōō/",
+      "key": "flute"
+    }
+  ]
+}
