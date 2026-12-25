@@ -152,5 +152,32 @@
         "I have a nap."
       ]
     }
+  ],
+  "sound_cards": [
+    {
+      "card": "t",
+      "sound": "/t/",
+      "key": "top"
+    },
+    {
+      "card": "p",
+      "sound": "/p/",
+      "key": "pig"
+    },
+    {
+      "card": "n",
+      "sound": "/n/",
+      "key": "nest"
+    },
+    {
+      "card": "a",
+      "sound": "/ă/",
+      "key": "apple"
+    },
+    {
+      "card": "m",
+      "sound": "/m/",
+      "key": "map"
+    }
   ]
 }

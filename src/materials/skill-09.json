@@ -211,5 +211,27 @@
       "The path is wet.",
       "Then we sat in the sun."
     ]
-  }
+  },
+  "sound_cards": [
+    {
+      "card": "th",
+      "sound": "/th/ unvoiced",
+      "key": "thin"
+    },
+    {
+      "card": "th",
+      "sound": "/th/ voiced",
+      "key": "this"
+    },
+    {
+      "card": "sh",
+      "sound": "/sh/",
+      "key": "ship"
+    },
+    {
+      "card": "ch",
+      "sound": "/ch/",
+      "key": "chin"
+    }
+  ]
 }

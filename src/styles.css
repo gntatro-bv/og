@@ -583,7 +583,9 @@ textarea {
 .fluency-word.after { opacity: 0.35; }
 .fluency-count { text-align: right; color: var(--muted); font-size: 0.95rem; }
 .fluency-timer { font-size: 2.4rem; font-weight: 700; font-variant-numeric: tabular-nums; }
-.fluency-result { font-size: 1.2rem; font-weight: 600; }
+.fluency-result { font-size: 1.2rem; font-weight: 600; list-style: none; padding: 0; margin: 0.4rem 0; }
+.fluency-student h4 { margin: 1rem 0 0; font-size: 1.05rem; }
+.fluency-student details { margin-bottom: 0.6rem; }
 
 /* Dictation part: phrases and sentences to read aloud */
 .read-aloud { border-top: 1px solid var(--line); margin-top: 1.2rem; padding-top: 0.8rem; }

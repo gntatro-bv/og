@@ -160,5 +160,32 @@
       "Dad has a map.",
       "The pig digs."
     ]
-  }
+  },
+  "sound_cards": [
+    {
+      "card": "d",
+      "sound": "/d/",
+      "key": "dog"
+    },
+    {
+      "card": "g",
+      "sound": "/g/",
+      "key": "goat"
+    },
+    {
+      "card": "s",
+      "sound": "/s/",
+      "key": "sun"
+    },
+    {
+      "card": "i",
+      "sound": "/ĭ/",
+      "key": "itch"
+    },
+    {
+      "card": "h",
+      "sound": "/h/",
+      "key": "hat"
+    }
+  ]
 }

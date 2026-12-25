@@ -236,5 +236,37 @@
       "The slug slid on the rug.",
       "Max has a plan."
     ]
-  }
+  },
+  "sound_cards": [
+    {
+      "card": "bl",
+      "sound": "/bl/",
+      "key": "blob"
+    },
+    {
+      "card": "cl",
+      "sound": "/cl/",
+      "key": "clap"
+    },
+    {
+      "card": "fl",
+      "sound": "/fl/",
+      "key": "flag"
+    },
+    {
+      "card": "gl",
+      "sound": "/gl/",
+      "key": "glad"
+    },
+    {
+      "card": "pl",
+      "sound": "/pl/",
+      "key": "plan"
+    },
+    {
+      "card": "sl",
+      "sound": "/sl/",
+      "key": "slip"
+    }
+  ]
 }

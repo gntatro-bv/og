@@ -188,5 +188,32 @@
       "She has a cap.",
       "We can hop."
     ]
-  }
+  },
+  "sound_cards": [
+    {
+      "card": "b",
+      "sound": "/b/",
+      "key": "bat"
+    },
+    {
+      "card": "l",
+      "sound": "/l/",
+      "key": "lamp"
+    },
+    {
+      "card": "r",
+      "sound": "/r/",
+      "key": "rug"
+    },
+    {
+      "card": "o",
+      "sound": "/ŏ/",
+      "key": "octopus"
+    },
+    {
+      "card": "c",
+      "sound": "/k/",
+      "key": "cat"
+    }
+  ]
 }

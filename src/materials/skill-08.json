@@ -211,5 +211,17 @@
       "I wish I had a fish.",
       "Put the fish in the dish."
     ]
-  }
+  },
+  "sound_cards": [
+    {
+      "card": "sh",
+      "sound": "/sh/",
+      "key": "ship"
+    },
+    {
+      "card": "ch",
+      "sound": "/ch/",
+      "key": "chin"
+    }
+  ]
 }

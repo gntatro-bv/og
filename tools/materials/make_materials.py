@@ -38,6 +38,7 @@ def fit(s, font, size, width):
 class Doc:
     def __init__(self, path, title, land=False, size=None):
         self.size = size or (landscape(letter) if land else letter)
+        self.path = path
         self.c = canvas.Canvas(path, pagesize=self.size)
         self.c.setTitle(title)
         self.c.setAuthor('Mr. Tatro')
@@ -589,6 +590,100 @@ def field_of_4(cfg, out, rnd):
     d.save()
 
 
+def sound_cards(cfg, out):
+    """The skill's sound cards for the quick drill: one big spelling per card, 3 by 3 with no
+    lines like the word cards, then a key page for the teacher with each sound and a key word."""
+    cards = cfg.get('sound_cards') or []
+    if not cards:
+        return
+    d = Doc(os.path.join(out, f"{cfg['slug']} Sound Cards.pdf"), f"{cfg['label']} Sound Cards", land=True)
+    grid_cards(d, list(dict.fromkeys(c['card'] for c in cards)), 3, 3, cfg['label'], 130, lines=False)
+    d.save()
+    # Key page (adult-facing) in its own file, combined after the cards.
+    k = Doc(os.path.join(out, f"{cfg['slug']} Sound Cards Key.pdf"), f"{cfg['label']} Sound Card Key")
+    W, H = k.W, k.H
+    y = H - M - 20
+    k.text(M, y, f"Sound cards: {cfg['label']}", 22, bold=True)
+    y -= 0.45 * IN
+    k.text(M, y, 'Show a card. Students say the sound. Say the key word if they need help.', 14)
+    y -= 0.55 * IN
+    for head, x in (('Card', M), ('Sound', M + 1.6 * IN), ('Key word', M + 3.8 * IN)):
+        k.text(x, y, head, 18, bold=True)
+    y -= 0.15 * IN
+    k.c.setLineWidth(0.75)
+    k.c.line(M, y, W - M, y)
+    y -= 0.4 * IN
+    for c in cards:
+        k.text(M, y, c['card'], 18)
+        k.text(M + 1.6 * IN, y, c['sound'], 18)
+        k.text(M + 3.8 * IN, y, c['key'], 18)
+        y -= 0.45 * IN
+    k.page()
+    k.save()
+    from pypdf import PdfWriter
+    w = PdfWriter()
+    for f in (d, k):
+        w.append(f.path)
+    with open(d.path, 'wb') as fh:
+        w.write(fh)
+    os.remove(k.path)
+
+
+def earlier_materials(cfg):
+    """The material sets for skills before this one, from the same folder."""
+    here = os.path.dirname(os.path.abspath(cfg['_path']))
+    found = []
+    for name in sorted(os.listdir(here)):
+        if name.startswith('skill-') and name.endswith('.json'):
+            other = json.load(open(os.path.join(here, name)))
+            if other.get('num', 0) < cfg['num']:
+                found.append(other)
+    return found
+
+
+def review_mix(cfg, out, rnd):
+    """Cumulative review: about half the words and most sentences from skills already taught,
+    mixed with this skill's. Everything is readable by now, since earlier skills come first."""
+    earlier = earlier_materials(cfg)
+    if not earlier:
+        return
+    old_words = sorted({w for m in earlier for w in m['words']} - set(cfg['words']))
+    old_sentences = [s for m in earlier for s in m['sentences']]
+    d = Doc(os.path.join(out, f"{cfg['slug']} Review Mix.pdf"), f"{cfg['label']} Review Mix")
+    W, H = d.W, d.H
+    y = d.name_date('Review: Read the Words')
+    d.text(M, y, 'Read across each row. Some words are from earlier skills.', 18)
+    cols, rows = 5, 8
+    grid_top = y - 0.45 * IN
+    grid_bottom = M + 0.4 * IN
+    row_h = (grid_top - grid_bottom) / rows
+    col_w = (W - 2 * M) / cols
+    last = None
+    for r in range(rows):
+        yy = grid_top - (r + 1) * row_h + row_h * 0.35
+        for col in range(cols):
+            pool = cfg['words'] if (r * cols + col) % 2 == 0 else old_words
+            w = rnd.choice([p for p in pool if p != last])
+            last = w
+            d.text(M + col * col_w + 8, yy, w, 28)
+        d.c.setLineWidth(0.5)
+        d.c.line(M, grid_top - (r + 1) * row_h, W - M, grid_top - (r + 1) * row_h)
+    d.footer_label(cfg['label'])
+    d.page()
+    mixed = rnd.sample(cfg['sentences'], min(4, len(cfg['sentences']))) + rnd.sample(old_sentences, min(6, len(old_sentences)))
+    rnd.shuffle(mixed)
+    y = d.name_date('Review: Read the Sentences')
+    d.text(M, y, 'Read each sentence. Tap a finger under each word.', 18)
+    y -= 0.7 * IN
+    gap = (y - M - 0.2 * IN) / len(mixed)
+    for i, s in enumerate(mixed):
+        d.text(M, y - i * gap, f'{i + 1}.', 28)
+        d.text(M + 0.6 * IN, y - i * gap, s, fit(s, 'Tatro', 30, W - 2 * M - 0.6 * IN))
+    d.footer_label(cfg['label'])
+    d.page()
+    d.save()
+
+
 def directions(d, game, steps, label):
     """A short adult-facing directions page at the front of a game."""
     W, H = d.W, d.H
@@ -604,6 +699,7 @@ def directions(d, game, steps, label):
 
 def main():
     cfg = json.load(open(sys.argv[1]))
+    cfg['_path'] = sys.argv[1]
     out = sys.argv[2]
     os.makedirs(out, exist_ok=True)
     rnd = random.Random(cfg['num'])  # the same pages every run
@@ -622,6 +718,8 @@ def main():
     reading_record(cfg, out)
     teacher_list(cfg, out)
     field_of_4(cfg, out, rnd)
+    sound_cards(cfg, out)
+    review_mix(cfg, out, random.Random(cfg['num'] * 7))
 
 
 if __name__ == '__main__':

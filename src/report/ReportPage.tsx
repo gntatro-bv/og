@@ -23,6 +23,7 @@ import { progressSnapshot } from '../lib/progress';
 import ProgressSnapshot from './ProgressSnapshot';
 import { TakeHomeCard } from './TakeHome';
 import RedWordCard from './RedWordCard';
+import FluencyCard from './FluencyCard';
 import { paScoresCsv } from '../lib/paGoals';
 import { LESSON_COMPONENTS, type LessonComponent } from '../lib/types';
 import type { PageProps } from '../settings/SettingsPage';
@@ -252,6 +253,8 @@ export default function ReportPage({ data, update }: Pick<PageProps, 'data'> & {
       )}
 
       {target && <RedWordCard data={data} update={update} target={target} studentIds={studentIds} ownPointer={ownPointer} />}
+
+      <FluencyCard data={data} studentIds={studentIds} copy={copy} />
 
       <ServiceCard data={data} update={update} studentIds={studentIds} from={from} to={to} copy={copy} />
 

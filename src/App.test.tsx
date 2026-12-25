@@ -380,13 +380,25 @@ describe('reading and game', () => {
     expect(screen.getByText('Time. Tap the last word they read.')).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: /word 6$/ }));
     expect(screen.getByText(/6 words read, 1 error, 5 correct in a minute/)).toBeTruthy();
+    // A group lesson asks whose reading it was before it saves.
+    expect((screen.getByRole('button', { name: 'Pick who read' }) as HTMLButtonElement).disabled).toBe(true);
+    const whoRead = within(screen.getByRole('group', { name: 'Who read?' })).getAllByRole('button')[0];
+    fireEvent.click(whoRead);
     fireEvent.click(screen.getByRole('button', { name: 'Save' }));
     const reading = saved().lessons[0].parts.find((p: { component: string }) => p.component === 'reading');
-    expect(reading.fluencyResult).toEqual({ read: 6, errors: 1 });
+    const studentId = saved().lessons[0].studentIds[0];
+    expect(reading.fluencyResults).toEqual([{ studentId, read: 6, errors: 1 }]);
+    expect(screen.getByText(/Saved for .*: 5 correct in a minute/)).toBeTruthy();
 
     fireEvent.click(within(parts).getByRole('button', { name: /Dictation/ }));
     expect(screen.getByRole('heading', { name: 'Phrases' })).toBeTruthy();
     expect(screen.getByText(/These stay on your screen only/)).toBeTruthy();
+
+    // The report graphs it.
+    fireEvent.click(screen.getByRole('button', { name: 'Close lesson' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Report' }));
+    expect(screen.getByRole('heading', { name: 'Fluency: words correct per minute' })).toBeTruthy();
+    expect(screen.getByRole('img', { name: /words correct per minute on each drill/ })).toBeTruthy();
   });
 
   it('takes turns, scores points, and logs a missed word for the player whose turn it is', () => {

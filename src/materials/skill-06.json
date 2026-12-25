@@ -236,5 +236,32 @@
       "We had fun.",
       "His hat is new."
     ]
-  }
+  },
+  "sound_cards": [
+    {
+      "card": "a",
+      "sound": "/ă/",
+      "key": "apple"
+    },
+    {
+      "card": "e",
+      "sound": "/ĕ/",
+      "key": "egg"
+    },
+    {
+      "card": "i",
+      "sound": "/ĭ/",
+      "key": "itch"
+    },
+    {
+      "card": "o",
+      "sound": "/ŏ/",
+      "key": "octopus"
+    },
+    {
+      "card": "u",
+      "sound": "/ŭ/",
+      "key": "up"
+    }
+  ]
 }

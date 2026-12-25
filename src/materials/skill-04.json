@@ -218,5 +218,37 @@
       "They went to bed.",
       "Zip the bag."
     ]
-  }
+  },
+  "sound_cards": [
+    {
+      "card": "f",
+      "sound": "/f/",
+      "key": "fan"
+    },
+    {
+      "card": "j",
+      "sound": "/j/",
+      "key": "jet"
+    },
+    {
+      "card": "w",
+      "sound": "/w/",
+      "key": "web"
+    },
+    {
+      "card": "z",
+      "sound": "/z/",
+      "key": "zip"
+    },
+    {
+      "card": "k",
+      "sound": "/k/",
+      "key": "kit"
+    },
+    {
+      "card": "e",
+      "sound": "/ĕ/",
+      "key": "egg"
+    }
+  ]
 }
