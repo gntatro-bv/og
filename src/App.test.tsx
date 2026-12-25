@@ -845,3 +845,35 @@ describe('scan to join', () => {
     teacher.close();
   });
 });
+
+describe('take-home sheets', () => {
+  it('makes a sheet per student from this week\'s lessons, with a note families can read', () => {
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: 'Start the lesson' }));
+    const lesson = saved().lessons[0];
+    const review = lesson.parts.find((p: { component: string }) => p.component === 'review-words');
+    const firstWord = saved().words.find((w: { id: string }) => w.id === review.wordIds[0]).text;
+    fireEvent.click(screen.getByRole('button', { name: 'Close lesson' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Report' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Make take-home sheets' }));
+    const page = screen.getByRole('dialog', { name: 'Take-home sheets' });
+    const sheets = page.querySelectorAll('.th-sheet');
+    expect(sheets.length).toBe(lesson.studentIds.length);
+    expect(within(sheets[0] as HTMLElement).getByText(firstWord)).toBeTruthy();
+    expect(within(sheets[0] as HTMLElement).getByText('Read these words')).toBeTruthy();
+    const name = saved().students.find((s: { id: string }) => s.id === lesson.studentIds[0]).name;
+    expect(sheets[0].querySelector('.th-name')!.textContent).toContain(name);
+    fireEvent.click(within(page).getByLabelText('Print names'));
+    expect(page.querySelector('.th-name span')!.textContent).toBe('');
+
+    fireEvent.click(within(page).getByText('Change the note to families'));
+    fireEvent.change(within(page).getByLabelText('Note at the top of each sheet'), { target: { value: 'Five minutes a night.' } });
+    expect(saved().prefs.familyNote).toBe('Five minutes a night.');
+    expect(within(sheets[0] as HTMLElement).getByText('Five minutes a night.')).toBeTruthy();
+
+    fireEvent.click(within(page).getByRole('button', { name: 'Week before' }));
+    expect(page.querySelectorAll('.th-sheet')).toHaveLength(0);
+    expect(within(page).getByText(/No lessons were taught this week yet/)).toBeTruthy();
+    fireEvent.click(within(page).getByRole('button', { name: 'Done' }));
+  });
+});

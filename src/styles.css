@@ -490,3 +490,45 @@ textarea {
   html.print-qr .qr-card p { margin: 0.1in 0 0; font: 700 16pt system-ui, sans-serif; color: #000; }
   html.print-qr .qr-code { border: none; width: 2.4in; height: 2.4in; }
 }
+
+/* Take-home sheets: student-facing, in Tatro Print */
+@font-face {
+  font-family: 'Tatro Print';
+  src: url('./assets/TatroPrint.ttf') format('truetype');
+  font-weight: 400;
+  font-display: swap;
+}
+.take-home-card { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.8rem; }
+.take-home-card > div { flex: 1 1 320px; }
+.take-home-page { background: var(--bg); }
+.take-home-tools { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; padding: 0.6rem 0; background: var(--bg); }
+.take-home-tools .check { margin: 0; }
+.week-step { display: inline-flex; align-items: center; gap: 0.3rem; margin-right: auto; }
+.week-step button { min-width: 48px; font-size: 1.2rem; }
+.week-label { font-weight: 700; min-width: 11rem; text-align: center; }
+.family-note-edit { max-width: 8.5in; margin: 0 auto 0.6rem; }
+.take-home-sheets { display: flex; flex-direction: column; align-items: center; gap: 1.2rem; padding-bottom: 2rem; }
+.th-sheet { width: 100%; max-width: 8.5in; min-height: 10in; background: #fff; border-radius: 6px; box-shadow: 0 2px 12px rgba(16, 24, 40, 0.12); padding: 0.6in 0.65in; color: #111; font-family: 'Tatro Print', 'Didact Gothic', 'Century Gothic', system-ui, sans-serif; }
+.th-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; border-bottom: 3px solid #111; padding-bottom: 0.2in; }
+.th-head h2 { margin: 0; font-size: 30pt; font-weight: 400; }
+.th-week { margin: 0.05in 0 0; font-size: 14pt; color: #444; }
+.th-name { margin: 0; font-size: 16pt; white-space: nowrap; }
+.th-name span { display: inline-block; min-width: 2.6in; border-bottom: 2px solid #111; padding: 0 0.1in; }
+.th-note { font-family: system-ui, -apple-system, sans-serif; font-size: 10.5pt; color: #333; line-height: 1.4; margin: 0.15in 0; }
+.th-new { font-size: 15pt; margin: 0.1in 0 0.15in; }
+.th-section { border: 2px solid #222; border-radius: 14px; padding: 0.15in 0.2in 0.2in; margin: 0.18in 0; break-inside: avoid; }
+.th-section-head { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+.th-section h3 { margin: 0; font-size: 17pt; font-weight: 400; display: flex; align-items: center; gap: 0.08in; }
+.th-icon { font-size: 15pt; }
+.th-days { display: flex; gap: 0.06in; }
+.th-day { width: 0.42in; height: 0.42in; border: 1.5px solid #555; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-family: system-ui, sans-serif; font-size: 7pt; color: #555; }
+.th-words { list-style: none; padding: 0; margin: 0.15in 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(1.75in, 1fr)); gap: 0.12in 0.2in; }
+.th-words li { font-size: 24pt; line-height: 1.25; }
+.th-sentences { margin: 0.12in 0 0; padding-left: 0.3in; }
+.th-sentences li { font-size: 17pt; line-height: 1.5; margin: 0.04in 0; }
+@media print {
+  .take-home-page { background: #fff; padding: 0; }
+  .take-home-sheets { display: block; padding: 0; }
+  .th-sheet { box-shadow: none; border-radius: 0; max-width: none; min-height: 0; padding: 0.5in 0.55in; break-after: page; }
+  .th-sheet:last-child { break-after: auto; }
+}

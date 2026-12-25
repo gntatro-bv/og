@@ -282,6 +282,8 @@ export interface AppData {
     shuffleAuditoryDrill: boolean;
     auditoryQueueOrder: QueueSource[];
     handwriting: HandwritingPrefs;
+    /** The note to families at the top of take-home sheets, if rewritten. */
+    familyNote?: string;
     /** Para view scripts the teacher rewrote, by part. */
     scripts?: Partial<Record<LessonComponent, string>>;
     /** Token board size and reward picture, remembered for the next lesson. */
