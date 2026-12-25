@@ -1,0 +1,25 @@
+{
+  "num": 1,
+  "slug": "Skill 1",
+  "skillId": "sk-tpnam",
+  "label": "Skill 1 · t, p, n, a, m",
+  "words": ["am", "an", "at", "map", "mat", "man", "nap", "pan", "pat", "tan", "tap"],
+  "nonsense": ["tam", "pam", "nat", "nam"],
+  "red_words": ["I", "a", "the", "to"],
+  "sort": {
+    "title": "Sort the Words",
+    "groups": [["-at", ["at", "mat", "pat"]], ["-ap", ["map", "nap", "tap"]], ["-an", ["an", "man", "pan", "tan"]], ["-am", ["am", "Pam"]]]
+  },
+  "sentences": ["I am Pam.", "I tap the pan.", "I pat the mat.", "I am a man.", "I tap a tan map.", "Pam, tap the pan.", "Nan, pat the mat.", "I am at the mat."],
+  "passage": {
+    "title": "Pam",
+    "lines": ["I am Pam.", "I am at the mat.", "I tap the pan.", "Tap, tap, tap.", "I pat the tan map.", "Pat, pat.", "I nap."],
+    "questions": ["Who is it? ______________", "What does Pam tap? ______________"]
+  },
+  "dictation": {
+    "sounds": ["/t/", "/p/", "/n/", "/ă/", "/m/"],
+    "words": ["tap", "man", "pat", "nap", "map"],
+    "phrases": ["a tan mat", "tap the pan", "the man", "pat the map"],
+    "sentences": ["I am a man.", "I tap the pan.", "I pat the tan mat."]
+  }
+}

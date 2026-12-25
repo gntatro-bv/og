@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { isForScreen, openScreenLink, type LinkStatus, type ScreenLink, type ScreenStyle } from '../lib/screens';
+import { cleanStyle, isForScreen, openScreenLink, type LinkStatus, type ScreenLink, type ScreenStyle } from '../lib/screens';
+import ScreenText from '../ui/ScreenText';
 import type { JoinInfo } from '../lib/useScreens';
 import { isPictureUrl } from '../lib/pictures';
 import { cleanTiles } from '../lib/tiles';
@@ -115,7 +116,7 @@ export default function StudentScreen({ join, onLeave }: { join: JoinInfo; onLea
             setDivider(null);
           }
         } else if (m.type === 'show' && isForScreen(m.to, name)) {
-          setShown({ text: m.text, style: m.style, choices: m.choices });
+          setShown({ text: String(m.text).slice(0, 2000), style: cleanStyle(m.style), choices: m.choices });
           setTilesTask(null);
           setDivider(null);
           setPicked(null);
@@ -218,7 +219,7 @@ export default function StudentScreen({ join, onLeave }: { join: JoinInfo; onLea
           ))}
         </div>
       ) : shown ? (
-        <span className="student-text">{shown.text}</span>
+        <ScreenText text={shown.text} style={shown.style} />
       ) : (
         <span className="screen-wait">Ready</span>
       )}

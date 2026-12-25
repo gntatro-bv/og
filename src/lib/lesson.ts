@@ -15,7 +15,8 @@ import { activeSkills, cardsForSkills, isWordInPlay, shuffle, sortedSkills, type
 import { targetSettings, targetStudentIds, type DrillTarget } from './drill';
 import { localDate, newId } from './store';
 import { isRedWord } from './words';
-import { pickSentences } from './sentences';
+import { blockedWords, pickSentences } from './sentences';
+import { fluencyRows, materialsFor, newestMaterials } from './materials';
 import { makeSentences } from './makeSentences';
 import { pickRedWords } from './redWords';
 import { LESSON_COMPONENTS, type AppData, type Lesson, type LessonComponent, type LessonPart, type Word } from './types';
@@ -184,7 +185,20 @@ export function buildLesson(data: AppData, target: DrillTarget, opts: LessonOpti
   ).slice(0, opts.counts.game);
   const readingInPlay = inPlaySkillIds(data, target);
   if (opts.newSkillId) readingInPlay.add(opts.newSkillId);
-  const fromBank = pickSentences(data, readingInPlay, opts.newSkillId, opts.counts.sentences, random).map((s) => s.text);
+  // This skill's own sentences come first, then the sentence list.
+  const ownSentences = shuffle(materialsFor(opts.newSkillId)?.sentences ?? [], random).filter(
+    (t) => blockedWords(t, data, readingInPlay).length === 0,
+  );
+  const fromBank = [
+    ...ownSentences,
+    ...pickSentences(data, readingInPlay, opts.newSkillId, opts.counts.sentences, random)
+      .map((s) => s.text)
+      .filter((t) => !ownSentences.includes(t)),
+  ].slice(0, opts.counts.sentences);
+  const readingMaterials = newestMaterials(data.skills, readingInPlay);
+  const spellingInPlay = inPlaySkillIds(data, target, 'spelling');
+  if (spellingNew) spellingInPlay.add(spellingNew);
+  const dictationMaterials = newestMaterials(data.skills, spellingInPlay);
   // Not enough in the sentence list for these students: make the rest from patterns.
   const sentences =
     fromBank.length >= opts.counts.sentences
@@ -213,6 +227,18 @@ export function buildLesson(data: AppData, target: DrillTarget, opts: LessonOpti
     ...(words[component] ? { wordIds: words[component]!.map((w) => w.id) } : {}),
     ...(component === 'blending-drill' ? { items: blendingItems(data, target, opts.counts.blending, random) } : {}),
     ...(component === 'reading' ? { items: sentences } : {}),
+    ...(component === 'reading' && readingMaterials
+      ? {
+          passage: { title: readingMaterials.passage.title, lines: readingMaterials.passage.lines },
+          fluency: fluencyRows([...readingMaterials.words, ...readingMaterials.nonsense], 8, 5, random),
+        }
+      : {}),
+    ...(component === 'dictation' && dictationMaterials
+      ? {
+          phrases: shuffle(dictationMaterials.dictation.phrases, random).slice(0, 2),
+          dictSentences: shuffle(dictationMaterials.dictation.sentences, random).slice(0, 2),
+        }
+      : {}),
     ...(component === 'game' ? { scores: {}, played: 0 } : {}),
   }));
 

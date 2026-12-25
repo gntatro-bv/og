@@ -432,3 +432,29 @@ Supabase project yet.
 ## Privacy
 
 No real student names in this repository, in sample data, or in tests.
+
+## Skill materials
+
+Each skill can have a materials file in `src/materials/` (skill 1 is done).
+It holds that skill's word list, made-up words, sentences, a decodable
+passage and dictation words, phrases and sentences. Every word uses only that
+skill and the ones before it, plus the red words allowed by then, and a check
+makes sure of it.
+
+In a lesson:
+
+- **Reading** starts with the skill's own sentences, then shows its passage
+  (Show passage puts it on the student screen) and a one-minute fluency drill.
+  Start the minute, tap each word they miss, then tap the last word they read.
+- **Dictation** lists phrases and sentences for you to read aloud. They stay on
+  your screen. Students write on paper.
+
+The same file makes the printable PDFs in Tatro Print: word cards, word lists,
+a word sort, Popcorn, Bingo, Bump, the fluency drill, sentences and strips,
+the passage, and a dictation page with a lined writing page.
+
+```
+python3 tools/materials/make_materials.py src/materials/skill-01.json out/
+```
+
+Tatro Print Bold is in `tools/materials/` (Regular is in `src/assets/`).
