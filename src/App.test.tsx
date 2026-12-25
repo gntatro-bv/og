@@ -652,6 +652,10 @@ describe('divider pages and reminder pictures', () => {
     );
     fireEvent.click(screen.getByRole('button', { name: 'Skip part' }));
     await waitFor(() => expect(got.some((m) => m.type === 'divider' && m.step === `Part 2 of ${parts}`)).toBe(true));
+    const second = got.filter((m) => m.type === 'divider').at(-1);
+    // The skipped first part drops off the schedule; the part now on is marked.
+    expect(second && second.type === 'divider' && second.schedule).toHaveLength(parts - 1);
+    expect(second && second.type === 'divider' && second.schedule?.[0].state).toBe('now');
 
     fireEvent.click(screen.getByRole('button', { name: 'Divider' }));
     const view = screen.getByRole('dialog', { name: 'Divider page' });
@@ -671,10 +675,26 @@ describe('divider pages and reminder pictures', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Screen 2' }));
     const teacher = await openScreenLink({ code: 'ABCD-EFGH-JKMN-PQRS' }, () => {}, () => {});
     const picture = 'data:image/png;base64,iVBORw0KGgo=';
-    await act(() => teacher.send({ type: 'divider', to: 'all', title: 'Red words', step: 'Part 6 of 14', picture }));
-    await waitFor(() => expect(screen.getByText('Red words')).toBeTruthy());
+    await act(() =>
+      teacher.send({
+        type: 'divider',
+        to: 'all',
+        title: 'Red words',
+        step: 'Part 6 of 14',
+        picture,
+        schedule: [
+          { title: 'Visual drill', state: 'done' },
+          { title: 'Red words', state: 'now' },
+          { title: 'Game', state: 'next' },
+        ],
+      }),
+    );
+    await waitFor(() => expect(screen.getByText('Red words', { selector: '.divider-title' })).toBeTruthy());
     expect(screen.getByText('Part 6 of 14')).toBeTruthy();
     expect(document.querySelector('.divider-picture')!.getAttribute('src')).toBe(picture);
+    expect(screen.getByText('Then: Game')).toBeTruthy();
+    const strip = screen.getByRole('list', { name: 'Lesson schedule' });
+    expect(within(strip).getAllByRole('listitem').map((li) => li.textContent)).toEqual(['✓Visual drill (done)', '2Red words (now)', '3Game']);
     await act(() => teacher.send({ type: 'divider', to: 'all', title: 'Sneaky', picture: 'javascript:alert(1)' }));
     await waitFor(() => expect(screen.getByText('Sneaky')).toBeTruthy());
     expect(document.querySelector('.divider-picture')).toBeNull();

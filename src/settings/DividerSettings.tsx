@@ -76,6 +76,14 @@ export default function DividerSettings({ data, update }: PageProps) {
           <input type="checkbox" checked={on} onChange={(e) => savePrefs({ dividers: e.target.checked })} />
           Show a divider page between parts on student screens
         </label>
+        <label className="check">
+          <input
+            type="checkbox"
+            checked={data.prefs.schedule !== false}
+            onChange={(e) => savePrefs({ schedule: e.target.checked })}
+          />
+          Show the lesson schedule on divider pages, with a check by each part that's done
+        </label>
       </div>
 
       <div className="form-card">

@@ -2,14 +2,32 @@ import { useEffect, useRef, useState } from 'react';
 import { isForScreen, openScreenLink, type LinkStatus, type ScreenLink, type ScreenStyle } from '../lib/screens';
 import type { JoinInfo } from '../lib/useScreens';
 import { isPictureUrl } from '../lib/pictures';
+import { cleanSchedule, type DividerContent } from '../lib/screens';
 
 /** The page between lesson parts: the part's name, big, and a reminder picture. */
-export function DividerPage({ title, step, picture }: { title: string; step?: string; picture?: string }) {
+export function DividerPage({ title, step, picture, schedule }: DividerContent) {
+  const now = schedule?.findIndex((s) => s.state === 'now') ?? -1;
+  const then = now >= 0 ? schedule?.slice(now + 1).find((s) => s.state === 'next') : undefined;
   return (
     <div className="divider-page">
       {step && <p className="divider-step">{step}</p>}
       <h2 className="divider-title">{title}</h2>
       {picture && <img className="divider-picture" src={picture} alt="" />}
+      {then && <p className="divider-then">Then: {then.title}</p>}
+      {schedule && (
+        <ol className="schedule-strip" aria-label="Lesson schedule">
+          {schedule.map((s, i) => (
+            <li key={i} className={`schedule-item ${s.state}`}>
+              <span className="schedule-mark" aria-hidden="true">
+                {s.state === 'done' ? '✓' : i + 1}
+              </span>
+              <span>{s.title}</span>
+              {s.state === 'done' && <span className="visually-hidden"> (done)</span>}
+              {s.state === 'now' && <span className="visually-hidden"> (now)</span>}
+            </li>
+          ))}
+        </ol>
+      )}
     </div>
   );
 }
@@ -30,7 +48,7 @@ export default function StudentScreen({ join, onLeave }: { join: JoinInfo; onLea
   const [name, setName] = useState(loadName);
   const [status, setStatus] = useState<LinkStatus>('connecting');
   const [shown, setShown] = useState<{ text: string; style: ScreenStyle; choices?: string[] } | null>(null);
-  const [divider, setDivider] = useState<{ title: string; step?: string; picture?: string } | null>(null);
+  const [divider, setDivider] = useState<DividerContent | null>(null);
   const [picked, setPicked] = useState<string | null>(null);
   const link = useRef<ScreenLink | null>(null);
 
@@ -46,7 +64,12 @@ export default function StudentScreen({ join, onLeave }: { join: JoinInfo; onLea
           setDivider(null);
           setPicked(null);
         } else if (m.type === 'divider' && isForScreen(m.to, name)) {
-          setDivider({ title: m.title, step: m.step, picture: m.picture && isPictureUrl(m.picture) ? m.picture : undefined });
+          setDivider({
+            title: String(m.title),
+            step: typeof m.step === 'string' ? m.step : undefined,
+            picture: typeof m.picture === 'string' && isPictureUrl(m.picture) ? m.picture : undefined,
+            schedule: cleanSchedule(m.schedule),
+          });
           setShown(null);
         } else if (m.type === 'clear' && isForScreen(m.to, name)) {
           setShown(null);

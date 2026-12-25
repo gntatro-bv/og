@@ -20,7 +20,8 @@ import { segmentWord, type Segment } from '../lib/words';
 import { sentenceTokens } from '../lib/sentences';
 import { lessonPlan, planText } from '../lib/lessonPlan';
 import { useScreens, useSendToScreens } from '../lib/useScreens';
-import { dividerPicture, partStep } from '../lib/pictures';
+import { dividerPicture, lessonSchedule, partStep } from '../lib/pictures';
+import type { ScheduleItem } from '../lib/screens';
 import { loadParaView, saveParaView, scriptFor } from '../lib/scripts';
 import { DividerPage } from '../screens/StudentScreen';
 import { logLessonService, MISSED_REASONS, suggestedMinutes } from '../lib/service';
@@ -241,10 +242,13 @@ function LessonRun({
   const step = partStep(lesson, index);
   const picture = dividerPicture(data, part)?.dataUrl;
   const dividersOn = data.prefs.dividers !== false;
+  const schedule = data.prefs.schedule !== false ? lessonSchedule(lesson, index) : undefined;
+  const scheduleKey = JSON.stringify(schedule ?? null);
   // A new part puts its divider page on the student screens.
   useEffect(() => {
-    if (screensOn && dividersOn && sendDivider) sendDivider(partTitle, step, picture);
-  }, [screensOn, dividersOn, sendDivider, partTitle, step, picture]);
+    if (screensOn && dividersOn && sendDivider)
+      sendDivider({ title: partTitle, step, picture, schedule: (JSON.parse(scheduleKey) as ScheduleItem[] | null) ?? undefined });
+  }, [screensOn, dividersOn, sendDivider, partTitle, step, picture, scheduleKey]);
 
   const savePart = (change: Partial<LessonPart>) =>
     update((d) => ({
@@ -298,12 +302,13 @@ function LessonRun({
           title={partTitle}
           step={step}
           picture={picture}
+          schedule={schedule}
           pictureId={dividerPicture(data, part)?.id ?? ''}
           onPick={(id) => {
             savePart({ pictureId: id });
             // Show it on the student screens too, even with automatic dividers off.
             const pic = data.pictures.find((p) => p.id === id)?.dataUrl;
-            if (screensOn) sendDivider?.(partTitle, step, pic);
+            if (screensOn) sendDivider?.({ title: partTitle, step, picture: pic, schedule });
           }}
           onClose={() => setShowDivider(false)}
         />
@@ -1286,6 +1291,7 @@ function DividerView({
   title,
   step,
   picture,
+  schedule,
   pictureId,
   onPick,
   onClose,
@@ -1294,13 +1300,14 @@ function DividerView({
   title: string;
   step: string;
   picture?: string;
+  schedule?: ScheduleItem[];
   pictureId: string;
   onPick: (id: string) => void;
   onClose: () => void;
 }) {
   return (
     <div className="student-screen divider" role="dialog" aria-label="Divider page">
-      <DividerPage title={title} step={step} picture={picture} />
+      <DividerPage title={title} step={step} picture={picture} schedule={schedule} />
       <div className="divider-tools">
         {data.pictures.length === 0 ? (
           <p className="hint">Add reminder pictures in Settings → Divider pages.</p>

@@ -222,6 +222,11 @@ certain parts. The **Divider** button in a lesson shows the page full screen
 on your own device and lets you change the picture for that part. Dividers
 can be turned off there too.
 
+**Visual schedule:** each divider page also shows the lesson's parts as a
+strip, with a check by each part that's done, the part now on highlighted,
+and "Then: …" for the part after it. Skipped parts drop off. Turn it off
+under **Settings → Divider pages**.
+
 Only the text on the screen is sent, never a student's name, and it's locked
 with a key made from the screen code. The join link holds the screen code and
 your Supabase address and public key, but not your vault code, so a student

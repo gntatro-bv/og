@@ -436,3 +436,14 @@ textarea {
 .script-card { background: #fff8e6; border: 1px solid #f0d99a; border-radius: var(--radius); padding: 0.8rem 1rem; margin: 0 0 1rem; font-size: 1.1rem; line-height: 1.45; }
 .script-card p { margin: 0 0 0.4rem; }
 .script-card p:last-child { margin-bottom: 0; }
+
+/* Visual schedule on divider pages */
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.divider-then { margin: 0; font-size: min(4.5vw, 5vh); color: var(--muted); font-weight: 600; }
+.schedule-strip { list-style: none; margin: 0.6rem 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem; max-width: 96vw; }
+.schedule-item { display: flex; align-items: center; gap: 0.35rem; padding: 0.3rem 0.65rem 0.3rem 0.35rem; border-radius: 999px; background: #fff; border: 2px solid var(--line); font-size: min(2.4vw, 2.8vh); font-weight: 600; color: var(--ink); }
+.schedule-mark { display: inline-flex; align-items: center; justify-content: center; width: 1.6em; height: 1.6em; border-radius: 50%; background: var(--bg); font-size: 0.9em; }
+.schedule-item.done { color: var(--muted); }
+.schedule-item.done .schedule-mark { background: var(--ok); color: #fff; }
+.schedule-item.now { border-color: var(--accent); background: var(--accent); color: #fff; }
+.schedule-item.now .schedule-mark { background: #fff; color: var(--accent); }

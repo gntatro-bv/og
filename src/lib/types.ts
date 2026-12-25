@@ -273,6 +273,8 @@ export interface AppData {
     handwriting: HandwritingPrefs;
     /** Para view scripts the teacher rewrote, by part. */
     scripts?: Partial<Record<LessonComponent, string>>;
+    /** The visual schedule on divider pages (on unless false). */
+    schedule?: boolean;
     /** Divider pages between lesson parts on student screens (on unless false). */
     dividers?: boolean;
     /** Divider pictures: one for every part, and any per-part choices. */
