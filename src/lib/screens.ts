@@ -30,6 +30,30 @@ export interface DividerContent {
   schedule?: ScheduleItem[];
 }
 
+/** A token board: tokens filled out of total, and the picture being worked for. */
+export interface TokenBoard {
+  total: number;
+  filled: number;
+  reward?: string;
+  rewardName?: string;
+}
+
+export const TOKEN_TOTALS = [3, 4, 5, 6, 8, 10] as const;
+
+/** Keep a token board from a message within sensible bounds. */
+export function cleanTokens(m: { total?: unknown; filled?: unknown; reward?: unknown; rewardName?: unknown }): TokenBoard | null {
+  const total = Math.round(Number(m.total));
+  if (!Number.isFinite(total) || total <= 0) return null;
+  const t = Math.min(total, 10);
+  const filled = Math.max(0, Math.min(t, Math.round(Number(m.filled) || 0)));
+  return {
+    total: t,
+    filled,
+    ...(typeof m.reward === 'string' ? { reward: m.reward } : {}),
+    ...(typeof m.rewardName === 'string' ? { rewardName: m.rewardName.slice(0, 60) } : {}),
+  };
+}
+
 /** Keep only well-formed schedule items from a message. */
 export function cleanSchedule(raw: unknown): ScheduleItem[] | undefined {
   if (!Array.isArray(raw)) return undefined;
@@ -51,6 +75,8 @@ export type ScreenMessage =
   | { type: 'clear'; to: string }
   /** A page between lesson parts: the part's name, and a reminder picture if one is picked. */
   | ({ type: 'divider'; to: string } & DividerContent)
+  /** The token board along the top of the screen; total 0 takes it away. */
+  | ({ type: 'tokens'; to: string } & TokenBoard)
   | { type: 'hello'; screen: string }
   /** A student screen's pick, sent back to the teacher's device. */
   | { type: 'answer'; screen: string; target: string; picked: string };
@@ -186,9 +212,15 @@ function localLink(
   const bc = new BroadcastChannel(channel);
   bc.onmessage = (e) => receive((e.data as { c?: unknown })?.c);
   onStatus('open');
+  let closed = false;
   return {
-    send: async (m) => bc.postMessage({ c: await lockMessage(key, m) }),
+    send: async (m) => {
+      const c = await lockMessage(key, m);
+      // The link may have closed while the message was being locked.
+      if (!closed) bc.postMessage({ c });
+    },
     close: () => {
+      closed = true;
       bc.close();
       onStatus('closed');
     },

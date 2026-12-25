@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { isForScreen, openScreenLink, type LinkStatus, type ScreenLink, type ScreenStyle } from '../lib/screens';
 import type { JoinInfo } from '../lib/useScreens';
 import { isPictureUrl } from '../lib/pictures';
-import { cleanSchedule, type DividerContent } from '../lib/screens';
+import { cleanSchedule, cleanTokens, type DividerContent, type TokenBoard } from '../lib/screens';
 
 /** The page between lesson parts: the part's name, big, and a reminder picture. */
 export function DividerPage({ title, step, picture, schedule }: DividerContent) {
@@ -32,6 +32,39 @@ export function DividerPage({ title, step, picture, schedule }: DividerContent) 
   );
 }
 
+/** A row of tokens, and the picture being worked for. */
+export function TokenStrip({ board }: { board: TokenBoard }) {
+  return (
+    <div className="token-strip" aria-label={`${board.filled} of ${board.total} tokens`}>
+      {board.reward && (
+        <span className="token-reward">
+          <img src={board.reward} alt="" />
+          <span className="visually-hidden">Working for {board.rewardName ?? 'a reward'}</span>
+        </span>
+      )}
+      <span className="tokens">
+        {Array.from({ length: board.total }, (_, i) => (
+          <span key={i} className={i < board.filled ? 'token on' : 'token'} aria-hidden="true">
+            {i < board.filled ? '★' : ''}
+          </span>
+        ))}
+      </span>
+    </div>
+  );
+}
+
+/** The page once every token is filled: the picture they earned. */
+export function RewardPage({ board }: { board: TokenBoard }) {
+  return (
+    <div className="reward-page">
+      <TokenStrip board={{ ...board, reward: undefined }} />
+      <h2 className="divider-title">You did it!</h2>
+      {board.reward && <img className="divider-picture" src={board.reward} alt="" />}
+      {board.rewardName && <p className="divider-then">{board.rewardName}</p>}
+    </div>
+  );
+}
+
 const NAME_KEY = 'og-lesson-app:screen-name';
 export const SCREEN_NAMES = ['Screen 1', 'Screen 2', 'Screen 3', 'Screen 4', 'Screen 5', 'Screen 6', 'Screen 7', 'Screen 8'];
 
@@ -49,6 +82,7 @@ export default function StudentScreen({ join, onLeave }: { join: JoinInfo; onLea
   const [status, setStatus] = useState<LinkStatus>('connecting');
   const [shown, setShown] = useState<{ text: string; style: ScreenStyle; choices?: string[] } | null>(null);
   const [divider, setDivider] = useState<DividerContent | null>(null);
+  const [tokens, setTokens] = useState<TokenBoard | null>(null);
   const [picked, setPicked] = useState<string | null>(null);
   const link = useRef<ScreenLink | null>(null);
 
@@ -71,6 +105,9 @@ export default function StudentScreen({ join, onLeave }: { join: JoinInfo; onLea
             schedule: cleanSchedule(m.schedule),
           });
           setShown(null);
+        } else if (m.type === 'tokens' && isForScreen(m.to, name)) {
+          const board = cleanTokens(m);
+          setTokens(board && board.reward && !isPictureUrl(board.reward) ? { ...board, reward: undefined } : board);
         } else if (m.type === 'clear' && isForScreen(m.to, name)) {
           setShown(null);
           setDivider(null);
@@ -123,9 +160,16 @@ export default function StudentScreen({ join, onLeave }: { join: JoinInfo; onLea
     );
   }
 
+  const earned = tokens && tokens.filled >= tokens.total ? tokens : null;
   return (
-    <div className={`student-screen ${divider ? 'divider' : shown?.choices ? 'choosing' : (shown?.style ?? '')}`} aria-label="Student screen">
-      {divider ? (
+    <div
+      className={`student-screen ${earned ? 'divider reward' : divider ? 'divider' : shown?.choices ? 'choosing' : (shown?.style ?? '')}${tokens && !earned ? ' with-tokens' : ''}`}
+      aria-label="Student screen"
+    >
+      {tokens && !earned && <TokenStrip board={tokens} />}
+      {earned ? (
+        <RewardPage board={earned} />
+      ) : divider ? (
         <DividerPage {...divider} />
       ) : shown?.choices ? (
         <div className={`choice-field n${shown.choices.length}`}>

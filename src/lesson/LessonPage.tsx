@@ -21,9 +21,9 @@ import { sentenceTokens } from '../lib/sentences';
 import { lessonPlan, planText } from '../lib/lessonPlan';
 import { useScreens, useSendToScreens } from '../lib/useScreens';
 import { dividerPicture, lessonSchedule, partStep } from '../lib/pictures';
-import type { ScheduleItem } from '../lib/screens';
+import { TOKEN_TOTALS, type ScheduleItem, type TokenBoard } from '../lib/screens';
 import { loadParaView, saveParaView, scriptFor } from '../lib/scripts';
-import { DividerPage } from '../screens/StudentScreen';
+import { DividerPage, TokenStrip } from '../screens/StudentScreen';
 import { logLessonService, MISSED_REASONS, suggestedMinutes } from '../lib/service';
 import { letterOfTheDay } from '../lib/handwriting';
 import { percentScore } from '../lib/paGoals';
@@ -231,6 +231,35 @@ function LessonRun({
   const target = lessonTarget(lesson);
   const [showDivider, setShowDivider] = useState(false);
   const [para, setParaState] = useState(loadParaView);
+  const [showTokens, setShowTokens] = useState(false);
+  const tokens = lesson.tokens;
+  const reward = tokens?.rewardId ? data.pictures.find((p) => p.id === tokens.rewardId) : undefined;
+  const board: TokenBoard | null =
+    tokens?.on ? { total: tokens.total, filled: tokens.filled, reward: reward?.dataUrl, rewardName: reward?.name } : null;
+  const saveTokens = (change: Partial<NonNullable<Lesson['tokens']>>) =>
+    update((d) => ({
+      ...d,
+      prefs: {
+        ...d.prefs,
+        ...(change.total !== undefined ? { tokenTotal: change.total } : {}),
+        ...(change.rewardId !== undefined ? { tokenRewardId: change.rewardId } : {}),
+      },
+      lessons: d.lessons.map((l) =>
+        l.id === lesson.id
+          ? {
+              ...l,
+              tokens: {
+                on: false,
+                total: d.prefs.tokenTotal ?? 5,
+                filled: 0,
+                rewardId: d.prefs.tokenRewardId,
+                ...l.tokens,
+                ...change,
+              },
+            }
+          : l,
+      ),
+    }));
   const setPara = (on: boolean) => {
     saveParaView(on);
     setParaState(on);
@@ -249,6 +278,14 @@ function LessonRun({
     if (screensOn && dividersOn && sendDivider)
       sendDivider({ title: partTitle, step, picture, schedule: (JSON.parse(scheduleKey) as ScheduleItem[] | null) ?? undefined });
   }, [screensOn, dividersOn, sendDivider, partTitle, step, picture, scheduleKey]);
+  const boardKey = JSON.stringify(board);
+  const sendTokens = screens?.tokens;
+  // The token board follows every change onto the student screens.
+  useEffect(() => {
+    if (!screensOn || !sendTokens) return;
+    const b = JSON.parse(boardKey) as TokenBoard | null;
+    sendTokens(b ?? { total: 0, filled: 0 });
+  }, [screensOn, sendTokens, boardKey]);
 
   const savePart = (change: Partial<LessonPart>) =>
     update((d) => ({
@@ -291,11 +328,40 @@ function LessonRun({
         {!para && <button onClick={() => setService('edit')}>{logged ? 'Service logged ✓' : 'Log service'}</button>}
         {!para && <button onClick={() => setShowPlan(true)}>Lesson plan</button>}
         <button onClick={() => setShowDivider(true)}>Divider</button>
+        <button onClick={() => setShowTokens(true)}>Tokens</button>
         <button aria-pressed={para} onClick={() => setPara(!para)}>
           {para ? 'Teacher view' : 'Para view'}
         </button>
         <button onClick={onClose}>Close lesson</button>
       </div>
+      {board && (
+        <div className="token-bar">
+          <TokenStrip board={board} />
+          <button
+            className="primary"
+            disabled={board.filled >= board.total}
+            onClick={() => saveTokens({ filled: Math.min(board.total, board.filled + 1) })}
+          >
+            Add a token
+          </button>
+          <button className="quiet" disabled={board.filled === 0} onClick={() => saveTokens({ filled: board.filled - 1 })}>
+            Take one back
+          </button>
+          {board.filled >= board.total && (
+            <button className="quiet" onClick={() => saveTokens({ filled: 0 })}>
+              Start over
+            </button>
+          )}
+        </div>
+      )}
+      {showTokens && (
+        <TokenPanel
+          data={data}
+          tokens={{ on: false, total: data.prefs.tokenTotal ?? 5, filled: 0, rewardId: data.prefs.tokenRewardId, ...tokens }}
+          onChange={saveTokens}
+          onClose={() => setShowTokens(false)}
+        />
+      )}
       {showDivider && (
         <DividerView
           data={data}
@@ -1334,6 +1400,87 @@ function DividerView({
         <button className="big" onClick={onClose}>
           Close
         </button>
+      </div>
+    </div>
+  );
+}
+
+/** Set up the lesson's token board: how many tokens, and the picture they earn. */
+function TokenPanel({
+  data,
+  tokens,
+  onChange,
+  onClose,
+}: {
+  data: AppData;
+  tokens: NonNullable<Lesson['tokens']>;
+  onChange: (change: Partial<NonNullable<Lesson['tokens']>>) => void;
+  onClose: () => void;
+}) {
+  return (
+    <div className="overlay" role="dialog" aria-label="Token board">
+      <div className="panel">
+        <h3>Token board</h3>
+        <label className="check">
+          <input type="checkbox" checked={tokens.on} onChange={(e) => onChange({ on: e.target.checked })} />
+          Use a token board in this lesson
+        </label>
+        <p className="label">Tokens to earn</p>
+        <div className="chip-row" role="radiogroup" aria-label="Tokens to earn">
+          {TOKEN_TOTALS.map((n) => (
+            <button
+              key={n}
+              role="radio"
+              aria-checked={tokens.total === n}
+              className={tokens.total === n ? 'chip on' : 'chip'}
+              onClick={() => onChange({ total: n, filled: Math.min(tokens.filled, n) })}
+            >
+              {n}
+            </button>
+          ))}
+        </div>
+        <p className="label">Working for</p>
+        {data.pictures.length === 0 ? (
+          <p className="hint">Add pictures in Settings → Divider pages, then pick the one they're working for here.</p>
+        ) : (
+          <div className="picture-picker" role="radiogroup" aria-label="Working for">
+            <button
+              role="radio"
+              aria-checked={!tokens.rewardId}
+              className="picture-choice none"
+              onClick={() => onChange({ rewardId: '' })}
+            >
+              No picture
+            </button>
+            {data.pictures.map((p) => (
+              <button
+                key={p.id}
+                role="radio"
+                aria-checked={tokens.rewardId === p.id}
+                aria-label={p.name}
+                className="picture-choice"
+                onClick={() => onChange({ rewardId: p.id })}
+              >
+                <img src={p.dataUrl} alt="" />
+                <span>{p.name}</span>
+              </button>
+            ))}
+          </div>
+        )}
+        <p className="hint">
+          Tap Add a token under the progress bar as they work. The board shows along the top of every student screen, and
+          the picture fills the screen once the last token is in.
+        </p>
+        <div className="form-actions">
+          <button className="primary big" onClick={onClose}>
+            Done
+          </button>
+          {tokens.filled > 0 && (
+            <button className="quiet" onClick={() => onChange({ filled: 0 })}>
+              Start over
+            </button>
+          )}
+        </div>
       </div>
     </div>
   );
