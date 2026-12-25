@@ -101,11 +101,15 @@ function whoName(data: AppData, l: Lesson): string {
 function LessonSetup({ data, onMake }: { data: AppData; onMake: (l: Lesson) => void }) {
   const firstChoice = data.groups[0] ? `g:${data.groups[0].id}` : data.students[0] ? `s:${data.students[0].id}` : '';
   const [choice, setChoice] = useState(firstChoice);
-  const target: DrillTarget | null = choice.startsWith('g:')
-    ? { kind: 'group', groupId: choice.slice(2) }
-    : choice.startsWith('s:')
-      ? { kind: 'student', studentId: choice.slice(2) }
-      : null;
+  const target = useMemo<DrillTarget | null>(
+    () =>
+      choice.startsWith('g:')
+        ? { kind: 'group', groupId: choice.slice(2) }
+        : choice.startsWith('s:')
+          ? { kind: 'student', studentId: choice.slice(2) }
+          : null,
+    [choice],
+  );
   const [date, setDate] = useState(localDate());
   const [newSkill, setNewSkill] = useState<string | null>(target ? defaultNewSkill(data, target) : null);
   const [parts, setParts] = useState<LessonComponent[]>([...LESSON_COMPONENTS]);

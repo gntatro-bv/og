@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { localDate, migrate } from '../lib/store';
+import { localDate, looksLikeAppData, migrate } from '../lib/store';
 import { sampleData } from '../lib/seed';
 import type { AppData } from '../lib/types';
 import { useConfirm } from '../lib/confirm';
@@ -7,6 +7,7 @@ import { useConfirm } from '../lib/confirm';
 export default function Backup({ data, replace }: { data: AppData; replace: (d: AppData) => void }) {
   const fileRef = useRef<HTMLInputElement>(null);
   const [message, setMessage] = useState('');
+  const [pasted, setPasted] = useState('');
   const confirm = useConfirm();
 
   const download = () => {
@@ -19,9 +20,15 @@ export default function Backup({ data, replace }: { data: AppData; replace: (d: 
     URL.revokeObjectURL(url);
   };
 
-  const load = async (file: File) => {
+  const load = async (file: File) => loadText(await file.text().catch(() => ''));
+
+  const loadText = async (text: string) => {
     try {
-      const parsed = JSON.parse(await file.text());
+      const parsed: unknown = JSON.parse(text);
+      if (!looksLikeAppData(parsed)) {
+        setMessage("That file isn't an OG Lessons backup, so nothing was changed.");
+        return;
+      }
       if (!(await confirm('Replace everything in the app with this backup?', 'Replace'))) return;
       replace(migrate(parsed));
       setMessage('Backup loaded.');
@@ -80,6 +87,16 @@ export default function Backup({ data, replace }: { data: AppData; replace: (d: 
           e.target.value = '';
         }}
       />
+      <details className="more">
+        <summary>Paste a copied backup instead</summary>
+        <label>
+          Backup text
+          <textarea rows={4} value={pasted} onChange={(e) => setPasted(e.target.value)} placeholder='{"version":1,...}' />
+        </label>
+        <button disabled={!pasted.trim()} onClick={() => void loadText(pasted).then(() => setPasted(''))}>
+          Load pasted backup
+        </button>
+      </details>
       {message && <p className="notice">{message}</p>}
     </section>
   );

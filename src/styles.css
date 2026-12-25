@@ -261,7 +261,6 @@ textarea {
 .inline-number { max-width: 260px; }
 .cloud-chip { font-size: 0.8rem; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 0.1rem 0.6rem; white-space: nowrap; }
 .cloud-chip.error, .notice.error { color: var(--danger); border-color: #e9b9b6; background: var(--danger-soft); }
-.lesson-row { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
 .count-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.6rem; }
 .lesson-head { display: flex; align-items: center; gap: 0.5rem; margin: 1rem 0 0.6rem; flex-wrap: wrap; }
 .lesson-who { flex: 1; display: flex; flex-direction: column; min-width: 12rem; }

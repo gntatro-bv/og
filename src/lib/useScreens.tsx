@@ -61,7 +61,10 @@ export function parseJoinHash(hash: string): JoinInfo | null {
 
 export function loadJoin(): JoinInfo | null {
   try {
-    return JSON.parse(localStorage.getItem(JOIN_KEY) ?? 'null');
+    const j = JSON.parse(localStorage.getItem(JOIN_KEY) ?? 'null') as Partial<JoinInfo> | null;
+    const code = j && typeof j.code === 'string' ? cleanScreenCode(j.code) : null;
+    if (!j || !code) return null;
+    return typeof j.url === 'string' && typeof j.anonKey === 'string' ? { code, url: j.url, anonKey: j.anonKey } : { code };
   } catch {
     return null;
   }
@@ -130,13 +133,18 @@ export function ScreensProvider({ children }: { children: ReactNode }) {
         for (const msg of last.current.values()) if (msg.type === 'show' && (msg.to === 'all' || msg.to === m.screen)) void opened?.send(msg);
       },
       (s) => !cancelled && setStatus(s),
-    ).then((l) => {
-      if (cancelled) l.close();
-      else {
-        opened = l;
-        link.current = l;
-      }
-    });
+    )
+      .then((l) => {
+        if (cancelled) l.close();
+        else {
+          opened = l;
+          link.current = l;
+        }
+      })
+      .catch(() => {
+        // Locking needs a secure (https) page; without it, screens can't start.
+        if (!cancelled) setStatus('error');
+      });
     return () => {
       cancelled = true;
       opened?.close();
