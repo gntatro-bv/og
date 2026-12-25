@@ -1,6 +1,18 @@
 import { useEffect, useRef, useState } from 'react';
 import { isForScreen, openScreenLink, type LinkStatus, type ScreenLink, type ScreenStyle } from '../lib/screens';
 import type { JoinInfo } from '../lib/useScreens';
+import { isPictureUrl } from '../lib/pictures';
+
+/** The page between lesson parts: the part's name, big, and a reminder picture. */
+export function DividerPage({ title, step, picture }: { title: string; step?: string; picture?: string }) {
+  return (
+    <div className="divider-page">
+      {step && <p className="divider-step">{step}</p>}
+      <h2 className="divider-title">{title}</h2>
+      {picture && <img className="divider-picture" src={picture} alt="" />}
+    </div>
+  );
+}
 
 const NAME_KEY = 'og-lesson-app:screen-name';
 export const SCREEN_NAMES = ['Screen 1', 'Screen 2', 'Screen 3', 'Screen 4', 'Screen 5', 'Screen 6', 'Screen 7', 'Screen 8'];
@@ -18,6 +30,7 @@ export default function StudentScreen({ join, onLeave }: { join: JoinInfo; onLea
   const [name, setName] = useState(loadName);
   const [status, setStatus] = useState<LinkStatus>('connecting');
   const [shown, setShown] = useState<{ text: string; style: ScreenStyle; choices?: string[] } | null>(null);
+  const [divider, setDivider] = useState<{ title: string; step?: string; picture?: string } | null>(null);
   const [picked, setPicked] = useState<string | null>(null);
   const link = useRef<ScreenLink | null>(null);
 
@@ -30,8 +43,15 @@ export default function StudentScreen({ join, onLeave }: { join: JoinInfo; onLea
       (m) => {
         if (m.type === 'show' && isForScreen(m.to, name)) {
           setShown({ text: m.text, style: m.style, choices: m.choices });
+          setDivider(null);
           setPicked(null);
-        } else if (m.type === 'clear' && isForScreen(m.to, name)) setShown(null);
+        } else if (m.type === 'divider' && isForScreen(m.to, name)) {
+          setDivider({ title: m.title, step: m.step, picture: m.picture && isPictureUrl(m.picture) ? m.picture : undefined });
+          setShown(null);
+        } else if (m.type === 'clear' && isForScreen(m.to, name)) {
+          setShown(null);
+          setDivider(null);
+        }
       },
       (s) => {
         if (cancelled) return;
@@ -81,8 +101,10 @@ export default function StudentScreen({ join, onLeave }: { join: JoinInfo; onLea
   }
 
   return (
-    <div className={`student-screen ${shown?.choices ? 'choosing' : (shown?.style ?? '')}`} aria-label="Student screen">
-      {shown?.choices ? (
+    <div className={`student-screen ${divider ? 'divider' : shown?.choices ? 'choosing' : (shown?.style ?? '')}`} aria-label="Student screen">
+      {divider ? (
+        <DividerPage {...divider} />
+      ) : shown?.choices ? (
         <div className={`choice-field n${shown.choices.length}`}>
           {shown.choices.map((c) => (
             <button

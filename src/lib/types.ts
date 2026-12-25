@@ -215,6 +215,8 @@ export interface LessonPart {
   skipped?: boolean;
   /** Words or sentences the teacher skipped in this part. */
   skippedItems?: string[];
+  /** Reminder picture on this part's divider page, if picked in the lesson ('' = none). */
+  pictureId?: string;
 }
 
 export interface Lesson {
@@ -241,6 +243,14 @@ export interface ServiceEntry {
   lessonId?: string;
 }
 
+/** A picture the teacher added, like a behavior reminder, shown on divider pages. */
+export interface Picture {
+  id: string;
+  name: string;
+  /** A small JPEG or PNG, as a data: address. */
+  dataUrl: string;
+}
+
 export interface AppData {
   version: 1;
   skills: Skill[];
@@ -254,11 +264,17 @@ export interface AppData {
   lessons: Lesson[];
   paScores: PaScore[];
   serviceLog: ServiceEntry[];
+  pictures: Picture[];
   prefs: {
     shuffleVisualDrill: boolean;
     /** true: mix up the auditory cards; false: show them in queue order. */
     shuffleAuditoryDrill: boolean;
     auditoryQueueOrder: QueueSource[];
     handwriting: HandwritingPrefs;
+    /** Divider pages between lesson parts on student screens (on unless false). */
+    dividers?: boolean;
+    /** Divider pictures: one for every part, and any per-part choices. */
+    dividerPicture?: string;
+    dividerPictureByPart?: Partial<Record<LessonComponent, string>>;
   };
 }

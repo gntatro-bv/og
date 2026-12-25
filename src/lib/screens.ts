@@ -22,6 +22,8 @@ export type ScreenMessage =
   /** choices: when set, the screen shows these to pick from instead of the text itself. */
   | { type: 'show'; to: string; text: string; style: ScreenStyle; choices?: string[] }
   | { type: 'clear'; to: string }
+  /** A page between lesson parts: the part's name, and a reminder picture if one is picked. */
+  | { type: 'divider'; to: string; title: string; step?: string; picture?: string }
   | { type: 'hello'; screen: string }
   /** A student screen's pick, sent back to the teacher's device. */
   | { type: 'answer'; screen: string; target: string; picked: string };
