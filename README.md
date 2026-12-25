@@ -278,6 +278,15 @@ auditory drill, review and new spelling, and dictation. The mastery check
 looks at each one separately (visual drills for reading, auditory drills for
 spelling). Moving the reading pointer on there leaves spelling where it was.
 
+**Take-home sheets** (Report → **Make take-home sheets**): one page per
+student in the report's group, with the words and sentences from that week's
+lessons, sorted into "Read these words", "Heart words", "Spell these words"
+and "Read these sentences", and a row of days for families to color in as
+they practice. Step between weeks with ← and →, leave names off if you like,
+and change the note to families. Skipped words are left out. The sheets use
+your Tatro Print font, which is bundled with the app (it's Didact Gothic,
+under the SIL Open Font License, with your changes).
+
 ## Where the data lives
 
 Everything is always saved in the browser on the device you use. When the app

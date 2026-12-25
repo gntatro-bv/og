@@ -21,6 +21,7 @@ import { DEFAULT_MINUTES, logMissed, MISSED_REASONS, serviceCsv, serviceTotals }
 import type { AppData } from '../lib/types';
 import { progressSnapshot } from '../lib/progress';
 import ProgressSnapshot from './ProgressSnapshot';
+import { TakeHomeCard } from './TakeHome';
 import { paScoresCsv } from '../lib/paGoals';
 import { LESSON_COMPONENTS, type LessonComponent } from '../lib/types';
 import type { PageProps } from '../settings/SettingsPage';
@@ -250,6 +251,8 @@ export default function ReportPage({ data, update }: Pick<PageProps, 'data'> & {
       )}
 
       <ServiceCard data={data} update={update} studentIds={studentIds} from={from} to={to} copy={copy} />
+
+      {update && <TakeHomeCard data={data} update={update} studentIds={studentIds} />}
 
       {paScores.length > 0 && (
         <div className="form-card">
