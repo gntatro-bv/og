@@ -447,3 +447,17 @@ textarea {
 .schedule-item.done .schedule-mark { background: var(--ok); color: #fff; }
 .schedule-item.now { border-color: var(--accent); background: var(--accent); color: #fff; }
 .schedule-item.now .schedule-mark { background: #fff; color: var(--accent); }
+
+/* Token board */
+.token-strip { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.35rem 0.6rem; border-radius: 999px; background: #fff; border: 1px solid var(--line); }
+.tokens { display: inline-flex; gap: 0.3rem; }
+.token { display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; border-radius: 50%; border: 2px dashed #c9cfd8; color: #fff; font-size: 1.2rem; line-height: 1; }
+.token.on { border: 2px solid #c98a00; background: #f2b705; }
+.token-reward img { width: 2.4rem; height: 2.4rem; object-fit: contain; border-radius: 8px; display: block; }
+.student-screen .token-strip { position: absolute; top: calc(0.8rem + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); }
+.student-screen .token-strip .token { width: min(7vw, 3.4rem); height: min(7vw, 3.4rem); font-size: min(5vw, 2.2rem); }
+.student-screen .token-strip .token-reward img { width: min(9vw, 4rem); height: min(9vw, 4rem); }
+.student-screen.with-tokens { padding-top: 6rem; }
+.reward-page { display: flex; flex-direction: column; align-items: center; gap: 1.2rem; }
+.student-screen.reward { background: #fff4cc; }
+.token-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin: 0.6rem 0 0.2rem; }

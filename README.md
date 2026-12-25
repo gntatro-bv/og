@@ -222,6 +222,14 @@ certain parts. The **Divider** button in a lesson shows the page full screen
 on your own device and lets you change the picture for that part. Dividers
 can be turned off there too.
 
+**Token board:** the **Tokens** button in a lesson turns on a token board:
+pick how many tokens (3 to 10) and the picture they're working for (from
+your pictures under Settings → Divider pages). **Add a token** under the
+progress bar fills one; **Take one back** undoes it. The board shows along
+the top of every student screen, and once the last token is in, the screen
+shows "You did it!" with the picture. The size and picture are remembered
+for the next lesson.
+
 **Visual schedule:** each divider page also shows the lesson's parts as a
 strip, with a check by each part that's done, the part now on highlighted,
 and "Then: …" for the part after it. Skipped parts drop off. Turn it off

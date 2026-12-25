@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import App from './App';
 import { ConfirmProvider } from './lib/confirm';
 import { BrowserStore } from './lib/store';
+import { sampleData } from './lib/seed';
 import { openScreenLink, type ScreenMessage } from './lib/screens';
 import { act, waitFor } from '@testing-library/react';
 
@@ -725,5 +726,64 @@ describe('para view', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Teacher view' }));
     expect(screen.getByRole('button', { name: 'Lesson plan' })).toBeTruthy();
     expect(localStorage.getItem('og-lesson-app:para-view')).toBeNull();
+  });
+});
+
+describe('token board', () => {
+  it('fills tokens from the lesson, sends the board, and remembers the size and reward', async () => {
+    const data = JSON.parse(JSON.stringify(sampleData()));
+    data.pictures = [{ id: 'pic-1', name: 'iPad time', dataUrl: 'data:image/png;base64,iVBORw0KGgo=' }];
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Student screens' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Turn screens on' }));
+    const code = document.querySelector('.vault-code')!.textContent!;
+    const got: ScreenMessage[] = [];
+    const student = await openScreenLink({ code }, (m) => got.push(m), () => {});
+    await act(() => student.send({ type: 'hello', screen: 'Screen 1' }));
+    await waitFor(() => expect(screen.getByText(/1 screen joined/)).toBeTruthy());
+
+    fireEvent.click(screen.getByRole('button', { name: 'Lesson' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Start the lesson' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Tokens' }));
+    const panel = screen.getByRole('dialog', { name: 'Token board' });
+    fireEvent.click(within(panel).getByLabelText('Use a token board in this lesson'));
+    fireEvent.click(within(panel).getByRole('radio', { name: '3' }));
+    fireEvent.click(within(panel).getByRole('radio', { name: 'iPad time' }));
+    fireEvent.click(within(panel).getByRole('button', { name: 'Done' }));
+    expect(saved().prefs).toMatchObject({ tokenTotal: 3, tokenRewardId: 'pic-1' });
+
+    const lastBoard = () => got.filter((m) => m.type === 'tokens').at(-1);
+    await waitFor(() => expect(lastBoard()).toMatchObject({ total: 3, filled: 0, rewardName: 'iPad time' }));
+    for (let i = 0; i < 3; i++) fireEvent.click(screen.getByRole('button', { name: 'Add a token' }));
+    expect(saved().lessons[0].tokens).toMatchObject({ on: true, total: 3, filled: 3 });
+    await waitFor(() => expect(lastBoard()).toMatchObject({ filled: 3 }));
+    expect((screen.getByRole('button', { name: 'Add a token' }) as HTMLButtonElement).disabled).toBe(true);
+    fireEvent.click(screen.getByRole('button', { name: 'Take one back' }));
+    expect(saved().lessons[0].tokens.filled).toBe(2);
+    student.close();
+  });
+
+  it('a student screen shows the tokens, then the earned picture', async () => {
+    window.location.hash = '#screen=ABCD-EFGH-JKMN-PQRS';
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: 'Screen 1' }));
+    const teacher = await openScreenLink({ code: 'ABCD-EFGH-JKMN-PQRS' }, () => {}, () => {});
+    const reward = 'data:image/png;base64,iVBORw0KGgo=';
+    await act(() => teacher.send({ type: 'tokens', to: 'all', total: 4, filled: 1, reward, rewardName: 'Bubbles' }));
+    await waitFor(() => expect(screen.getByLabelText('1 of 4 tokens')).toBeTruthy());
+    await act(() => teacher.send({ type: 'show', to: 'all', text: 'ship', style: 'word' }));
+    await waitFor(() => expect(screen.getByText('ship')).toBeTruthy());
+    expect(screen.getByLabelText('1 of 4 tokens')).toBeTruthy();
+    await act(() => teacher.send({ type: 'tokens', to: 'all', total: 4, filled: 4, reward, rewardName: 'Bubbles' }));
+    await waitFor(() => expect(screen.getByText('You did it!')).toBeTruthy());
+    expect(screen.getByText('Bubbles')).toBeTruthy();
+    expect(screen.queryByText('ship')).toBeNull();
+    await act(() => teacher.send({ type: 'tokens', to: 'all', total: 0, filled: 0 }));
+    await waitFor(() => expect(screen.getByText('ship')).toBeTruthy());
+    expect(screen.queryByLabelText(/tokens$/)).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Leave' }));
+    teacher.close();
   });
 });

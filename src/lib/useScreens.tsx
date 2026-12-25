@@ -13,6 +13,7 @@ import {
   type ScreenMessage,
   type ScreenStyle,
   type DividerContent,
+  type TokenBoard,
 } from './screens';
 
 export interface ScreensSetup {
@@ -117,6 +118,8 @@ interface ScreensApi {
   clear: () => void;
   /** Show a divider page (part name, reminder picture, schedule) on the student screens. */
   divider: (content: DividerContent) => void;
+  /** Show the token board on every student screen (total 0 takes it away). */
+  tokens: (board: TokenBoard) => void;
   /** Supabase address and key, when the Supabase choice can be used. */
   cloud: { url: string; anonKey: string } | null;
 }
@@ -131,6 +134,7 @@ export function ScreensProvider({ children }: { children: ReactNode }) {
   const [answers, setAnswers] = useState<ScreenAnswer[]>([]);
   const link = useRef<ScreenLink | null>(null);
   const last = useRef<Map<string, ScreenMessage>>(new Map()); // newest message per target
+  const lastTokens = useRef(new Map<string, ScreenMessage>());
   const cloudConfig = loadConfig();
   const cloud = cloudConfig ? { url: cloudConfig.url, anonKey: cloudConfig.anonKey } : null;
   const cloudKey = cloud ? `${cloud.url}|${cloud.anonKey}` : '';
@@ -161,8 +165,12 @@ export function ScreensProvider({ children }: { children: ReactNode }) {
         if (m.type !== 'hello') return;
         setScreens((list) => (list.includes(m.screen) ? list : [...list, m.screen]));
         // Catch a screen up on what's showing.
-        for (const msg of last.current.values())
-          if ((msg.type === 'show' || msg.type === 'divider') && (msg.to === 'all' || msg.to === m.screen)) void opened?.send(msg);
+        for (const msg of [...last.current.values(), ...lastTokens.current.values()])
+          if (
+            (msg.type === 'show' || msg.type === 'divider' || msg.type === 'tokens') &&
+            (msg.to === 'all' || msg.to === m.screen)
+          )
+            void opened?.send(msg);
       },
       (s) => !cancelled && setStatus(s),
     )
@@ -191,6 +199,10 @@ export function ScreensProvider({ children }: { children: ReactNode }) {
       last.current.set(m.to, m);
       setAnswers([]);
     }
+    if (m.type === 'tokens') {
+      if (m.to === 'all') lastTokens.current.clear();
+      lastTokens.current.set(m.to, m);
+    }
     void link.current?.send(m);
   }, []);
 
@@ -201,6 +213,7 @@ export function ScreensProvider({ children }: { children: ReactNode }) {
   );
   const clear = useCallback(() => send({ type: 'clear', to: target }), [send, target]);
   const divider = useCallback((content: DividerContent) => send({ type: 'divider', to: target, ...content }), [send, target]);
+  const tokens = useCallback((board: TokenBoard) => send({ type: 'tokens', to: 'all', ...board }), [send]);
 
   const api: ScreensApi = {
     setup,
@@ -213,6 +226,7 @@ export function ScreensProvider({ children }: { children: ReactNode }) {
     show,
     clear,
     divider,
+    tokens,
     cloud,
     answers,
   };

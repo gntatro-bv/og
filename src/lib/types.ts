@@ -219,6 +219,15 @@ export interface LessonPart {
   pictureId?: string;
 }
 
+/** A token board kept with a lesson. */
+export interface LessonTokens {
+  on: boolean;
+  total: number;
+  filled: number;
+  /** The picture being worked for. */
+  rewardId?: string;
+}
+
 export interface Lesson {
   id: string;
   date: string;
@@ -228,6 +237,8 @@ export interface Lesson {
   /** The skill taught as the new concept. */
   newSkillId: string | null;
   parts: LessonPart[];
+  /** A token board for this lesson, if used. */
+  tokens?: LessonTokens;
 }
 
 /** One student's service for one day: minutes given, or a missed session and why. */
@@ -273,6 +284,9 @@ export interface AppData {
     handwriting: HandwritingPrefs;
     /** Para view scripts the teacher rewrote, by part. */
     scripts?: Partial<Record<LessonComponent, string>>;
+    /** Token board size and reward picture, remembered for the next lesson. */
+    tokenTotal?: number;
+    tokenRewardId?: string;
     /** The visual schedule on divider pages (on unless false). */
     schedule?: boolean;
     /** Divider pages between lesson parts on student screens (on unless false). */
