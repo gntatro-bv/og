@@ -121,6 +121,126 @@
         "field-of-4": "materials/skill-01/field-of-4.pdf"
       },
       "all": "materials/skill-01/all.pdf"
+    },
+    {
+      "num": 2,
+      "skillId": "sk-dgsih",
+      "label": "Skill 2 \u00b7 d, g, s, i, h",
+      "files": {
+        "word-cards": "materials/skill-02/word-cards.pdf",
+        "word-lists": "materials/skill-02/word-lists.pdf",
+        "teacher-list": "materials/skill-02/teacher-list.pdf",
+        "word-sort": "materials/skill-02/word-sort.pdf",
+        "popcorn": "materials/skill-02/popcorn.pdf",
+        "bingo": "materials/skill-02/bingo.pdf",
+        "bump": "materials/skill-02/bump.pdf",
+        "four-in-a-row": "materials/skill-02/four-in-a-row.pdf",
+        "roll-and-read": "materials/skill-02/roll-and-read.pdf",
+        "fluency": "materials/skill-02/fluency.pdf",
+        "sentences": "materials/skill-02/sentences.pdf",
+        "sentence-strips": "materials/skill-02/sentence-strips.pdf",
+        "reading-record": "materials/skill-02/reading-record.pdf",
+        "passages": "materials/skill-02/passages.pdf",
+        "dictation": "materials/skill-02/dictation.pdf",
+        "field-of-4": "materials/skill-02/field-of-4.pdf"
+      },
+      "all": "materials/skill-02/all.pdf"
+    },
+    {
+      "num": 3,
+      "skillId": "sk-blroc",
+      "label": "Skill 3 \u00b7 b, l, r, o, c",
+      "files": {
+        "word-cards": "materials/skill-03/word-cards.pdf",
+        "word-lists": "materials/skill-03/word-lists.pdf",
+        "teacher-list": "materials/skill-03/teacher-list.pdf",
+        "word-sort": "materials/skill-03/word-sort.pdf",
+        "popcorn": "materials/skill-03/popcorn.pdf",
+        "bingo": "materials/skill-03/bingo.pdf",
+        "bump": "materials/skill-03/bump.pdf",
+        "four-in-a-row": "materials/skill-03/four-in-a-row.pdf",
+        "roll-and-read": "materials/skill-03/roll-and-read.pdf",
+        "fluency": "materials/skill-03/fluency.pdf",
+        "sentences": "materials/skill-03/sentences.pdf",
+        "sentence-strips": "materials/skill-03/sentence-strips.pdf",
+        "reading-record": "materials/skill-03/reading-record.pdf",
+        "passages": "materials/skill-03/passages.pdf",
+        "dictation": "materials/skill-03/dictation.pdf",
+        "field-of-4": "materials/skill-03/field-of-4.pdf"
+      },
+      "all": "materials/skill-03/all.pdf"
+    },
+    {
+      "num": 4,
+      "skillId": "sk-fjwzke",
+      "label": "Skill 4 \u00b7 f, j, w, z, k, e",
+      "files": {
+        "word-cards": "materials/skill-04/word-cards.pdf",
+        "word-lists": "materials/skill-04/word-lists.pdf",
+        "teacher-list": "materials/skill-04/teacher-list.pdf",
+        "word-sort": "materials/skill-04/word-sort.pdf",
+        "popcorn": "materials/skill-04/popcorn.pdf",
+        "bingo": "materials/skill-04/bingo.pdf",
+        "bump": "materials/skill-04/bump.pdf",
+        "four-in-a-row": "materials/skill-04/four-in-a-row.pdf",
+        "roll-and-read": "materials/skill-04/roll-and-read.pdf",
+        "fluency": "materials/skill-04/fluency.pdf",
+        "sentences": "materials/skill-04/sentences.pdf",
+        "sentence-strips": "materials/skill-04/sentence-strips.pdf",
+        "reading-record": "materials/skill-04/reading-record.pdf",
+        "passages": "materials/skill-04/passages.pdf",
+        "dictation": "materials/skill-04/dictation.pdf",
+        "field-of-4": "materials/skill-04/field-of-4.pdf"
+      },
+      "all": "materials/skill-04/all.pdf"
+    },
+    {
+      "num": 5,
+      "skillId": "sk-yvqux",
+      "label": "Skill 5 \u00b7 y, v, qu, x, u",
+      "files": {
+        "word-cards": "materials/skill-05/word-cards.pdf",
+        "word-lists": "materials/skill-05/word-lists.pdf",
+        "teacher-list": "materials/skill-05/teacher-list.pdf",
+        "word-sort": "materials/skill-05/word-sort.pdf",
+        "popcorn": "materials/skill-05/popcorn.pdf",
+        "bingo": "materials/skill-05/bingo.pdf",
+        "bump": "materials/skill-05/bump.pdf",
+        "four-in-a-row": "materials/skill-05/four-in-a-row.pdf",
+        "roll-and-read": "materials/skill-05/roll-and-read.pdf",
+        "fluency": "materials/skill-05/fluency.pdf",
+        "sentences": "materials/skill-05/sentences.pdf",
+        "sentence-strips": "materials/skill-05/sentence-strips.pdf",
+        "reading-record": "materials/skill-05/reading-record.pdf",
+        "passages": "materials/skill-05/passages.pdf",
+        "dictation": "materials/skill-05/dictation.pdf",
+        "field-of-4": "materials/skill-05/field-of-4.pdf"
+      },
+      "all": "materials/skill-05/all.pdf"
+    },
+    {
+      "num": 6,
+      "skillId": "sk-closed-syllable",
+      "label": "Skill 6 \u00b7 Closed Syllable",
+      "files": {
+        "word-cards": "materials/skill-06/word-cards.pdf",
+        "word-lists": "materials/skill-06/word-lists.pdf",
+        "teacher-list": "materials/skill-06/teacher-list.pdf",
+        "word-sort": "materials/skill-06/word-sort.pdf",
+        "popcorn": "materials/skill-06/popcorn.pdf",
+        "bingo": "materials/skill-06/bingo.pdf",
+        "bump": "materials/skill-06/bump.pdf",
+        "four-in-a-row": "materials/skill-06/four-in-a-row.pdf",
+        "roll-and-read": "materials/skill-06/roll-and-read.pdf",
+        "fluency": "materials/skill-06/fluency.pdf",
+        "sentences": "materials/skill-06/sentences.pdf",
+        "sentence-strips": "materials/skill-06/sentence-strips.pdf",
+        "reading-record": "materials/skill-06/reading-record.pdf",
+        "passages": "materials/skill-06/passages.pdf",
+        "dictation": "materials/skill-06/dictation.pdf",
+        "field-of-4": "materials/skill-06/field-of-4.pdf"
+      },
+      "all": "materials/skill-06/all.pdf"
     }
   ]
 }

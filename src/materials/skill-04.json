@@ -1,0 +1,222 @@
+{
+  "num": 4,
+  "slug": "Skill 4",
+  "skillId": "sk-fjwzke",
+  "label": "Skill 4 · f, j, w, z, k, e",
+  "words": [
+    "fan",
+    "fat",
+    "fit",
+    "fig",
+    "fog",
+    "jam",
+    "jab",
+    "jet",
+    "jig",
+    "job",
+    "jog",
+    "wet",
+    "web",
+    "wig",
+    "win",
+    "zip",
+    "zap",
+    "kid",
+    "kit",
+    "bed",
+    "beg",
+    "get",
+    "hen",
+    "leg",
+    "let",
+    "men",
+    "met",
+    "net",
+    "pen",
+    "pet",
+    "red",
+    "ten"
+  ],
+  "nonsense": [
+    "fep",
+    "jat",
+    "wib",
+    "zom",
+    "kef"
+  ],
+  "red_words": [
+    "I",
+    "a",
+    "the",
+    "to",
+    "play",
+    "see",
+    "for",
+    "like",
+    "have",
+    "you",
+    "who",
+    "what",
+    "where",
+    "go",
+    "so",
+    "look",
+    "want",
+    "come",
+    "said",
+    "saw",
+    "be",
+    "he",
+    "she",
+    "me",
+    "we",
+    "black",
+    "blue",
+    "brown",
+    "yellow",
+    "are",
+    "little",
+    "with",
+    "find",
+    "no",
+    "they",
+    "help",
+    "jump",
+    "was",
+    "will",
+    "went",
+    "one",
+    "two",
+    "three",
+    "four",
+    "that",
+    "this",
+    "there"
+  ],
+  "sort": {
+    "title": "Sort the Words",
+    "groups": [
+      [
+        "short a",
+        [
+          "fan",
+          "jam",
+          "zap",
+          "fat",
+          "wag"
+        ]
+      ],
+      [
+        "short i",
+        [
+          "fig",
+          "wig",
+          "kid",
+          "zip",
+          "win"
+        ]
+      ],
+      [
+        "short o",
+        [
+          "fog",
+          "job",
+          "jog",
+          "cot",
+          "rod"
+        ]
+      ],
+      [
+        "short e",
+        [
+          "jet",
+          "web",
+          "hen",
+          "pen",
+          "ten"
+        ]
+      ]
+    ],
+    "directions": "Cut out the words. Read each one. Glue it under its vowel sound."
+  },
+  "sentences": [
+    "Ken has a red pen.",
+    "The kid fed the hen.",
+    "Jen will get a wig.",
+    "They went to bed.",
+    "This is a big web.",
+    "Two pets sat on the bed.",
+    "Zip the bag.",
+    "Was the dog wet?",
+    "Find the fat fig.",
+    "Help Ken get the jam."
+  ],
+  "passages": [
+    {
+      "title": "The Hen",
+      "lines": [
+        "Jen has a red hen.",
+        "The hen is fat.",
+        "It sits on a mat.",
+        "Jen fed the hen.",
+        "The hen got wet.",
+        "Jen let it in.",
+        "Jen pets the hen."
+      ]
+    },
+    {
+      "title": "The Web",
+      "lines": [
+        "I see a big web.",
+        "It is wet.",
+        "Ten kids look at it.",
+        "Get the net!",
+        "The web is on the net.",
+        "That web is big!"
+      ]
+    },
+    {
+      "title": "Ken Gets a Pet",
+      "lines": [
+        "Ken will get a pet.",
+        "Ken saw a cat.",
+        "He saw a dog.",
+        "He saw a hen.",
+        "The dog was big.",
+        "Ken got the dog!",
+        "The dog is his pet."
+      ]
+    }
+  ],
+  "dictation": {
+    "sounds": [
+      "/f/",
+      "/j/",
+      "/w/",
+      "/z/",
+      "/k/",
+      "/ĕ/"
+    ],
+    "words": [
+      "fan",
+      "jet",
+      "wig",
+      "zip",
+      "kid"
+    ],
+    "phrases": [
+      "a red hen",
+      "get the net",
+      "ten wet pets",
+      "zip the bag",
+      "fed the kid",
+      "a big web"
+    ],
+    "sentences": [
+      "Ken has a red pen.",
+      "The hen got wet.",
+      "They went to bed.",
+      "Zip the bag."
+    ]
+  }
+}

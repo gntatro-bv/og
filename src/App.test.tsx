@@ -364,10 +364,11 @@ describe('reading and game', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Start the lesson' }));
     const parts = document.querySelector('.part-list') as HTMLElement;
     fireEvent.click(within(parts).getByRole('button', { name: /Reading/ }));
-    expect(screen.getByText('Passage: Pam')).toBeTruthy();
-    expect(screen.getByText('I nap at the mat.')).toBeTruthy();
-    fireEvent.click(screen.getByRole('button', { name: 'Play' }));
-    expect(screen.getByText('Passage: Play')).toBeTruthy();
+    // The sample group is past skill 6, the newest skill with materials.
+    expect(screen.getByText('Passage: The Bus')).toBeTruthy();
+    expect(screen.getByText('Some kids sat up top.')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'The Van' }));
+    expect(screen.getByText('Passage: The Van')).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Start 1 minute' }));
     expect(screen.getByText('0:60')).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: /word 2$/ })); // a miss

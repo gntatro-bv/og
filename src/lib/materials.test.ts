@@ -47,7 +47,8 @@ describe('skill materials', () => {
   }
 
   it('finds the newest skill in play that has materials', () => {
-    expect(newestMaterials(data.skills, new Set(['sk-tpnam', 'sk-dgsih']))?.skillId).toBe('sk-tpnam');
+    expect(newestMaterials(data.skills, new Set(['sk-tpnam']))?.skillId).toBe('sk-tpnam');
+    expect(newestMaterials(data.skills, new Set(['sk-tpnam', 'sk-dgsih']))?.skillId).toBe('sk-dgsih');
     expect(newestMaterials(data.skills, new Set())).toBeUndefined();
     expect(materialsFor('nope')).toBeUndefined();
   });

@@ -1,0 +1,192 @@
+{
+  "num": 3,
+  "slug": "Skill 3",
+  "skillId": "sk-blroc",
+  "label": "Skill 3 · b, l, r, o, c",
+  "words": [
+    "cob",
+    "cot",
+    "cap",
+    "cab",
+    "can",
+    "cat",
+    "lab",
+    "lap",
+    "lid",
+    "log",
+    "lot",
+    "rob",
+    "rod",
+    "rag",
+    "rat",
+    "rib",
+    "rip",
+    "bad",
+    "bag",
+    "bib",
+    "big",
+    "bin",
+    "dog",
+    "dot",
+    "hop",
+    "hot",
+    "mop",
+    "pop",
+    "pot",
+    "top"
+  ],
+  "nonsense": [
+    "bom",
+    "lod",
+    "rop",
+    "cag"
+  ],
+  "red_words": [
+    "I",
+    "a",
+    "the",
+    "to",
+    "play",
+    "see",
+    "for",
+    "like",
+    "have",
+    "you",
+    "who",
+    "what",
+    "where",
+    "go",
+    "so",
+    "look",
+    "want",
+    "come",
+    "said",
+    "saw",
+    "be",
+    "he",
+    "she",
+    "me",
+    "we",
+    "black",
+    "blue",
+    "brown",
+    "yellow",
+    "are",
+    "little",
+    "with"
+  ],
+  "sort": {
+    "title": "Sort the Words",
+    "groups": [
+      [
+        "short a",
+        [
+          "cap",
+          "cat",
+          "lab",
+          "rag",
+          "bad"
+        ]
+      ],
+      [
+        "short i",
+        [
+          "lid",
+          "rib",
+          "rip",
+          "big",
+          "bin"
+        ]
+      ],
+      [
+        "short o",
+        [
+          "cob",
+          "log",
+          "rod",
+          "dog",
+          "top"
+        ]
+      ]
+    ],
+    "directions": "Cut out the words. Read each one. Glue it under its vowel sound."
+  },
+  "sentences": [
+    "Bob has a big dog.",
+    "The cat sat on a log.",
+    "She can hop.",
+    "We see a little cat.",
+    "The dog is black.",
+    "Ron ran to the cab.",
+    "Is the pot hot?",
+    "Rob hid the lid.",
+    "Look at the blue cap.",
+    "Come sit with me."
+  ],
+  "passages": [
+    {
+      "title": "The Dog",
+      "lines": [
+        "Bob has a dog.",
+        "The dog is big.",
+        "It is a black dog.",
+        "The dog can hop on a log.",
+        "Hop, hop, hop!",
+        "Bob pats the dog.",
+        "The dog naps."
+      ]
+    },
+    {
+      "title": "The Cat",
+      "lines": [
+        "A little cat sat on a mat.",
+        "The cat is brown.",
+        "It can bat at a rag.",
+        "Bat, bat, bat!",
+        "The cat is hot.",
+        "It naps on a cot."
+      ]
+    },
+    {
+      "title": "The Pot",
+      "lines": [
+        "Mom has a big pot.",
+        "The pot is hot!",
+        "Rob can not tap it.",
+        "Mom got a lid.",
+        "The lid is on the pot.",
+        "Rob sat on a cot."
+      ]
+    }
+  ],
+  "dictation": {
+    "sounds": [
+      "/b/",
+      "/l/",
+      "/r/",
+      "/ŏ/",
+      "/k/"
+    ],
+    "words": [
+      "cob",
+      "lip",
+      "rat",
+      "bag",
+      "dog"
+    ],
+    "phrases": [
+      "a big dog",
+      "on a log",
+      "the hot pot",
+      "a black cat",
+      "the little cap",
+      "pop the top"
+    ],
+    "sentences": [
+      "The dog is big.",
+      "Bob sat on a log.",
+      "She has a cap.",
+      "We can hop."
+    ]
+  }
+}
