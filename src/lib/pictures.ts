@@ -1,6 +1,8 @@
 // Reminder pictures for divider pages: shrunk on the device before saving, so
 // they fit in the browser's storage and travel quickly to student screens.
 
+import { COMPONENT_LABEL } from './lesson';
+import type { ScheduleItem } from './screens';
 import type { AppData, Lesson, LessonPart, Picture } from './types';
 
 export const MAX_SIDE = 480;
@@ -68,4 +70,15 @@ export function dividerPicture(data: AppData, part: LessonPart): Picture | null 
 
 export function partStep(lesson: Lesson, index: number): string {
   return `Part ${index + 1} of ${lesson.parts.length}`;
+}
+
+/** The lesson's parts for the visual schedule: done, now and next. Skipped parts are left out. */
+export function lessonSchedule(lesson: Lesson, index: number): ScheduleItem[] {
+  return lesson.parts
+    .map((p, i) => ({ p, i }))
+    .filter(({ p, i }) => !p.skipped || i === index)
+    .map(({ p, i }) => ({
+      title: COMPONENT_LABEL[p.component],
+      state: i === index ? 'now' : p.done ? 'done' : 'next',
+    }));
 }

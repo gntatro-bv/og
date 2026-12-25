@@ -16,6 +16,33 @@ import { cleanUrl } from './cloud';
 
 const ALPHABET = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
 
+/** One lesson part on the visual schedule. */
+export interface ScheduleItem {
+  title: string;
+  state: 'done' | 'now' | 'next';
+}
+
+/** What a divider page shows. */
+export interface DividerContent {
+  title: string;
+  step?: string;
+  picture?: string;
+  schedule?: ScheduleItem[];
+}
+
+/** Keep only well-formed schedule items from a message. */
+export function cleanSchedule(raw: unknown): ScheduleItem[] | undefined {
+  if (!Array.isArray(raw)) return undefined;
+  const items = raw
+    .filter(
+      (x): x is ScheduleItem =>
+        !!x && typeof x === 'object' && typeof (x as ScheduleItem).title === 'string' && ['done', 'now', 'next'].includes((x as ScheduleItem).state),
+    )
+    .slice(0, 20)
+    .map((x) => ({ title: x.title.slice(0, 60), state: x.state }));
+  return items.length ? items : undefined;
+}
+
 export type ScreenStyle = 'card' | 'vowel' | 'word' | 'sentence';
 
 export type ScreenMessage =
@@ -23,7 +50,7 @@ export type ScreenMessage =
   | { type: 'show'; to: string; text: string; style: ScreenStyle; choices?: string[] }
   | { type: 'clear'; to: string }
   /** A page between lesson parts: the part's name, and a reminder picture if one is picked. */
-  | { type: 'divider'; to: string; title: string; step?: string; picture?: string }
+  | ({ type: 'divider'; to: string } & DividerContent)
   | { type: 'hello'; screen: string }
   /** A student screen's pick, sent back to the teacher's device. */
   | { type: 'answer'; screen: string; target: string; picked: string };

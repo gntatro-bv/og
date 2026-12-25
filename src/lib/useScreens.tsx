@@ -12,6 +12,7 @@ import {
   type ScreenLink,
   type ScreenMessage,
   type ScreenStyle,
+  type DividerContent,
 } from './screens';
 
 export interface ScreensSetup {
@@ -114,8 +115,8 @@ interface ScreensApi {
   /** The newest pick from each student screen, newest first. */
   answers: ScreenAnswer[];
   clear: () => void;
-  /** Show a divider page (part name, and a reminder picture) on the student screens. */
-  divider: (title: string, step?: string, picture?: string) => void;
+  /** Show a divider page (part name, reminder picture, schedule) on the student screens. */
+  divider: (content: DividerContent) => void;
   /** Supabase address and key, when the Supabase choice can be used. */
   cloud: { url: string; anonKey: string } | null;
 }
@@ -199,11 +200,7 @@ export function ScreensProvider({ children }: { children: ReactNode }) {
     [send, target],
   );
   const clear = useCallback(() => send({ type: 'clear', to: target }), [send, target]);
-  const divider = useCallback(
-    (title: string, step?: string, picture?: string) =>
-      send({ type: 'divider', to: target, title, ...(step ? { step } : {}), ...(picture ? { picture } : {}) }),
-    [send, target],
-  );
+  const divider = useCallback((content: DividerContent) => send({ type: 'divider', to: target, ...content }), [send, target]);
 
   const api: ScreensApi = {
     setup,
