@@ -331,6 +331,18 @@ describe('phonological awareness', () => {
   });
 });
 
+describe('resources', () => {
+  it('lists printables by skill and by kind, with one-PDF downloads', () => {
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: 'Resources' }));
+    const all = screen.getByRole('link', { name: /Download all \(\d+ in one PDF\)/ });
+    expect(all.getAttribute('href')).toMatch(/materials\/skill-01\/all\.pdf$/);
+    expect(screen.getByText('Dictation')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'By kind' }));
+    expect(screen.getByRole('link', { name: 'All dictation' }).getAttribute('href')).toMatch(/materials\/kinds\/dictation\.pdf$/);
+  });
+});
+
 describe('reading and game', () => {
   it('logs a miss on a word in a sentence', () => {
     render(<App />);

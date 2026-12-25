@@ -463,8 +463,16 @@ lined up with your K to 3 scope and sequences (Settings → Red words shows
 red words taught by then. A word stays red only until its own phonics skill is
 in play.
 
+**Resources tab.** Download any printable, everything for one skill, or every
+skill's copy of one kind (all dictation, say). A download of more than one
+comes as one combined PDF, so it's one file to print. After changing a
+materials file, remake the printables:
+
 ```
-python3 tools/materials/make_materials.py src/materials/skill-01.json out/
+python3 tools/materials/publish.py
 ```
+
+That writes `public/materials/` and `src/materials/resources.json`. A check
+fails if a skill's printables are missing.
 
 Tatro Print Bold is in `tools/materials/` (Regular is in `src/assets/`).

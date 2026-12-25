@@ -9,14 +9,16 @@ import Drill from './drill/Drill';
 import LessonPage from './lesson/LessonPage';
 import ReportPage from './report/ReportPage';
 import SettingsPage from './settings/SettingsPage';
+import ResourcesPage from './resources/ResourcesPage';
 
-type Page = 'lesson' | 'drill' | 'auditory' | 'report' | 'settings';
+type Page = 'lesson' | 'drill' | 'auditory' | 'report' | 'resources' | 'settings';
 
 const PAGES: { id: Page; label: string }[] = [
   { id: 'lesson', label: 'Lesson' },
   { id: 'drill', label: 'Visual drill' },
   { id: 'auditory', label: 'Auditory drill' },
   { id: 'report', label: 'Report' },
+  { id: 'resources', label: 'Resources' },
   { id: 'settings', label: 'Settings' },
 ];
 
@@ -147,6 +149,7 @@ function TeacherApp({ onJoin }: { onJoin: (j: JoinInfo) => void }) {
         {page === 'drill' && <Drill key="visual" kind="visual-drill" data={data} update={update} />}
         {page === 'auditory' && <Drill key="auditory" kind="auditory-drill" data={data} update={update} />}
         {page === 'report' && <ReportPage data={data} update={update} />}
+        {page === 'resources' && <ResourcesPage />}
         {page === 'settings' && <SettingsPage data={data} update={update} replace={replace} cloud={cloudSync} onJoin={onJoin} />}
       </main>
     </div>

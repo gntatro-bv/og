@@ -1,0 +1,126 @@
+{
+  "kinds": [
+    {
+      "id": "word-cards",
+      "name": "Word cards",
+      "about": "3 by 3, no lines, for a paper cutter. Red words too.",
+      "all": "materials/kinds/word-cards.pdf"
+    },
+    {
+      "id": "word-lists",
+      "name": "Word lists",
+      "about": "Eight random lists of 10.",
+      "all": "materials/kinds/word-lists.pdf"
+    },
+    {
+      "id": "teacher-list",
+      "name": "Teacher word list",
+      "about": "Every real, made-up and red word for the skill.",
+      "all": "materials/kinds/teacher-list.pdf"
+    },
+    {
+      "id": "word-sort",
+      "name": "Word sort",
+      "about": "Landscape page to glue onto, and cards to cut.",
+      "all": "materials/kinds/word-sort.pdf"
+    },
+    {
+      "id": "popcorn",
+      "name": "Popcorn",
+      "about": "Word cards and POP! cards, 3 by 3.",
+      "all": "materials/kinds/popcorn.pdf"
+    },
+    {
+      "id": "bingo",
+      "name": "Bingo",
+      "about": "Six 3 by 3 boards.",
+      "all": "materials/kinds/bingo.pdf"
+    },
+    {
+      "id": "bump",
+      "name": "Bump",
+      "about": "Two boards.",
+      "all": "materials/kinds/bump.pdf"
+    },
+    {
+      "id": "four-in-a-row",
+      "name": "Four in a Row",
+      "about": "Two boards.",
+      "all": "materials/kinds/four-in-a-row.pdf"
+    },
+    {
+      "id": "roll-and-read",
+      "name": "Roll and Read",
+      "about": "Two boards, one die.",
+      "all": "materials/kinds/roll-and-read.pdf"
+    },
+    {
+      "id": "fluency",
+      "name": "Fluency drill",
+      "about": "One-minute grids: real words, then mixed with made-up words.",
+      "all": "materials/kinds/fluency.pdf"
+    },
+    {
+      "id": "sentences",
+      "name": "Sentences",
+      "about": "A page of sentences to read.",
+      "all": "materials/kinds/sentences.pdf"
+    },
+    {
+      "id": "sentence-strips",
+      "name": "Sentence strips",
+      "about": "Four to a page, no lines.",
+      "all": "materials/kinds/sentence-strips.pdf"
+    },
+    {
+      "id": "reading-record",
+      "name": "Reading record",
+      "about": "Read each sentence, then write it.",
+      "all": "materials/kinds/reading-record.pdf"
+    },
+    {
+      "id": "passages",
+      "name": "Passages",
+      "about": "Three decodable passages.",
+      "all": "materials/kinds/passages.pdf"
+    },
+    {
+      "id": "dictation",
+      "name": "Dictation",
+      "about": "Your list to read, and numbered writing lines.",
+      "all": "materials/kinds/dictation.pdf"
+    },
+    {
+      "id": "field-of-4",
+      "name": "Field of 4",
+      "about": "Receptive reading: point to the word you hear.",
+      "all": "materials/kinds/field-of-4.pdf"
+    }
+  ],
+  "skills": [
+    {
+      "num": 1,
+      "skillId": "sk-tpnam",
+      "label": "Skill 1 \u00b7 t, p, n, a, m",
+      "files": {
+        "word-cards": "materials/skill-01/word-cards.pdf",
+        "word-lists": "materials/skill-01/word-lists.pdf",
+        "teacher-list": "materials/skill-01/teacher-list.pdf",
+        "word-sort": "materials/skill-01/word-sort.pdf",
+        "popcorn": "materials/skill-01/popcorn.pdf",
+        "bingo": "materials/skill-01/bingo.pdf",
+        "bump": "materials/skill-01/bump.pdf",
+        "four-in-a-row": "materials/skill-01/four-in-a-row.pdf",
+        "roll-and-read": "materials/skill-01/roll-and-read.pdf",
+        "fluency": "materials/skill-01/fluency.pdf",
+        "sentences": "materials/skill-01/sentences.pdf",
+        "sentence-strips": "materials/skill-01/sentence-strips.pdf",
+        "reading-record": "materials/skill-01/reading-record.pdf",
+        "passages": "materials/skill-01/passages.pdf",
+        "dictation": "materials/skill-01/dictation.pdf",
+        "field-of-4": "materials/skill-01/field-of-4.pdf"
+      },
+      "all": "materials/skill-01/all.pdf"
+    }
+  ]
+}
