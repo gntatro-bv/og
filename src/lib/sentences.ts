@@ -45,11 +45,23 @@ export function checkWord(word: string, words: Word[], skills: Skill[]): WordChe
 }
 
 /** Words students can't read yet with these skills in play (empty means the sentence is ready). */
-export function blockedWords(text: string, data: Pick<AppData, 'words' | 'skills'>, inPlay: Set<string>): string[] {
+export function blockedWords(
+  text: string,
+  data: Pick<AppData, 'words' | 'skills'>,
+  inPlay: Set<string>,
+  redOk?: (word: string) => boolean,
+): string[] {
   const out: string[] = [];
   for (const word of sentenceWords(text)) {
+    // A red word that's been taught is fine, even before it's decodable.
+    if (redOk?.(word)) continue;
     const c = checkWord(word, data.words, data.skills);
-    if (c.red) continue;
+    if (c.red) {
+      // Without a taught list, any red word is fine; with one, it has to be on it.
+      if (!redOk) continue;
+      out.push(word);
+      continue;
+    }
     if (c.skillIds.length === 0 || !c.skillIds.every((id) => inPlay.has(id))) out.push(word);
   }
   return [...new Set(out)];
@@ -69,9 +81,10 @@ export function pickSentences(
   newSkillId: string | null,
   count: number,
   random = Math.random,
+  redOk?: (word: string) => boolean,
 ): Sentence[] {
   const ready = shuffle(
-    data.sentences.filter((s) => blockedWords(s.text, data, inPlay).length === 0),
+    data.sentences.filter((s) => blockedWords(s.text, data, inPlay, redOk).length === 0),
     random,
   );
   const withNew = newSkillId ? ready.filter((s) => usesSkill(s.text, data, newSkillId)) : [];

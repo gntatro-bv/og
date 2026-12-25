@@ -3,6 +3,7 @@ import { fluencyRows, MATERIALS, materialsFor, newestMaterials } from './materia
 import { buildLesson, DEFAULT_COUNTS } from './lesson';
 import { sampleData } from './seed';
 import { blockedWords } from './sentences';
+import { RED_INTRO, redIntroSkill } from './redIntro';
 import { suggestSkillIds } from './words';
 import { LESSON_COMPONENTS } from './types';
 
@@ -15,9 +16,25 @@ describe('skill materials', () => {
   for (const m of MATERIALS) {
     const through = new Set(skillOrder.slice(0, skillOrder.indexOf(m.skillId) + 1));
 
-    it(`${m.label}: every sentence, passage line and dictation item uses only skills taught by then`, () => {
-      const texts = [...m.sentences, ...m.passage.lines, ...m.dictation.phrases, ...m.dictation.sentences, ...m.dictation.words];
-      for (const t of texts) expect(blockedWords(t, data, through), t).toEqual([]);
+    it(`${m.label}: every sentence, passage and dictation item uses only skills and red words taught by then`, () => {
+      const redOk = (w: string) => {
+        const s = redIntroSkill(w);
+        return !!s && through.has(s);
+      };
+      const texts = [
+        ...m.sentences,
+        ...m.passages.flatMap((p) => [p.title, ...p.lines]),
+        ...m.dictation.phrases,
+        ...m.dictation.sentences,
+        ...m.dictation.words,
+      ];
+      for (const t of texts) expect(blockedWords(t, data, through, redOk), t).toEqual([]);
+    });
+
+    it(`${m.label}: has three passages and lists the red words taught by then`, () => {
+      expect(m.passages).toHaveLength(3);
+      const taught = RED_INTRO.filter(([, s]) => through.has(s)).map(([w]) => w);
+      expect([...m.red_words].sort()).toEqual([...taught].sort());
     });
 
     it(`${m.label}: fluency words and nonsense words use only skills taught by then`, () => {
@@ -58,7 +75,7 @@ describe('skill materials', () => {
     const skill1 = materialsFor('sk-tpnam')!;
     expect(reading.items!.length).toBe(DEFAULT_COUNTS.sentences);
     expect(reading.items!.every((t) => skill1.sentences.includes(t))).toBe(true);
-    expect(reading.passage?.title).toBe(skill1.passage.title);
+    expect(reading.passages?.map((p) => p.title)).toEqual(skill1.passages.map((p) => p.title));
     expect(reading.fluency).toHaveLength(8);
     const dictation = lesson.parts.find((p) => p.component === 'dictation')!;
     expect(dictation.phrases!.length).toBe(2);

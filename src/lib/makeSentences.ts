@@ -81,16 +81,17 @@ export function makeSentences(
   count: number,
   focusSkillId: string | null = null,
   random: () => number = Math.random,
+  redOk?: (word: string) => boolean,
 ): string[] {
   const slots = wordsForSlots(data);
   // Only the words students can read right now.
   const readable = Object.fromEntries(
-    Object.entries(slots).map(([k, list]) => [k, list.filter((w) => blockedWords(w, data, inPlay).length === 0)]),
+    Object.entries(slots).map(([k, list]) => [k, list.filter((w) => blockedWords(w, data, inPlay, redOk).length === 0)]),
   ) as Record<Slot, string[]>;
   const have = new Set(data.sentences.map((s) => s.text.toLowerCase()));
   const pick = (list: string[]) => list[Math.floor(random() * list.length)];
   const usesFocus = (text: string) =>
-    !!focusSkillId && blockedWords(text, data, new Set([...inPlay].filter((id) => id !== focusSkillId))).length > 0;
+    !!focusSkillId && blockedWords(text, data, new Set([...inPlay].filter((id) => id !== focusSkillId)), redOk).length > 0;
 
   const made = new Set<string>();
   const focused: string[] = [];
@@ -118,7 +119,7 @@ export function makeSentences(
     if (/\ba [aeiou]/i.test(text)) continue;
     const key = text.toLowerCase();
     if (made.has(key) || have.has(key)) continue;
-    if (blockedWords(text, data, inPlay).length) continue;
+    if (blockedWords(text, data, inPlay, redOk).length) continue;
     made.add(key);
     (usesFocus(text) ? focused : others).push(text);
   }

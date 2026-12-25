@@ -3,23 +3,155 @@
   "slug": "Skill 1",
   "skillId": "sk-tpnam",
   "label": "Skill 1 · t, p, n, a, m",
-  "words": ["am", "an", "at", "map", "mat", "man", "nap", "pan", "pat", "tan", "tap"],
-  "nonsense": ["tam", "pam", "nat", "nam"],
-  "red_words": ["I", "a", "the", "to"],
+  "words": [
+    "am",
+    "an",
+    "at",
+    "map",
+    "mat",
+    "man",
+    "nap",
+    "pan",
+    "pat",
+    "tan",
+    "tap"
+  ],
+  "nonsense": [
+    "tam",
+    "pam",
+    "nat",
+    "nam"
+  ],
+  "red_words": [
+    "I",
+    "a",
+    "the",
+    "to",
+    "play",
+    "see",
+    "for",
+    "like",
+    "have",
+    "you",
+    "who",
+    "what",
+    "where"
+  ],
   "sort": {
     "title": "Sort the Words",
-    "groups": [["-at", ["at", "mat", "pat"]], ["-ap", ["map", "nap", "tap"]], ["-an", ["an", "man", "pan", "tan"]], ["-am", ["am", "Pam"]]]
+    "groups": [
+      [
+        "-at",
+        [
+          "at",
+          "mat",
+          "pat"
+        ]
+      ],
+      [
+        "-ap",
+        [
+          "map",
+          "nap",
+          "tap"
+        ]
+      ],
+      [
+        "-an",
+        [
+          "an",
+          "man",
+          "pan",
+          "tan"
+        ]
+      ],
+      [
+        "-am",
+        [
+          "am",
+          "Pam"
+        ]
+      ]
+    ]
   },
-  "sentences": ["I am Pam.", "I tap the pan.", "I pat the mat.", "I am a man.", "I tap a tan map.", "Pam, tap the pan.", "Nan, pat the mat.", "I am at the mat."],
-  "passage": {
-    "title": "Pam",
-    "lines": ["I am Pam.", "I am at the mat.", "I tap the pan.", "Tap, tap, tap.", "I pat the tan map.", "Pat, pat.", "I nap."],
-    "questions": ["Who is it? ______________", "What does Pam tap? ______________"]
-  },
+  "sentences": [
+    "I see a map.",
+    "Where am I?",
+    "I like the tan mat.",
+    "You have a pan.",
+    "I have a map for you.",
+    "Pam, tap the pan.",
+    "What a tan mat!",
+    "I like to nap.",
+    "Nan, see the man.",
+    "Pat the mat for the man."
+  ],
   "dictation": {
-    "sounds": ["/t/", "/p/", "/n/", "/ă/", "/m/"],
-    "words": ["tap", "man", "pat", "nap", "map"],
-    "phrases": ["a tan mat", "tap the pan", "the man", "pat the map"],
-    "sentences": ["I am a man.", "I tap the pan.", "I pat the tan mat."]
-  }
+    "sounds": [
+      "/t/",
+      "/p/",
+      "/n/",
+      "/ă/",
+      "/m/"
+    ],
+    "words": [
+      "tap",
+      "man",
+      "pat",
+      "nap",
+      "map"
+    ],
+    "phrases": [
+      "a tan mat",
+      "tap the pan",
+      "see the man",
+      "pat the map",
+      "a map for you",
+      "like to nap"
+    ],
+    "sentences": [
+      "I see a man.",
+      "I tap the pan.",
+      "You have a map.",
+      "I like the tan mat."
+    ]
+  },
+  "passages": [
+    {
+      "title": "Pam",
+      "lines": [
+        "I am Pam.",
+        "I like to nap.",
+        "I nap at the mat.",
+        "I have a tan map.",
+        "I like the map.",
+        "Tap, tap, tap.",
+        "I tap the pan for you."
+      ]
+    },
+    {
+      "title": "Where Am I?",
+      "lines": [
+        "Where am I?",
+        "I am at the mat.",
+        "I see a man.",
+        "I see a pan.",
+        "I see a tan map.",
+        "Where am I?",
+        "I am at the map!"
+      ]
+    },
+    {
+      "title": "Play",
+      "lines": [
+        "Nan, tap the pan.",
+        "Tap, tap, tap!",
+        "Pam, pat the mat.",
+        "Pat, pat, pat!",
+        "I like to play.",
+        "You like to play.",
+        "I have a nap."
+      ]
+    }
+  ]
 }

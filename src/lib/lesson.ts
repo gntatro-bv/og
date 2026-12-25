@@ -18,7 +18,7 @@ import { isRedWord } from './words';
 import { blockedWords, pickSentences } from './sentences';
 import { fluencyRows, materialsFor, newestMaterials } from './materials';
 import { makeSentences } from './makeSentences';
-import { pickRedWords } from './redWords';
+import { pickRedWords, redWordsInPlay, taughtRedWords } from './redWords';
 import { LESSON_COMPONENTS, type AppData, type Lesson, type LessonComponent, type LessonPart, type Word } from './types';
 
 export const COMPONENT_LABEL: Record<LessonComponent, string> = {
@@ -185,13 +185,15 @@ export function buildLesson(data: AppData, target: DrillTarget, opts: LessonOpti
   ).slice(0, opts.counts.game);
   const readingInPlay = inPlaySkillIds(data, target);
   if (opts.newSkillId) readingInPlay.add(opts.newSkillId);
+  // Red words in sentences: ones taught by the new skill, or up to the red word pointer.
+  const redOk = taughtRedWords(data, readingInPlay, redWordsInPlay(data, target));
   // This skill's own sentences come first, then the sentence list.
   const ownSentences = shuffle(materialsFor(opts.newSkillId)?.sentences ?? [], random).filter(
-    (t) => blockedWords(t, data, readingInPlay).length === 0,
+    (t) => blockedWords(t, data, readingInPlay, redOk).length === 0,
   );
   const fromBank = [
     ...ownSentences,
-    ...pickSentences(data, readingInPlay, opts.newSkillId, opts.counts.sentences, random)
+    ...pickSentences(data, readingInPlay, opts.newSkillId, opts.counts.sentences, random, redOk)
       .map((s) => s.text)
       .filter((t) => !ownSentences.includes(t)),
   ].slice(0, opts.counts.sentences);
@@ -205,7 +207,7 @@ export function buildLesson(data: AppData, target: DrillTarget, opts: LessonOpti
       ? fromBank
       : [
           ...fromBank,
-          ...makeSentences(data, readingInPlay, opts.counts.sentences - fromBank.length, opts.newSkillId, random).filter(
+          ...makeSentences(data, readingInPlay, opts.counts.sentences - fromBank.length, opts.newSkillId, random, redOk).filter(
             (t) => !fromBank.includes(t),
           ),
         ];
@@ -229,7 +231,7 @@ export function buildLesson(data: AppData, target: DrillTarget, opts: LessonOpti
     ...(component === 'reading' ? { items: sentences } : {}),
     ...(component === 'reading' && readingMaterials
       ? {
-          passage: { title: readingMaterials.passage.title, lines: readingMaterials.passage.lines },
+          passages: readingMaterials.passages.map((x) => ({ title: x.title, lines: x.lines })),
           fluency: fluencyRows([...readingMaterials.words, ...readingMaterials.nonsense], 8, 5, random),
         }
       : {}),
