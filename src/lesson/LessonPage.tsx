@@ -24,6 +24,8 @@ import { dividerPicture, lessonSchedule, partStep } from '../lib/pictures';
 import { TOKEN_TOTALS, type ScheduleItem, type TokenBoard } from '../lib/screens';
 import { loadParaView, saveParaView, scriptFor } from '../lib/scripts';
 import { DividerPage, TokenStrip } from '../screens/StudentScreen';
+import TilesBoard from '../screens/TilesBoard';
+import { makeTiles } from '../lib/tiles';
 import { logLessonService, MISSED_REASONS, suggestedMinutes } from '../lib/service';
 import { letterOfTheDay } from '../lib/handwriting';
 import { percentScore } from '../lib/paGoals';
@@ -564,6 +566,7 @@ function WordPart({
   const live = items.filter((w) => !skipped.has(w));
   const toggleSkip = (w: string) =>
     savePart({ skippedItems: skipped.has(w) ? [...skipped].filter((x) => x !== w) : [...skipped, w] });
+  const [boxes, setBoxes] = useState(false);
 
   if (items.length === 0) {
     return (
@@ -588,8 +591,14 @@ function WordPart({
             Student view
           </button>
         )}
+        {live.length > 0 && (
+          <button className="quiet" onClick={() => setBoxes(true)}>
+            Sound boxes
+          </button>
+        )}
         <UndoMiss data={data} update={update} sessionId={part.sessionId} />
       </div>
+      {boxes && <TilesRunner data={data} words={live} onClose={() => setBoxes(false)} />}
       {showing !== null && live[showing] && (
         <StudentView
           text={live[showing]}
@@ -1481,6 +1490,57 @@ function TokenPanel({
             </button>
           )}
         </div>
+      </div>
+    </div>
+  );
+}
+
+/** Sound boxes for a part's words, one at a time, on student screens and on this device. */
+function TilesRunner({ data, words, onClose }: { data: AppData; words: string[]; onClose: () => void }) {
+  const [index, setIndex] = useState(0);
+  const word = words[Math.min(index, words.length - 1)];
+  const task = useMemo(() => makeTiles(word, words, data.skills), [word, words, data.skills]);
+  const [result, setResult] = useState<boolean | null>(null);
+  const screens = useScreens();
+  const screensOn = screens?.status === 'open';
+  const sendTiles = screens?.tiles;
+  const taskKey = JSON.stringify(task);
+  useEffect(() => {
+    const t = JSON.parse(taskKey) as typeof task;
+    if (screensOn && sendTiles && t) sendTiles({ word: t.word, boxes: t.answer.length, tiles: t.tiles });
+  }, [screensOn, sendTiles, taskKey]);
+  const go = (i: number) => {
+    setIndex(i);
+    setResult(null);
+  };
+
+  return (
+    <div className="student-screen tiles" role="dialog" aria-label="Sound boxes">
+      <div className="tiles-head">
+        <span className="hint">
+          Word {index + 1} of {words.length} · say <strong>{word}</strong>
+          {screensOn ? ' · on student screens too' : ''}
+        </span>
+      </div>
+      {task ? (
+        <TilesBoard
+          key={`${index}-${word}`}
+          boxes={task.answer.length}
+          tiles={task.tiles}
+          right={result}
+          onCheck={(spelled) => setResult(spelled === task.answer.join(''))}
+        />
+      ) : (
+        <p className="empty">This word doesn't split into boxes. Go on to the next one.</p>
+      )}
+      <div className="student-tools">
+        <button onClick={() => go(Math.max(0, index - 1))} disabled={index === 0}>
+          ← Back
+        </button>
+        <button className="primary" onClick={() => go(Math.min(words.length - 1, index + 1))} disabled={index >= words.length - 1}>
+          Next word →
+        </button>
+        <button onClick={onClose}>Close</button>
       </div>
     </div>
   );

@@ -787,3 +787,35 @@ describe('token board', () => {
     teacher.close();
   });
 });
+
+describe('sound boxes', () => {
+  it('a student screen fills the boxes from the tiles and sends the spelling back', async () => {
+    window.location.hash = '#screen=ABCD-EFGH-JKMN-PQRS';
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: 'Screen 1' }));
+    const got: ScreenMessage[] = [];
+    const teacher = await openScreenLink({ code: 'ABCD-EFGH-JKMN-PQRS' }, (m) => got.push(m), () => {});
+    await act(() => teacher.send({ type: 'tiles', to: 'all', word: 'ship', boxes: 3, tiles: ['p', 'ch', 'sh', 'i'] }));
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Box 1, empty' })).toBeTruthy());
+    const bank = screen.getByLabelText('Letter tiles');
+    fireEvent.click(within(bank).getByRole('button', { name: 'ch' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Box 1: ch' })); // take it back
+    for (const t of ['sh', 'i', 'p']) fireEvent.click(within(bank).getByRole('button', { name: t }));
+    fireEvent.click(screen.getByRole('button', { name: 'Check' }));
+    await waitFor(() => expect(got.some((m) => m.type === 'answer' && m.picked === 'ship' && m.target === 'ship')).toBe(true));
+    fireEvent.click(screen.getByRole('button', { name: 'Leave' }));
+    teacher.close();
+  });
+
+  it('runs sound boxes for a part\'s words on the teacher\'s device', () => {
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: 'Start the lesson' }));
+    fireEvent.click(within(document.querySelector('.part-list') as HTMLElement).getByRole('button', { name: /Review words/ }));
+    fireEvent.click(screen.getByRole('button', { name: 'Sound boxes' }));
+    const view = screen.getByRole('dialog', { name: 'Sound boxes' });
+    expect(within(view).getByText(/Word 1 of/)).toBeTruthy();
+    expect(within(view).getAllByRole('button', { name: /^Box \d, empty$/ }).length).toBeGreaterThan(0);
+    fireEvent.click(within(view).getByRole('button', { name: 'Close' }));
+    expect(screen.queryByRole('dialog', { name: 'Sound boxes' })).toBeNull();
+  });
+});

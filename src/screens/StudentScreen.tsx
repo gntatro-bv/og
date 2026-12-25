@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { isForScreen, openScreenLink, type LinkStatus, type ScreenLink, type ScreenStyle } from '../lib/screens';
 import type { JoinInfo } from '../lib/useScreens';
 import { isPictureUrl } from '../lib/pictures';
+import { cleanTiles } from '../lib/tiles';
+import TilesBoard from './TilesBoard';
 import { cleanSchedule, cleanTokens, type DividerContent, type TokenBoard } from '../lib/screens';
 
 /** The page between lesson parts: the part's name, big, and a reminder picture. */
@@ -83,6 +85,7 @@ export default function StudentScreen({ join, onLeave }: { join: JoinInfo; onLea
   const [shown, setShown] = useState<{ text: string; style: ScreenStyle; choices?: string[] } | null>(null);
   const [divider, setDivider] = useState<DividerContent | null>(null);
   const [tokens, setTokens] = useState<TokenBoard | null>(null);
+  const [tilesTask, setTilesTask] = useState<{ word: string; boxes: number; tiles: string[]; n: number } | null>(null);
   const [picked, setPicked] = useState<string | null>(null);
   const link = useRef<ScreenLink | null>(null);
 
@@ -93,8 +96,16 @@ export default function StudentScreen({ join, onLeave }: { join: JoinInfo; onLea
     openScreenLink(
       { code: join.code, cloud: join.url && join.anonKey ? { url: join.url, anonKey: join.anonKey } : null },
       (m) => {
-        if (m.type === 'show' && isForScreen(m.to, name)) {
+        if (m.type === 'tiles' && isForScreen(m.to, name)) {
+          const task = cleanTiles(m);
+          if (task) {
+            setTilesTask((old) => ({ ...task, n: (old?.n ?? 0) + 1 }));
+            setShown(null);
+            setDivider(null);
+          }
+        } else if (m.type === 'show' && isForScreen(m.to, name)) {
           setShown({ text: m.text, style: m.style, choices: m.choices });
+          setTilesTask(null);
           setDivider(null);
           setPicked(null);
         } else if (m.type === 'divider' && isForScreen(m.to, name)) {
@@ -105,12 +116,14 @@ export default function StudentScreen({ join, onLeave }: { join: JoinInfo; onLea
             schedule: cleanSchedule(m.schedule),
           });
           setShown(null);
+          setTilesTask(null);
         } else if (m.type === 'tokens' && isForScreen(m.to, name)) {
           const board = cleanTokens(m);
           setTokens(board && board.reward && !isPictureUrl(board.reward) ? { ...board, reward: undefined } : board);
         } else if (m.type === 'clear' && isForScreen(m.to, name)) {
           setShown(null);
           setDivider(null);
+          setTilesTask(null);
         }
       },
       (s) => {
@@ -163,7 +176,7 @@ export default function StudentScreen({ join, onLeave }: { join: JoinInfo; onLea
   const earned = tokens && tokens.filled >= tokens.total ? tokens : null;
   return (
     <div
-      className={`student-screen ${earned ? 'divider reward' : divider ? 'divider' : shown?.choices ? 'choosing' : (shown?.style ?? '')}${tokens && !earned ? ' with-tokens' : ''}`}
+      className={`student-screen ${earned ? 'divider reward' : divider ? 'divider' : tilesTask ? 'tiles' : shown?.choices ? 'choosing' : (shown?.style ?? '')}${tokens && !earned ? ' with-tokens' : ''}`}
       aria-label="Student screen"
     >
       {tokens && !earned && <TokenStrip board={tokens} />}
@@ -171,6 +184,13 @@ export default function StudentScreen({ join, onLeave }: { join: JoinInfo; onLea
         <RewardPage board={earned} />
       ) : divider ? (
         <DividerPage {...divider} />
+      ) : tilesTask ? (
+        <TilesBoard
+          key={tilesTask.n}
+          boxes={tilesTask.boxes}
+          tiles={tilesTask.tiles}
+          onCheck={(spelled) => void link.current?.send({ type: 'answer', screen: name, target: tilesTask.word, picked: spelled })}
+        />
       ) : shown?.choices ? (
         <div className={`choice-field n${shown.choices.length}`}>
           {shown.choices.map((c) => (

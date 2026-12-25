@@ -222,6 +222,14 @@ certain parts. The **Divider** button in a lesson shows the page full screen
 on your own device and lets you change the picture for that part. Dividers
 can be turned off there too.
 
+**Sound boxes:** in any word part, **Sound boxes** goes through the part's
+words one at a time. Each word gets one box per spelling ("sh", "i", "p"),
+with letter tiles to choose from: the word's own plus up to 3 from the other
+words. Students tap a tile to put it in the next box, tap a box to take it
+back, and tap **Check**. On student screens the spelling comes back to the bar
+on your device with ✓ or ✗; on your own device the boxes turn green or red.
+A silent e (as in "make") gets its own box.
+
 **Token board:** the **Tokens** button in a lesson turns on a token board:
 pick how many tokens (3 to 10) and the picture they're working for (from
 your pictures under Settings → Divider pages). **Add a token** under the
