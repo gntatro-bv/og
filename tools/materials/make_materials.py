@@ -68,7 +68,8 @@ class Doc:
         """Title on the left, page count on the right, then lines to write on. Returns the y below."""
         W, H = self.W, self.H
         y = H - M - 16
-        self.text(M, y, title, 22, bold=True)
+        room = W - 2 * M - (text_w(page_note, 'Tatro', 14) + 20 if page_note else 0)
+        self.text(M, y, title, fit(title, 'TatroB', 22, room), bold=True)
         if page_note:
             self.text(W - M, y, page_note, 14, align='right')
         y -= 0.5 * IN
@@ -102,7 +103,8 @@ def cell_word(d, x, y, w, h, word, label, size=54, bold=True, lines=True):
     """A cut-apart card: word centered, small skill label in the corner (like the folder's cards)."""
     if lines:
         box(d.c, x, y, w, h, 1)
-    s = fit(word, 'TatroB' if bold else 'Tatro', size, w - 20)
+    # Cards with no lines run to the paper's edge, so keep the word clear of the cut and the printer's edge.
+    s = fit(word, 'TatroB' if bold else 'Tatro', size, w - (20 if lines else 0.8 * IN))
     d.text(x + w / 2, y + h / 2 - s * 0.3, word, s, bold=bold, align='center')
     if label:
         inset = 6 if lines else 0.35 * IN
@@ -389,7 +391,7 @@ def dictation(cfg, out):
     W, H = d.W, d.H
     # Teacher page (adult-facing), numbered to match the student page.
     y = H - M - 20
-    d.text(M, y, f"Dictation, {cfg['label']}", 22, bold=True)
+    d.text(M, y, f"Dictation, {cfg['label']}", fit(f"Dictation, {cfg['label']}", 'TatroB', 22, d.W - 2 * M), bold=True)
     y -= 0.45 * IN
     d.text(M, y, 'Say each one twice. Students say it back, then write it on the matching line.', 14)
     y -= 0.5 * IN
@@ -543,7 +545,7 @@ def teacher_list(cfg, out):
     d = Doc(os.path.join(out, f"{cfg['slug']} Word List - Teacher.pdf"), f"{cfg['label']} Word List")
     W, H = d.W, d.H
     y = H - M - 20
-    d.text(M, y, cfg['label'], 22, bold=True)
+    d.text(M, y, cfg['label'], fit(cfg['label'], 'TatroB', 22, d.W - 2 * M), bold=True)
     y -= 0.55 * IN
     for head, words in (('Real words', cfg['words']), ('Made-up words', cfg['nonsense']), ('Red words taught by now', cfg['red_words'])):
         d.text(M, y, head, 18, bold=True)
@@ -571,7 +573,7 @@ def field_of_4(cfg, out, rnd):
         rnd.shuffle(four)
         items.append((target, four))
     y = H - M - 20
-    d.text(M, y, f"Field of 4, {cfg['label']}", 22, bold=True)
+    d.text(M, y, f"Field of 4, {cfg['label']}", fit(f"Field of 4, {cfg['label']}", 'TatroB', 22, d.W - 2 * M), bold=True)
     y -= 0.45 * IN
     d.text(M, y, 'Say the word on the list. The student points to it. Each page is one turn.', 14)
     y -= 0.5 * IN
@@ -603,7 +605,7 @@ def sound_cards(cfg, out):
     k = Doc(os.path.join(out, f"{cfg['slug']} Sound Cards Key.pdf"), f"{cfg['label']} Sound Card Key")
     W, H = k.W, k.H
     y = H - M - 20
-    k.text(M, y, f"Sound cards: {cfg['label']}", 22, bold=True)
+    k.text(M, y, f"Sound cards: {cfg['label']}", fit(f"Sound cards: {cfg['label']}", 'TatroB', 22, k.W - 2 * M), bold=True)
     y -= 0.45 * IN
     k.text(M, y, 'Show a card. Students say the sound. Say the key word if they need help.', 14)
     y -= 0.55 * IN
