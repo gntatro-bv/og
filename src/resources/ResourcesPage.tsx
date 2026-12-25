@@ -18,6 +18,8 @@ interface SkillSet {
 const KINDS = resources.kinds as Kind[];
 const SKILLS = resources.skills as SkillSet[];
 const TOTAL_SKILLS = 97;
+/** The test copy keeps only each skill's one-PDF set and the all-of-one-kind PDFs. */
+const LITE = import.meta.env.VITE_TEST_COPY === '1';
 
 /** A file in the app's own folder, so it works on Pages and offline once opened. */
 const href = (path: string) => `${import.meta.env.BASE_URL}${path}`;
@@ -73,8 +75,9 @@ export default function ResourcesPage() {
               <h3>{skill.label}</h3>
               <Download path={skill.all} label={`Download all (${Object.keys(skill.files).length} in one PDF)`} primary name={`${skill.label} - All.pdf`} />
             </div>
+            {LITE && <p className="hint">This test copy has each skill's full set as one PDF. Single printables come with the full site.</p>}
             <ul className="resource-list">
-              {KINDS.filter((k) => skill.files[k.id]).map((k) => (
+              {KINDS.filter((k) => !LITE && skill.files[k.id]).map((k) => (
                 <li key={k.id}>
                   <span className="resource-text">
                     <span className="resource-name">{k.name}</span>

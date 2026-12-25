@@ -26,6 +26,12 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # The printables are made here, not kept in the repo, so it stays small.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r tools/materials/requirements.txt
+      - run: npm run materials
       - run: npm run lint
       - run: npm test
       - run: npm run build
