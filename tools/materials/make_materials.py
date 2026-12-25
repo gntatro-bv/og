@@ -613,44 +613,102 @@ def field_of_4(cfg, out, rnd):
     d.save()
 
 
+def card_backs(cfg):
+    """What goes on the back of each sound card: Garrett's own OG Deck notes, by card."""
+    path = os.path.join(os.path.dirname(os.path.abspath(cfg['_path'])), 'sound-card-backs.json')
+    return json.load(open(path)) if os.path.exists(path) else {}
+
+
+def back_lines(info):
+    """The labeled lines on a card back, in the deck's order."""
+    rows = [('Concept', info.get('concept')), ('Manner', info.get('manner')), ('Feature', info.get('feature')),
+            ('Cognate', info.get('cognate')), ('Key Word', info.get('key'))]
+    return [(k, v) for k, v in rows if v]
+
+
+def draw_back(d, x, y, w, h, card, info, label):
+    """One card back: the letter small in the top corner, the sound(s) big, then the notes.
+    The padding is a little wider than the front's so nothing is lost if the two sides shift."""
+    from reportlab.lib.utils import simpleSplit
+    pad = 0.55 * IN
+    left, right, top = x + pad, x + w - pad, y + h - pad
+    d.text(right, top - 12, card, 14, align='right')
+    sounds = info.get('sounds', '')
+    size = fit(sounds, 'Tatro', 54, right - left)
+    yy = top - 30 - size
+    d.text((left + right) / 2, yy, sounds, size, align='center')
+    yy -= 0.55 * IN
+    for k, v in back_lines(info):
+        d.text(left, yy, f'{k}:', 18, bold=True)
+        lw = text_w(f'{k}: ', 'TatroB', 18)
+        lines = simpleSplit(v, 'Tatro', 18, right - left - lw)
+        for i, line in enumerate(lines):
+            d.text(left + lw, yy, line, 18)
+            yy -= 25
+        yy -= 3
+    for note in ([info['action']] if info.get('action') else []) + info.get('notes', []):
+        yy -= 8
+        for line in simpleSplit(note, 'Tatro', 18, right - left):
+            d.text(left, yy, line, 18)
+            yy -= 25
+    d.text(left, y + pad - 8, label, 12)
+
+
 def sound_cards(cfg, out):
-    """The skill's sound cards for the quick drill: one big spelling per card, 2 by 2 with no
-    lines like the word cards, then a key page for the teacher with each sound and a key word."""
+    """Sound cards for the quick drill, printed double-sided: 4 portrait cards to a page with no
+    lines and only the letter on the front; the next page holds the backs, mirrored so each back
+    lands behind its card when the copier flips on the long edge. A key page for the teacher
+    follows, then a blank page if needed so a set always fills whole sheets."""
     cards = cfg.get('sound_cards') or []
     if not cards:
         return
-    d = Doc(os.path.join(out, f"{cfg['slug']} Sound Cards.pdf"), f"{cfg['label']} Sound Cards", land=True)
-    grid_cards(d, list(dict.fromkeys(c['card'] for c in cards)), 2, 2, cfg['label'], 200, lines=False)
-    d.save()
-    # Key page (adult-facing) in its own file, combined after the cards.
-    k = Doc(os.path.join(out, f"{cfg['slug']} Sound Cards Key.pdf"), f"{cfg['label']} Sound Card Key")
-    W, H = k.W, k.H
+    backs = card_backs(cfg)
+    seen, order = set(), []
+    for c in cards:
+        if c['card'] not in seen:
+            seen.add(c['card'])
+            order.append(c)
+    d = Doc(os.path.join(out, f"{cfg['slug']} Sound Cards.pdf"), f"{cfg['label']} Sound Cards")
+    W, H = d.W, d.H
+    cw, ch = W / 2, H / 2
+    for start in range(0, len(order), 4):
+        group = order[start:start + 4]
+        for i, c in enumerate(group):
+            r, col = divmod(i, 2)
+            x, y = col * cw, H - (r + 1) * ch
+            s = fit(c['card'], 'TatroB', 200, cw - 0.8 * IN)
+            d.text(x + cw / 2, y + ch / 2 - s * 0.3, c['card'], s, bold=True, align='center')
+        d.page()
+        for i, c in enumerate(group):
+            r, col = divmod(i, 2)
+            x, y = (1 - col) * cw, H - (r + 1) * ch  # mirrored for a long-edge flip
+            info = {'sounds': c['sound'], 'key': c['key'], **backs.get(c['card'], {})}
+            draw_back(d, x, y, cw, ch, c['card'], info, cfg['label'])
+        d.page()
+    # Key page (adult-facing), kept as before.
     y = H - M - 20
-    k.text(M, y, f"Sound cards: {cfg['label']}", fit(f"Sound cards: {cfg['label']}", 'TatroB', 22, k.W - 2 * M), bold=True)
+    d.text(M, y, f"Sound cards: {cfg['label']}", fit(f"Sound cards: {cfg['label']}", 'TatroB', 22, W - 2 * M), bold=True)
     y -= 0.45 * IN
-    k.text(M, y, 'Show a card. Students say the sound. Say the key word if they need help.', 14)
+    d.text(M, y, 'Show a card. Students say the sound. Say the key word if they need help.', 14)
+    y -= 0.35 * IN
+    d.text(M, y, 'Print double-sided, flipping on the long edge, so each back lands behind its card.', 14)
     y -= 0.55 * IN
     xs = (M, M + 1.4 * IN, W - M - 1.6 * IN)
     for head, x in zip(('Card', 'Sound', 'Key word'), xs):
-        k.text(x, y, head, 18, bold=True)
+        d.text(x, y, head, 18, bold=True)
     y -= 0.15 * IN
-    k.c.setLineWidth(0.75)
-    k.c.line(M, y, W - M, y)
+    d.c.setLineWidth(0.75)
+    d.c.line(M, y, W - M, y)
     y -= 0.4 * IN
     for c in cards:
-        k.text(xs[0], y, c['card'], fit(c['card'], 'Tatro', 18, xs[1] - xs[0] - 10))
-        k.text(xs[1], y, c['sound'], max(12, fit(c['sound'], 'Tatro', 18, xs[2] - xs[1] - 12)))
-        k.text(xs[2], y, c['key'], 18)
+        info = {'sounds': c['sound'], 'key': c['key'], **backs.get(c['card'], {})}
+        d.text(xs[0], y, c['card'], fit(c['card'], 'Tatro', 18, xs[1] - xs[0] - 10))
+        d.text(xs[1], y, info['sounds'], max(12, fit(info['sounds'], 'Tatro', 18, xs[2] - xs[1] - 12)))
+        d.text(xs[2], y, info['key'], fit(info['key'], 'Tatro', 18, W - M - xs[2]))
         y -= 0.45 * IN
-    k.page()
-    k.save()
-    from pypdf import PdfWriter
-    w = PdfWriter()
-    for f in (d, k):
-        w.append(f.path)
-    with open(d.path, 'wb') as fh:
-        w.write(fh)
-    os.remove(k.path)
+    d.page()
+    d.page()  # blank back of the key page, so the next set starts on a new sheet
+    d.save()
 
 
 def earlier_materials(cfg):

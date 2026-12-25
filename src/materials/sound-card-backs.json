@@ -1,0 +1,8 @@
+{
+  "_about": "Backs of the printable sound cards, by card. Taken from Garrett Tatro's own OG Deck (Vowels and Consonants). Key words marked keySource 'app' are placeholders until his 95% key word list is added.",
+  "t": {"sounds": "/t/", "concept": "Consonant", "manner": "Stop", "feature": "Unvoiced", "cognate": "/d/", "key": "top", "keySource": "app"},
+  "p": {"sounds": "/p/", "concept": "Consonant", "manner": "Stop", "feature": "Unvoiced", "cognate": "/b/", "key": "pig", "keySource": "app"},
+  "n": {"sounds": "/n/", "concept": "Consonant", "manner": "Nasal", "feature": "Continuant, Voiced", "key": "nest", "keySource": "app"},
+  "a": {"sounds": "/ă/ or /ā/", "concept": "Vowel", "key": "apple", "action": "Hold up hand and pretend to bite an apple."},
+  "m": {"sounds": "/m/", "concept": "Consonant", "manner": "Nasal", "feature": "Continuant, Voiced", "key": "map", "keySource": "app"}
+}
