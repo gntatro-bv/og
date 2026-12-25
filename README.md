@@ -147,6 +147,13 @@ a group, each student. **Copy a short summary** gives a few lines to paste into
 notes. **Copy every miss for a spreadsheet** gives every miss as CSV (date,
 student, part, spelling, skill number, word, reasons).
 
+**Mastery check** shows, for the newest skills in play, how many visual and
+auditory drills each came up in and what share of chances were right (one
+chance is one student seeing one card). When the pointer skill has come up in
+at least 3 drills at 90% or better, it asks whether they're ready for the next
+skill and offers **Move the pointer to …**. A student who follows their
+group's pointer is moved with the group.
+
 **Practice words for the most-missed skills** lists, for the top five missed
 skills, the words in your bank that use that skill and only skills in play for
 that group or student (for example, SH words after SH misses).

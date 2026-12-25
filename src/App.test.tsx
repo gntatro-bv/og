@@ -464,3 +464,21 @@ describe('quick fixes while teaching', () => {
     expect(screen.getByRole('dialog', { name: 'Log a miss on t' })).toBeTruthy();
   });
 });
+
+describe('mastery check', () => {
+  it('suggests moving the pointer after clean drills, and moves it', () => {
+    render(<App />);
+    for (let i = 0; i < 3; i++) {
+      fireEvent.click(screen.getByRole('button', { name: 'Visual drill' }));
+      fireEvent.click(screen.getByRole('button', { name: 'Start drill' }));
+      fireEvent.click(screen.getByRole('button', { name: 'Show all cards' }));
+      fireEvent.click(screen.getByRole('button', { name: 'Finish' }));
+      fireEvent.click(screen.getByRole('button', { name: 'Lesson' }));
+    }
+    fireEvent.click(screen.getByRole('button', { name: 'Report' }));
+    expect(screen.getByText('Mastery check')).toBeTruthy();
+    const move = screen.getByRole('button', { name: /Move the pointer to/ });
+    fireEvent.click(move);
+    expect(saved().groups[0].settings.pointerSkillId).not.toBe('sk-sh');
+  });
+});
