@@ -3,7 +3,7 @@
 The app was called OG Lessons until Dec 2026. Anything saved in a browser
 under the old name moves over the first time the new version opens.
 
-An Orton-Gillingham (structured literacy) lesson-planning app for individual
+A structured literacy lesson-planning app for individual
 students and small groups. This is the **first slice**: settings and the visual
 drill. More lesson parts get added on top of it.
 
