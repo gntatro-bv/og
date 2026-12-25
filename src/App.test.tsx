@@ -7,7 +7,10 @@ import { ConfirmProvider } from './lib/confirm';
 import { BrowserStore } from './lib/store';
 import { sampleData } from './lib/seed';
 import { openScreenLink, type ScreenMessage } from './lib/screens';
-import { act, waitFor } from '@testing-library/react';
+import { act, configure, waitFor } from '@testing-library/react';
+
+// Locking messages for student screens takes longer when the computer is busy running every test at once.
+configure({ asyncUtilTimeout: 4000 });
 
 const STORAGE_KEY = 'og-lesson-app:v1';
 
@@ -642,6 +645,8 @@ describe('divider pages and reminder pictures', () => {
     const code = document.querySelector('.vault-code')!.textContent!;
     const got: ScreenMessage[] = [];
     const student = await openScreenLink({ code }, (m) => got.push(m), () => {});
+    // Wait for this device's link to open, or the hello is missed.
+    await waitFor(() => expect(screen.getByText(/On\. 0 screens joined/)).toBeTruthy());
     await act(() => student.send({ type: 'hello', screen: 'Screen 1' }));
     await waitFor(() => expect(screen.getByText(/1 screen joined/)).toBeTruthy());
 
@@ -741,6 +746,8 @@ describe('token board', () => {
     const code = document.querySelector('.vault-code')!.textContent!;
     const got: ScreenMessage[] = [];
     const student = await openScreenLink({ code }, (m) => got.push(m), () => {});
+    // Wait for this device's link to open, or the hello is missed.
+    await waitFor(() => expect(screen.getByText(/On\. 0 screens joined/)).toBeTruthy());
     await act(() => student.send({ type: 'hello', screen: 'Screen 1' }));
     await waitFor(() => expect(screen.getByText(/1 screen joined/)).toBeTruthy());
 

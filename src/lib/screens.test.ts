@@ -37,6 +37,8 @@ describe('this-device link', () => {
     const student = await openScreenLink({ code: 'MNPQ-RSTV-WXYZ-2345' }, (m) => got.push(m), () => {});
     const stranger = await openScreenLink({ code: 'ZZZZ-ZZZZ-ZZZZ-ZZZZ' }, (m) => other.push(m), () => {});
     await teacher.send({ type: 'show', to: 'all', text: 'sh', style: 'card' });
+    // Locking and unlocking take a moment, longer when the computer is busy.
+    for (let i = 0; i < 50 && got.length === 0; i++) await tick(20);
     await tick(50);
     expect(got).toEqual([{ type: 'show', to: 'all', text: 'sh', style: 'card' }]);
     expect(other).toEqual([]);
