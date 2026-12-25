@@ -9,7 +9,7 @@
     {
       "id": "word-cards",
       "name": "Word cards",
-      "about": "3 by 3, no lines, for a paper cutter. Red words too.",
+      "about": "3 by 3, no lines, for a paper cutter.",
       "all": "materials/kinds/word-cards.pdf"
     },
     {
@@ -2631,5 +2631,35 @@
       },
       "all": "materials/skill-97/all.pdf"
     }
-  ]
+  ],
+  "redWords": {
+    "about": "3 by 3, no lines, for a paper cutter. Your HFW list in order, by grade.",
+    "grades": [
+      {
+        "grade": "K",
+        "name": "Kindergarten",
+        "count": 75,
+        "file": "materials/red-words/grade-K.pdf"
+      },
+      {
+        "grade": "1",
+        "name": "1st grade",
+        "count": 70,
+        "file": "materials/red-words/grade-1.pdf"
+      },
+      {
+        "grade": "2",
+        "name": "2nd grade",
+        "count": 18,
+        "file": "materials/red-words/grade-2.pdf"
+      },
+      {
+        "grade": "3",
+        "name": "3rd grade",
+        "count": 42,
+        "file": "materials/red-words/grade-3.pdf"
+      }
+    ],
+    "all": "materials/red-words/all.pdf"
+  }
 }

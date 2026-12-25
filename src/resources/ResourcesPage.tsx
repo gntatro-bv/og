@@ -15,7 +15,14 @@ interface SkillSet {
   all: string;
 }
 
+interface RedWords {
+  about: string;
+  grades: { grade: string; name: string; count: number; file: string }[];
+  all: string;
+}
+
 const KINDS = resources.kinds as Kind[];
+const RED = resources.redWords as RedWords;
 const SKILLS = resources.skills as SkillSet[];
 const TOTAL_SKILLS = 97;
 /** The test copy keeps only each skill's one-PDF set and the all-of-one-kind PDFs. */
@@ -34,7 +41,7 @@ function Download({ path, label, primary, name }: { path: string; label: string;
 
 /** Printable materials: one at a time, all for one skill, or all of one kind. */
 export default function ResourcesPage() {
-  const [view, setView] = useState<'skill' | 'kind'>('skill');
+  const [view, setView] = useState<'skill' | 'kind' | 'red'>('skill');
   const [num, setNum] = useState(SKILLS[0]?.num ?? 0);
   const skill = SKILLS.find((s) => s.num === num) ?? SKILLS[0];
 
@@ -54,6 +61,9 @@ export default function ResourcesPage() {
         </button>
         <button className={view === 'kind' ? 'chip big on' : 'chip big'} aria-pressed={view === 'kind'} onClick={() => setView('kind')}>
           By kind
+        </button>
+        <button className={view === 'red' ? 'chip big on' : 'chip big'} aria-pressed={view === 'red'} onClick={() => setView('red')}>
+          Red words
         </button>
       </div>
 
@@ -90,6 +100,25 @@ export default function ResourcesPage() {
             </ul>
           </div>
         </>
+      ) : view === 'red' ? (
+        <div className="form-card">
+          <div className="resource-head">
+            <h3>Red word cards</h3>
+            <Download path={RED.all} label="All grades" primary name="Red Words - All Grades.pdf" />
+          </div>
+          <p className="hint">{RED.about}</p>
+          <ul className="resource-list">
+            {RED.grades.map((g) => (
+              <li key={g.grade}>
+                <span className="resource-text">
+                  <span className="resource-name">{g.name}</span>
+                  <span className="hint">{g.count} words.</span>
+                </span>
+                <Download path={g.file} label="Download" name={`Red Words - ${g.name}.pdf`} />
+              </li>
+            ))}
+          </ul>
+        </div>
       ) : (
         <div className="form-card">
           <ul className="resource-list">
