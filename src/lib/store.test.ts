@@ -49,7 +49,7 @@ describe('opening saved data', () => {
     expect(d.missReasons.some((r) => r.id === 'mr-read-skip')).toBe(true);
   });
 
-  it('only treats real OG Lessons data as a backup', () => {
+  it('only treats real Structured Literacy data as a backup', () => {
     expect(looksLikeAppData(sampleData())).toBe(true);
     expect(looksLikeAppData({ foo: 1 })).toBe(false);
     expect(looksLikeAppData([])).toBe(false);

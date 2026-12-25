@@ -17,7 +17,7 @@ export interface CloudConfig {
   code: string;
 }
 
-const CONFIG_KEY = 'og-lesson-app:cloud';
+const CONFIG_KEY = 'structured-literacy:cloud';
 
 export function loadConfig(): CloudConfig | null {
   try {
@@ -60,8 +60,8 @@ async function rpc<T>(c: CloudConfig, fn: string, body: Record<string, string>):
   }
   if (!res.ok) {
     const text = await res.text().catch(() => '');
-    if (res.status === 404 || /og_vault|function .* does not exist|Could not find the function/i.test(text))
-      throw new Error('The OG tables are not in Supabase yet. Run supabase/migrations/0001_og_first_slice.sql first.');
+    if (res.status === 404 || /sl_vault|function .* does not exist|Could not find the function/i.test(text))
+      throw new Error('The Structured Literacy tables are not in Supabase yet. Run supabase/migrations/0001_structured_literacy.sql first.');
     if (res.status === 401 || /Invalid API key|JWT/i.test(text)) throw new Error('Supabase did not accept that anon key.');
     throw new Error(`Supabase said: ${text.slice(0, 200) || res.statusText}`);
   }
@@ -81,7 +81,7 @@ export interface Remote {
 
 export async function loadRemote(c: CloudConfig): Promise<Remote | null> {
   const secret = secretOf(c);
-  const rows = await rpc<{ payload: string; updated_at: string }[]>(c, 'og_vault_get', { p_id: await vaultId(secret) });
+  const rows = await rpc<{ payload: string; updated_at: string }[]>(c, 'sl_vault_get', { p_id: await vaultId(secret) });
   if (!rows.length) return null;
   const data = await unseal<Partial<AppData>>(secret, rows[0].payload);
   return { data: migrate(data), updatedAt: rows[0].updated_at };
@@ -89,5 +89,5 @@ export async function loadRemote(c: CloudConfig): Promise<Remote | null> {
 
 export async function saveRemote(c: CloudConfig, appData: AppData): Promise<string> {
   const secret = secretOf(c);
-  return rpc<string>(c, 'og_vault_put', { p_id: await vaultId(secret), p_payload: await seal(secret, appData) });
+  return rpc<string>(c, 'sl_vault_put', { p_id: await vaultId(secret), p_payload: await seal(secret, appData) });
 }

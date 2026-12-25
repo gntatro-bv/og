@@ -68,7 +68,7 @@ export function RewardPage({ board }: { board: TokenBoard }) {
   );
 }
 
-const NAME_KEY = 'og-lesson-app:screen-name';
+const NAME_KEY = 'structured-literacy:screen-name';
 export const SCREEN_NAMES = ['Screen 1', 'Screen 2', 'Screen 3', 'Screen 4', 'Screen 5', 'Screen 6', 'Screen 7', 'Screen 8'];
 
 function loadName(): string {

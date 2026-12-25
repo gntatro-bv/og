@@ -1,10 +1,10 @@
 // Phonological awareness goal link.
 //
 // PA scores belong to each child's PA goal in the student data app. That app
-// keeps its data on the device (locked when it syncs), so the OG app can't
+// keeps its data on the device (locked when it syncs), so the Structured Literacy app can't
 // read it directly. Instead the teacher links each student once, by picking
 // the goal from the student app's goal data CSV (Students -> a student ->
-// save goal data) or by typing its name. The OG app then keeps each lesson's
+// save goal data) or by typing its name. The Structured Literacy app then keeps each lesson's
 // PA score, and can copy them out to enter in the student app.
 
 import type { AppData, PaGoal, PaScore } from './types';

@@ -11,6 +11,12 @@
 //     - a number in a column named "syllables" adds the tag "syllables: 2"
 //     - any other text is added as it is ("closed syllable")
 // With no header row, column 1 is the word and column 2 is tags.
+//
+// A sheet laid out with one column per skill also works: a top row of "Skill 1",
+// "Skill 2"... (an optional second row of skill names), and each skill's words
+// down its column, like Garrett's "Words Utilizing Only Introduced Letters and
+// Spelling Patterns". Each word gets its column's skill, and a word that needs
+// a skill from later in the sequence is flagged.
 
 import { sortedSkills } from './gating';
 import { newId } from './store';
@@ -98,6 +104,11 @@ export function findSkill(skills: Skill[], value: string): Skill | undefined {
   );
 }
 
+/** Skills in `ids` that come after `skill` in the sequence. */
+export function laterSkills(ids: string[], skill: Skill, skills: Skill[]): Skill[] {
+  return sortedSkills(skills).filter((k) => ids.includes(k.id) && k.position > skill.position);
+}
+
 function extraTag(name: string, value: string): string | null {
   const v = value.trim();
   const l = v.toLowerCase();
@@ -107,10 +118,39 @@ function extraTag(name: string, value: string): string | null {
   return v;
 }
 
+/**
+ * A sheet with one column per skill ("Skill 1", "Skill 2"... across the top):
+ * turned into word and skill rows. Null when the sheet isn't laid out that way.
+ */
+export function skillColumns(table: string[][], skills: Skill[]): string[][] | null {
+  const top = table[0] ?? [];
+  const nums = top.map((h) => /^\s*skill\s*(\d+)\s*$/i.exec(h)?.[1] ?? '');
+  if (nums.filter(Boolean).length < 2) return null;
+  // A second row of skill names ("t,p,n,a,m", "Closed Syllable") isn't words.
+  const second = table[1] ?? [];
+  const namesRow = second.some((v, c) => {
+    if (!nums[c] || !v.trim()) return false;
+    const skill = findSkill(skills, nums[c]);
+    return /[\s,/–(]/.test(v.trim()) || (!!skill && skill.name.toLowerCase().replace(/\s/g, '') === v.toLowerCase().replace(/\s/g, ''));
+  });
+  const rows: string[][] = [['word', 'skill']];
+  for (const cells of table.slice(namesRow ? 2 : 1)) {
+    cells.forEach((v, c) => {
+      if (nums[c] && v.trim()) rows.push([v.trim(), nums[c]]);
+    });
+  }
+  // Column by column, so each skill's words stay together.
+  const order = new Map(nums.map((n, c) => [n, c]));
+  const body = rows.slice(1).sort((a, b) => (order.get(a[1]) ?? 0) - (order.get(b[1]) ?? 0));
+  return [rows[0], ...body];
+}
+
 /** Work out what each pasted row would do, without changing anything yet. */
 export function previewImport(input: string, data: Pick<AppData, 'skills' | 'words'>): ImportRow[] {
-  const table = parseTable(input);
-  if (table.length === 0) return [];
+  const raw = parseTable(input);
+  if (raw.length === 0) return [];
+  const byColumn = skillColumns(raw, data.skills);
+  const table = byColumn ?? raw;
   const header = columnsFor(table[0]);
   const columns: Column[] = header ?? [{ kind: 'word' }, { kind: 'tags' }];
   const body = header ? table.slice(1) : table;
@@ -124,7 +164,8 @@ export function previewImport(input: string, data: Pick<AppData, 'skills' | 'wor
     let skillCell = '';
     columns.forEach((col, c) => {
       const value = cells[c] ?? '';
-      if (col.kind === 'word') text = value.toLowerCase();
+      // Names keep their capital ("Pam"); other words are lowercase.
+      if (col.kind === 'word') text = /^[A-Z][a-z'-]+$/.test(value.trim()) && byColumn ? value.trim() : value.trim().toLowerCase();
       else if (col.kind === 'skill') skillCell = value;
       else if (col.kind === 'tags') tags.push(...parseTags(value));
       else {
@@ -135,7 +176,8 @@ export function previewImport(input: string, data: Pick<AppData, 'skills' | 'wor
 
     const row: ImportRow = { line, text, skillIds: [], tags: [...new Set(tags)], status: 'new' };
     if (!text) return { ...row, status: 'skip', note: 'No word in this row' };
-    if (!/^[a-z][a-z'-]*$/.test(text)) return { ...row, status: 'skip', note: 'Not a single word' };
+    if (!/^[a-zA-Z][a-zA-Z'-]*$/.test(text)) return { ...row, status: 'skip', note: 'Not a single word' };
+    if (/^[A-Z]/.test(text)) row.tags = [...new Set([...row.tags, 'name'])];
 
     row.skillIds = suggestSkillIds(text, data.skills);
     if (skillCell) {
@@ -143,6 +185,13 @@ export function previewImport(input: string, data: Pick<AppData, 'skills' | 'wor
       if (skill) {
         row.sheetSkillId = skill.id;
         if (!row.skillIds.includes(skill.id)) row.skillIds.push(skill.id);
+        // The sheet's skill is the teacher's word. A spelling that looks like a later
+        // skill (magnet's "gn", girl's "gi") is left off, but flagged to check.
+        const later = laterSkills(row.skillIds, skill, data.skills);
+        if (later.length) {
+          row.skillIds = row.skillIds.filter((id) => !later.some((k) => k.id === id));
+          row.note = `Check: looks like ${later.map((k) => `${k.position}. ${k.name}`).join(', ')}, after skill ${skill.position}`;
+        }
       } else row.note = `Skill "${skillCell}" not found, so I guessed from the spelling`;
     }
 

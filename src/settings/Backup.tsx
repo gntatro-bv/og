@@ -15,7 +15,7 @@ export default function Backup({ data, replace }: { data: AppData; replace: (d: 
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `og-lessons-backup-${localDate()}.json`;
+    a.download = `structured-literacy-backup-${localDate()}.json`;
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -26,7 +26,7 @@ export default function Backup({ data, replace }: { data: AppData; replace: (d: 
     try {
       const parsed: unknown = JSON.parse(text);
       if (!looksLikeAppData(parsed)) {
-        setMessage("That file isn't an OG Lessons backup, so nothing was changed.");
+        setMessage("That file isn't a Structured Literacy backup, so nothing was changed.");
         return;
       }
       if (!(await confirm('Replace everything in the app with this backup?', 'Replace'))) return;

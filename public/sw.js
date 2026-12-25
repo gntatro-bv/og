@@ -2,7 +2,7 @@
 // Pages are fetched fresh when online (so updates show up), and the saved copy
 // is used when offline. Built files have content hashes in their names, so
 // those are safe to keep.
-const CACHE = 'og-lessons-v1';
+const CACHE = 'structured-literacy-v1';
 
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (event) => {

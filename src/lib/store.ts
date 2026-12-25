@@ -14,7 +14,7 @@ export interface Store {
   save(data: AppData): void;
 }
 
-const KEY = 'og-lesson-app:v1';
+const KEY = 'structured-literacy:v1';
 
 /** This browser's storage, or null if the browser blocks it (some embedded pages do). */
 function browserStorage(): Storage | null {
@@ -64,7 +64,7 @@ export class BrowserStore implements Store {
 }
 
 /** Fill in anything missing from older saved data so the app never crashes on load. */
-/** Does this look like OG Lessons data (from a backup file or saved copy)? */
+/** Does this look like Structured Literacy data (from a backup file or saved copy)? */
 export function looksLikeAppData(x: unknown): x is Partial<AppData> {
   return !!x && typeof x === 'object' && !Array.isArray(x) && Array.isArray((x as Partial<AppData>).skills);
 }

@@ -28,8 +28,8 @@ export interface ScreensSetup {
   choices?: 0 | 2 | 3 | 4;
 }
 
-const SETUP_KEY = 'og-lesson-app:screens';
-const JOIN_KEY = 'og-lesson-app:screen-join';
+const SETUP_KEY = 'structured-literacy:screens';
+const JOIN_KEY = 'structured-literacy:screen-join';
 
 export function loadSetup(): ScreensSetup {
   try {

@@ -119,7 +119,7 @@ function TeacherApp({ onJoin }: { onJoin: (j: JoinInfo) => void }) {
     <div className="app">
       <header className="topbar">
         <div className="topbar-inner">
-          <h1>OG Lessons</h1>
+          <h1>Structured Literacy</h1>
           {cloudSync.status.kind !== 'off' && (
             <span className={cloudSync.status.kind === 'error' ? 'cloud-chip error' : 'cloud-chip'}>{statusText(cloudSync.status)}</span>
           )}
