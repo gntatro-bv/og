@@ -77,7 +77,8 @@ describe('red word tracking', () => {
     expect(redStatus([true, true])).toBe('practicing');
     expect(redStatus([false, true, true, true])).toBe('known');
     expect(redStatus([true, true, true, false])).toBe('practicing');
-    let { data, student, addLesson } = setup();
+    const { student, addLesson, data: start } = setup();
+    let data = start;
     data = addLesson(data, 1, ['the', 'said'], ['said']);
     data = addLesson(data, 2, ['the', 'said']);
     data = addLesson(data, 3, ['the', 'said']);
@@ -92,7 +93,8 @@ describe('red word tracking', () => {
   });
 
   it('lessons pick words not yet known first, and the pointer moves on once all are known', () => {
-    let { data, target, addLesson } = setup();
+    const { target, addLesson, data: start } = setup();
+    let data = start;
     const inPlay = ['the', 'said', 'was', 'of', 'to'];
     for (let n = 1; n <= 3; n++) data = addLesson(data, n, ['the', 'said', 'was', 'of']);
     const picked = pickRedWords(data, target, 2, () => 0.5).map((w) => w.text);
