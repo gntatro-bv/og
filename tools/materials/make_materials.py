@@ -47,6 +47,12 @@ class Doc:
     def text(self, x, y, s, size, bold=False, align='left'):
         c = self.c
         c.setFont('TatroB' if bold else 'Tatro', size)
+        if os.environ.get('OVERFLOW_LOG'):
+            w = text_w(s, 'TatroB' if bold else 'Tatro', size)
+            left = x - (w / 2 if align == 'center' else w if align == 'right' else 0)
+            if left < 0.3 * IN or left + w > self.W - 0.3 * IN or y < 0.25 * IN or y > self.H - 0.25 * IN:
+                with open(os.environ['OVERFLOW_LOG'], 'a') as fh:
+                    fh.write(f"{os.path.basename(self.path)}\t{size}\t{s}\n")
         if align == 'center':
             c.drawCentredString(x, y, s)
         elif align == 'right':
@@ -158,7 +164,7 @@ def word_lists(cfg, out, rnd):
             while len(pick) < 10:
                 pick.append(rnd.choice([w for w in words if w != pick[-1]]))
             for i, w in enumerate(pick):
-                d.text(x + 6, y - 54 - i * 26, w, 24)
+                d.text(x + 6, y - 54 - i * 26, w, fit(w, 'Tatro', 24, col_w - 40))
         d.c.setLineWidth(0.75)
         d.c.line(W / 2, M, W / 2, H - M)
         d.c.line(M, H / 2, W - M, H / 2)
@@ -345,7 +351,7 @@ def sentences(cfg, out):
     gap = (y - M - 0.2 * IN) / len(cfg['sentences'])
     for i, s in enumerate(cfg['sentences']):
         d.text(M, y - i * gap, f'{i + 1}.', 28)
-        d.text(M + 0.6 * IN, y - i * gap, s, 30)
+        d.text(M + 0.6 * IN, y - i * gap, s, fit(s, 'Tatro', 30, W - 2 * M - 0.6 * IN))
     d.footer_label(cfg['label'])
     d.page()
     d.save()
@@ -376,7 +382,7 @@ def passage(cfg, out):
         y = d.name_date(p['title'], 34)
         y -= 0.2 * IN
         for line in p['lines']:
-            d.text(M, y, line, 34)
+            d.text(M, y, line, fit(line, 'Tatro', 34, W - 2 * M))
             y -= 0.8 * IN
         assert y > M, 'passage runs off the page'
         d.text(W - M, M - 0.35 * IN, f"Passage {k + 1} of {len(cfg['passages'])}   {cfg['label']}", 12, align='right')
@@ -530,7 +536,7 @@ def reading_record(cfg, out):
             bh = gap - 0.12 * IN
             box(d.c, M, top - bh, W - 2 * M, bh, 1)
             d.text(M + 0.12 * IN, top - 0.4 * IN, f'{pg * per + i + 1}', 12)
-            d.text(M + 0.45 * IN, top - 0.42 * IN, s, 24)
+            d.text(M + 0.45 * IN, top - 0.42 * IN, s, fit(s, 'Tatro', 24, W - 2 * M - 0.6 * IN))
             # A line to write it on, well below the sentence.
             line_y = top - bh + 0.16 * IN
             assert line_y < top - 0.42 * IN - 0.3 * IN, 'no room to write'
@@ -548,14 +554,29 @@ def teacher_list(cfg, out):
     d.text(M, y, cfg['label'], fit(cfg['label'], 'TatroB', 22, d.W - 2 * M), bold=True)
     y -= 0.55 * IN
     for head, words in (('Real words', cfg['words']), ('Made-up words', cfg['nonsense']), ('Red words taught by now', cfg['red_words'])):
+        if y < M + 1 * IN:
+            d.footer_label(cfg['label'])
+            d.page()
+            y = H - M - 20
         d.text(M, y, head, 18, bold=True)
         y -= 0.35 * IN
         cols = 5
         cw = (W - 2 * M) / cols
+        r = 0
         for i, w in enumerate(words):
-            r, c = divmod(i, cols)
-            d.text(M + c * cw, y - r * 0.3 * IN, w, 14)
-        y -= ((len(words) + cols - 1) // cols) * 0.3 * IN + 0.3 * IN
+            row, c = divmod(i, cols)
+            if row != r and c == 0:
+                r = row
+                y -= 0.3 * IN
+            if y < M + 0.2 * IN:
+                # The red word list grows each skill, so it carries on to a new page.
+                d.footer_label(cfg['label'])
+                d.page()
+                y = H - M - 20
+                d.text(M, y, f'{head} (continued)', 18, bold=True)
+                y -= 0.35 * IN
+            d.text(M + c * cw, y, w, fit(w, 'Tatro', 14, cw - 8))
+        y -= 0.6 * IN
     d.page()
     d.save()
 
