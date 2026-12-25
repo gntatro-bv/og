@@ -559,7 +559,14 @@ def teacher_list(cfg, out):
     y = H - M - 20
     d.text(M, y, cfg['label'], fit(cfg['label'], 'TatroB', 22, d.W - 2 * M), bold=True)
     y -= 0.55 * IN
-    for head, words in (('Real words', cfg['words']), ('Made-up words', cfg['nonsense']), ('Red words taught by now', cfg['red_words'])):
+    earlier = earlier_materials(cfg)
+    before = set(max(earlier, key=lambda m: m['num'])['red_words']) if earlier else set()
+    new_red = [w for w in cfg['red_words'] if w not in before]
+    groups = [('Real words', cfg['words']), ('Made-up words', cfg['nonsense'])]
+    if new_red:
+        groups.append(('New red words at this skill', new_red))
+    groups.append(('Red words taught by now', cfg['red_words']))
+    for head, words in groups:
         if y < M + 1 * IN:
             d.footer_label(cfg['label'])
             d.page()

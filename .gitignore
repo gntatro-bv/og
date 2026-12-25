@@ -6,3 +6,4 @@ dist
 *.tsbuildinfo
 # Printables are made by npm run materials (and in CI)
 public/materials/
+__pycache__/
