@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import JoinQr from './screens/JoinQr';
 import { loadJoin, parseJoinHash, saveJoin, ScreensProvider, useScreens, type JoinInfo } from './lib/useScreens';
 import StudentScreen, { SCREEN_NAMES } from './screens/StudentScreen';
 import { useAppData } from './lib/useAppData';
@@ -52,6 +53,7 @@ export default function App() {
 
 function ScreensBar() {
   const screens = useScreens();
+  const [qr, setQr] = useState(false);
   if (!screens || !screens.setup.on) return null;
   const { status, target, setTarget } = screens;
   return (
@@ -98,6 +100,8 @@ function ScreensBar() {
           ))}
         </span>
       )}
+      <button onClick={() => setQr(true)}>QR codes</button>
+      {qr && <JoinQr onClose={() => setQr(false)} />}
       <button onClick={screens.clear}>Clear screens</button>
       <button onClick={() => screens.change({ on: false })}>Turn off</button>
     </div>

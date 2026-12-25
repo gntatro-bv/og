@@ -3,6 +3,7 @@ import { cleanScreenCode } from '../lib/screens';
 import { joinLink, useScreens, type JoinInfo } from '../lib/useScreens';
 import { cleanUrl } from '../lib/cloud';
 import { useConfirm } from '../lib/confirm';
+import JoinQr from '../screens/JoinQr';
 
 export default function ScreensSettings({ onJoin }: { onJoin: (j: JoinInfo) => void }) {
   const screens = useScreens();
@@ -11,6 +12,7 @@ export default function ScreensSettings({ onJoin }: { onJoin: (j: JoinInfo) => v
   const [code, setCode] = useState('');
   const [url, setUrl] = useState('');
   const [key, setKey] = useState('');
+  const [qr, setQr] = useState(false);
   if (!screens) return null;
   const { setup, change, cloud, status } = screens;
 
@@ -92,14 +94,18 @@ export default function ScreensSettings({ onJoin }: { onJoin: (j: JoinInfo) => v
                   : "Can't reach the screens right now. Trying again."}
           </p>
         )}
-        <p className="label">Join link for student screens</p>
+        <p className="label">Join student screens</p>
         <p className="hint">
-          Open this link on each student iPad{setup.mode === 'device' ? ' (or another tab on this device)' : ''}. It holds the screen code
+          Scan a QR code with each student iPad's camera, or open this link on it{setup.mode === 'device' ? ' (or another tab on this device)' : ''}. It holds the screen code
           {setup.mode === 'supabase' ? " and your Supabase address and public key, but not your vault code, so a student screen can't open your data" : ''}.
         </p>
         <div className="form-actions">
+          <button className="primary" onClick={() => setQr(true)}>
+            Show QR codes to scan
+          </button>
           <button onClick={() => copy(link, 'Join link copied.')}>Copy join link</button>
         </div>
+        {qr && <JoinQr onClose={() => setQr(false)} />}
       </div>
 
       <div className="form-card">

@@ -202,6 +202,15 @@ visual drill sends each card, **Student view** sends what it shows (words,
 blending items, sentences), and the game sends each word. The auditory drill
 sends nothing, since students write the spelling.
 
+**Scan to join:** **Show QR codes to scan** (Settings → Student screens) or
+**QR codes** in the bar at the top shows a code for each screen (1 to 8, or
+"Any"). Point a student iPad's camera at it, and the app opens as that
+screen, with no sign-in. **Print codes for all 8 screens** prints a sheet to
+tape to the iPads; printed codes keep working until you make a new screen
+code. The codes are drawn on your device, so the screen code never goes to
+an outside service. They only work from the app's web address, not from a
+preview or a page on your own computer.
+
 **Pick from 2, 3 or 4** (Settings → Student screens, the bar at the top, or
 the buttons in Student view) turns any screen into a field of big choices
 instead of showing the answer: you say the sound or word, and the student
