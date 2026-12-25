@@ -221,6 +221,19 @@ own table, `og_vault`. Nothing in the student app's tables is changed.
 You can also put the address and key in a `.env.local` file (see
 `.env.example`) so they're filled in already. That file is never committed.
 
+## Its web address (GitHub Pages)
+
+Once it's turned on, the app lives at **https://gntatro-bv.github.io/og/**, like
+your student app. Every merge into `main` rebuilds it there by itself
+(`.github/workflows/pages.yml`), after the checks pass.
+
+Turning it on is one step on GitHub: in the og repo, open **Settings → Pages**
+and set **Source** to **GitHub Actions**. GitHub only offers Pages for a
+private repo on a paid plan; on a free account the repo has to be public
+first (**Settings → General → Change visibility**). The code holds no student
+data (only made-up sample names), since your data stays on each device and in
+the locked Supabase copy.
+
 ## Running it on your computer
 
 You need [Node.js](https://nodejs.org) (version 20 or newer).
