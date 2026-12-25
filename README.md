@@ -234,6 +234,14 @@ first (**Settings → General → Change visibility**). The code holds no studen
 data (only made-up sample names), since your data stays on each device and in
 the locked Supabase copy.
 
+## On the iPad home screen
+
+From the web address, the app can sit on an iPad or phone home screen like
+any other app: in Safari, tap **Share → Add to Home Screen**. It opens full
+screen, and once it has been opened online it also opens with no internet
+(your data is on the device either way). Updates show up the next time it's
+opened online.
+
 ## Running it on your computer
 
 You need [Node.js](https://nodejs.org) (version 20 or newer).
