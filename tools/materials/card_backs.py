@@ -119,7 +119,7 @@ def pick(d, card, sound):
     return d.get(f'{card}|{sound}', d.get(card))
 
 out, missing_k95 = {}, []
-for f in sorted(glob.glob(os.path.join(HERE, 'skill-*.json')):
+for f in sorted(glob.glob(os.path.join(HERE, 'skill-*.json'))):
     cfg = json.load(open(f))
     for c in cfg.get('sound_cards', []):
         card, sound, key = c['card'], c['sound'], c['key']
