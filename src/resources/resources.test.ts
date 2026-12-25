@@ -1,10 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { existsSync } from 'fs';
-import { join } from 'path';
 import resources from '../materials/resources.json';
 import { MATERIALS } from '../lib/materials';
 
-const root = join(__dirname, '..', '..', 'public');
+// The PDFs in public/, found without Node's file tools.
+const inApp = new Set(Object.keys(import.meta.glob('/public/materials/**/*.pdf')).map((k) => k.replace('/public/', '')));
 
 describe('resources', () => {
   it('every listed PDF is in the app (run tools/materials/publish.py after changing materials)', () => {
@@ -12,7 +11,7 @@ describe('resources', () => {
       ...resources.kinds.map((k) => k.all),
       ...resources.skills.flatMap((s) => [s.all, ...Object.values(s.files)]),
     ];
-    for (const p of paths) expect(existsSync(join(root, p)), p).toBe(true);
+    for (const p of paths) expect(inApp.has(p), p).toBe(true);
   });
 
   it('every skill with materials has printables', () => {
