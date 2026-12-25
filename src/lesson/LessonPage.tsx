@@ -20,6 +20,7 @@ import { segmentWord, type Segment } from '../lib/words';
 import { sentenceTokens } from '../lib/sentences';
 import { lessonPlan, planText } from '../lib/lessonPlan';
 import { useSendToScreens } from '../lib/useScreens';
+import { logLessonService, MISSED_REASONS, suggestedMinutes } from '../lib/service';
 import { letterOfTheDay } from '../lib/handwriting';
 import { percentScore } from '../lib/paGoals';
 import WhoPicker from '../ui/WhoPicker';
@@ -220,6 +221,8 @@ function LessonRun({
 }) {
   const [index, setIndex] = useState(() => Math.max(0, lesson.parts.findIndex((p) => !p.done)));
   const [showPlan, setShowPlan] = useState(false);
+  const [service, setService] = useState<null | 'finish' | 'edit'>(null);
+  const logged = data.serviceLog.some((e) => e.lessonId === lesson.id);
   const part = lesson.parts[index];
   const target = lessonTarget(lesson);
 
@@ -249,7 +252,7 @@ function LessonRun({
   const finishPart = () => {
     savePart({ done: true });
     if (nextPart) goTo(index + 1);
-    else onClose();
+    else setService('finish');
   };
 
   return (
@@ -261,6 +264,7 @@ function LessonRun({
             {lesson.date} · new concept {skillName(data, lesson.newSkillId)}
           </span>
         </div>
+        <button onClick={() => setService('edit')}>{logged ? 'Service logged ✓' : 'Log service'}</button>
         <button onClick={() => setShowPlan(true)}>Lesson plan</button>
         <button onClick={onClose}>Close lesson</button>
       </div>
@@ -268,6 +272,24 @@ function LessonRun({
         <span style={{ width: `${(doneCount / lesson.parts.length) * 100}%` }} />
       </div>
       {showPlan && <PlanView data={data} lesson={lesson} onClose={() => setShowPlan(false)} />}
+      {service && (
+        <ServiceDialog
+          data={data}
+          lesson={lesson}
+          finishing={service === 'finish'}
+          onCancel={() => setService(null)}
+          onSave={(minutes, absent) => {
+            update((d) => logLessonService(d, lesson, minutes, absent));
+            const finishing = service === 'finish';
+            setService(null);
+            if (finishing) onClose();
+          }}
+          onSkip={() => {
+            setService(null);
+            onClose();
+          }}
+        />
+      )}
       <div className="lesson-layout">
         <ol className="part-list">
           {lesson.parts.map((p, i) => (
@@ -459,6 +481,101 @@ function WordPart({
         />
       )}
     </>
+  );
+}
+
+function ServiceDialog({
+  data,
+  lesson,
+  finishing,
+  onCancel,
+  onSave,
+  onSkip,
+}: {
+  data: AppData;
+  lesson: Lesson;
+  finishing: boolean;
+  onCancel: () => void;
+  onSave: (minutes: number, absent: { studentId: string; reason: string }[]) => void;
+  onSkip: () => void;
+}) {
+  const earlier = data.serviceLog.filter((e) => e.lessonId === lesson.id);
+  const [minutes, setMinutes] = useState(earlier[0]?.minutes ?? suggestedMinutes(lesson));
+  const [away, setAway] = useState<Record<string, string>>(() =>
+    Object.fromEntries(earlier.filter((e) => e.status === 'missed').map((e) => [e.studentId, e.reason ?? MISSED_REASONS[0]])),
+  );
+  const name = (id: string) => data.students.find((s) => s.id === id)?.name ?? 'Unknown';
+  return (
+    <div className="overlay" role="dialog" aria-label="Log service minutes">
+      <div className="panel">
+        <h3>{finishing ? 'Lesson done. Log the service?' : 'Service minutes'}</h3>
+        <label className="inline-number">
+          Minutes
+          <input
+            type="number"
+            min={1}
+            max={240}
+            inputMode="numeric"
+            value={minutes}
+            onChange={(e) => setMinutes(Math.max(1, Math.min(240, parseInt(e.target.value, 10) || 1)))}
+          />
+        </label>
+        <p className="field-label">Who was here?</p>
+        <ul className="list-card">
+          {lesson.studentIds.map((id) => {
+            const absent = id in away;
+            return (
+              <li key={id} className="list-row">
+                <span className="list-main">
+                  <strong>{name(id)}</strong>
+                </span>
+                {absent && (
+                  <select
+                    aria-label={`Why ${name(id)} missed`}
+                    value={away[id]}
+                    onChange={(e) => setAway({ ...away, [id]: e.target.value })}
+                    style={{ width: 'auto' }}
+                  >
+                    {MISSED_REASONS.map((r) => (
+                      <option key={r}>{r}</option>
+                    ))}
+                  </select>
+                )}
+                <button
+                  className={absent ? 'chip' : 'chip on'}
+                  aria-pressed={!absent}
+                  onClick={() => {
+                    const next = { ...away };
+                    if (absent) delete next[id];
+                    else next[id] = MISSED_REASONS[0];
+                    setAway(next);
+                  }}
+                >
+                  {absent ? 'Missed' : 'Here'}
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+        <div className="form-actions">
+          <button
+            className="primary big"
+            onClick={() => onSave(minutes, Object.entries(away).map(([studentId, reason]) => ({ studentId, reason })))}
+          >
+            Save service
+          </button>
+          {finishing ? (
+            <button className="big" onClick={onSkip}>
+              Skip
+            </button>
+          ) : (
+            <button className="big" onClick={onCancel}>
+              Cancel
+            </button>
+          )}
+        </div>
+      </div>
+    </div>
   );
 }
 
