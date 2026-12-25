@@ -11,7 +11,7 @@
 //   game - a mix of new and review words to read for points
 //   reading - sentences students can read, ones with the new concept first
 
-import { activeSkills, cardsForSkills, isWordInPlay, shuffle, sortedSkills } from './gating';
+import { activeSkills, cardsForSkills, isWordInPlay, shuffle, sortedSkills, type Track } from './gating';
 import { targetSettings, targetStudentIds, type DrillTarget } from './drill';
 import { localDate, newId } from './store';
 import { isRedWord } from './words';
@@ -62,15 +62,15 @@ export const DEFAULT_COUNTS: LessonOptions['counts'] = { review: 8, fresh: 6, re
 export { isRedWord };
 
 /** The newest skill in play: the default new concept. */
-export function defaultNewSkill(data: AppData, target: DrillTarget): string | null {
-  const settings = targetSettings(data, target);
+export function defaultNewSkill(data: AppData, target: DrillTarget, track: Track = 'reading'): string | null {
+  const settings = targetSettings(data, target, track);
   if (!settings) return null;
   const active = activeSkills(data.skills, settings);
   return active.length ? active[active.length - 1].id : null;
 }
 
-export function inPlaySkillIds(data: AppData, target: DrillTarget): Set<string> {
-  const settings = targetSettings(data, target);
+export function inPlaySkillIds(data: AppData, target: DrillTarget, track: Track = 'reading'): Set<string> {
+  const settings = targetSettings(data, target, track);
   return new Set(settings ? activeSkills(data.skills, settings).map((s) => s.id) : []);
 }
 
@@ -86,9 +86,16 @@ export function recentlyMissedSkills(data: AppData, studentIds: string[], today:
   return [...counts.entries()].sort((a, b) => b[1] - a[1]).map(([id]) => id);
 }
 
-export function pickNewWords(data: AppData, target: DrillTarget, newSkillId: string | null, count: number, random = Math.random): Word[] {
+export function pickNewWords(
+  data: AppData,
+  target: DrillTarget,
+  newSkillId: string | null,
+  count: number,
+  random = Math.random,
+  track: Track = 'reading',
+): Word[] {
   if (!newSkillId) return [];
-  const inPlay = inPlaySkillIds(data, target);
+  const inPlay = inPlaySkillIds(data, target, track);
   inPlay.add(newSkillId);
   const words = data.words.filter((w) => !isRedWord(w) && w.skillIds.includes(newSkillId) && isWordInPlay(w, inPlay));
   return shuffle(words, random).slice(0, count);
@@ -102,8 +109,9 @@ export function pickReviewWords(
   today: string,
   random = Math.random,
   exclude: Set<string> = new Set(),
+  track: Track = 'reading',
 ): Word[] {
-  const inPlay = inPlaySkillIds(data, target);
+  const inPlay = inPlaySkillIds(data, target, track);
   if (newSkillId) inPlay.delete(newSkillId);
   const missed = recentlyMissedSkills(data, targetStudentIds(data, target), today);
   const weight = (w: Word) => {
@@ -140,6 +148,16 @@ export function blendingItems(data: AppData, target: DrillTarget, count: number,
   return [...out];
 }
 
+/**
+ * The new concept for spelling parts: the lesson's new concept when spelling has
+ * reached it, otherwise the newest skill in play for spelling.
+ */
+export function spellingNewSkill(data: AppData, target: DrillTarget, newSkillId: string | null): string | null {
+  const spelling = inPlaySkillIds(data, target, 'spelling');
+  if (newSkillId && spelling.has(newSkillId)) return newSkillId;
+  return defaultNewSkill(data, target, 'spelling');
+}
+
 export function buildLesson(data: AppData, target: DrillTarget, opts: LessonOptions): Lesson {
   const random = opts.random ?? Math.random;
   const date = opts.date ?? localDate();
@@ -148,11 +166,13 @@ export function buildLesson(data: AppData, target: DrillTarget, opts: LessonOpti
   const taken = new Set(fresh.map((w) => w.id));
   const review = pickReviewWords(data, target, opts.newSkillId, opts.counts.review, date, random, taken);
   review.forEach((w) => taken.add(w.id));
-  const reviewSpelling = pickReviewWords(data, target, opts.newSkillId, opts.counts.review, date, random, taken);
+  // Spelling parts follow the spelling pointer, which can be behind reading.
+  const spellingNew = spellingNewSkill(data, target, opts.newSkillId);
+  const reviewSpelling = pickReviewWords(data, target, spellingNew, opts.counts.review, date, random, taken, 'spelling');
   reviewSpelling.forEach((w) => taken.add(w.id));
   const dictation = [
-    ...pickNewWords(data, target, opts.newSkillId, opts.counts.dictation, random).filter((w) => !taken.has(w.id)),
-    ...pickReviewWords(data, target, opts.newSkillId, opts.counts.dictation, date, random, taken),
+    ...pickNewWords(data, target, spellingNew, opts.counts.dictation, random, 'spelling').filter((w) => !taken.has(w.id)),
+    ...pickReviewWords(data, target, spellingNew, opts.counts.dictation, date, random, taken, 'spelling'),
   ].slice(0, opts.counts.dictation);
 
   // The game mixes the new words with review words, shuffled.
@@ -169,7 +189,7 @@ export function buildLesson(data: AppData, target: DrillTarget, opts: LessonOpti
 
   const words: Partial<Record<LessonComponent, Word[]>> = {
     'new-words': fresh,
-    'new-spelling': pickNewWords(data, target, opts.newSkillId, opts.counts.fresh, random),
+    'new-spelling': pickNewWords(data, target, spellingNew, opts.counts.fresh, random, 'spelling'),
     'review-words': review,
     'review-spelling': reviewSpelling,
     'red-words': pickRedWords(data, opts.counts.red, random),

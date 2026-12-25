@@ -35,7 +35,7 @@ export function auditoryCount(data: AppData, target: DrillTarget): number {
 }
 
 export function buildAuditoryQueue(data: AppData, target: DrillTarget, today: string = localDate()): QueuedCard[] {
-  const inPlay = drillCards(data, target);
+  const inPlay = drillCards(data, target, 'spelling');
   const byId = new Map(inPlay.map((c) => [c.card.id, c]));
   const students = new Set(targetStudentIds(data, target));
   const count = auditoryCount(data, target);

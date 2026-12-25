@@ -75,7 +75,7 @@ describe('settings', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
     fireEvent.click(screen.getByRole('button', { name: 'Groups & students' }));
     const groupCard = document.querySelector('.form-card') as HTMLElement;
-    fireEvent.change(within(groupCard).getByLabelText('Mastery pointer'), { target: { value: 'sk-dgsih' } });
+    fireEvent.change(within(groupCard).getByLabelText('Reading pointer'), { target: { value: 'sk-dgsih' } });
     expect(within(groupCard).getByText(/In play: 2 skills, 10 cards/)).toBeTruthy();
 
     fireEvent.click(within(groupCard).getByLabelText('Only the skills I tick'));
@@ -477,7 +477,7 @@ describe('mastery check', () => {
     }
     fireEvent.click(screen.getByRole('button', { name: 'Report' }));
     expect(screen.getByText('Mastery check')).toBeTruthy();
-    const move = screen.getByRole('button', { name: /Move the pointer to/ });
+    const move = screen.getByRole('button', { name: /Move the reading pointer to/ });
     fireEvent.click(move);
     expect(saved().groups[0].settings.pointerSkillId).not.toBe('sk-sh');
   });

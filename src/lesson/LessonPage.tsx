@@ -11,6 +11,7 @@ import {
   pickNewWords,
   skillName,
   SPELLING_PARTS,
+  spellingNewSkill,
   WORD_PARTS,
 } from '../lib/lesson';
 import { localDate, newId } from '../lib/store';
@@ -115,6 +116,7 @@ function LessonSetup({ data, onMake }: { data: AppData; onMake: (l: Lesson) => v
   const [parts, setParts] = useState<LessonComponent[]>([...LESSON_COMPONENTS]);
   const [counts, setCounts] = useState(DEFAULT_COUNTS);
 
+  const spellingNew = target ? spellingNewSkill(data, target, newSkill) : null;
   const newWordCount = useMemo(
     () => (target ? pickNewWords(data, target, newSkill, 999).length : 0),
     [data, target, newSkill],
@@ -161,6 +163,7 @@ function LessonSetup({ data, onMake }: { data: AppData; onMake: (l: Lesson) => v
           {newSkill
             ? `${newWordCount} word${newWordCount === 1 ? '' : 's'} in your bank use this skill and are ready for them.`
             : 'No new concept: new words and new spelling will be empty.'}
+          {spellingNew && spellingNew !== newSkill && ` Spelling is behind, so spelling and dictation use ${skillName(data, spellingNew)}.`}
         </p>
         <details className="more">
           <summary>

@@ -4,9 +4,9 @@
 // Drills log misses only, so "came up" comes from each drill session's list of
 // cards shown. One chance = one student seeing one card in one drill.
 
-import { activeSkills, sortedSkills } from './gating';
+import { activeSkills, sortedSkills, type Track } from './gating';
 import { targetSettings, targetStudentIds, type DrillTarget } from './drill';
-import type { AppData, Skill } from './types';
+import type { AppData, Skill, SkillSettings } from './types';
 
 export interface SkillCheck {
   skill: Skill;
@@ -18,14 +18,15 @@ export interface SkillCheck {
   accuracy: number | null;
 }
 
-const DRILLS = new Set(['visual-drill', 'auditory-drill']);
+/** Reading is checked by the visual drill, spelling by the auditory drill. */
+const DRILL_FOR: Record<Track, string> = { reading: 'visual-drill', spelling: 'auditory-drill' };
 
-export function skillChecks(data: AppData, target: DrillTarget, from: string, to: string): SkillCheck[] {
-  const settings = targetSettings(data, target);
+export function skillChecks(data: AppData, target: DrillTarget, from: string, to: string, track: Track = 'reading'): SkillCheck[] {
+  const settings = targetSettings(data, target, track);
   if (!settings) return [];
   const who = new Set(targetStudentIds(data, target));
   const sessions = data.sessions.filter(
-    (s) => DRILLS.has(s.component) && s.date >= from && s.date <= to && s.studentIds.some((id) => who.has(id)),
+    (s) => s.component === DRILL_FOR[track] && s.date >= from && s.date <= to && s.studentIds.some((id) => who.has(id)),
   );
   const sessionIds = new Set(sessions.map((s) => s.id));
   return activeSkills(data.skills, settings)
@@ -46,6 +47,7 @@ export function skillChecks(data: AppData, target: DrillTarget, from: string, to
 }
 
 export interface PointerAdvice {
+  track: Track;
   /** The pointer skill (the newest in play). */
   current: Skill;
   next: Skill | null;
@@ -57,30 +59,40 @@ export interface PointerAdvice {
 export const READY_DRILLS = 3;
 export const READY_ACCURACY = 0.9;
 
-export function pointerAdvice(data: AppData, target: DrillTarget, from: string, to: string): PointerAdvice | null {
-  const settings = targetSettings(data, target);
+export function pointerAdvice(
+  data: AppData,
+  target: DrillTarget,
+  from: string,
+  to: string,
+  track: Track = 'reading',
+): PointerAdvice | null {
+  const settings = targetSettings(data, target, track);
   if (!settings?.pointerSkillId || settings.mode !== 'through-pointer') return null;
   const ordered = sortedSkills(data.skills);
   const i = ordered.findIndex((s) => s.id === settings.pointerSkillId);
   if (i < 0) return null;
-  const check = skillChecks(data, target, from, to).find((c) => c.skill.id === settings.pointerSkillId);
+  const check = skillChecks(data, target, from, to, track).find((c) => c.skill.id === settings.pointerSkillId);
   if (!check) return null;
   const ready = check.drills >= READY_DRILLS && check.accuracy !== null && check.accuracy >= READY_ACCURACY;
-  return { current: ordered[i], next: ordered[i + 1] ?? null, check, ready };
+  return { track, current: ordered[i], next: ordered[i + 1] ?? null, check, ready };
 }
 
-/** Move the pointer one skill on, for a group or for a student who uses their own settings. */
-export function movePointer(data: AppData, target: DrillTarget, skillId: string): AppData {
+/**
+ * Move a pointer on, for a group or for a student who uses their own settings.
+ * Moving reading on keeps spelling where it is (it gets its own pointer if it
+ * was following reading).
+ */
+export function movePointer(data: AppData, target: DrillTarget, skillId: string, track: Track = 'reading'): AppData {
+  const change = (settings: SkillSettings): SkillSettings =>
+    track === 'spelling'
+      ? { ...settings, spellingPointerSkillId: skillId }
+      : {
+          ...settings,
+          pointerSkillId: skillId,
+          spellingPointerSkillId: settings.spellingPointerSkillId === undefined ? settings.pointerSkillId : settings.spellingPointerSkillId,
+        };
   if (target.kind === 'group') {
-    return {
-      ...data,
-      groups: data.groups.map((g) => (g.id === target.groupId ? { ...g, settings: { ...g.settings, pointerSkillId: skillId } } : g)),
-    };
+    return { ...data, groups: data.groups.map((g) => (g.id === target.groupId ? { ...g, settings: change(g.settings) } : g)) };
   }
-  return {
-    ...data,
-    students: data.students.map((s) =>
-      s.id === target.studentId ? { ...s, settings: { ...s.settings, pointerSkillId: skillId } } : s,
-    ),
-  };
+  return { ...data, students: data.students.map((s) => (s.id === target.studentId ? { ...s, settings: change(s.settings) } : s)) };
 }
