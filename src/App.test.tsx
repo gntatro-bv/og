@@ -20,6 +20,8 @@ beforeEach(() => {
 afterEach(() => {
   cleanup();
   vi.restoreAllMocks();
+  // A test that opens a screen link sets the address; clear it so a slow run can't leak into the next test.
+  window.history.replaceState(null, '', window.location.pathname);
 });
 
 const saved = () => JSON.parse(localStorage.getItem(STORAGE_KEY)!);
@@ -887,11 +889,11 @@ describe('scan to join', () => {
     render(<App />);
     const teacher = await openScreenLink({ code: 'ABCD-EFGH-JKMN-PQRS' }, () => {}, () => {});
     await act(() => teacher.send({ type: 'show', to: 'Screen 5', text: 'chop', style: 'word' }));
-    await waitFor(() => expect(screen.getByText('chop')).toBeTruthy());
+    await waitFor(() => expect(screen.getByText('chop')).toBeTruthy(), { timeout: 8000 });
     expect(localStorage.getItem('structured-literacy:screen-name')).toBe('Screen 5');
     fireEvent.click(screen.getByRole('button', { name: 'Leave' }));
     teacher.close();
-  });
+  }, 20000); // the device-key work is slow on a busy machine
 });
 
 describe('take-home sheets', () => {

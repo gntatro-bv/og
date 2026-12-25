@@ -37,8 +37,9 @@ describe('skill materials', () => {
       expect([...m.red_words].sort()).toEqual([...taught].sort());
     });
 
-    it(`${m.label}: fluency words and nonsense words use only skills taught by then`, () => {
-      for (const w of [...m.words, ...m.nonsense]) {
+    it(`${m.label}: fluency, sort and nonsense words use only skills taught by then`, () => {
+      const sortWords = (m as unknown as { sort?: { groups: [string, string[]][] } }).sort?.groups.flatMap(([, ws]) => ws) ?? [];
+      for (const w of [...m.words, ...m.nonsense, ...sortWords]) {
         const ids = suggestSkillIds(w, data.skills);
         expect(ids.length, w).toBeGreaterThan(0);
         expect(ids.every((id) => through.has(id)), w).toBe(true);
