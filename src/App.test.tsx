@@ -573,3 +573,19 @@ describe('making sentences', () => {
     expect(saved().sentences.at(-1).tags).toEqual(['made']);
   });
 });
+
+describe('progress snapshot', () => {
+  it('opens a snapshot for one student from the report', () => {
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: 'Visual drill' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Start drill' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Finish' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Report' }));
+    fireEvent.click(within(document.querySelector('.snapshot-row') as HTMLElement).getByRole('button', { name: 'Avery (sample)' }));
+    const snap = screen.getByRole('dialog', { name: 'Progress snapshot' });
+    expect(within(snap).getByText(/read taught sound cards correctly 100% of the time/)).toBeTruthy();
+    expect(within(snap).getByRole('img', { name: /Share right each week/ })).toBeTruthy();
+    fireEvent.click(within(snap).getByRole('button', { name: 'Back to the report' }));
+    expect(screen.queryByRole('dialog', { name: 'Progress snapshot' })).toBeNull();
+  });
+});

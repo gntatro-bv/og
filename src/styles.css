@@ -393,3 +393,13 @@ textarea {
 .answer { border-radius: 999px; padding: 0.1rem 0.6rem; font-weight: 600; background: white; border: 1px solid var(--line); }
 .answer.right { color: var(--ok); border-color: #a9d8b4; }
 .answer.wrong { color: var(--danger); border-color: #efc2bd; }
+
+/* Progress snapshot */
+.snapshot-row { align-items: center; }
+.snapshot-chart { margin: 0.8rem 0; }
+.snapshot-chart svg { width: 100%; max-width: 680px; height: auto; display: block; }
+.snapshot-chart .axis { font-size: 12px; fill: var(--muted); }
+.snapshot-chart .end-label { font-size: 13px; font-weight: 600; fill: var(--ink); }
+.chart-legend { display: flex; gap: 1rem; flex-wrap: wrap; font-size: 0.9rem; color: var(--ink); margin-bottom: 0.3rem; }
+.chart-legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; }
+.snapshot-text { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 0.8rem 1rem; user-select: text; }

@@ -19,6 +19,8 @@ import { movePointer, pointerAdvice, READY_ACCURACY, READY_DRILLS, skillChecks }
 import { localDate } from '../lib/store';
 import { DEFAULT_MINUTES, logMissed, MISSED_REASONS, serviceCsv, serviceTotals } from '../lib/service';
 import type { AppData } from '../lib/types';
+import { progressSnapshot } from '../lib/progress';
+import ProgressSnapshot from './ProgressSnapshot';
 import { paScoresCsv } from '../lib/paGoals';
 import { LESSON_COMPONENTS, type LessonComponent } from '../lib/types';
 import type { PageProps } from '../settings/SettingsPage';
@@ -36,6 +38,7 @@ export default function ReportPage({ data, update }: Pick<PageProps, 'data'> & {
   const [to, setTo] = useState(localDate());
   const [part, setPart] = useState<LessonComponent | 'all'>('all');
   const [message, setMessage] = useState('');
+  const [snapshotOf, setSnapshotOf] = useState<string | null>(null);
 
   const studentIds = who.startsWith('g:')
     ? (data.groups.find((g) => g.id === who.slice(2))?.studentIds ?? [])
@@ -82,6 +85,10 @@ export default function ReportPage({ data, update }: Pick<PageProps, 'data'> & {
   return (
     <section>
       <h2 className="page-title">Report</h2>
+      {snapshotOf && (() => {
+        const snap = progressSnapshot(data, snapshotOf, from, to);
+        return snap ? <ProgressSnapshot s={snap} onClose={() => setSnapshotOf(null)} /> : null;
+      })()}
       <div className="filters">
         <label>
           Who
@@ -131,6 +138,17 @@ export default function ReportPage({ data, update }: Pick<PageProps, 'data'> & {
         <button className="chip" onClick={() => setFrom(daysAgo(13))}>Last 2 weeks</button>
         <button className="chip" onClick={() => setFrom(daysAgo(29))}>Last 30 days</button>
       </div>
+
+      {studentIds.length > 0 && (
+        <div className="chip-row snapshot-row">
+          <span className="hint">Progress snapshot for an IEP report:</span>
+          {studentIds.map((id) => (
+            <button key={id} className="chip" onClick={() => setSnapshotOf(id)}>
+              {data.students.find((s) => s.id === id)?.name ?? 'Removed student'}
+            </button>
+          ))}
+        </div>
+      )}
 
       <div className="stat-row">
         <div className="stat">

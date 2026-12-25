@@ -160,6 +160,13 @@ at least 3 drills at 90% or better, it asks whether they're ready for the next
 skill and offers **Move the pointer to …**. A student who follows their
 group's pointer is moved with the group.
 
+**Progress snapshot** (the student buttons under the Report's filters) gives
+one page per student for the chosen dates: share right each week as a line
+chart (reading from visual drills, spelling from auditory drills, with a table
+view), where each pointer is, the most missed spellings, PA scores and service
+minutes. It also writes a short summary paragraph. **Copy summary** puts it on
+the clipboard for a progress report, and **Print** prints the page.
+
 **Practice words for the most-missed skills** lists, for the top five missed
 skills, the words in your bank that use that skill and only skills in play for
 that group or student (for example, SH words after SH misses).
