@@ -638,19 +638,31 @@ def draw_back(d, x, y, w, h, card, info, label):
     yy = top - 30 - size
     d.text((left + right) / 2, yy, sounds, size, align='center')
     yy -= 0.55 * IN
-    for k, v in back_lines(info):
-        d.text(left, yy, f'{k}:', 18, bold=True)
-        lw = text_w(f'{k}: ', 'TatroB', 18)
-        lines = simpleSplit(v, 'Tatro', 18, right - left - lw)
-        for i, line in enumerate(lines):
-            d.text(left + lw, yy, line, 18)
-            yy -= 25
-        yy -= 3
-    for note in ([info['action']] if info.get('action') else []) + info.get('notes', []):
-        yy -= 8
-        for line in simpleSplit(note, 'Tatro', 18, right - left):
-            d.text(left, yy, line, 18)
-            yy -= 25
+    notes = ([info['action']] if info.get('action') else []) + info.get('notes', [])
+    floor = y + pad + 16  # keep clear of the skill label
+    for fs in (18, 17, 16, 15, 14):  # shrink only when a back holds a lot
+        lh, plan, cur = fs * 25 / 18, [], yy
+        for k, v in back_lines(info):
+            lw = text_w(f'{k}: ', 'TatroB', fs)
+            for i, line in enumerate(simpleSplit(v, 'Tatro', fs, right - left - lw)):
+                plan.append((left, cur, f'{k}:' if i == 0 else None, lw, line))
+                cur -= lh
+            cur -= 3
+        for note in notes:
+            cur -= 8
+            for line in simpleSplit(note, 'Tatro', fs, right - left):
+                plan.append((left, cur, None, 0, line))
+                cur -= lh
+        if cur + lh - fs * 0.25 >= floor:
+            break
+    else:
+        if os.environ.get('OVERFLOW_LOG'):
+            with open(os.environ['OVERFLOW_LOG'], 'a') as f:
+                f.write(f'BACK TOO FULL\t{label}\t{card}\n')
+    for lx, ly, head, lw, line in plan:
+        if head:
+            d.text(lx, ly, head, fs, bold=True)
+        d.text(lx + lw, ly, line, fs)
     d.text(left, y + pad - 8, label, 12)
 
 
@@ -665,8 +677,8 @@ def sound_cards(cfg, out):
     backs = card_backs(cfg)
     seen, order = set(), []
     for c in cards:
-        if c['card'] not in seen:
-            seen.add(c['card'])
+        if (c['card'], c['sound']) not in seen:
+            seen.add((c['card'], c['sound']))
             order.append(c)
     d = Doc(os.path.join(out, f"{cfg['slug']} Sound Cards.pdf"), f"{cfg['label']} Sound Cards")
     W, H = d.W, d.H
@@ -682,7 +694,7 @@ def sound_cards(cfg, out):
         for i, c in enumerate(group):
             r, col = divmod(i, 2)
             x, y = (1 - col) * cw, H - (r + 1) * ch  # mirrored for a long-edge flip
-            info = {'sounds': c['sound'], 'key': c['key'], **backs.get(c['card'], {})}
+            info = {'sounds': c['sound'], 'key': c['key'], **(backs.get(f"{c['card']}|{c['sound']}") or backs.get(c['card'], {}))}
             draw_back(d, x, y, cw, ch, c['card'], info, cfg['label'])
         d.page()
     # Key page (adult-facing), kept as before.
@@ -701,7 +713,7 @@ def sound_cards(cfg, out):
     d.c.line(M, y, W - M, y)
     y -= 0.4 * IN
     for c in cards:
-        info = {'sounds': c['sound'], 'key': c['key'], **backs.get(c['card'], {})}
+        info = {'sounds': c['sound'], 'key': c['key'], **(backs.get(f"{c['card']}|{c['sound']}") or backs.get(c['card'], {}))}
         d.text(xs[0], y, c['card'], fit(c['card'], 'Tatro', 18, xs[1] - xs[0] - 10))
         d.text(xs[1], y, info['sounds'], max(12, fit(info['sounds'], 'Tatro', 18, xs[2] - xs[1] - 12)))
         d.text(xs[2], y, info['key'], fit(info['key'], 'Tatro', 18, W - M - xs[2]))
