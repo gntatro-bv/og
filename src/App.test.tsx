@@ -421,3 +421,46 @@ describe('student screens', () => {
     teacher.close();
   });
 });
+
+describe('quick fixes while teaching', () => {
+  it('undoes the last miss in a word part', () => {
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: 'Start the lesson' }));
+    fireEvent.click(within(document.querySelector('.part-list') as HTMLElement).getByRole('button', { name: /Review words/ }));
+    fireEvent.click(document.querySelector('.word-tile') as HTMLElement);
+    const dialog = screen.getByRole('dialog');
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Whole word' }));
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Everyone' }));
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Save miss' }));
+    expect(saved().misses).toHaveLength(3);
+    fireEvent.click(screen.getByRole('button', { name: /Undo last miss/ }));
+    expect(saved().misses).toHaveLength(0);
+  });
+
+  it('removes a lesson from the recent list after asking', async () => {
+    render(
+      <ConfirmProvider>
+        <App />
+      </ConfirmProvider>,
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Start the lesson' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Close lesson' }));
+    fireEvent.click(screen.getByRole('button', { name: /Remove the lesson for Sample group/ }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Remove' }));
+    await waitFor(() => expect(saved().lessons).toHaveLength(0));
+  });
+
+  it('runs the visual drill from the keyboard', () => {
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: 'Visual drill' }));
+    fireEvent.click(screen.getByLabelText(/Mix up the card order/));
+    fireEvent.click(screen.getByRole('button', { name: 'Start drill' }));
+    expect(document.querySelector('.big-card')!.textContent).toBe('t');
+    fireEvent.keyDown(window, { key: 'ArrowRight' });
+    expect(document.querySelector('.big-card')!.textContent).toBe('p');
+    fireEvent.keyDown(window, { key: 'ArrowLeft' });
+    expect(document.querySelector('.big-card')!.textContent).toBe('t');
+    fireEvent.keyDown(window, { key: 'm' });
+    expect(screen.getByRole('dialog', { name: 'Log a miss on t' })).toBeTruthy();
+  });
+});

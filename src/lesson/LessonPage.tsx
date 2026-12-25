@@ -22,6 +22,7 @@ import { useSendToScreens } from '../lib/useScreens';
 import { letterOfTheDay } from '../lib/handwriting';
 import { percentScore } from '../lib/paGoals';
 import WhoPicker from '../ui/WhoPicker';
+import { useConfirm } from '../lib/confirm';
 import { targetSettings } from '../lib/drill';
 import type { PageProps } from '../settings/SettingsPage';
 
@@ -39,6 +40,7 @@ const BUILT: LessonComponent[] = [
 
 export default function LessonPage({ data, update }: PageProps) {
   const [openId, setOpenId] = useState<string | null>(null);
+  const confirm = useConfirm();
   const lesson = data.lessons.find((l) => l.id === openId);
 
   if (lesson) return <LessonRun data={data} update={update} lesson={lesson} onClose={() => setOpenId(null)} />;
@@ -71,6 +73,16 @@ export default function LessonPage({ data, update }: PageProps) {
                     <span style={{ width: `${(done / Math.max(1, l.parts.length)) * 100}%` }} />
                   </span>
                   <button onClick={() => setOpenId(l.id)}>{done === l.parts.length ? 'Open' : 'Continue'}</button>
+                  <button
+                    className="quiet"
+                    aria-label={`Remove the lesson for ${whoName(data, l)} on ${l.date}`}
+                    onClick={async () => {
+                      if (await confirm('Remove this lesson? Misses logged in it stay in the report.', 'Remove'))
+                        update((d) => ({ ...d, lessons: d.lessons.filter((x) => x.id !== l.id) }));
+                    }}
+                  >
+                    Remove
+                  </button>
                 </li>
               );
             })}
@@ -402,11 +414,14 @@ function WordPart({
           ? 'Say each word. Students write it. Tap a word to log what was misspelled.'
           : 'Students read each word. Tap a word to log what was missed.'}
       </p>
-      {!spelling && (
-        <button onClick={() => setShowing(0)} className="student-view-button">
-          Student view
-        </button>
-      )}
+      <div className="part-tools">
+        {!spelling && (
+          <button className="quiet" onClick={() => setShowing(0)}>
+            Student view
+          </button>
+        )}
+        <UndoMiss data={data} update={update} sessionId={part.sessionId} />
+      </div>
       {showing !== null && (
         <StudentView
           text={items[showing]}
@@ -495,6 +510,23 @@ function PlanView({ data, lesson, onClose }: { data: AppData; lesson: Lesson; on
   );
 }
 
+/** Take back the last save of misses in a lesson part (everyone saved together goes together). */
+function UndoMiss({ data, update, sessionId }: PageProps & { sessionId?: string }) {
+  const mine = sessionId ? data.misses.filter((m) => m.sessionId === sessionId) : [];
+  if (mine.length === 0) return null;
+  const last = mine.reduce((a, b) => (b.createdAt > a.createdAt ? b : a));
+  return (
+    <button
+      className="quiet"
+      onClick={() =>
+        update((d) => ({ ...d, misses: d.misses.filter((m) => !(m.sessionId === sessionId && m.createdAt === last.createdAt)) }))
+      }
+    >
+      Undo last miss ({last.word ?? last.grapheme})
+    </button>
+  );
+}
+
 /** Log misses from a lesson part, making the part's session the first time. */
 function saveLessonMisses(
   update: PageProps['update'],
@@ -549,9 +581,12 @@ function ReadingPart({
   return (
     <>
       <p className="hint">Students read each sentence. Tap a word to log what was missed.</p>
-      <button onClick={() => setShowing(0)} className="student-view-button">
-        Student view
-      </button>
+      <div className="part-tools">
+        <button className="quiet" onClick={() => setShowing(0)}>
+          Student view
+        </button>
+        <UndoMiss data={data} update={update} sessionId={part.sessionId} />
+      </div>
       {showing !== null && (
         <StudentView
           text={sentences[showing]}
@@ -844,6 +879,9 @@ function HandwritingPart({
             </button>
           );
         })}
+      </div>
+      <div className="part-tools">
+        <UndoMiss data={data} update={update} sessionId={part.sessionId} />
       </div>
       {open && (
         <WordMissPanel
