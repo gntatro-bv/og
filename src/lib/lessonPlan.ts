@@ -33,6 +33,7 @@ export function lessonPlan(data: AppData, lesson: Lesson): Plan {
 
   const sections = lesson.parts.map((part): PlanSection => {
     const title = COMPONENT_LABEL[part.component];
+    if (part.skipped) return { title, items: [], note: 'Skipped', notes: part.notes.trim() || undefined };
     const notes = part.notes.trim() || undefined;
     switch (part.component) {
       case 'handwriting': {

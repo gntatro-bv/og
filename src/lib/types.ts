@@ -211,6 +211,10 @@ export interface LessonPart {
   scores?: Record<string, number>;
   /** Game part: how many words have been played. */
   played?: number;
+  /** Skipped by the teacher (the whole part). */
+  skipped?: boolean;
+  /** Words or sentences the teacher skipped in this part. */
+  skippedItems?: string[];
 }
 
 export interface Lesson {

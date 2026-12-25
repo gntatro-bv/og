@@ -50,6 +50,12 @@ export default function Drill({
         update={update}
         session={active.session}
         cards={active.cards}
+        onSkipCard={(cardId) => {
+          // A skipped card wasn't given, so it leaves the session (and the mastery check).
+          const session = { ...active.session, cardIds: active.session.cardIds.filter((id) => id !== cardId) };
+          setActive({ session, cards: active.cards.filter((c) => c.card.id !== cardId) });
+          update((d) => ({ ...d, sessions: d.sessions.map((s) => (s.id === session.id ? session : s)) }));
+        }}
         onFinish={() => {
           setFinished(active.session);
           setActive(null);
@@ -176,8 +182,15 @@ function DrillRun({
   update,
   session,
   cards,
+  onSkipCard,
   onFinish,
-}: PageProps & { kind: DrillKind; session: DrillSession; cards: DrillCard[]; onFinish: () => void }) {
+}: PageProps & {
+  kind: DrillKind;
+  session: DrillSession;
+  cards: DrillCard[];
+  onSkipCard: (cardId: string) => void;
+  onFinish: () => void;
+}) {
   const [index, setIndex] = useState(0);
   const [missCard, setMissCard] = useState<DrillCard | null>(null);
   const [showGrid, setShowGrid] = useState(false);
@@ -243,6 +256,18 @@ function DrillRun({
         </button>
         <button className="quiet" onClick={() => setStudentView(true)}>
           Student view
+        </button>
+        <button
+          className="quiet"
+          disabled={!current || showGrid}
+          onClick={() => {
+            if (!current) return;
+            onSkipCard(current.card.id);
+            // Skipping the last card ends the drill; otherwise the next card slides into place.
+            if (index >= cards.length - 1) onFinish();
+          }}
+        >
+          Skip card
         </button>
         <button className="primary" onClick={onFinish}>
           Finish

@@ -114,6 +114,12 @@ concept, new words, new spelling, dictation, game, reading).
   the handwriting letter, drill cards, auditory queue, each part's words and
   sentences, PA goals and any notes. **Print** prints just the plan, and
   **Copy as text** gives it to you to paste into a document.
+- **Skipping:** **Skip part** in the bottom bar skips a whole part (it shows
+  struck through, and **Un-skip part** brings it back). In word parts, tap a
+  word and choose **Skip this word**; a skipped word drops out of Student view
+  and tapping it puts it back. Sentences have their own Skip button, the game
+  has **Skip word**, and drills have **Skip card**, which also leaves that card
+  out of the mastery check, since it wasn't given.
 - **Recent lessons** shows the last 10, so you can reopen one.
 
 **Student view**
