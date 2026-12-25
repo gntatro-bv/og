@@ -10,6 +10,12 @@ import skill03 from '../materials/skill-03.json';
 import skill04 from '../materials/skill-04.json';
 import skill05 from '../materials/skill-05.json';
 import skill06 from '../materials/skill-06.json';
+import skill07 from '../materials/skill-07.json';
+import skill08 from '../materials/skill-08.json';
+import skill09 from '../materials/skill-09.json';
+import skill10 from '../materials/skill-10.json';
+import skill11 from '../materials/skill-11.json';
+import skill12 from '../materials/skill-12.json';
 import { shuffle, sortedSkills } from './gating';
 import type { Skill } from './types';
 
@@ -27,7 +33,7 @@ export interface SkillMaterials {
   dictation: { sounds: string[]; words: string[]; phrases: string[]; sentences: string[] };
 }
 
-export const MATERIALS: SkillMaterials[] = [skill01, skill02, skill03, skill04, skill05, skill06] as SkillMaterials[];
+export const MATERIALS: SkillMaterials[] = [skill01, skill02, skill03, skill04, skill05, skill06, skill07, skill08, skill09, skill10, skill11, skill12] as SkillMaterials[];
 
 export function materialsFor(skillId: string | null | undefined): SkillMaterials | undefined {
   return skillId ? MATERIALS.find((m) => m.skillId === skillId) : undefined;

@@ -1,0 +1,225 @@
+{
+  "num": 11,
+  "slug": "Skill 11",
+  "skillId": "sk-final-s-blends",
+  "label": "Skill 11 · Final s-Blends",
+  "words": [
+    "best",
+    "fast",
+    "last",
+    "past",
+    "nest",
+    "pest",
+    "rest",
+    "test",
+    "vest",
+    "west",
+    "fist",
+    "list",
+    "mist",
+    "dust",
+    "rust",
+    "gust",
+    "gasp",
+    "task",
+    "mask",
+    "desk",
+    "tusk",
+    "husk",
+    "risk",
+    "ask",
+    "disk"
+  ],
+  "nonsense": [
+    "dask",
+    "mest",
+    "fisp",
+    "lusk",
+    "hest"
+  ],
+  "red_words": [
+    "I",
+    "a",
+    "the",
+    "to",
+    "play",
+    "see",
+    "for",
+    "like",
+    "have",
+    "you",
+    "who",
+    "what",
+    "where",
+    "go",
+    "so",
+    "look",
+    "want",
+    "come",
+    "said",
+    "saw",
+    "be",
+    "he",
+    "she",
+    "me",
+    "we",
+    "black",
+    "blue",
+    "brown",
+    "yellow",
+    "are",
+    "little",
+    "with",
+    "find",
+    "no",
+    "they",
+    "help",
+    "jump",
+    "was",
+    "will",
+    "went",
+    "one",
+    "two",
+    "three",
+    "four",
+    "that",
+    "this",
+    "there",
+    "do",
+    "my",
+    "too",
+    "down",
+    "must",
+    "now",
+    "well",
+    "new",
+    "all",
+    "good",
+    "say",
+    "of",
+    "his",
+    "her",
+    "him",
+    "had",
+    "some",
+    "as",
+    "then",
+    "could",
+    "when",
+    "were",
+    "them",
+    "put",
+    "take",
+    "ask",
+    "an"
+  ],
+  "sort": {
+    "title": "Sort the Words",
+    "groups": [
+      [
+        "-st",
+        [
+          "best",
+          "fast",
+          "nest",
+          "dust"
+        ]
+      ],
+      [
+        "-sk",
+        [
+          "mask",
+          "desk",
+          "task",
+          "tusk"
+        ]
+      ],
+      [
+        "-sp",
+        [
+          "gasp",
+          "wisp",
+          "rasp"
+        ]
+      ]
+    ],
+    "directions": "Cut out the words. Read each one. Glue it under the blend at the end."
+  },
+  "sentences": [
+    "The dog is the best.",
+    "Put the mask on.",
+    "We ran fast.",
+    "A bug is in the nest.",
+    "Sit at the desk.",
+    "I must rest.",
+    "The vest is red.",
+    "Dust is on the desk.",
+    "Ask Dad to help with the task.",
+    "I am last!"
+  ],
+  "passages": [
+    {
+      "title": "The Test",
+      "lines": [
+        "Max has a test.",
+        "Max sits at his desk.",
+        "Max must do his best.",
+        "The test is not fast.",
+        "Max is the last kid to get up.",
+        "Max did his best!"
+      ]
+    },
+    {
+      "title": "The Nest",
+      "lines": [
+        "We saw a nest.",
+        "The nest was on the shed.",
+        "A big gust hit the shed.",
+        "The nest did not tip.",
+        "Then we had to rest.",
+        "It was the best nest!"
+      ]
+    },
+    {
+      "title": "The Mask",
+      "lines": [
+        "Gus has a mask.",
+        "The mask is red.",
+        "Gus put the mask on.",
+        "Gus ran fast.",
+        "Gus hid at the desk.",
+        "Ask Gus to rest!"
+      ]
+    }
+  ],
+  "dictation": {
+    "sounds": [
+      "/st/",
+      "/sk/",
+      "/sp/",
+      "/ĕ/",
+      "/ă/"
+    ],
+    "words": [
+      "best",
+      "fast",
+      "mask",
+      "desk",
+      "nest"
+    ],
+    "phrases": [
+      "the best vest",
+      "run fast",
+      "at the desk",
+      "a red mask",
+      "rest in the sun",
+      "the last test"
+    ],
+    "sentences": [
+      "We ran fast.",
+      "Sit at the desk.",
+      "I must rest.",
+      "The vest is red."
+    ]
+  }
+}
