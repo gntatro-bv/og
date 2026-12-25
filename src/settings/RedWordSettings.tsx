@@ -77,8 +77,14 @@ export default function RedWordSettings({ data, update }: PageProps) {
     const s = id ? skills.find((k) => k.id === id) : undefined;
     return s ? `until ${s.position}. ${s.name}` : 'always red';
   };
+  const taughtLabel = (id: string | null | undefined) => {
+    const s = id ? skills.find((k) => k.id === id) : undefined;
+    return s ? `taught at ${s.position}` : 'not lined up';
+  };
   const setSkill = (r: RedWord, skillId: string | null) =>
     update((d) => ({ ...d, redWords: d.redWords.map((x) => (x.id === r.id ? { ...x, skillId } : x)) }));
+  const setIntro = (r: RedWord, introSkillId: string | null) =>
+    update((d) => ({ ...d, redWords: d.redWords.map((x) => (x.id === r.id ? { ...x, introSkillId } : x)) }));
   const [message, setMessage] = useState('');
   const order = data.redWords;
 
@@ -129,9 +135,9 @@ export default function RedWordSettings({ data, update }: PageProps) {
       ) : (
         <>
           <p className="hint">
-            A word is a red word only until its phonics skill is taught: "until 43. ay" means it's red until skill 43 is in
-            play for the group, then it comes up in phonics instead. "Always red" words never become decodable. Tap either to
-            change it.
+            "Taught at 1" is when the word is taught as a red word, lined up with your K to 3 scope and sequences. Sentences,
+            phrases and passages use only red words taught by then. "Until 43. ay" means it's red until skill 43 is in play
+            for the group, then it comes up in phonics instead. "Always red" words never become decodable. Tap to change.
           </p>
           <div className="form-card">
             <div className="red-order-head">
@@ -152,7 +158,7 @@ export default function RedWordSettings({ data, update }: PageProps) {
                         aria-label={`When ${word.text} stops being a red word`}
                         onClick={() => setEditing(word)}
                       >
-                        {skillLabel(word.skillId)}
+                        {taughtLabel(word.introSkillId)} · {skillLabel(word.skillId)}
                       </button>
                       <span className="red-row-tools">
                         <button className="quiet" aria-label={`Move ${word.text} up`} disabled={n === 1} onClick={() => move(n - 1, -1)}>
@@ -211,13 +217,32 @@ export default function RedWordSettings({ data, update }: PageProps) {
         <div className="overlay" role="dialog" aria-label={`When ${editing.text} stops being a red word`}>
           <div className="panel">
             <h3>
-              When is <span className="panel-card">{editing.text}</span> decodable?
+              When is <span className="panel-card">{editing.text}</span> taught?
             </h3>
             <p className="hint">
-              It's a red word for a group until this skill is in play for them. After that it comes up in phonics instead.
+              Sentences and passages can use it from the skill it's taught at. It stays a red word for a group until the
+              skill that makes it decodable is in play. After that it comes up in phonics instead.
             </p>
             <label>
-              Skill
+              Taught as a red word at
+              <select
+                value={editing.introSkillId ?? ''}
+                onChange={(e) => {
+                  const v = e.target.value || null;
+                  setIntro(editing, v);
+                  setEditing({ ...editing, introSkillId: v });
+                }}
+              >
+                <option value="">Not lined up with a skill</option>
+                {skills.map((s) => (
+                  <option key={s.id} value={s.id}>
+                    {s.position}. {s.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              Decodable at
               <select
                 value={editing.skillId ?? ''}
                 onChange={(e) => {

@@ -7,6 +7,7 @@ import { newId } from './store';
 import type { AppData, Lesson, RedWord, SkillSettings, Word } from './types';
 import { isRedWord } from './words';
 import { addRedWordsToBank, hfwSkill } from './hfw';
+import { redIntroSkill } from './redIntro';
 
 /** Read right this many times in a row (in lessons) and a red word is known. */
 export const KNOWN_AFTER = 3;
@@ -61,12 +62,24 @@ export function parseRedWords(text: string): { text: string; list?: string }[] {
  * Make the order, keeping ids for words already in it. Words not in the word
  * bank yet are added, tagged red word; words already there stay as they are.
  */
-export function setRedOrder(data: AppData, words: { text: string; list?: string; skillId?: string | null }[]): AppData {
+export function setRedOrder(
+  data: AppData,
+  words: { text: string; list?: string; skillId?: string | null; introSkillId?: string | null }[],
+): AppData {
   const redWords: RedWord[] = words.map((w) => {
     const old = data.redWords.find((r) => same(r.text, w.text));
     // Keep a skill the word already has; else take it from the HFW list; else it's always red.
     const skillId = 'skillId' in w ? w.skillId : old && old.skillId !== undefined ? old.skillId : (hfwSkill(w.text) ?? null);
-    return { id: old?.id ?? newId('red'), text: w.text, ...(w.list ? { list: w.list } : {}), skillId: skillId ?? null };
+    // When it's taught: kept, else lined up with the scope and sequences.
+    const introSkillId =
+      'introSkillId' in w ? w.introSkillId : old && old.introSkillId !== undefined ? old.introSkillId : (redIntroSkill(w.text) ?? null);
+    return {
+      id: old?.id ?? newId('red'),
+      text: w.text,
+      ...(w.list ? { list: w.list } : {}),
+      skillId: skillId ?? null,
+      introSkillId: introSkillId ?? null,
+    };
   });
   return { ...data, redWords, words: addRedWordsToBank(data.words, redWords, () => newId('word'), data.skills) };
 }
@@ -181,4 +194,24 @@ export function moveRedPointer(data: AppData, target: DrillTarget, redPointerId:
     ...data,
     students: data.students.map((s) => (s.id === target.studentId ? { ...s, settings: { ...s.settings, redPointerId } } : s)),
   };
+}
+
+/**
+ * Which red words are taught by now: words taught at a skill in play, words up
+ * to the red word pointer, and red words in the bank that aren't on the red
+ * word list (tagged by hand). Used to keep sentences and passages to taught red words.
+ */
+export function taughtRedWords(
+  data: Pick<AppData, 'redWords' | 'words'>,
+  inPlay: Set<string>,
+  extra: RedWord[] = [],
+): (word: string) => boolean {
+  const key = (w: string) => w.trim().toLowerCase();
+  const onList = new Set(data.redWords.map((r) => key(r.text)));
+  const ok = new Set<string>([
+    ...data.redWords.filter((r) => r.introSkillId && inPlay.has(r.introSkillId)).map((r) => key(r.text)),
+    ...extra.map((r) => key(r.text)),
+    ...data.words.filter((w) => isRedWord(w) && !onList.has(key(w.text))).map((w) => key(w.text)),
+  ]);
+  return (word) => ok.has(key(word));
 }

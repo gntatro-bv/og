@@ -353,7 +353,9 @@ describe('reading and game', () => {
     const parts = document.querySelector('.part-list') as HTMLElement;
     fireEvent.click(within(parts).getByRole('button', { name: /Reading/ }));
     expect(screen.getByText('Passage: Pam')).toBeTruthy();
-    expect(screen.getByText('I am at the mat.')).toBeTruthy();
+    expect(screen.getByText('I nap at the mat.')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Play' }));
+    expect(screen.getByText('Passage: Play')).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Start 1 minute' }));
     expect(screen.getByText('0:60')).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: /word 2$/ })); // a miss
@@ -962,9 +964,12 @@ describe('red word tracker', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Red words' }));
     fireEvent.click(screen.getByRole('button', { name: 'When the stops being a red word' }));
     const panel = screen.getByRole('dialog', { name: 'When the stops being a red word' });
-    fireEvent.change(within(panel).getByLabelText('Skill'), { target: { value: 'sk-th' } });
+    expect(screen.getByRole('button', { name: 'When the stops being a red word' }).textContent).toMatch(/taught at 1 /);
+    fireEvent.change(within(panel).getByLabelText('Decodable at'), { target: { value: 'sk-th' } });
     expect(saved().redWords.find((r: { text: string }) => r.text === 'the').skillId).toBe('sk-th');
+    fireEvent.change(within(panel).getByLabelText('Taught as a red word at'), { target: { value: 'sk-dgsih' } });
+    expect(saved().redWords.find((r: { text: string }) => r.text === 'the').introSkillId).toBe('sk-dgsih');
     fireEvent.click(within(panel).getByRole('button', { name: 'Done' }));
-    expect(screen.getByRole('button', { name: 'When the stops being a red word' }).textContent).toMatch(/until 9\./);
+    expect(screen.getByRole('button', { name: 'When the stops being a red word' }).textContent).toMatch(/taught at 2 · until 9\./);
   });
 });

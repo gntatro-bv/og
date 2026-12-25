@@ -1,4 +1,4 @@
-// Ready-made materials for each skill: sentences, a decodable passage, a
+// Ready-made materials for each skill: sentences, three decodable passages, a
 // fluency drill and dictation phrases and sentences. The same files make the
 // printable PDFs (tools/materials/make_materials.py), so the app and the
 // paper always match. Words use only that skill and the ones before it, plus
@@ -17,7 +17,8 @@ export interface SkillMaterials {
   nonsense: string[];
   red_words: string[];
   sentences: string[];
-  passage: { title: string; lines: string[]; questions?: string[] };
+  /** Three decodable passages per skill. */
+  passages: { title: string; lines: string[] }[];
   dictation: { sounds: string[]; words: string[]; phrases: string[]; sentences: string[] };
 }
 

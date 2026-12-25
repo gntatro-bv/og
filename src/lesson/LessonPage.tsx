@@ -860,7 +860,7 @@ function ReadingPart({
   const toggleSkip = (t: string) =>
     savePart({ skippedItems: skipped.has(t) ? [...skipped].filter((x) => x !== t) : [...skipped, t] });
 
-  if (sentences.length === 0 && !part.passage) {
+  if (sentences.length === 0 && !part.passage && !part.passages?.length) {
     return (
       <p className="empty">
         No sentences fit what these students can read yet. Add sentences in Settings → Sentences. A sentence comes up once
@@ -911,7 +911,7 @@ function ReadingPart({
           </li>
         ))}
       </ol>
-      {part.passage && <PassageBox passage={part.passage} />}
+      {(part.passages?.length || part.passage) && <PassageBox passages={part.passages ?? [part.passage!]} />}
       {part.fluency && part.fluency.length > 0 && (
         <FluencyDrill rows={part.fluency} result={part.fluencyResult} onSave={(fluencyResult) => savePart({ fluencyResult })} />
       )}
@@ -1582,12 +1582,23 @@ function ReadAloud({ part }: { part: LessonPart }) {
   );
 }
 
-/** The skill's decodable passage, with a button to put it on the student screen. */
-function PassageBox({ passage }: { passage: { title: string; lines: string[] } }) {
+/** The skill's decodable passages: pick one, read it, put it on the student screen. */
+function PassageBox({ passages }: { passages: { title: string; lines: string[] }[] }) {
   const [showing, setShowing] = useState(false);
+  const [pick, setPick] = useState(0);
+  const passage = passages[Math.min(pick, passages.length - 1)];
   return (
     <div className="passage-box">
       <h3>Passage: {passage.title}</h3>
+      {passages.length > 1 && (
+        <div className="chip-row" role="group" aria-label="Pick a passage">
+          {passages.map((x, i) => (
+            <button key={i} className={i === pick ? 'chip on' : 'chip'} aria-pressed={i === pick} onClick={() => setPick(i)}>
+              {x.title}
+            </button>
+          ))}
+        </div>
+      )}
       <div className="part-tools">
         <button className="quiet" onClick={() => setShowing(true)}>
           Show passage

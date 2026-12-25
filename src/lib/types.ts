@@ -152,6 +152,12 @@ export interface RedWord {
    * skill is in play. null (or unset): always a red word.
    */
   skillId?: string | null;
+  /**
+   * When it's taught as a red word, as a skill in the sequence. Phrases,
+   * sentences and passages at a skill use only red words taught by then.
+   * null (or unset): not lined up with a skill.
+   */
+  introSkillId?: string | null;
 }
 
 export interface Word {
@@ -232,8 +238,10 @@ export interface LessonPart {
   skippedItems?: string[];
   /** Reminder picture on this part's divider page, if picked in the lesson ('' = none). */
   pictureId?: string;
-  /** Reading part: a decodable passage from the skill's materials. */
+  /** Reading part: a decodable passage (lessons made before there were three). */
   passage?: { title: string; lines: string[] };
+  /** Reading part: the skill's decodable passages; the teacher picks one. */
+  passages?: { title: string; lines: string[] }[];
   /** Reading part: a one-minute fluency drill, rows of words. */
   fluency?: string[][];
   /** Reading part: the last fluency try. */

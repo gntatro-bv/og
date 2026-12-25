@@ -36,8 +36,8 @@ def fit(s, font, size, width):
 
 
 class Doc:
-    def __init__(self, path, title, land=False):
-        self.size = landscape(letter) if land else letter
+    def __init__(self, path, title, land=False, size=None):
+        self.size = size or (landscape(letter) if land else letter)
         self.c = canvas.Canvas(path, pagesize=self.size)
         self.c.setTitle(title)
         self.c.setAuthor('Mr. Tatro')
@@ -63,6 +63,25 @@ class Doc:
         self.text(W / 2, y, title, size, bold=True, align='center')
         return y - 0.45 * IN
 
+    def folder_header(self, title, page_note='', fields=(('Name', 0.55), ('Date', 0.45))):
+        """Title on the left, page count on the right, then lines to write on. Returns the y below."""
+        W, H = self.W, self.H
+        y = H - M - 16
+        self.text(M, y, title, 22, bold=True)
+        if page_note:
+            self.text(W - M, y, page_note, 14, align='right')
+        y -= 0.5 * IN
+        x = M
+        span = W - 2 * M
+        self.c.setLineWidth(0.75)
+        for i, (name, share) in enumerate(fields):
+            w = span * share
+            self.text(x, y, name, 16)
+            lx = x + text_w(name, 'Tatro', 16) + 6
+            self.c.line(lx, y - 2, x + w - 14, y - 2)
+            x += w
+        return y - 0.45 * IN
+
     def footer_label(self, label):
         self.text(self.W - M, M - 0.35 * IN, label, 12, align='right')
 
@@ -78,35 +97,41 @@ def box(c, x, y, w, h, lw=1.25):
     c.rect(x, y, w, h)
 
 
-def cell_word(d, x, y, w, h, word, label, size=54, bold=True):
+def cell_word(d, x, y, w, h, word, label, size=54, bold=True, lines=True):
     """A cut-apart card: word centered, small skill label in the corner (like the folder's cards)."""
-    box(d.c, x, y, w, h, 1)
+    if lines:
+        box(d.c, x, y, w, h, 1)
     s = fit(word, 'TatroB' if bold else 'Tatro', size, w - 20)
     d.text(x + w / 2, y + h / 2 - s * 0.3, word, s, bold=bold, align='center')
     if label:
-        d.text(x + 6, y + 5, label, 12)
+        inset = 6 if lines else 0.35 * IN
+        d.text(x + inset, y + inset, label, 12)
 
 
-def grid_cards(d, words, cols, rows, label, size=54, top=None, bottom=None):
+def grid_cards(d, words, cols, rows, label, size=54, top=None, bottom=None, lines=True):
     """Fill pages with a grid of cards, edge to edge inside the margins."""
-    top = top if top is not None else d.H - M
-    bottom = bottom if bottom is not None else M
-    w = (d.W - 2 * M) / cols
+    # Cards with no lines fill the whole page in equal parts, so a paper cutter
+    # cuts them evenly at thirds; the label stays inside the printable area.
+    edge = 0 if not lines else M
+    top = top if top is not None else d.H - edge
+    bottom = bottom if bottom is not None else edge
+    w = (d.W - 2 * edge) / cols
     h = (top - bottom) / rows
     per = cols * rows
     for start in range(0, len(words), per):
         for i, word in enumerate(words[start:start + per]):
             r, col = divmod(i, cols)
-            cell_word(d, M + col * w, top - (r + 1) * h, w, h, word, label, size)
+            cell_word(d, edge + col * w, top - (r + 1) * h, w, h, word, label, size, lines=lines)
         d.page()
 
 
 # ---------- the materials ----------
 
 def word_cards(cfg, out):
+    """3 by 3 on a landscape page, no lines, so the office can cut them on a paper cutter."""
     d = Doc(os.path.join(out, f"{cfg['slug']} Word Cards.pdf"), f"{cfg['label']} Word Cards", land=True)
-    grid_cards(d, cfg['words'], 4, 3, cfg['label'], 60)
-    grid_cards(d, cfg['red_words'], 4, 3, 'Red word', 60)
+    grid_cards(d, cfg['words'], 3, 3, cfg['label'], 80, lines=False)
+    grid_cards(d, cfg['red_words'], 3, 3, f"Red word · {cfg['slug']}", 80, lines=False)
     d.save()
 
 
@@ -139,35 +164,50 @@ def word_lists(cfg, out, rnd):
 
 
 def word_sort(cfg, out, rnd):
-    d = Doc(os.path.join(out, f"{cfg['slug']} Word Sort.pdf"), f"{cfg['label']} Word Sort")
-    W, H = d.W, d.H
+    """A landscape page to glue onto, and word cards sized to fit its columns."""
     fams = cfg['sort']['groups']
+    d = Doc(os.path.join(out, f"{cfg['slug']} Word Sort.pdf"), f"{cfg['label']} Word Sort", land=True)
+    W, H = d.W, d.H
     y = d.name_date(cfg['sort']['title'])
-    d.text(M, y, 'Cut out the words.', 18)
-    d.text(M, y - 26, 'Read each word.', 18)
-    d.text(M, y - 52, 'Glue it under the word that ends the same.', 18)
-    top = y - 80
+    d.text(M, y, 'Cut out the words. Read each one. Glue it under the ending it has.', 18)
+    top = y - 0.35 * IN
     col_w = (W - 2 * M) / len(fams)
+    head_h = 0.85 * IN
     for i, (head, _) in enumerate(fams):
         x = M + i * col_w
-        box(d.c, x, top - 0.9 * IN, col_w, 0.9 * IN)
-        d.text(x + col_w / 2, top - 0.62 * IN, head, 40, bold=True, align='center')
-        box(d.c, x, M, col_w, top - 0.9 * IN - M)
+        box(d.c, x, top - head_h, col_w, head_h)
+        d.text(x + col_w / 2, top - head_h / 2 - 14, head, 40, bold=True, align='center')
+        box(d.c, x, M, col_w, top - head_h - M)
+    space = top - head_h - M  # room under each heading
     d.footer_label(cfg['label'])
     d.page()
-    # The words to cut out.
+
+    # The cards: as wide as a column (less a little room), short enough that the
+    # biggest group still fits under its heading.
+    most = max(len(ws) for _, ws in fams)
+    card_w = col_w - 0.2 * IN
+    card_h = min(0.95 * IN, (space - 0.15 * IN) / most - 0.08 * IN)
+    assert card_h * most < space, 'cards would not fit the columns'
     cards = [w for _, ws in fams for w in ws]
     rnd.shuffle(cards)
-    d.text(W / 2, d.H - M - 20, 'Cut on the lines.', 18, align='center')
-    grid_cards(d, cards, 3, 5, '', 48, top=d.H - M - 40)
+    d2 = d  # same file, portrait page for cutting would change size; keep landscape
+    d2.text(W / 2, H - M - 14, 'Cut on the lines.', 18, align='center')
+    cols = int((W - 2 * M) // card_w)
+    gx = (W - cols * card_w) / 2
+    for i, w in enumerate(cards):
+        r, c = divmod(i, cols)
+        x = gx + c * card_w
+        yy = H - M - 0.45 * IN - (r + 1) * card_h
+        cell_word(d2, x, yy, card_w, card_h, w, '', 44)
+    d2.page()
     d.save()
 
 
 def popcorn(cfg, out, rnd):
-    d = Doc(os.path.join(out, f"{cfg['slug']} Popcorn.pdf"), f"{cfg['label']} Popcorn")
-    W, H = d.W, d.H
+    """Word cards and POP! cards, 3 by 3 on landscape pages with no lines, like the word cards."""
+    d = Doc(os.path.join(out, f"{cfg['slug']} Popcorn.pdf"), f"{cfg['label']} Popcorn", land=True)
     directions(d, 'Popcorn', [
-        'Players: 2 to 4. You need the cards on the next pages, cut apart.',
+        'Players: 2 to 4. Cut the cards apart.',
         'Mix the cards and put them face down in a pile.',
         'Take turns. Draw a card and read the word out loud.',
         'Read it right, and you keep the card.',
@@ -176,10 +216,11 @@ def popcorn(cfg, out, rnd):
     ], cfg['label'])
     cards = cfg['words'] * 2
     rnd.shuffle(cards)
-    pops = max(2, len(cards) // 8)
-    for k in range(pops):
-        cards.insert(rnd.randrange(len(cards)), 'POP!')
-    grid_cards(d, cards, 2, 3, cfg['label'], 66)
+    pops = 9 - len(cards) % 9 if len(cards) % 9 else 3  # fill the last page with POP! cards
+    pops = max(pops, 3)
+    for _ in range(pops):
+        cards.insert(rnd.randrange(len(cards) + 1), 'POP!')
+    grid_cards(d, cards, 3, 3, cfg['label'], 80, lines=False)
     d.save()
 
 
@@ -200,23 +241,26 @@ def bingo(cfg, out, rnd):
         b = rnd.sample(words, 8)
         if b not in boards:
             boards.append(b)
-    size = 2.1 * IN
+    cell_w = 2.1 * IN
+    cell_h = 1.15 * IN
+    x0 = (W - 3 * cell_w) / 2
+    half = (H - 2 * M) / 2
     for n, b in enumerate(boards):
-        if n % 2 == 0:
-            y0 = H - M - 0.6 * IN
-        else:
-            y0 = H / 2 - 0.35 * IN
-        x0 = (W - 3 * size) / 2
-        d.text(W / 2, y0 + 0.15 * IN, 'BINGO', 30, bold=True, align='center')
+        top = H - M - (n % 2) * half  # top of this board's half of the page
+        title_y = top - 30
+        d.text(W / 2, title_y, 'BINGO', 30, bold=True, align='center')
+        # Board number small, at the right edge on the title line, clear of the title.
+        d.text(x0 + 3 * cell_w, title_y, f'Board {n + 1}', 12, align='right')
         cells = b[:4] + ['FREE'] + b[4:]
+        grid_top = title_y - 16
         for i, w in enumerate(cells):
             r, col = divmod(i, 3)
-            x = x0 + col * size
-            y = y0 - (r + 1) * (size * 0.62)
-            box(d.c, x, y, size, size * 0.62)
-            s = fit(w, 'TatroB' if w == 'FREE' else 'Tatro', 40, size - 16)
-            d.text(x + size / 2, y + size * 0.31 - s * 0.3, w, s, bold=(w == 'FREE'), align='center')
-        d.text(W / 2, y0 - 3 * size * 0.62 - 0.3 * IN, f'Board {n + 1}', 14, align='center')
+            x = x0 + col * cell_w
+            y = grid_top - (r + 1) * cell_h
+            box(d.c, x, y, cell_w, cell_h)
+            s = fit(w, 'TatroB' if w == 'FREE' else 'Tatro', 44, cell_w - 16)
+            d.text(x + cell_w / 2, y + cell_h / 2 - s * 0.3, w, s, bold=(w == 'FREE'), align='center')
+        assert grid_top - 3 * cell_h > top - half, 'board would run into the next one'
         if n % 2 == 1:
             d.footer_label(cfg['label'])
             d.page()
@@ -292,85 +336,244 @@ def sentences(cfg, out):
     W, H = d.W, d.H
     y = d.name_date('Read the Sentences')
     d.text(M, y, 'Read each sentence. Tap a finger under each word.', 18)
-    y -= 0.75 * IN
+    y -= 0.7 * IN
     gap = (y - M - 0.2 * IN) / len(cfg['sentences'])
     for i, s in enumerate(cfg['sentences']):
-        d.text(M, y - i * gap, f'{i + 1}.', 30)
-        d.text(M + 0.6 * IN, y - i * gap, s, 32)
+        d.text(M, y - i * gap, f'{i + 1}.', 28)
+        d.text(M + 0.6 * IN, y - i * gap, s, 30)
     d.footer_label(cfg['label'])
     d.page()
-    # Sentence strips to cut apart.
-    d.text(W / 2, H - M - 20, 'Sentence strips. Cut on the lines.', 18, align='center')
-    top = H - M - 40
-    n = len(cfg['sentences'])
-    h = (top - M) / n
-    for i, s in enumerate(cfg['sentences']):
-        box(d.c, M, top - (i + 1) * h, W - 2 * M, h, 1)
-        size = fit(s, 'Tatro', 40, W - 2 * M - 30)
-        d.text(M + 16, top - (i + 1) * h + h / 2 - size * 0.3, s, size)
-    d.page()
+    d.save()
+    # Sentence strips: 4 to a landscape page, no lines, label turned along the right edge.
+    d = Doc(os.path.join(out, f"{cfg['slug']} Sentence Strips.pdf"), f"{cfg['label']} Sentence Strips", land=True)
+    W, H = d.W, d.H
+    per = 4
+    h = (H - 2 * M) / per
+    for start in range(0, len(cfg['sentences']), per):
+        for i, s in enumerate(cfg['sentences'][start:start + per]):
+            y = H - M - (i + 1) * h
+            size = fit(s, 'Tatro', 54, W - 2 * M - 0.6 * IN)
+            d.text(M + 0.1 * IN, y + h / 2 - size * 0.3, s, size)
+            d.c.saveState()
+            d.c.translate(W - M + 0.05 * IN, y + h / 2)
+            d.c.rotate(90)
+            d.text(0, 0, cfg['label'], 12, align='center')
+            d.c.restoreState()
+        d.page()
     d.save()
 
 
 def passage(cfg, out):
-    p = cfg['passage']
-    d = Doc(os.path.join(out, f"{cfg['slug']} Passage.pdf"), f"{cfg['label']} Passage")
+    """Three passages, one to a page."""
+    d = Doc(os.path.join(out, f"{cfg['slug']} Passages.pdf"), f"{cfg['label']} Passages")
     W, H = d.W, d.H
-    y = d.name_date(p['title'], 34)
-    y -= 0.2 * IN
-    for line in p['lines']:
-        d.text(M, y, line, 34)
-        y -= 0.8 * IN
-    y -= 0.3 * IN
-    d.c.setLineWidth(0.75)
-    d.c.line(M, y + 0.4 * IN, W - M, y + 0.4 * IN)
-    for q in p.get('questions', []):
-        d.text(M, y, q, 24)
-        y -= 0.75 * IN
-    d.footer_label(cfg['label'])
-    d.page()
+    for k, p in enumerate(cfg['passages']):
+        y = d.name_date(p['title'], 34)
+        y -= 0.2 * IN
+        for line in p['lines']:
+            d.text(M, y, line, 34)
+            y -= 0.8 * IN
+        assert y > M, 'passage runs off the page'
+        d.text(W - M, M - 0.35 * IN, f"Passage {k + 1} of {len(cfg['passages'])}   {cfg['label']}", 12, align='right')
+        d.page()
     d.save()
 
 
 def dictation(cfg, out):
     dc = cfg['dictation']
+    items = dc['phrases'] + dc['sentences']
     d = Doc(os.path.join(out, f"{cfg['slug']} Dictation.pdf"), f"{cfg['label']} Dictation")
     W, H = d.W, d.H
-    # Teacher page (adult-facing).
+    # Teacher page (adult-facing), numbered to match the student page.
     y = H - M - 20
     d.text(M, y, f"Dictation, {cfg['label']}", 22, bold=True)
+    y -= 0.45 * IN
+    d.text(M, y, 'Say each one twice. Students say it back, then write it on the matching line.', 14)
     y -= 0.5 * IN
-    d.text(M, y, 'Say each one twice. Students repeat it, then write it.', 14)
-    for head, items in (('Sounds', dc['sounds']), ('Words', dc['words']), ('Phrases', dc['phrases']), ('Sentences', dc['sentences'])):
-        y -= 0.45 * IN
-        d.text(M, y, head, 18, bold=True)
-        for item in items:
-            y -= 0.3 * IN
-            d.text(M + 0.3 * IN, y, item, 14)
+    d.text(M, y, 'Phrases', 18, bold=True)
+    n = 0
+    for head, group in (('Phrases', dc['phrases']), ('Sentences', dc['sentences'])):
+        if head == 'Sentences':
+            y -= 0.5 * IN
+            d.text(M, y, head, 18, bold=True)
+        for item in group:
+            n += 1
+            y -= 0.34 * IN
+            d.text(M + 0.3 * IN, y, f'{n}.  {item}', 14)
     d.page()
-    # Student writing page with handwriting lines.
-    y = d.name_date('Dictation')
-
-    def lines(y, label, n, gap=1.05 * IN, h=0.5 * IN):
-        d.text(M, y, label, 20, bold=True)
-        y -= 0.25 * IN
-        for i in range(n):
-            base = y - h - i * gap
-            d.c.setLineWidth(1.2)
-            d.c.line(M, base, W - M, base)  # base line
+    # Student pages: numbered handwriting lines, up to 10 to a page.
+    per = 10
+    pages = (len(items) + per - 1) // per
+    for pg in range(pages):
+        y = d.folder_header(f"Dictation · {cfg['label']}", f'Page {pg + 1} of {pages}')
+        gap = (y - M) / per
+        for i in range(min(per, len(items) - pg * per)):
+            top = y - i * gap - 0.15 * IN
+            hgt = gap * 0.62
+            base = top - hgt
+            mid = base + hgt / 2
+            d.text(M, base + 4, f'{pg * per + i + 1}.', 14)
+            x1, x2 = M + 0.35 * IN, W - M
             d.c.setLineWidth(0.6)
-            d.c.setDash(4, 4)
-            d.c.line(M, base + h / 2, W - M, base + h / 2)  # middle dotted line
+            d.c.setDash(2, 3)
+            d.c.line(x1, top, x2, top)  # top line, dotted
+            d.c.line(x1, mid, x2, mid)  # middle line, dotted
             d.c.setDash()
-            d.c.line(M, base + h, W - M, base + h)  # top line
-            d.text(M - 0.3 * IN, base + 4, str(i + 1), 12)
-        return y - n * gap
+            d.c.setLineWidth(1.2)
+            d.c.line(x1, base, x2, base)  # base line
+        d.page()
+    d.save()
 
-    y = lines(y, 'Words', 3)
-    y = lines(y - 0.1 * IN, 'Phrase', 1)
-    y = lines(y - 0.1 * IN, 'Sentence', 2)
-    d.footer_label(cfg['label'])
+
+def four_in_a_row(cfg, out, rnd):
+    d = Doc(os.path.join(out, f"{cfg['slug']} Four in a Row.pdf"), f"{cfg['label']} Four in a Row")
+    W, H = d.W, d.H
+    for n in range(2):
+        y = H - M - 30
+        d.text(W / 2, y, 'Four in a Row', 34, bold=True, align='center')
+        y -= 0.5 * IN
+        d.text(M, y, 'Read a word. Read it right, and put your marker on it.', 18)
+        d.text(M, y - 26, 'Get four in a row to win.', 18)
+        top = y - 0.6 * IN
+        cols, rows = 4, 6
+        cw = (W - 2 * M) / cols
+        ch = (top - M - 0.2 * IN) / rows
+        pool = cfg['words'][:]
+        cells = []
+        while len(cells) < cols * rows:
+            rnd.shuffle(pool)
+            cells += pool
+        for i, w in enumerate(cells[: cols * rows]):
+            r, c = divmod(i, cols)
+            x, yy = M + c * cw, top - (r + 1) * ch
+            box(d.c, x, yy, cw, ch)
+            s = fit(w, 'Tatro', 40, cw - 14)
+            d.text(x + cw / 2, yy + ch / 2 - s * 0.3, w, s, align='center')
+        d.text(W - M, M - 0.35 * IN, f"Board {n + 1}   {cfg['label']}", 12, align='right')
+        d.page()
+    d.save()
+
+
+def die_face(c, x, y, size, n):
+    """A plain die face: a square with n dots."""
+    c.setLineWidth(1.25)
+    c.rect(x, y, size, size)
+    spots = {1: [(.5, .5)], 2: [(.25, .75), (.75, .25)], 3: [(.25, .75), (.5, .5), (.75, .25)],
+             4: [(.25, .25), (.25, .75), (.75, .25), (.75, .75)],
+             5: [(.25, .25), (.25, .75), (.5, .5), (.75, .25), (.75, .75)],
+             6: [(.25, .2), (.25, .5), (.25, .8), (.75, .2), (.75, .5), (.75, .8)]}[n]
+    for sx, sy in spots:
+        c.circle(x + sx * size, y + sy * size, size * 0.08, fill=1, stroke=0)
+
+
+def roll_and_read(cfg, out, rnd):
+    d = Doc(os.path.join(out, f"{cfg['slug']} Roll and Read.pdf"), f"{cfg['label']} Roll and Read", land=True)
+    W, H = d.W, d.H
+    for n in range(2):
+        y = H - M - 26
+        d.text(W / 2, y, 'Roll and Read', 32, bold=True, align='center')
+        y -= 0.45 * IN
+        d.text(W / 2, y, 'Roll the die. Read a word in that column. Read it right, and cross it off.', 18, align='center')
+        top = y - 0.35 * IN
+        cols, rows = 6, 5
+        cw = (W - 2 * M) / cols
+        head = 0.85 * IN
+        ch = (top - head - M) / rows
+        for c in range(cols):
+            x = M + c * cw
+            box(d.c, x, top - head, cw, head)
+            die_face(d.c, x + cw / 2 - 0.3 * IN, top - head + 0.12 * IN, 0.6 * IN, c + 1)
+        pool = cfg['words'][:]
+        cells = []
+        while len(cells) < cols * rows:
+            rnd.shuffle(pool)
+            cells += pool
+        for i, w in enumerate(cells[: cols * rows]):
+            r, c = divmod(i, cols)
+            x, yy = M + c * cw, top - head - (r + 1) * ch
+            box(d.c, x, yy, cw, ch)
+            s = fit(w, 'Tatro', 32, cw - 12)
+            d.text(x + cw / 2, yy + ch / 2 - s * 0.3, w, s, align='center')
+        d.text(W - M, M - 0.35 * IN, f"Board {n + 1}   {cfg['label']}", 12, align='right')
+        d.page()
+    d.save()
+
+
+def reading_record(cfg, out):
+    """Each sentence in a box with a line under it: read it, then write it."""
+    d = Doc(os.path.join(out, f"{cfg['slug']} Reading Record.pdf"), f"{cfg['label']} Reading Record")
+    W, H = d.W, d.H
+    items = cfg['sentences']
+    per = 8
+    pages = (len(items) + per - 1) // per
+    for pg in range(pages):
+        y = d.folder_header(f"Reading Record · {cfg['label']}", f'Page {pg + 1} of {pages}',
+                            (('Name', 0.4), ('Reading date', 0.3), ('Spelling date', 0.3)))
+        gap = (y - M) / per
+        for i, s in enumerate(items[pg * per:(pg + 1) * per]):
+            top = y - i * gap
+            bh = gap - 0.12 * IN
+            box(d.c, M, top - bh, W - 2 * M, bh, 1)
+            d.text(M + 0.12 * IN, top - 0.4 * IN, f'{pg * per + i + 1}', 12)
+            d.text(M + 0.45 * IN, top - 0.42 * IN, s, 24)
+            # A line to write it on, well below the sentence.
+            line_y = top - bh + 0.16 * IN
+            assert line_y < top - 0.42 * IN - 0.3 * IN, 'no room to write'
+            d.c.setLineWidth(1)
+            d.c.line(M + 0.45 * IN, line_y, W - M - 0.2 * IN, line_y)
+        d.page()
+    d.save()
+
+
+def teacher_list(cfg, out):
+    """Every word for the skill on one page, for the teacher (adult-facing)."""
+    d = Doc(os.path.join(out, f"{cfg['slug']} Word List - Teacher.pdf"), f"{cfg['label']} Word List")
+    W, H = d.W, d.H
+    y = H - M - 20
+    d.text(M, y, cfg['label'], 22, bold=True)
+    y -= 0.55 * IN
+    for head, words in (('Real words', cfg['words']), ('Made-up words', cfg['nonsense']), ('Red words taught by now', cfg['red_words'])):
+        d.text(M, y, head, 18, bold=True)
+        y -= 0.35 * IN
+        cols = 5
+        cw = (W - 2 * M) / cols
+        for i, w in enumerate(words):
+            r, c = divmod(i, cols)
+            d.text(M + c * cw, y - r * 0.3 * IN, w, 14)
+        y -= ((len(words) + cols - 1) // cols) * 0.3 * IN + 0.3 * IN
     d.page()
+    d.save()
+
+
+def field_of_4(cfg, out, rnd):
+    """Receptive reading: say a word, the student points to it among 4. Key page first."""
+    d = Doc(os.path.join(out, f"{cfg['slug']} Field of 4.pdf"), f"{cfg['label']} Field of 4", land=True)
+    W, H = d.W, d.H
+    words = cfg['words']
+    items = []
+    for k in range(10):
+        target = words[k % len(words)]
+        others = rnd.sample([w for w in words if w != target], 3)
+        four = [target] + others
+        rnd.shuffle(four)
+        items.append((target, four))
+    y = H - M - 20
+    d.text(M, y, f"Field of 4, {cfg['label']}", 22, bold=True)
+    y -= 0.45 * IN
+    d.text(M, y, 'Say the word on the list. The student points to it. Each page is one turn.', 14)
+    y -= 0.5 * IN
+    for k, (target, _) in enumerate(items):
+        d.text(M + (k // 5) * 3 * IN, y - (k % 5) * 0.34 * IN, f'Page {k + 1}:  say "{target}"', 14)
+    d.page()
+    for k, (target, four) in enumerate(items):
+        cw, ch = (W - 2 * M) / 2, (H - 2 * M) / 2
+        for i, w in enumerate(four):
+            r, c = divmod(i, 2)
+            x, yy = M + c * cw, H - M - (r + 1) * ch
+            s = fit(w, 'Tatro', 110, cw - 30)
+            d.text(x + cw / 2, yy + ch / 2 - s * 0.3, w, s, align='center')
+        d.text(W - M, M - 0.35 * IN, f"Page {k + 1}   {cfg['label']}", 12, align='right')
+        d.page()
     d.save()
 
 
@@ -402,6 +605,11 @@ def main():
     sentences(cfg, out)
     passage(cfg, out)
     dictation(cfg, out)
+    four_in_a_row(cfg, out, rnd)
+    roll_and_read(cfg, out, rnd)
+    reading_record(cfg, out)
+    teacher_list(cfg, out)
+    field_of_4(cfg, out, rnd)
 
 
 if __name__ == '__main__':

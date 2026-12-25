@@ -6,6 +6,7 @@
 
 import { sampleData } from './seed';
 import { addRedWordsToBank, defaultRedWords, fixHfwBankWords, hfwSkill } from './hfw';
+import { redIntroSkill } from './redIntro';
 import type { AppData } from './types';
 
 export interface Store {
@@ -81,7 +82,8 @@ export function migrate(raw: unknown): AppData {
       (r): r is AppData['redWords'][number] => !!r && typeof r.id === 'string' && typeof r.text === 'string' && !!r.text.trim(),
     )
     // Words from the HFW list saved before skills were added get theirs.
-    .map((r) => (r.skillId === undefined && /^hfw-\d+$/.test(r.id) ? { ...r, skillId: hfwSkill(r.text) ?? null } : r));
+    .map((r) => (r.skillId === undefined && /^hfw-\d+$/.test(r.id) ? { ...r, skillId: hfwSkill(r.text) ?? null } : r))
+    .map((r) => (r.introSkillId === undefined ? { ...r, introSkillId: redIntroSkill(r.text) ?? null } : r));
   const skills = list(input.skills, base.skills);
   const words = fixHfwBankWords(list(input.words, []), skills);
   const prefs = input.prefs && typeof input.prefs === 'object' ? input.prefs : ({} as Partial<AppData['prefs']>);

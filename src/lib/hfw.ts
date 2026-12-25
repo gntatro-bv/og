@@ -4,6 +4,7 @@
 
 import type { RedWord, Skill, Word } from './types';
 import { suggestSkillIds } from './words';
+import { redIntroSkill } from './redIntro';
 
 export type HfwGrade = 'K' | '1' | '2' | '3';
 
@@ -236,6 +237,7 @@ export function defaultRedWords(): RedWord[] {
     text,
     list: GRADE_LIST[grade],
     skillId,
+    introSkillId: redIntroSkill(text) ?? null,
   }));
 }
 

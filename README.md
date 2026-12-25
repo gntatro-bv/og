@@ -436,22 +436,32 @@ No real student names in this repository, in sample data, or in tests.
 ## Skill materials
 
 Each skill can have a materials file in `src/materials/` (skill 1 is done).
-It holds that skill's word list, made-up words, sentences, a decodable
-passage and dictation words, phrases and sentences. Every word uses only that
+It holds that skill's word list, made-up words, sentences, three decodable
+passages and dictation words, phrases and sentences. Every word uses only that
 skill and the ones before it, plus the red words allowed by then, and a check
 makes sure of it.
 
 In a lesson:
 
-- **Reading** starts with the skill's own sentences, then shows its passage
-  (Show passage puts it on the student screen) and a one-minute fluency drill.
+- **Reading** starts with the skill's own sentences, then shows its three
+  passages to pick from (Show passage puts one on the student screen) and a one-minute fluency drill.
   Start the minute, tap each word they miss, then tap the last word they read.
 - **Dictation** lists phrases and sentences for you to read aloud. They stay on
   your screen. Students write on paper.
 
-The same file makes the printable PDFs in Tatro Print: word cards, word lists,
-a word sort, Popcorn, Bingo, Bump, the fluency drill, sentences and strips,
-the passage, and a dictation page with a lined writing page.
+The same file makes the printable PDFs in Tatro Print, laid out like the
+materials in your skill folders: word cards and Popcorn cards (3 by 3, no
+lines, for a paper cutter), word lists, a teacher word list, a word sort
+(landscape glue page, cards sized to the columns), Bingo, Bump, Four in a Row,
+Roll and Read, a fluency drill, sentences, sentence strips, a reading record,
+three passages, dictation (your list, and numbered writing lines for
+students) and a field of 4 for receptive reading.
+
+**Red words taught by then.** Each red word has the skill it's taught at,
+lined up with your K to 3 scope and sequences (Settings → Red words shows
+"taught at 1"). Phrases, sentences, passages and dictation at a skill use only
+red words taught by then. A word stays red only until its own phonics skill is
+in play.
 
 ```
 python3 tools/materials/make_materials.py src/materials/skill-01.json out/
