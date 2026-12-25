@@ -4,6 +4,7 @@ import { blockedWords, checkWord, parseSentenceLines, sentenceWords } from '../l
 import type { Sentence, SkillSettings } from '../lib/types';
 import { parseTags } from '../lib/words';
 import { useConfirm } from '../lib/confirm';
+import { makeSentences } from '../lib/makeSentences';
 import type { PageProps } from './SettingsPage';
 
 /**
@@ -30,6 +31,15 @@ export default function Sentences({ data, update }: PageProps) {
     }
     return settings ? new Set(activeSkills(data.skills, settings).map((s) => s.id)) : null;
   }, [filterFor, data]);
+
+  const [made, setMade] = useState<string[] | null>(null);
+  const [keep, setKeep] = useState<string[]>([]);
+  const makeFor = () => {
+    if (!inPlayFor) return;
+    const list = makeSentences(data, inPlayFor, 10);
+    setMade(list);
+    setKeep(list);
+  };
 
   const add = () => {
     const { added, duplicates } = parseSentenceLines(paste, data.sentences);
@@ -94,9 +104,9 @@ export default function Sentences({ data, update }: PageProps) {
         </div>
       </div>
       <label>
-        Show which are ready for
+        Who are these sentences for?
         <select value={filterFor} onChange={(e) => setFilterFor(e.target.value)}>
-          <option value="">Don't check</option>
+          <option value="">Everyone (don't check)</option>
           {data.groups.map((g) => (
             <option key={g.id} value={`g:${g.id}`}>
               {g.name}
@@ -109,6 +119,52 @@ export default function Sentences({ data, update }: PageProps) {
           ))}
         </select>
       </label>
+      <div className="form-card">
+        <h3>Make sentences</h3>
+        <p className="hint">
+          I'll make short sentences from patterns like "The big cat sat.", using only words
+          they can read. Words in your bank tagged noun, adjective, verb, past verb, animal, place or name join in too.
+        </p>
+        <button className="primary" disabled={!inPlayFor} onClick={makeFor}>
+          {inPlayFor ? 'Make 10 sentences' : 'Pick who above first'}
+        </button>
+        {made && (
+          <>
+            {made.length === 0 ? (
+              <p className="empty">Not enough readable words yet to make sentences for them.</p>
+            ) : (
+              <div className="tick-grid">
+                {made.map((t) => (
+                  <label key={t} className={keep.includes(t) ? 'tick on' : 'tick'}>
+                    <input
+                      type="checkbox"
+                      checked={keep.includes(t)}
+                      onChange={() => setKeep(keep.includes(t) ? keep.filter((x) => x !== t) : [...keep, t])}
+                    />
+                    {t}
+                  </label>
+                ))}
+              </div>
+            )}
+            <div className="form-actions">
+              <button
+                className="primary"
+                disabled={keep.length === 0}
+                onClick={() => {
+                  const { added } = parseSentenceLines(keep.map((t) => `${t} | made`).join('\n'), data.sentences);
+                  update((d) => ({ ...d, sentences: [...d.sentences, ...added] }));
+                  setNote(`Added ${added.length} made sentence${added.length === 1 ? '' : 's'}.`);
+                  setMade(null);
+                }}
+              >
+                Add {keep.length} to the list
+              </button>
+              <button onClick={makeFor}>Make different ones</button>
+              <button onClick={() => setMade(null)}>Cancel</button>
+            </div>
+          </>
+        )}
+      </div>
       <p className="hint">{data.sentences.length} sentences, easiest first.</p>
       <ul className="sentence-bank">
         {shown.map((s) => {

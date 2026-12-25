@@ -16,6 +16,7 @@ import { targetSettings, targetStudentIds, type DrillTarget } from './drill';
 import { localDate, newId } from './store';
 import { isRedWord } from './words';
 import { pickSentences } from './sentences';
+import { makeSentences } from './makeSentences';
 import { LESSON_COMPONENTS, type AppData, type Lesson, type LessonComponent, type LessonPart, type Word } from './types';
 
 export const COMPONENT_LABEL: Record<LessonComponent, string> = {
@@ -185,7 +186,17 @@ export function buildLesson(data: AppData, target: DrillTarget, opts: LessonOpti
   ).slice(0, opts.counts.game);
   const readingInPlay = inPlaySkillIds(data, target);
   if (opts.newSkillId) readingInPlay.add(opts.newSkillId);
-  const sentences = pickSentences(data, readingInPlay, opts.newSkillId, opts.counts.sentences, random).map((s) => s.text);
+  const fromBank = pickSentences(data, readingInPlay, opts.newSkillId, opts.counts.sentences, random).map((s) => s.text);
+  // Not enough in the sentence list for these students: make the rest from patterns.
+  const sentences =
+    fromBank.length >= opts.counts.sentences
+      ? fromBank
+      : [
+          ...fromBank,
+          ...makeSentences(data, readingInPlay, opts.counts.sentences - fromBank.length, opts.newSkillId, random).filter(
+            (t) => !fromBank.includes(t),
+          ),
+        ];
 
   const words: Partial<Record<LessonComponent, Word[]>> = {
     'new-words': fresh,

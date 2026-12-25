@@ -369,7 +369,7 @@ describe('sentences settings', () => {
     fireEvent.change(screen.getByLabelText(/One sentence per line/), { target: { value: 'A fox ran to the shed. | x' } });
     fireEvent.click(screen.getByRole('button', { name: 'Add sentences' }));
     expect(saved().sentences.some((s: { text: string }) => s.text === 'A fox ran to the shed.')).toBe(true);
-    fireEvent.change(screen.getByLabelText(/Show which are ready for/), { target: { value: 'g:gr-1' } });
+    fireEvent.change(screen.getByLabelText(/Who are these sentences for/), { target: { value: 'g:gr-1' } });
     expect(screen.getByText(/not yet: kate, rode, bike, home/)).toBeTruthy();
   });
 });
@@ -555,5 +555,21 @@ describe('pick from 2, 3 or 4', () => {
     fireEvent.click(within(field).getByRole('button', { name: 't' }));
     expect(within(field).getByRole('button', { name: 't' }).className).toContain('right');
     expect(JSON.parse(localStorage.getItem('og-lesson-app:screens')!).choices).toBe(3);
+  });
+});
+
+describe('making sentences', () => {
+  it('makes sentences for a group and adds the ticked ones', () => {
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Sentences' }));
+    const before = saved().sentences.length;
+    fireEvent.change(screen.getByLabelText(/Who are these sentences for/), { target: { value: 'g:gr-1' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Make 10 sentences' }));
+    const first = document.querySelector('.tick-grid input') as HTMLInputElement;
+    fireEvent.click(first); // untick one
+    fireEvent.click(screen.getByRole('button', { name: /Add \d+ to the list/ }));
+    expect(saved().sentences.length).toBe(before + 9);
+    expect(saved().sentences.at(-1).tags).toEqual(['made']);
   });
 });
