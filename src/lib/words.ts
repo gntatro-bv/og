@@ -90,20 +90,60 @@ export function suggestSkillIds(text: string, skills: Skill[]): string[] {
   const ed = concepts.some((id) => id === 'sk-ed-d' || id === 'sk-ed-t');
   const w = text.trim().toLowerCase();
   // Silent gn and mb are only silent at the start or end (gnat, sign, lamb), not in magnet or number.
+  const soft = softCG(w);
   const notHere = (id: string) =>
     (id === 'sk-gn' && !/^gn|gn$/.test(w)) ||
     (id === 'sk-mb' && !/mb$/.test(w)) ||
-    (id === 'sk-soft-g' && hardG(w)) ||
+    (id === 'sk-soft-c' && !soft.c) ||
+    (id === 'sk-soft-g' && !soft.g) ||
+    (id === 'sk-ng' && soft.notNg) ||
+    (id === 'sk-wild-old-1' && !/(ild|ind|old)(s|er|est|ly|ed|ing|ness)?$/.test(w)) ||
+    (id === 'sk-wild-old-2' && !/(olt|ost|oll)(s|er|est|ly|ed|ing)?$/.test(w)) ||
+    (/^sk-ed-/.test(id) && NOT_ED.has(w)) ||
+    NOT_PATTERN[id]?.has(w) ||
     (ed && id === 'sk-ed-ed');
-  return [...new Set([...fromCards.filter((id) => !notHere(id)), ...concepts])];
+  const add = [...(soft.c && ids.has('sk-soft-c') ? ['sk-soft-c'] : []), ...(soft.g && ids.has('sk-soft-g') ? ['sk-soft-g'] : [])];
+  return [...new Set([...fromCards.filter((id) => !notHere(id)), ...concepts, ...add])];
 }
 
-// Common words where g before e, i or y is still hard, as in get and girl.
-const HARD_G = new Set(['get', 'gets', 'give', 'gives', 'gift', 'gifts', 'girl', 'girls', 'gear', 'geese', 'gig', 'begin', 'target', 'forget', 'together', 'tiger', 'finger', 'hunger', 'anger', 'eager', 'gecko', 'girth', 'gild', 'gimp', 'giddy', 'giggle']);
-function hardG(w: string): boolean {
-  if (HARD_G.has(w)) return true;
-  // gg before e, i or y is hard too (bigger, foggy), when it's the only g that would be soft.
-  return /gg[eiy]/.test(w) && !/(^|[^g])g[eiy]/.test(w);
+// Garrett (Dec 2026): c or g before e, i or y is soft, with no exceptions but red words, which
+// come from his red word list instead. So get, girl and begin wait for soft g like gem does.
+// The spelling rules that keep a letter hard still count: the first c of cc (soccer), gg (bigger,
+// foggy), the g of dge (its own skill), and a g that is the end of ng before -ing, -er, -est or -y
+// on an ng word (singing, longer, strongest, which keep the ng sound).
+// Words where a pattern's letters are there but its sound isn't (found checking his word sheet,
+// Dec 2026): short o in cost and doll, short a in shall, p and h split in uphill, u and i split
+// in fluid and ruin. Wild Old Words only count at the end of a word or before an ending, so
+// children (chil-dren) isn't one.
+const NOT_PATTERN: Record<string, Set<string>> = {
+  'sk-wild-old-2': new Set(['cost', 'costs', 'lost', 'frost', 'doll', 'dolls', 'moll']),
+  'sk-all': new Set(['shall']),
+  'sk-er': new Set(['serene']),
+  'sk-ph': new Set(['uphill', 'upheld', 'uphold']),
+  'sk-ui': new Set(['fluid', 'fluids', 'ruin', 'ruins', 'ruined', 'druid']),
+};
+const NG_SOFT = new Set(['danger', 'dangers', 'stranger', 'strangers', 'ranger', 'rangers', 'manger', 'challenger', 'passenger', 'messenger', 'scavenger', 'avenger', 'changing', 'arranging', 'ranging', 'plunging', 'challenging']);
+export function softCG(text: string): { c: boolean; g: boolean; notNg: boolean } {
+  const w = text.trim().toLowerCase().replace(/[^a-z]/g, '');
+  const c = /c[eiy]/.test(w);
+  let g = false;
+  let softNg = 0;
+  for (let i = 0; i < w.length - 1; i++) {
+    if (w[i] !== 'g' || !/[eiy]/.test(w[i + 1])) continue;
+    const before = w[i - 1];
+    if (before === 'g' || before === 'd') continue;
+    if (before === 'n') {
+      const rest = w.slice(i + 1);
+      const ngSuffix = /^(ing|er|ers|est|y|ier|iest|ingly)$/.test(rest) && !NG_SOFT.has(w);
+      if (ngSuffix) continue; // singer, longer, bringing: the ng sound, not a soft g
+      softNg++;
+    }
+    g = true;
+  }
+  // Drop ng when every ng in the word is n + soft g (range, hinge, angel), not when another ng
+  // is left (changing ends in -ing).
+  const ngCount = (w.match(/ng/g) ?? []).length;
+  return { c, g, notNg: softNg > 0 && ngCount <= softNg && !/ng$/.test(w) };
 }
 
 const VOWEL = /[aeiouy]/;
@@ -128,7 +168,7 @@ function finalBlend(word: string): boolean {
   return a !== 'r' && a !== 'w' && a !== 'y'; // ar, or, er... and vowel teams aren't blends
 }
 
-const NOT_ED = new Set(['hundred', 'indeed', 'kindred', 'sacred', 'bed', 'red', 'fed', 'led', 'wed', 'shed', 'sled', 'fled', 'sped', 'bled', 'bred', 'ted', 'need', 'seed', 'feed', 'weed', 'reed', 'speed', 'greed', 'breed']);
+const NOT_ED = new Set(['alfred', 'mildred', 'winifred', 'manfred', 'hundred', 'indeed', 'kindred', 'sacred', 'bed', 'red', 'fed', 'led', 'wed', 'shed', 'sled', 'fled', 'sped', 'bled', 'bred', 'ted', 'need', 'seed', 'feed', 'weed', 'reed', 'speed', 'greed', 'breed']);
 
 /**
  * Skills a word needs that aren't one spelling, which the cards alone can't
@@ -147,7 +187,7 @@ export function conceptSkillIds(text: string): string[] {
     else if (/[pkfx]$|ss$|sh$|ch$|ck$|c$/.test(base)) out.push('sk-ed-t');
     else out.push('sk-ed-d');
     // Doubling: hopped, napped (but not -ll/-ss/-ff/-zz words like yelled).
-    if (/([bdgmnprt])\1$/.test(base)) {
+    if (/([bdgmnprt])\1$/.test(base) && base.length > 3) {
       out.push('sk-gsr-1');
       base = base.slice(0, -1);
     }

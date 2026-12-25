@@ -65,3 +65,44 @@ describe('segmentWord', () => {
     ]);
   });
 });
+
+describe('soft c and soft g', () => {
+  const skills = sampleSkills();
+  const has = (w: string, id: string) => suggestSkillIds(w, skills).includes(id);
+  it('c or g before e, i or y is soft, in silent-e words too', () => {
+    for (const w of ['cell', 'city', 'fancy', 'face', 'ice', 'juice', 'dance', 'since']) expect(has(w, 'sk-soft-c'), w).toBe(true);
+    for (const w of ['gem', 'gym', 'giant', 'magic', 'page', 'stage', 'large', 'engine']) expect(has(w, 'sk-soft-g'), w).toBe(true);
+  });
+  it('words that break the rule wait for soft g; only red words come earlier', () => {
+    for (const w of ['get', 'girl', 'begin', 'gift']) expect(has(w, 'sk-soft-g'), w).toBe(true);
+  });
+  it('nge is n and a soft g, not ng', () => {
+    for (const w of ['range', 'change', 'hinge', 'plunge', 'angel', 'danger']) {
+      expect(has(w, 'sk-soft-g'), w).toBe(true);
+      expect(has(w, 'sk-ng'), w).toBe(false);
+    }
+  });
+  it('keeps hard spellings hard: gg, dge, and ng before an ending', () => {
+    for (const w of ['bigger', 'foggy', 'digging', 'badge', 'singer', 'longer', 'bringing', 'cat', 'cup']) {
+      expect(has(w, 'sk-soft-g') || has(w, 'sk-soft-c'), w).toBe(false);
+    }
+  });
+});
+
+describe('patterns that only look like a skill', () => {
+  const skills = sampleSkills();
+  const has = (w: string, id: string) => suggestSkillIds(w, skills).includes(id);
+  it('leaves out skills whose sound the word does not have', () => {
+    expect(has('children', 'sk-wild-old-1')).toBe(false);
+    expect(has('kind', 'sk-wild-old-1')).toBe(true);
+    expect(has('colder', 'sk-wild-old-1')).toBe(true);
+    expect(has('cost', 'sk-wild-old-2')).toBe(false);
+    expect(has('most', 'sk-wild-old-2')).toBe(true);
+    expect(has('shall', 'sk-all')).toBe(false);
+    expect(has('uphill', 'sk-ph')).toBe(false);
+    expect(has('ruin', 'sk-ui')).toBe(false);
+    expect(has('hundred', 'sk-ed-ed')).toBe(false);
+    expect(has('added', 'sk-gsr-1')).toBe(false);
+    expect(has('hopped', 'sk-gsr-1')).toBe(true);
+  });
+});

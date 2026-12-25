@@ -25,7 +25,7 @@
     "kit",
     "bed",
     "beg",
-    "get",
+    "keg",
     "hen",
     "leg",
     "let",
@@ -142,14 +142,14 @@
   "sentences": [
     "Ken has a red pen.",
     "The kid fed the hen.",
-    "Jen will get a wig.",
+    "Jen has a wig.",
     "They went to bed.",
     "This is a big web.",
     "Two pets sat on the bed.",
     "Zip the bag.",
     "Was the dog wet?",
     "Find the fat fig.",
-    "Help Ken get the jam."
+    "Help Ken find the jam."
   ],
   "passages": [
     {
@@ -170,15 +170,15 @@
         "I see a big web.",
         "It is wet.",
         "Ten kids look at it.",
-        "Get the net!",
+        "Look at the net!",
         "The web is on the net.",
         "That web is big!"
       ]
     },
     {
-      "title": "Ken Gets a Pet",
+      "title": "A Pet for Ken",
       "lines": [
-        "Ken will get a pet.",
+        "Ken will have a pet.",
         "Ken saw a cat.",
         "He saw a dog.",
         "He saw a hen.",
@@ -206,7 +206,7 @@
     ],
     "phrases": [
       "a red hen",
-      "get the net",
+      "wet the net",
       "ten wet pets",
       "zip the bag",
       "fed the kid",

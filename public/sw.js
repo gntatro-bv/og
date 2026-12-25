@@ -1,8 +1,9 @@
 // Lets the app open with no internet once it has been opened once.
-// Pages are fetched fresh when online (so updates show up), and the saved copy
-// is used when offline. Built files have content hashes in their names, so
-// those are safe to keep.
-const CACHE = 'structured-literacy-v1';
+// Pages, printables and everything else are fetched fresh when online (so
+// updates show up), and the saved copy is used when offline. Only built files
+// under assets/ have content hashes in their names, so only those are served
+// from the saved copy first. (v2: v1 kept old printables after they changed.)
+const CACHE = 'structured-literacy-v2';
 
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (event) => {
@@ -34,17 +35,16 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  event.respondWith(
-    caches.match(req).then(
-      (hit) =>
-        hit ||
-        fetch(req).then((res) => {
-          if (res.ok) {
-            const copy = res.clone();
-            caches.open(CACHE).then((c) => c.put(req, copy));
-          }
-          return res;
-        }),
-    ),
-  );
+  const save = (res) => {
+    if (res.ok) {
+      const copy = res.clone();
+      caches.open(CACHE).then((c) => c.put(req, copy));
+    }
+    return res;
+  };
+  if (url.pathname.includes('/assets/')) {
+    event.respondWith(caches.match(req).then((hit) => hit || fetch(req).then(save)));
+    return;
+  }
+  event.respondWith(fetch(req).then(save).catch(() => caches.match(req)));
 });
