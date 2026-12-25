@@ -21,6 +21,7 @@ import { sentenceTokens } from '../lib/sentences';
 import { lessonPlan, planText } from '../lib/lessonPlan';
 import { useScreens, useSendToScreens } from '../lib/useScreens';
 import { dividerPicture, partStep } from '../lib/pictures';
+import { loadParaView, saveParaView, scriptFor } from '../lib/scripts';
 import { DividerPage } from '../screens/StudentScreen';
 import { logLessonService, MISSED_REASONS, suggestedMinutes } from '../lib/service';
 import { letterOfTheDay } from '../lib/handwriting';
@@ -228,6 +229,11 @@ function LessonRun({
   const part = lesson.parts[index];
   const target = lessonTarget(lesson);
   const [showDivider, setShowDivider] = useState(false);
+  const [para, setParaState] = useState(loadParaView);
+  const setPara = (on: boolean) => {
+    saveParaView(on);
+    setParaState(on);
+  };
   const screens = useScreens();
   const screensOn = screens?.status === 'open';
   const sendDivider = screens?.divider;
@@ -278,9 +284,12 @@ function LessonRun({
             {lesson.date} · new concept {skillName(data, lesson.newSkillId)}
           </span>
         </div>
-        <button onClick={() => setService('edit')}>{logged ? 'Service logged ✓' : 'Log service'}</button>
-        <button onClick={() => setShowPlan(true)}>Lesson plan</button>
+        {!para && <button onClick={() => setService('edit')}>{logged ? 'Service logged ✓' : 'Log service'}</button>}
+        {!para && <button onClick={() => setShowPlan(true)}>Lesson plan</button>}
         <button onClick={() => setShowDivider(true)}>Divider</button>
+        <button aria-pressed={para} onClick={() => setPara(!para)}>
+          {para ? 'Teacher view' : 'Para view'}
+        </button>
         <button onClick={onClose}>Close lesson</button>
       </div>
       {showDivider && (
@@ -321,7 +330,7 @@ function LessonRun({
           }}
         />
       )}
-      <div className="lesson-layout">
+      <div className={para ? 'lesson-layout para' : 'lesson-layout'}>
         <ol className="part-list">
           {lesson.parts.map((p, i) => (
             <li key={p.component}>
@@ -346,6 +355,16 @@ function LessonRun({
             Part {index + 1} of {lesson.parts.length}
           </p>
           <h2 className="part-title">{COMPONENT_LABEL[part.component]}</h2>
+          {para && (
+            <div className="script-card" aria-label="What to say and do">
+              {scriptFor(data, part.component)
+                .split('\n')
+                .filter((line) => line.trim())
+                .map((line, i) => (
+                  <p key={i}>{line}</p>
+                ))}
+            </div>
+          )}
           <PartBody key={part.component} data={data} update={update} lesson={lesson} part={part} target={target} savePart={savePart} onNext={next} />
           <details className="more notes" open={part.notes ? true : undefined}>
             <summary>{part.notes ? 'Notes' : 'Add a note'}</summary>

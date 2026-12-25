@@ -429,3 +429,10 @@ textarea {
 .picture-list input { flex: 1; min-width: 0; }
 .part-pictures { display: grid; gap: 0.6rem; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); margin-top: 0.6rem; }
 .add-picture { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; margin-top: 0.4rem; }
+
+/* Para view: one part at a time with its script */
+.lesson-layout.para { grid-template-columns: 1fr; }
+.lesson-layout.para .part-list { display: none; }
+.script-card { background: #fff8e6; border: 1px solid #f0d99a; border-radius: var(--radius); padding: 0.8rem 1rem; margin: 0 0 1rem; font-size: 1.1rem; line-height: 1.45; }
+.script-card p { margin: 0 0 0.4rem; }
+.script-card p:last-child { margin-bottom: 0; }
