@@ -187,6 +187,24 @@ function DrillRun({
   // Visual drill only: in the auditory drill students write the spelling, so the screens stay blank.
   useSendToScreens(kind === 'visual-drill' ? current?.card.grapheme : null, current?.card.isVowel ? 'vowel' : 'card');
   const sessionMisses = data.misses.filter((m) => m.sessionId === session.id);
+
+  // On a laptop: → or space for next, ← for back, M for missed.
+  useEffect(() => {
+    if (missCard || studentView || showGrid) return;
+    const onKey = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement | null;
+      if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) return;
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.key === 'ArrowRight' || e.key === ' ') {
+        e.preventDefault();
+        if (index < cards.length - 1) setIndex(index + 1);
+        else onFinish();
+      } else if (e.key === 'ArrowLeft') setIndex((i) => Math.max(0, i - 1));
+      else if ((e.key === 'm' || e.key === 'M') && current) setMissCard(current);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [missCard, studentView, showGrid, index, cards.length, current, onFinish]);
   const missCountFor = (cardId: string) => sessionMisses.filter((m) => m.cardId === cardId).length;
   const studentName = (id: string) => data.students.find((s) => s.id === id)?.name ?? 'Unknown';
 
@@ -209,6 +227,7 @@ function DrillRun({
           </strong>{' '}
           · {sessionMisses.length} miss{sessionMisses.length === 1 ? '' : 'es'}
         </span>
+        <span className="keys-hint hint">Keys: → next · ← back · M missed</span>
         <button className="quiet" onClick={undoLast} disabled={sessionMisses.length === 0}>
           Undo last miss
         </button>
