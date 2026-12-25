@@ -206,6 +206,17 @@ screen's pick comes back to the bar on your device with ✓ or ✗. On your own
 device's Student view, a tapped choice turns green or red. In this mode the
 auditory drill goes to the screens too.
 
+**Divider pages:** when a lesson moves to a new part, student screens show
+the part's name ("Part 3 of 14 · Red words") with a reminder picture, and it
+stays up until you show the next word or card. In the game, the first word
+waits for **Show the first word on student screens**. Add your own pictures
+under **Settings → Divider pages** (they're made small and kept on the
+device and in backups; symbols or drawings work well, not photos of
+students), pick one for every divider, and optionally a different one for
+certain parts. The **Divider** button in a lesson shows the page full screen
+on your own device and lets you change the picture for that part. Dividers
+can be turned off there too.
+
 Only the text on the screen is sent, never a student's name, and it's locked
 with a key made from the screen code. The join link holds the screen code and
 your Supabase address and public key, but not your vault code, so a student

@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Drill, { StudentView } from '../drill/Drill';
 import { type DrillTarget } from '../lib/drill';
 import { sortedSkills } from '../lib/gating';
@@ -19,7 +19,9 @@ import { LESSON_COMPONENTS, type AppData, type Lesson, type LessonComponent, typ
 import { segmentWord, type Segment } from '../lib/words';
 import { sentenceTokens } from '../lib/sentences';
 import { lessonPlan, planText } from '../lib/lessonPlan';
-import { useSendToScreens } from '../lib/useScreens';
+import { useScreens, useSendToScreens } from '../lib/useScreens';
+import { dividerPicture, partStep } from '../lib/pictures';
+import { DividerPage } from '../screens/StudentScreen';
 import { logLessonService, MISSED_REASONS, suggestedMinutes } from '../lib/service';
 import { letterOfTheDay } from '../lib/handwriting';
 import { percentScore } from '../lib/paGoals';
@@ -225,6 +227,18 @@ function LessonRun({
   const logged = data.serviceLog.some((e) => e.lessonId === lesson.id);
   const part = lesson.parts[index];
   const target = lessonTarget(lesson);
+  const [showDivider, setShowDivider] = useState(false);
+  const screens = useScreens();
+  const screensOn = screens?.status === 'open';
+  const sendDivider = screens?.divider;
+  const partTitle = COMPONENT_LABEL[part.component];
+  const step = partStep(lesson, index);
+  const picture = dividerPicture(data, part)?.dataUrl;
+  const dividersOn = data.prefs.dividers !== false;
+  // A new part puts its divider page on the student screens.
+  useEffect(() => {
+    if (screensOn && dividersOn && sendDivider) sendDivider(partTitle, step, picture);
+  }, [screensOn, dividersOn, sendDivider, partTitle, step, picture]);
 
   const savePart = (change: Partial<LessonPart>) =>
     update((d) => ({
@@ -266,8 +280,25 @@ function LessonRun({
         </div>
         <button onClick={() => setService('edit')}>{logged ? 'Service logged ✓' : 'Log service'}</button>
         <button onClick={() => setShowPlan(true)}>Lesson plan</button>
+        <button onClick={() => setShowDivider(true)}>Divider</button>
         <button onClick={onClose}>Close lesson</button>
       </div>
+      {showDivider && (
+        <DividerView
+          data={data}
+          title={partTitle}
+          step={step}
+          picture={picture}
+          pictureId={dividerPicture(data, part)?.id ?? ''}
+          onPick={(id) => {
+            savePart({ pictureId: id });
+            // Show it on the student screens too, even with automatic dividers off.
+            const pic = data.pictures.find((p) => p.id === id)?.dataUrl;
+            if (screensOn) sendDivider?.(partTitle, step, pic);
+          }}
+          onClose={() => setShowDivider(false)}
+        />
+      )}
       <div className="progress" aria-label={`${doneCount} of ${lesson.parts.length} parts done`}>
         <span style={{ width: `${(doneCount / lesson.parts.length) * 100}%` }} />
       </div>
@@ -813,13 +844,19 @@ function GamePart({
   const over = played >= words.length;
   const turn = players[played % players.length];
   const word = words[played % words.length];
-  useSendToScreens(over ? null : word, 'word', words);
+  // With a divider up on the student screens, the first word waits until you send it.
+  const screensOn = useScreens()?.status === 'open';
+  const holding = screensOn && data.prefs.dividers !== false;
+  const [started, setStarted] = useState(played > 0);
+  useSendToScreens(over || (holding && !started) ? null : word, 'word', words);
 
   if (words.length === 0) {
     return <p className="empty">No words in your bank fit this game yet. Add words in Settings → Word bank.</p>;
   }
-  const next = (point: boolean) =>
+  const next = (point: boolean) => {
+    setStarted(true);
     savePart({ played: played + 1, scores: point ? { ...scores, [turn]: (scores[turn] ?? 0) + 1 } : scores });
+  };
   const best = Math.max(0, ...players.map((id) => scores[id] ?? 0));
 
   return (
@@ -852,6 +889,11 @@ function GamePart({
             Word {played + 1} of {words.length} · {name(turn)}'s turn
           </p>
           <div className="game-word">{word}</div>
+          {holding && !started && (
+            <button className="primary wide" onClick={() => setStarted(true)}>
+              Show the first word on student screens
+            </button>
+          )}
           <div className="form-actions">
             <button className="primary big" onClick={() => next(true)}>
               Read it right
@@ -859,7 +901,13 @@ function GamePart({
             <button className="big" onClick={() => setMissing(true)}>
               Missed
             </button>
-            <button className="big quiet" onClick={() => savePart({ played: played + 1 })}>
+            <button
+              className="big quiet"
+              onClick={() => {
+                setStarted(true);
+                savePart({ played: played + 1 });
+              }}
+            >
               Skip word
             </button>
             <button className="big" onClick={() => setShowing(true)}>
@@ -1209,6 +1257,58 @@ function PaPart({ data, update, lesson }: PageProps & { lesson: Lesson }) {
         );
       })}
       <p className="hint">PA scores are kept here for now. Copy them from the Report tab to enter in the student app.</p>
+    </div>
+  );
+}
+
+/** The divider page, full screen on this device, with the reminder pictures to pick from. */
+function DividerView({
+  data,
+  title,
+  step,
+  picture,
+  pictureId,
+  onPick,
+  onClose,
+}: {
+  data: AppData;
+  title: string;
+  step: string;
+  picture?: string;
+  pictureId: string;
+  onPick: (id: string) => void;
+  onClose: () => void;
+}) {
+  return (
+    <div className="student-screen divider" role="dialog" aria-label="Divider page">
+      <DividerPage title={title} step={step} picture={picture} />
+      <div className="divider-tools">
+        {data.pictures.length === 0 ? (
+          <p className="hint">Add reminder pictures in Settings → Divider pages.</p>
+        ) : (
+          <div className="picture-picker" role="radiogroup" aria-label="Reminder picture">
+            <button role="radio" aria-checked={pictureId === ''} className="picture-choice none" onClick={() => onPick('')}>
+              No picture
+            </button>
+            {data.pictures.map((p) => (
+              <button
+                key={p.id}
+                role="radio"
+                aria-checked={pictureId === p.id}
+                aria-label={p.name}
+                className="picture-choice"
+                onClick={() => onPick(p.id)}
+              >
+                <img src={p.dataUrl} alt="" />
+                <span>{p.name}</span>
+              </button>
+            ))}
+          </div>
+        )}
+        <button className="big" onClick={onClose}>
+          Close
+        </button>
+      </div>
     </div>
   );
 }

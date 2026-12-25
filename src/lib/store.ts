@@ -89,6 +89,7 @@ export function migrate(raw: unknown): AppData {
     lessons: list(input.lessons, []),
     paScores: list(input.paScores, []),
     serviceLog: list(input.serviceLog, []),
+    pictures: list(input.pictures, []),
     prefs: { ...base.prefs, ...prefs, handwriting: { ...base.prefs.handwriting, ...(prefs.handwriting ?? {}) } },
   };
 }

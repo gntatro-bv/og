@@ -410,3 +410,22 @@ textarea {
 .sentence .skip-button { font-size: 0.85rem; min-height: 40px; margin-right: 0.4rem; vertical-align: middle; }
 .sentence.skipped .skipped-text { color: var(--muted); text-decoration: line-through; }
 .part.skipped { color: var(--muted); text-decoration: line-through; }
+
+/* Divider pages between lesson parts */
+.student-screen.divider { flex-direction: column; background: var(--accent-soft); }
+.divider-page { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.2rem; max-width: 92vw; }
+.divider-step { margin: 0; font-size: min(4vw, 4vh); color: var(--muted); font-weight: 600; letter-spacing: 0.02em; }
+.divider-title { margin: 0; font-size: min(10vw, 13vh); line-height: 1.1; font-weight: 700; color: var(--ink); }
+.divider-picture { max-width: min(80vw, 60vh); max-height: 50vh; object-fit: contain; border-radius: 18px; background: #fff; box-shadow: var(--shadow); }
+.divider-tools { position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.6rem; padding: 0.8rem 1rem calc(0.8rem + env(safe-area-inset-bottom)); background: rgba(255, 255, 255, 0.92); border-top: 1px solid var(--line); }
+.picture-picker { display: flex; gap: 0.5rem; overflow-x: auto; max-width: 100%; padding: 0.2rem; }
+.picture-choice { display: flex; flex-direction: column; align-items: center; gap: 0.2rem; min-width: 84px; padding: 0.35rem; border: 2px solid var(--line); border-radius: 12px; background: var(--card); font-size: 0.8rem; }
+.picture-choice img { width: 64px; height: 64px; object-fit: contain; }
+.picture-choice.none { justify-content: center; min-height: 92px; }
+.picture-choice[aria-checked='true'] { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+.picture-list { list-style: none; padding: 0; margin: 0.8rem 0 0; display: grid; gap: 0.6rem; }
+.picture-list li { display: flex; align-items: center; gap: 0.7rem; }
+.picture-list img { width: 64px; height: 64px; object-fit: contain; border-radius: 10px; border: 1px solid var(--line); background: #fff; }
+.picture-list input { flex: 1; min-width: 0; }
+.part-pictures { display: grid; gap: 0.6rem; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); margin-top: 0.6rem; }
+.add-picture { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; margin-top: 0.4rem; }

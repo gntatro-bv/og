@@ -10,6 +10,7 @@ import DrillSettings from './DrillSettings';
 import HandwritingSettings from './HandwritingSettings';
 import CloudSettings, { type CloudProps } from './CloudSettings';
 import ScreensSettings from './ScreensSettings';
+import DividerSettings from './DividerSettings';
 import type { JoinInfo } from '../lib/useScreens';
 
 export interface PageProps {
@@ -17,7 +18,7 @@ export interface PageProps {
   update: (change: (d: AppData) => AppData) => void;
 }
 
-type Section = 'sequence' | 'people' | 'words' | 'sentences' | 'reasons' | 'drills' | 'handwriting' | 'screens' | 'cloud' | 'backup';
+type Section = 'sequence' | 'people' | 'words' | 'sentences' | 'reasons' | 'drills' | 'handwriting' | 'screens' | 'dividers' | 'cloud' | 'backup';
 
 const SECTIONS: { id: Section; label: string; group: string }[] = [
   { id: 'people', label: 'Groups & students', group: 'Students' },
@@ -28,6 +29,7 @@ const SECTIONS: { id: Section; label: string; group: string }[] = [
   { id: 'drills', label: 'Drill order', group: 'Teaching' },
   { id: 'handwriting', label: 'Handwriting', group: 'Teaching' },
   { id: 'screens', label: 'Student screens', group: 'Devices & data' },
+  { id: 'dividers', label: 'Divider pages', group: 'Devices & data' },
   { id: 'cloud', label: 'Supabase', group: 'Devices & data' },
   { id: 'backup', label: 'Backup', group: 'Devices & data' },
 ];
@@ -67,6 +69,7 @@ export default function SettingsPage({
       {section === 'drills' && <DrillSettings {...props} />}
       {section === 'handwriting' && <HandwritingSettings {...props} />}
       {section === 'screens' && <ScreensSettings onJoin={onJoin} />}
+      {section === 'dividers' && <DividerSettings {...props} />}
       {section === 'cloud' && <CloudSettings {...cloud} />}
       {section === 'backup' && <Backup data={props.data} replace={props.replace} />}
       </div>

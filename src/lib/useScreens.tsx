@@ -114,6 +114,8 @@ interface ScreensApi {
   /** The newest pick from each student screen, newest first. */
   answers: ScreenAnswer[];
   clear: () => void;
+  /** Show a divider page (part name, and a reminder picture) on the student screens. */
+  divider: (title: string, step?: string, picture?: string) => void;
   /** Supabase address and key, when the Supabase choice can be used. */
   cloud: { url: string; anonKey: string } | null;
 }
@@ -158,7 +160,8 @@ export function ScreensProvider({ children }: { children: ReactNode }) {
         if (m.type !== 'hello') return;
         setScreens((list) => (list.includes(m.screen) ? list : [...list, m.screen]));
         // Catch a screen up on what's showing.
-        for (const msg of last.current.values()) if (msg.type === 'show' && (msg.to === 'all' || msg.to === m.screen)) void opened?.send(msg);
+        for (const msg of last.current.values())
+          if ((msg.type === 'show' || msg.type === 'divider') && (msg.to === 'all' || msg.to === m.screen)) void opened?.send(msg);
       },
       (s) => !cancelled && setStatus(s),
     )
@@ -182,7 +185,7 @@ export function ScreensProvider({ children }: { children: ReactNode }) {
   }, [setup.on, setup.mode, setup.code, cloudKey]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const send = useCallback((m: ScreenMessage) => {
-    if (m.type === 'show' || m.type === 'clear') {
+    if (m.type === 'show' || m.type === 'clear' || m.type === 'divider') {
       if (m.to === 'all') last.current.clear();
       last.current.set(m.to, m);
       setAnswers([]);
@@ -196,6 +199,11 @@ export function ScreensProvider({ children }: { children: ReactNode }) {
     [send, target],
   );
   const clear = useCallback(() => send({ type: 'clear', to: target }), [send, target]);
+  const divider = useCallback(
+    (title: string, step?: string, picture?: string) =>
+      send({ type: 'divider', to: target, title, ...(step ? { step } : {}), ...(picture ? { picture } : {}) }),
+    [send, target],
+  );
 
   const api: ScreensApi = {
     setup,
@@ -207,6 +215,7 @@ export function ScreensProvider({ children }: { children: ReactNode }) {
     newCode: () => change({ code: newScreenCode(), on: false }),
     show,
     clear,
+    divider,
     cloud,
     answers,
   };

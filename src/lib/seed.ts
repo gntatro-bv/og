@@ -262,6 +262,7 @@ export function sampleData(): AppData {
     lessons: [],
     paScores: [],
     serviceLog: [],
+    pictures: [],
     prefs: {
       shuffleVisualDrill: true,
       shuffleAuditoryDrill: true,

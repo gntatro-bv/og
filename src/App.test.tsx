@@ -619,3 +619,69 @@ describe('skipping from the teacher side', () => {
     expect(saved().sessions.at(-1).cardIds).not.toContain('card-tpnam-t');
   });
 });
+
+describe('divider pages and reminder pictures', () => {
+  it('adds a picture, puts dividers on student screens, and changes the picture for one part', async () => {
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null);
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Divider pages' }));
+    fireEvent.change(screen.getByLabelText(/Name for the next picture/), { target: { value: 'Quiet hands' } });
+    const file = new File([new Uint8Array([137, 80, 78, 71, 1, 2, 3])], 'hands.png', { type: 'image/png' });
+    fireEvent.change(screen.getByLabelText('Add a picture'), { target: { files: [file] } });
+    await waitFor(() => expect(saved().pictures).toHaveLength(1));
+    const pic = saved().pictures[0];
+    expect(pic.name).toBe('Quiet hands');
+    expect(pic.dataUrl).toMatch(/^data:image\/png;base64,/);
+    fireEvent.change(screen.getByLabelText('Picture on every divider'), { target: { value: pic.id } });
+    expect(saved().prefs.dividerPicture).toBe(pic.id);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Student screens' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Turn screens on' }));
+    const code = document.querySelector('.vault-code')!.textContent!;
+    const got: ScreenMessage[] = [];
+    const student = await openScreenLink({ code }, (m) => got.push(m), () => {});
+    await act(() => student.send({ type: 'hello', screen: 'Screen 1' }));
+    await waitFor(() => expect(screen.getByText(/1 screen joined/)).toBeTruthy());
+
+    fireEvent.click(screen.getByRole('button', { name: 'Lesson' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Start the lesson' }));
+    const parts = saved().lessons[0].parts.length;
+    await waitFor(() =>
+      expect(got.some((m) => m.type === 'divider' && m.step === `Part 1 of ${parts}` && m.picture === pic.dataUrl)).toBe(true),
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Skip part' }));
+    await waitFor(() => expect(got.some((m) => m.type === 'divider' && m.step === `Part 2 of ${parts}`)).toBe(true));
+
+    fireEvent.click(screen.getByRole('button', { name: 'Divider' }));
+    const view = screen.getByRole('dialog', { name: 'Divider page' });
+    fireEvent.click(within(view).getByRole('radio', { name: 'No picture' }));
+    expect(saved().lessons[0].parts[1].pictureId).toBe('');
+    await waitFor(() => {
+      const last = got.filter((m) => m.type === 'divider').at(-1);
+      expect(last && last.type === 'divider' && last.picture).toBeFalsy();
+    });
+    fireEvent.click(within(view).getByRole('button', { name: 'Close' }));
+    student.close();
+  });
+
+  it('a student screen shows the divider with its picture', async () => {
+    window.location.hash = '#screen=ABCD-EFGH-JKMN-PQRS';
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: 'Screen 2' }));
+    const teacher = await openScreenLink({ code: 'ABCD-EFGH-JKMN-PQRS' }, () => {}, () => {});
+    const picture = 'data:image/png;base64,iVBORw0KGgo=';
+    await act(() => teacher.send({ type: 'divider', to: 'all', title: 'Red words', step: 'Part 6 of 14', picture }));
+    await waitFor(() => expect(screen.getByText('Red words')).toBeTruthy());
+    expect(screen.getByText('Part 6 of 14')).toBeTruthy();
+    expect(document.querySelector('.divider-picture')!.getAttribute('src')).toBe(picture);
+    await act(() => teacher.send({ type: 'divider', to: 'all', title: 'Sneaky', picture: 'javascript:alert(1)' }));
+    await waitFor(() => expect(screen.getByText('Sneaky')).toBeTruthy());
+    expect(document.querySelector('.divider-picture')).toBeNull();
+    await act(() => teacher.send({ type: 'show', to: 'all', text: 'fish', style: 'word' }));
+    await waitFor(() => expect(screen.getByText('fish')).toBeTruthy());
+    expect(screen.queryByText('Sneaky')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Leave' }));
+    teacher.close();
+  });
+});
