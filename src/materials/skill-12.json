@@ -1,0 +1,240 @@
+{
+  "num": 12,
+  "slug": "Skill 12",
+  "skillId": "sk-initial-l-blends",
+  "label": "Skill 12 · Initial l-Blends",
+  "words": [
+    "blob",
+    "blot",
+    "bled",
+    "clap",
+    "clip",
+    "clam",
+    "clog",
+    "flap",
+    "flat",
+    "flip",
+    "flop",
+    "flag",
+    "glad",
+    "glum",
+    "plan",
+    "plot",
+    "plug",
+    "plum",
+    "slam",
+    "slap",
+    "slid",
+    "slim",
+    "slip",
+    "slug",
+    "flash"
+  ],
+  "nonsense": [
+    "blim",
+    "clob",
+    "flup",
+    "glat",
+    "plim"
+  ],
+  "red_words": [
+    "I",
+    "a",
+    "the",
+    "to",
+    "play",
+    "see",
+    "for",
+    "like",
+    "have",
+    "you",
+    "who",
+    "what",
+    "where",
+    "go",
+    "so",
+    "look",
+    "want",
+    "come",
+    "said",
+    "saw",
+    "be",
+    "he",
+    "she",
+    "me",
+    "we",
+    "black",
+    "blue",
+    "brown",
+    "yellow",
+    "are",
+    "little",
+    "with",
+    "find",
+    "no",
+    "they",
+    "help",
+    "jump",
+    "was",
+    "will",
+    "went",
+    "one",
+    "two",
+    "three",
+    "four",
+    "that",
+    "this",
+    "there",
+    "do",
+    "my",
+    "too",
+    "down",
+    "must",
+    "now",
+    "well",
+    "new",
+    "all",
+    "good",
+    "say",
+    "of",
+    "his",
+    "her",
+    "him",
+    "had",
+    "some",
+    "as",
+    "then",
+    "could",
+    "when",
+    "were",
+    "them",
+    "put",
+    "take",
+    "ask",
+    "an",
+    "over",
+    "just"
+  ],
+  "sort": {
+    "title": "Sort the Words",
+    "groups": [
+      [
+        "bl",
+        [
+          "blob",
+          "blot",
+          "bled"
+        ]
+      ],
+      [
+        "cl",
+        [
+          "clap",
+          "clip",
+          "clam"
+        ]
+      ],
+      [
+        "fl",
+        [
+          "flap",
+          "flip",
+          "flag"
+        ]
+      ],
+      [
+        "pl",
+        [
+          "plan",
+          "plug",
+          "plum"
+        ]
+      ],
+      [
+        "sl",
+        [
+          "slam",
+          "slip",
+          "slug"
+        ]
+      ]
+    ],
+    "directions": "Cut out the words. Read each one. Glue it under the blend at the start."
+  },
+  "sentences": [
+    "The flag is red.",
+    "Clap for me!",
+    "I am so glad!",
+    "The slug slid on the rug.",
+    "Plug it in.",
+    "Flip the flap.",
+    "Just sit on the mat.",
+    "The cat ran over the log.",
+    "Max has a plan.",
+    "Get the clam!"
+  ],
+  "passages": [
+    {
+      "title": "The Flag",
+      "lines": [
+        "We have a flag.",
+        "The flag is red.",
+        "The flag flaps on top of the shed.",
+        "Kids clap for the flag.",
+        "We are glad."
+      ]
+    },
+    {
+      "title": "The Slug",
+      "lines": [
+        "A slug is on the step.",
+        "The slug is slim.",
+        "The slug slid over the step.",
+        "The slug did not stop.",
+        "Then the slug hid in the mud.",
+        "Just let the slug rest."
+      ]
+    },
+    {
+      "title": "The Plan",
+      "lines": [
+        "Glen has a plan.",
+        "The plan is to swim.",
+        "Glen gets his bag.",
+        "Glen will go over to Max.",
+        "Max is glad!",
+        "The plan was a hit."
+      ]
+    }
+  ],
+  "dictation": {
+    "sounds": [
+      "/bl/",
+      "/cl/",
+      "/fl/",
+      "/pl/",
+      "/sl/"
+    ],
+    "words": [
+      "flag",
+      "clap",
+      "slip",
+      "plan",
+      "glad"
+    ],
+    "phrases": [
+      "a red flag",
+      "clap for me",
+      "so glad",
+      "over the log",
+      "just a slug",
+      "flip the flap"
+    ],
+    "sentences": [
+      "The flag is red.",
+      "Plug it in.",
+      "The slug slid on the rug.",
+      "Max has a plan."
+    ]
+  }
+}

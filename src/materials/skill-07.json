@@ -1,0 +1,212 @@
+{
+  "num": 7,
+  "slug": "Skill 7",
+  "skillId": "sk-ch",
+  "label": "Skill 7 · ch",
+  "words": [
+    "chip",
+    "chop",
+    "chat",
+    "chin",
+    "chug",
+    "chum",
+    "chap",
+    "much",
+    "such",
+    "rich",
+    "chips",
+    "chops",
+    "chins",
+    "cat",
+    "hot",
+    "sun",
+    "bed",
+    "pig",
+    "fox",
+    "jet",
+    "rug",
+    "mop",
+    "hen",
+    "web",
+    "cup"
+  ],
+  "nonsense": [
+    "chab",
+    "chep",
+    "mich",
+    "fuch",
+    "chod"
+  ],
+  "red_words": [
+    "I",
+    "a",
+    "the",
+    "to",
+    "play",
+    "see",
+    "for",
+    "like",
+    "have",
+    "you",
+    "who",
+    "what",
+    "where",
+    "go",
+    "so",
+    "look",
+    "want",
+    "come",
+    "said",
+    "saw",
+    "be",
+    "he",
+    "she",
+    "me",
+    "we",
+    "black",
+    "blue",
+    "brown",
+    "yellow",
+    "are",
+    "little",
+    "with",
+    "find",
+    "no",
+    "they",
+    "help",
+    "jump",
+    "was",
+    "will",
+    "went",
+    "one",
+    "two",
+    "three",
+    "four",
+    "that",
+    "this",
+    "there",
+    "do",
+    "my",
+    "too",
+    "down",
+    "must",
+    "now",
+    "well",
+    "new",
+    "all",
+    "good",
+    "say",
+    "of",
+    "his",
+    "her",
+    "him",
+    "had",
+    "some",
+    "as",
+    "then",
+    "could",
+    "when",
+    "were",
+    "them"
+  ],
+  "sort": {
+    "title": "Sort the Words",
+    "groups": [
+      [
+        "ch first",
+        [
+          "chip",
+          "chop",
+          "chat",
+          "chin"
+        ]
+      ],
+      [
+        "ch last",
+        [
+          "much",
+          "such",
+          "rich"
+        ]
+      ]
+    ],
+    "directions": "Cut out the words. Read each one. Glue it where you hear ch."
+  },
+  "sentences": [
+    "Chad had a chip on his cup.",
+    "I want some chips.",
+    "Mom will chop the ham.",
+    "We had a chat in the van.",
+    "Such a big bug!",
+    "Can you chop the log?",
+    "The pup sat on his chin.",
+    "Rich has a red cap.",
+    "Much of the mud is wet.",
+    "Chip is my cat."
+  ],
+  "passages": [
+    {
+      "title": "Chip the Cat",
+      "lines": [
+        "Chip is my cat.",
+        "Chip has a big chin.",
+        "Chip sat on a rug.",
+        "Chip had a nap.",
+        "Then Chip got up.",
+        "Chip had a chat with me!"
+      ]
+    },
+    {
+      "title": "Chips",
+      "lines": [
+        "Mom had a bag of chips.",
+        "I had some chips.",
+        "Dad had some chips.",
+        "The chips were good.",
+        "We had so much fun.",
+        "Such good chips!"
+      ]
+    },
+    {
+      "title": "Chop, Chop",
+      "lines": [
+        "Dad will chop a log.",
+        "Chop, chop, chop!",
+        "The log is big.",
+        "I help Dad.",
+        "We sat on the log.",
+        "It was so much fun."
+      ]
+    }
+  ],
+  "dictation": {
+    "sounds": [
+      "/ch/",
+      "/ă/",
+      "/ĭ/",
+      "/ŏ/",
+      "/ŭ/"
+    ],
+    "words": [
+      "chip",
+      "chop",
+      "much",
+      "chin",
+      "rich"
+    ],
+    "phrases": [
+      "a big chip",
+      "chop the ham",
+      "so much fun",
+      "his red chin",
+      "such a big bug",
+      "a chat with Dad"
+    ],
+    "sentences": [
+      "Mom will chop the ham.",
+      "I had some chips.",
+      "Such a big bug!",
+      "We had so much fun."
+    ]
+  }
+}

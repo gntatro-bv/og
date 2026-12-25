@@ -1,0 +1,232 @@
+{
+  "num": 10,
+  "slug": "Skill 10",
+  "skillId": "sk-initial-s-blends",
+  "label": "Skill 10 · Initial s-Blends",
+  "words": [
+    "stop",
+    "step",
+    "stem",
+    "stub",
+    "stab",
+    "spin",
+    "spot",
+    "sped",
+    "spit",
+    "spun",
+    "snap",
+    "snip",
+    "snug",
+    "smog",
+    "smug",
+    "skip",
+    "skin",
+    "skid",
+    "swim",
+    "swam",
+    "scab",
+    "scan",
+    "stun",
+    "span",
+    "spat"
+  ],
+  "nonsense": [
+    "stip",
+    "spab",
+    "snog",
+    "smip",
+    "swub"
+  ],
+  "red_words": [
+    "I",
+    "a",
+    "the",
+    "to",
+    "play",
+    "see",
+    "for",
+    "like",
+    "have",
+    "you",
+    "who",
+    "what",
+    "where",
+    "go",
+    "so",
+    "look",
+    "want",
+    "come",
+    "said",
+    "saw",
+    "be",
+    "he",
+    "she",
+    "me",
+    "we",
+    "black",
+    "blue",
+    "brown",
+    "yellow",
+    "are",
+    "little",
+    "with",
+    "find",
+    "no",
+    "they",
+    "help",
+    "jump",
+    "was",
+    "will",
+    "went",
+    "one",
+    "two",
+    "three",
+    "four",
+    "that",
+    "this",
+    "there",
+    "do",
+    "my",
+    "too",
+    "down",
+    "must",
+    "now",
+    "well",
+    "new",
+    "all",
+    "good",
+    "say",
+    "of",
+    "his",
+    "her",
+    "him",
+    "had",
+    "some",
+    "as",
+    "then",
+    "could",
+    "when",
+    "were",
+    "them",
+    "put",
+    "take",
+    "ask",
+    "an"
+  ],
+  "sort": {
+    "title": "Sort the Words",
+    "groups": [
+      [
+        "st",
+        [
+          "stop",
+          "step",
+          "stub"
+        ]
+      ],
+      [
+        "sp",
+        [
+          "spin",
+          "spot",
+          "spun"
+        ]
+      ],
+      [
+        "sn",
+        [
+          "snap",
+          "snip",
+          "snug"
+        ]
+      ],
+      [
+        "sk",
+        [
+          "skip",
+          "skin",
+          "skid"
+        ]
+      ]
+    ],
+    "directions": "Cut out the words. Read each one. Glue it under the blend at the start."
+  },
+  "sentences": [
+    "Stop the bus!",
+    "I can skip to the van.",
+    "The top can spin.",
+    "We swim with Dad.",
+    "Ask him to stop.",
+    "The cat is snug in bed.",
+    "Step on the mat.",
+    "The dog has a spot on his skin.",
+    "Snap the lid on the box.",
+    "An ox can swim."
+  ],
+  "passages": [
+    {
+      "title": "Swim",
+      "lines": [
+        "Ted can swim.",
+        "Ted swam to Mom.",
+        "Then Ted had to stop.",
+        "Ted sat in the sun.",
+        "His skin was hot.",
+        "Then Ted had a nap."
+      ]
+    },
+    {
+      "title": "The Top",
+      "lines": [
+        "I have a red top.",
+        "The top can spin.",
+        "Spin, top, spin!",
+        "The top spun on the rug.",
+        "Then the top hit the bed.",
+        "Stop, top, stop!"
+      ]
+    },
+    {
+      "title": "Skip to the Bus",
+      "lines": [
+        "Sam can skip.",
+        "Sam skips to the bus.",
+        "Sam has a scab on his leg.",
+        "Ask Sam to stop.",
+        "Sam will not stop!",
+        "Sam skips up to the bus.",
+        "Then Sam sits."
+      ]
+    }
+  ],
+  "dictation": {
+    "sounds": [
+      "/st/",
+      "/sp/",
+      "/sn/",
+      "/sk/",
+      "/sw/"
+    ],
+    "words": [
+      "stop",
+      "spin",
+      "snap",
+      "skip",
+      "swim"
+    ],
+    "phrases": [
+      "stop the bus",
+      "a top can spin",
+      "snug in bed",
+      "skip to the van",
+      "swim with Dad",
+      "ask him"
+    ],
+    "sentences": [
+      "Stop the bus!",
+      "The top can spin.",
+      "Ask him to stop.",
+      "Step on the mat."
+    ]
+  }
+}

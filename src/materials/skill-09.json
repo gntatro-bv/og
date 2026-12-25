@@ -1,0 +1,215 @@
+{
+  "num": 9,
+  "slug": "Skill 9",
+  "skillId": "sk-th",
+  "label": "Skill 9 · th",
+  "words": [
+    "thin",
+    "thud",
+    "math",
+    "bath",
+    "path",
+    "moth",
+    "with",
+    "then",
+    "them",
+    "this",
+    "that",
+    "than",
+    "ship",
+    "fish",
+    "shop",
+    "shut",
+    "dish",
+    "wish",
+    "cash",
+    "chip",
+    "chop",
+    "much",
+    "rich",
+    "chin",
+    "such"
+  ],
+  "nonsense": [
+    "thep",
+    "thub",
+    "vath",
+    "poth",
+    "thim"
+  ],
+  "red_words": [
+    "I",
+    "a",
+    "the",
+    "to",
+    "play",
+    "see",
+    "for",
+    "like",
+    "have",
+    "you",
+    "who",
+    "what",
+    "where",
+    "go",
+    "so",
+    "look",
+    "want",
+    "come",
+    "said",
+    "saw",
+    "be",
+    "he",
+    "she",
+    "me",
+    "we",
+    "black",
+    "blue",
+    "brown",
+    "yellow",
+    "are",
+    "little",
+    "with",
+    "find",
+    "no",
+    "they",
+    "help",
+    "jump",
+    "was",
+    "will",
+    "went",
+    "one",
+    "two",
+    "three",
+    "four",
+    "that",
+    "this",
+    "there",
+    "do",
+    "my",
+    "too",
+    "down",
+    "must",
+    "now",
+    "well",
+    "new",
+    "all",
+    "good",
+    "say",
+    "of",
+    "his",
+    "her",
+    "him",
+    "had",
+    "some",
+    "as",
+    "then",
+    "could",
+    "when",
+    "were",
+    "them",
+    "put",
+    "take"
+  ],
+  "sort": {
+    "title": "Sort the Words",
+    "groups": [
+      [
+        "th in thin",
+        [
+          "thin",
+          "math",
+          "bath",
+          "moth"
+        ]
+      ],
+      [
+        "th in this",
+        [
+          "this",
+          "that",
+          "then",
+          "them"
+        ]
+      ]
+    ],
+    "directions": "Cut out the words. Read each one. Glue it under the th sound you hear."
+  },
+  "sentences": [
+    "The cat is thin.",
+    "I had a bath.",
+    "Beth can do math.",
+    "A moth is on the rug.",
+    "The path is wet.",
+    "Then we sat in the sun.",
+    "Put this with that.",
+    "The box hit the rug with a thud.",
+    "Seth will take a bath.",
+    "Is the moth thin?"
+  ],
+  "passages": [
+    {
+      "title": "The Bath",
+      "lines": [
+        "The pup is in the bath.",
+        "The pup is wet.",
+        "Dad has to rub the pup.",
+        "Then the pup got up.",
+        "The pup ran down the path.",
+        "Now Dad is wet!"
+      ]
+    },
+    {
+      "title": "The Moth",
+      "lines": [
+        "A moth sat on the shed.",
+        "The moth was thin.",
+        "It was tan.",
+        "Seth saw the moth.",
+        "The moth went up, up, up.",
+        "Then the moth was not there."
+      ]
+    },
+    {
+      "title": "Math",
+      "lines": [
+        "Beth can do math.",
+        "Seth can do math.",
+        "Beth did ten math sums.",
+        "Seth did ten math sums.",
+        "Then they had a chat.",
+        "Math is fun!"
+      ]
+    }
+  ],
+  "dictation": {
+    "sounds": [
+      "/th/ in thin",
+      "/th/ in this",
+      "/sh/",
+      "/ch/",
+      "/ă/"
+    ],
+    "words": [
+      "thin",
+      "bath",
+      "math",
+      "moth",
+      "path"
+    ],
+    "phrases": [
+      "a thin moth",
+      "take a bath",
+      "with them",
+      "then we ran",
+      "a wet path",
+      "do the math"
+    ],
+    "sentences": [
+      "The cat is thin.",
+      "I had a bath.",
+      "The path is wet.",
+      "Then we sat in the sun."
+    ]
+  }
+}

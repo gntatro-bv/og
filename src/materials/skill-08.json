@@ -1,0 +1,215 @@
+{
+  "num": 8,
+  "slug": "Skill 8",
+  "skillId": "sk-sh",
+  "label": "Skill 8 · sh",
+  "words": [
+    "ship",
+    "shop",
+    "shut",
+    "shed",
+    "shin",
+    "shot",
+    "fish",
+    "dish",
+    "wish",
+    "cash",
+    "rush",
+    "hush",
+    "mash",
+    "mush",
+    "bash",
+    "chip",
+    "chop",
+    "much",
+    "rich",
+    "chat",
+    "chin",
+    "such",
+    "sun",
+    "bed",
+    "web"
+  ],
+  "nonsense": [
+    "shib",
+    "shom",
+    "fesh",
+    "dush",
+    "shap"
+  ],
+  "red_words": [
+    "I",
+    "a",
+    "the",
+    "to",
+    "play",
+    "see",
+    "for",
+    "like",
+    "have",
+    "you",
+    "who",
+    "what",
+    "where",
+    "go",
+    "so",
+    "look",
+    "want",
+    "come",
+    "said",
+    "saw",
+    "be",
+    "he",
+    "she",
+    "me",
+    "we",
+    "black",
+    "blue",
+    "brown",
+    "yellow",
+    "are",
+    "little",
+    "with",
+    "find",
+    "no",
+    "they",
+    "help",
+    "jump",
+    "was",
+    "will",
+    "went",
+    "one",
+    "two",
+    "three",
+    "four",
+    "that",
+    "this",
+    "there",
+    "do",
+    "my",
+    "too",
+    "down",
+    "must",
+    "now",
+    "well",
+    "new",
+    "all",
+    "good",
+    "say",
+    "of",
+    "his",
+    "her",
+    "him",
+    "had",
+    "some",
+    "as",
+    "then",
+    "could",
+    "when",
+    "were",
+    "them",
+    "put",
+    "take"
+  ],
+  "sort": {
+    "title": "Sort the Words",
+    "groups": [
+      [
+        "ch",
+        [
+          "chip",
+          "chop",
+          "much",
+          "rich"
+        ]
+      ],
+      [
+        "sh",
+        [
+          "ship",
+          "shop",
+          "fish",
+          "wish"
+        ]
+      ]
+    ],
+    "directions": "Cut out the words. Read each one. Glue it under the sound you hear."
+  },
+  "sentences": [
+    "The ship is big.",
+    "Put the fish in the dish.",
+    "Shut the shed!",
+    "I wish I had a fish.",
+    "Mom went to the shop.",
+    "Take the cash to Dad.",
+    "The kids rush to the bus.",
+    "Hush, the pup is in bed.",
+    "Can you put the dish up?",
+    "She has a red ship."
+  ],
+  "passages": [
+    {
+      "title": "The Fish Shop",
+      "lines": [
+        "We went to the fish shop.",
+        "The shop had a big fish.",
+        "Mom got a fish.",
+        "She put the fish in a bag.",
+        "We had fish in a dish.",
+        "It was so good!"
+      ]
+    },
+    {
+      "title": "The Ship",
+      "lines": [
+        "Dad has a ship.",
+        "The ship is red.",
+        "We get on the ship.",
+        "The ship went up.",
+        "Then the ship went down.",
+        "We had so much fun on the ship."
+      ]
+    },
+    {
+      "title": "My Wish",
+      "lines": [
+        "I wish I had a pup.",
+        "I wish I had a fish.",
+        "Dad said, you can have a fish.",
+        "Take this cash to the shop.",
+        "I got a red fish.",
+        "I put my fish in a dish."
+      ]
+    }
+  ],
+  "dictation": {
+    "sounds": [
+      "/sh/",
+      "/ch/",
+      "/ĭ/",
+      "/ŏ/",
+      "/ŭ/"
+    ],
+    "words": [
+      "ship",
+      "fish",
+      "shut",
+      "wish",
+      "chop"
+    ],
+    "phrases": [
+      "a big ship",
+      "put it in a dish",
+      "shut the shed",
+      "take the cash",
+      "a red fish",
+      "rush to the bus"
+    ],
+    "sentences": [
+      "The ship is big.",
+      "Shut the shed!",
+      "I wish I had a fish.",
+      "Put the fish in the dish."
+    ]
+  }
+}
