@@ -31,6 +31,12 @@ describe('skill materials', () => {
       for (const t of texts) expect(blockedWords(t, data, through, redOk), t).toEqual([]);
     });
 
+    it(`${m.label}: has sound cards for the quick drill`, () => {
+      const cards = (m as unknown as { sound_cards?: { card: string; sound: string; key: string }[] }).sound_cards ?? [];
+      expect(cards.length).toBeGreaterThan(0);
+      for (const c of cards) expect(c.card && c.sound && c.key, JSON.stringify(c)).toBeTruthy();
+    });
+
     it(`${m.label}: has three passages and lists the red words taught by then`, () => {
       expect(m.passages).toHaveLength(3);
       const taught = RED_INTRO.filter(([, s]) => through.has(s)).map(([w]) => w);

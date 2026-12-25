@@ -221,5 +221,22 @@
       "I must rest.",
       "The vest is red."
     ]
-  }
+  },
+  "sound_cards": [
+    {
+      "card": "-st",
+      "sound": "/st/",
+      "key": "nest"
+    },
+    {
+      "card": "-sk",
+      "sound": "/sk/",
+      "key": "desk"
+    },
+    {
+      "card": "-sp",
+      "sound": "/sp/",
+      "key": "gasp"
+    }
+  ]
 }

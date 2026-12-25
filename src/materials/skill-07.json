@@ -208,5 +208,12 @@
       "Such a big bug!",
       "We had so much fun."
     ]
-  }
+  },
+  "sound_cards": [
+    {
+      "card": "ch",
+      "sound": "/ch/",
+      "key": "chin"
+    }
+  ]
 }

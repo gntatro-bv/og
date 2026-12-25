@@ -245,7 +245,10 @@ export interface LessonPart {
   /** Reading part: a one-minute fluency drill, rows of words. */
   fluency?: string[][];
   /** Reading part: the last fluency try. */
+  /** The last one-minute drill saved, from before results named a student. */
   fluencyResult?: { read: number; errors: number };
+  /** One-minute drill results, one per student who read. */
+  fluencyResults?: FluencyResult[];
   /** Dictation part: phrases and sentences for the teacher to read aloud. */
   phrases?: string[];
   dictSentences?: string[];
@@ -258,6 +261,12 @@ export interface LessonTokens {
   filled: number;
   /** The picture being worked for. */
   rewardId?: string;
+}
+
+export interface FluencyResult {
+  studentId: string;
+  read: number;
+  errors: number;
 }
 
 export interface Lesson {

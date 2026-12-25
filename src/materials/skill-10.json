@@ -228,5 +228,42 @@
       "Ask him to stop.",
       "Step on the mat."
     ]
-  }
+  },
+  "sound_cards": [
+    {
+      "card": "st",
+      "sound": "/st/",
+      "key": "stop"
+    },
+    {
+      "card": "sp",
+      "sound": "/sp/",
+      "key": "spin"
+    },
+    {
+      "card": "sn",
+      "sound": "/sn/",
+      "key": "snap"
+    },
+    {
+      "card": "sm",
+      "sound": "/sm/",
+      "key": "smog"
+    },
+    {
+      "card": "sk",
+      "sound": "/sk/",
+      "key": "skip"
+    },
+    {
+      "card": "sc",
+      "sound": "/sk/",
+      "key": "scab"
+    },
+    {
+      "card": "sw",
+      "sound": "/sw/",
+      "key": "swim"
+    }
+  ]
 }

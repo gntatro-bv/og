@@ -913,7 +913,15 @@ function ReadingPart({
       </ol>
       {(part.passages?.length || part.passage) && <PassageBox passages={part.passages ?? [part.passage!]} />}
       {part.fluency && part.fluency.length > 0 && (
-        <FluencyDrill rows={part.fluency} result={part.fluencyResult} onSave={(fluencyResult) => savePart({ fluencyResult })} />
+        <FluencyDrill
+          rows={part.fluency}
+          students={lesson.studentIds.map((id) => ({ id, name: data.students.find((s) => s.id === id)?.name ?? 'Unknown' }))}
+          results={part.fluencyResults ?? (part.fluencyResult && lesson.studentIds.length === 1 ? [{ studentId: lesson.studentIds[0], ...part.fluencyResult }] : [])}
+          onSave={(r) => {
+            const others = (part.fluencyResults ?? []).filter((x) => x.studentId !== r.studentId);
+            savePart({ fluencyResults: [...others, r], fluencyResult: { read: r.read, errors: r.errors } });
+          }}
+        />
       )}
       {open && (
         <WordMissPanel
@@ -1628,13 +1636,18 @@ function PassageBox({ passages }: { passages: { title: string; lines: string[] }
  */
 function FluencyDrill({
   rows,
-  result,
+  students,
+  results,
   onSave,
 }: {
   rows: string[][];
-  result?: { read: number; errors: number };
-  onSave: (r: { read: number; errors: number }) => void;
+  students: { id: string; name: string }[];
+  results: { studentId: string; read: number; errors: number }[];
+  onSave: (r: { studentId: string; read: number; errors: number }) => void;
 }) {
+  const single = students.length === 1;
+  const [who, setWho] = useState<string | null>(single ? students[0].id : null);
+  const nameOf = (id: string) => students.find((s) => s.id === id)?.name ?? 'Unknown';
   const words = rows.flat();
   const cols = rows[0]?.length ?? 5;
   const [phase, setPhase] = useState<'ready' | 'running' | 'stop' | 'done'>('ready');
@@ -1699,7 +1712,26 @@ function FluencyDrill({
         )}
         {phase === 'done' && (
           <>
-            <button onClick={() => onSave({ read, errors: missed })}>Save</button>
+            {!single && (
+              <span className="chip-row" role="group" aria-label="Who read?">
+                {students.map((st) => (
+                  <button key={st.id} className={`chip${who === st.id ? ' on' : ''}`} aria-pressed={who === st.id} onClick={() => setWho(st.id)}>
+                    {st.name}
+                  </button>
+                ))}
+              </span>
+            )}
+            <button
+              disabled={!who}
+              onClick={() => {
+                if (!who) return;
+                onSave({ studentId: who, read, errors: missed });
+                setPhase('ready');
+                if (!single) setWho(null);
+              }}
+            >
+              {who || single ? 'Save' : 'Pick who read'}
+            </button>
             <button className="quiet" onClick={start}>
               Try again
             </button>
@@ -1715,10 +1747,14 @@ function FluencyDrill({
               ? 'Time. Tap the last word they read.'
               : `${read} words read, ${missed} error${missed === 1 ? '' : 's'}, ${read - missed} correct in a minute. Tap another word to change where they stopped.`}
       </p>
-      {result && phase === 'ready' && (
-        <p className="fluency-result">
-          Saved: {result.read - result.errors} correct in a minute ({result.read} read, {result.errors} error{result.errors === 1 ? '' : 's'}).
-        </p>
+      {results.length > 0 && phase === 'ready' && (
+        <ul className="fluency-result">
+          {results.map((r) => (
+            <li key={r.studentId}>
+              Saved{single ? '' : ` for ${nameOf(r.studentId)}`}: {r.read - r.errors} correct in a minute ({r.read} read, {r.errors} error{r.errors === 1 ? '' : 's'}).
+            </li>
+          ))}
+        </ul>
       )}
       <div className="fluency-grid">
         {rows.map((row, r) => (

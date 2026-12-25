@@ -220,5 +220,32 @@
       "Gus has a bug.",
       "The vet must fix it."
     ]
-  }
+  },
+  "sound_cards": [
+    {
+      "card": "y",
+      "sound": "/y/",
+      "key": "yes"
+    },
+    {
+      "card": "v",
+      "sound": "/v/",
+      "key": "van"
+    },
+    {
+      "card": "qu",
+      "sound": "/kw/",
+      "key": "quilt"
+    },
+    {
+      "card": "x",
+      "sound": "/ks/",
+      "key": "fox"
+    },
+    {
+      "card": "u",
+      "sound": "/ŭ/",
+      "key": "up"
+    }
+  ]
 }

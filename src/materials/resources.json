@@ -1,6 +1,12 @@
 {
   "kinds": [
     {
+      "id": "sound-cards",
+      "name": "Sound cards",
+      "about": "The skill's sounds for the quick drill, 3 by 3, with a key page.",
+      "all": "materials/kinds/sound-cards.pdf"
+    },
+    {
       "id": "word-cards",
       "name": "Word cards",
       "about": "3 by 3, no lines, for a paper cutter. Red words too.",
@@ -95,6 +101,12 @@
       "name": "Field of 4",
       "about": "Receptive reading: point to the word you hear.",
       "all": "materials/kinds/field-of-4.pdf"
+    },
+    {
+      "id": "review-mix",
+      "name": "Review mix",
+      "about": "Words and sentences mixed with earlier skills.",
+      "all": "materials/kinds/review-mix.pdf"
     }
   ],
   "skills": [
@@ -103,6 +115,7 @@
       "skillId": "sk-tpnam",
       "label": "Skill 1 \u00b7 t, p, n, a, m",
       "files": {
+        "sound-cards": "materials/skill-01/sound-cards.pdf",
         "word-cards": "materials/skill-01/word-cards.pdf",
         "word-lists": "materials/skill-01/word-lists.pdf",
         "teacher-list": "materials/skill-01/teacher-list.pdf",
@@ -127,6 +140,7 @@
       "skillId": "sk-dgsih",
       "label": "Skill 2 \u00b7 d, g, s, i, h",
       "files": {
+        "sound-cards": "materials/skill-02/sound-cards.pdf",
         "word-cards": "materials/skill-02/word-cards.pdf",
         "word-lists": "materials/skill-02/word-lists.pdf",
         "teacher-list": "materials/skill-02/teacher-list.pdf",
@@ -142,7 +156,8 @@
         "reading-record": "materials/skill-02/reading-record.pdf",
         "passages": "materials/skill-02/passages.pdf",
         "dictation": "materials/skill-02/dictation.pdf",
-        "field-of-4": "materials/skill-02/field-of-4.pdf"
+        "field-of-4": "materials/skill-02/field-of-4.pdf",
+        "review-mix": "materials/skill-02/review-mix.pdf"
       },
       "all": "materials/skill-02/all.pdf"
     },
@@ -151,6 +166,7 @@
       "skillId": "sk-blroc",
       "label": "Skill 3 \u00b7 b, l, r, o, c",
       "files": {
+        "sound-cards": "materials/skill-03/sound-cards.pdf",
         "word-cards": "materials/skill-03/word-cards.pdf",
         "word-lists": "materials/skill-03/word-lists.pdf",
         "teacher-list": "materials/skill-03/teacher-list.pdf",
@@ -166,7 +182,8 @@
         "reading-record": "materials/skill-03/reading-record.pdf",
         "passages": "materials/skill-03/passages.pdf",
         "dictation": "materials/skill-03/dictation.pdf",
-        "field-of-4": "materials/skill-03/field-of-4.pdf"
+        "field-of-4": "materials/skill-03/field-of-4.pdf",
+        "review-mix": "materials/skill-03/review-mix.pdf"
       },
       "all": "materials/skill-03/all.pdf"
     },
@@ -175,6 +192,7 @@
       "skillId": "sk-fjwzke",
       "label": "Skill 4 \u00b7 f, j, w, z, k, e",
       "files": {
+        "sound-cards": "materials/skill-04/sound-cards.pdf",
         "word-cards": "materials/skill-04/word-cards.pdf",
         "word-lists": "materials/skill-04/word-lists.pdf",
         "teacher-list": "materials/skill-04/teacher-list.pdf",
@@ -190,7 +208,8 @@
         "reading-record": "materials/skill-04/reading-record.pdf",
         "passages": "materials/skill-04/passages.pdf",
         "dictation": "materials/skill-04/dictation.pdf",
-        "field-of-4": "materials/skill-04/field-of-4.pdf"
+        "field-of-4": "materials/skill-04/field-of-4.pdf",
+        "review-mix": "materials/skill-04/review-mix.pdf"
       },
       "all": "materials/skill-04/all.pdf"
     },
@@ -199,6 +218,7 @@
       "skillId": "sk-yvqux",
       "label": "Skill 5 \u00b7 y, v, qu, x, u",
       "files": {
+        "sound-cards": "materials/skill-05/sound-cards.pdf",
         "word-cards": "materials/skill-05/word-cards.pdf",
         "word-lists": "materials/skill-05/word-lists.pdf",
         "teacher-list": "materials/skill-05/teacher-list.pdf",
@@ -214,7 +234,8 @@
         "reading-record": "materials/skill-05/reading-record.pdf",
         "passages": "materials/skill-05/passages.pdf",
         "dictation": "materials/skill-05/dictation.pdf",
-        "field-of-4": "materials/skill-05/field-of-4.pdf"
+        "field-of-4": "materials/skill-05/field-of-4.pdf",
+        "review-mix": "materials/skill-05/review-mix.pdf"
       },
       "all": "materials/skill-05/all.pdf"
     },
@@ -223,6 +244,7 @@
       "skillId": "sk-closed-syllable",
       "label": "Skill 6 \u00b7 Closed Syllable",
       "files": {
+        "sound-cards": "materials/skill-06/sound-cards.pdf",
         "word-cards": "materials/skill-06/word-cards.pdf",
         "word-lists": "materials/skill-06/word-lists.pdf",
         "teacher-list": "materials/skill-06/teacher-list.pdf",
@@ -238,7 +260,8 @@
         "reading-record": "materials/skill-06/reading-record.pdf",
         "passages": "materials/skill-06/passages.pdf",
         "dictation": "materials/skill-06/dictation.pdf",
-        "field-of-4": "materials/skill-06/field-of-4.pdf"
+        "field-of-4": "materials/skill-06/field-of-4.pdf",
+        "review-mix": "materials/skill-06/review-mix.pdf"
       },
       "all": "materials/skill-06/all.pdf"
     },
@@ -247,6 +270,7 @@
       "skillId": "sk-ch",
       "label": "Skill 7 \u00b7 ch",
       "files": {
+        "sound-cards": "materials/skill-07/sound-cards.pdf",
         "word-cards": "materials/skill-07/word-cards.pdf",
         "word-lists": "materials/skill-07/word-lists.pdf",
         "teacher-list": "materials/skill-07/teacher-list.pdf",
@@ -262,7 +286,8 @@
         "reading-record": "materials/skill-07/reading-record.pdf",
         "passages": "materials/skill-07/passages.pdf",
         "dictation": "materials/skill-07/dictation.pdf",
-        "field-of-4": "materials/skill-07/field-of-4.pdf"
+        "field-of-4": "materials/skill-07/field-of-4.pdf",
+        "review-mix": "materials/skill-07/review-mix.pdf"
       },
       "all": "materials/skill-07/all.pdf"
     },
@@ -271,6 +296,7 @@
       "skillId": "sk-sh",
       "label": "Skill 8 \u00b7 sh",
       "files": {
+        "sound-cards": "materials/skill-08/sound-cards.pdf",
         "word-cards": "materials/skill-08/word-cards.pdf",
         "word-lists": "materials/skill-08/word-lists.pdf",
         "teacher-list": "materials/skill-08/teacher-list.pdf",
@@ -286,7 +312,8 @@
         "reading-record": "materials/skill-08/reading-record.pdf",
         "passages": "materials/skill-08/passages.pdf",
         "dictation": "materials/skill-08/dictation.pdf",
-        "field-of-4": "materials/skill-08/field-of-4.pdf"
+        "field-of-4": "materials/skill-08/field-of-4.pdf",
+        "review-mix": "materials/skill-08/review-mix.pdf"
       },
       "all": "materials/skill-08/all.pdf"
     },
@@ -295,6 +322,7 @@
       "skillId": "sk-th",
       "label": "Skill 9 \u00b7 th",
       "files": {
+        "sound-cards": "materials/skill-09/sound-cards.pdf",
         "word-cards": "materials/skill-09/word-cards.pdf",
         "word-lists": "materials/skill-09/word-lists.pdf",
         "teacher-list": "materials/skill-09/teacher-list.pdf",
@@ -310,7 +338,8 @@
         "reading-record": "materials/skill-09/reading-record.pdf",
         "passages": "materials/skill-09/passages.pdf",
         "dictation": "materials/skill-09/dictation.pdf",
-        "field-of-4": "materials/skill-09/field-of-4.pdf"
+        "field-of-4": "materials/skill-09/field-of-4.pdf",
+        "review-mix": "materials/skill-09/review-mix.pdf"
       },
       "all": "materials/skill-09/all.pdf"
     },
@@ -319,6 +348,7 @@
       "skillId": "sk-initial-s-blends",
       "label": "Skill 10 \u00b7 Initial s-Blends",
       "files": {
+        "sound-cards": "materials/skill-10/sound-cards.pdf",
         "word-cards": "materials/skill-10/word-cards.pdf",
         "word-lists": "materials/skill-10/word-lists.pdf",
         "teacher-list": "materials/skill-10/teacher-list.pdf",
@@ -334,7 +364,8 @@
         "reading-record": "materials/skill-10/reading-record.pdf",
         "passages": "materials/skill-10/passages.pdf",
         "dictation": "materials/skill-10/dictation.pdf",
-        "field-of-4": "materials/skill-10/field-of-4.pdf"
+        "field-of-4": "materials/skill-10/field-of-4.pdf",
+        "review-mix": "materials/skill-10/review-mix.pdf"
       },
       "all": "materials/skill-10/all.pdf"
     },
@@ -343,6 +374,7 @@
       "skillId": "sk-final-s-blends",
       "label": "Skill 11 \u00b7 Final s-Blends",
       "files": {
+        "sound-cards": "materials/skill-11/sound-cards.pdf",
         "word-cards": "materials/skill-11/word-cards.pdf",
         "word-lists": "materials/skill-11/word-lists.pdf",
         "teacher-list": "materials/skill-11/teacher-list.pdf",
@@ -358,7 +390,8 @@
         "reading-record": "materials/skill-11/reading-record.pdf",
         "passages": "materials/skill-11/passages.pdf",
         "dictation": "materials/skill-11/dictation.pdf",
-        "field-of-4": "materials/skill-11/field-of-4.pdf"
+        "field-of-4": "materials/skill-11/field-of-4.pdf",
+        "review-mix": "materials/skill-11/review-mix.pdf"
       },
       "all": "materials/skill-11/all.pdf"
     },
@@ -367,6 +400,7 @@
       "skillId": "sk-initial-l-blends",
       "label": "Skill 12 \u00b7 Initial l-Blends",
       "files": {
+        "sound-cards": "materials/skill-12/sound-cards.pdf",
         "word-cards": "materials/skill-12/word-cards.pdf",
         "word-lists": "materials/skill-12/word-lists.pdf",
         "teacher-list": "materials/skill-12/teacher-list.pdf",
@@ -382,7 +416,8 @@
         "reading-record": "materials/skill-12/reading-record.pdf",
         "passages": "materials/skill-12/passages.pdf",
         "dictation": "materials/skill-12/dictation.pdf",
-        "field-of-4": "materials/skill-12/field-of-4.pdf"
+        "field-of-4": "materials/skill-12/field-of-4.pdf",
+        "review-mix": "materials/skill-12/review-mix.pdf"
       },
       "all": "materials/skill-12/all.pdf"
     }
