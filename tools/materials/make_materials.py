@@ -413,6 +413,9 @@ def dictation(cfg, out):
     gap = room / 5 - 1.0 * IN  # the space between sets on the big-line pages
     per = int(room // (hgt + gap))
     pages = (len(items) + per - 1) // per
+    # Item numbers sit on the base line, big enough to find at a glance (Garrett, Dec 2026).
+    num_size = 40 if big else 28
+    num_w = pdfmetrics.stringWidth(f'{len(items)}.', 'Tatro', num_size)
     for pg in range(pages):
         y = d.folder_header(f"Dictation · {cfg['label']}", f'Page {pg + 1} of {pages}')
         slot = hgt + gap  # the same space between sets at every size
@@ -421,8 +424,8 @@ def dictation(cfg, out):
             top = y - i * slot - (slot - hgt) / 2
             base = top - hgt
             mid = base + hgt / 2
-            x1, x2 = M + 0.4 * IN, W - M
-            d.text(M, base + 6, f'{pg * per + i + 1}.', 18)
+            x1, x2 = M + num_w + 0.15 * IN, W - M
+            d.text(M, base + 4, f'{pg * per + i + 1}.', num_size)
             d.c.setLineWidth(1.2)
             d.c.line(x1, top, x2, top)  # top line
             d.c.setDash(8, 5)
