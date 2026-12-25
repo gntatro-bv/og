@@ -51,8 +51,10 @@ export default function ReportPage({ data, update }: Pick<PageProps, 'data'> & {
   const settings = target ? targetSettings(data, target) : null;
   const inPlay = new Set(settings ? activeSkills(data.skills, settings).map((s) => s.id) : []);
   const practice = practiceLists(data, misses, inPlay);
-  const advice = target ? pointerAdvice(data, target, from, to) : null;
-  const checks = target ? skillChecks(data, target, from, to).reverse() : [];
+  const readingAdvice = target ? pointerAdvice(data, target, from, to, 'reading') : null;
+  const spellingAdvice = target ? pointerAdvice(data, target, from, to, 'spelling') : null;
+  const reading = target ? skillChecks(data, target, from, to, 'reading').reverse() : [];
+  const spelling = target ? skillChecks(data, target, from, to, 'spelling') : [];
   // A student who follows their group's pointer is moved on with the group, not here.
   const ownPointer =
     target?.kind === 'group' ||
@@ -148,52 +150,66 @@ export default function ReportPage({ data, update }: Pick<PageProps, 'data'> & {
         </div>
       )}
 
-      {checks.some((c) => c.drills > 0) && (
+      {(reading.some((c) => c.drills > 0) || spelling.some((c) => c.drills > 0)) && (
         <div className="form-card">
           <h3>Mastery check</h3>
-          {advice &&
-            (advice.ready && advice.next ? (
-              <div className="notice ready-box">
+          {[readingAdvice, spellingAdvice].map((advice) =>
+            !advice || advice.check.drills === 0 ? null : advice.ready && advice.next ? (
+              <div key={advice.track} className="notice ready-box">
                 <p>
-                  <strong>Ready for skill {advice.next.position}: {advice.next.name}?</strong> They got {pct(advice.check.accuracy)} of{' '}
-                  {advice.current.name} right over {advice.check.drills} drills.
+                  <strong>
+                    Ready for {advice.track} skill {advice.next.position}: {advice.next.name}?
+                  </strong>{' '}
+                  They got {pct(advice.check.accuracy)} of {advice.current.name} right over {advice.check.drills}{' '}
+                  {advice.track === 'reading' ? 'visual' : 'auditory'} drills.
                 </p>
                 {ownPointer && update ? (
-                  <button className="primary" onClick={() => target && update((d) => movePointer(d, target, advice.next!.id))}>
-                    Move the pointer to {advice.next.name}
+                  <button
+                    className="primary"
+                    onClick={() => target && update((d) => movePointer(d, target, advice.next!.id, advice.track))}
+                  >
+                    Move the {advice.track} pointer to {advice.next.name}
                   </button>
                 ) : (
-                  <p className="hint">This student follows their group's pointer. Move it from the group.</p>
+                  <p className="hint">This student follows their group's pointers. Move them from the group.</p>
                 )}
               </div>
             ) : (
-              <p className="hint">
-                Pointer skill {advice.current.position}, {advice.current.name}: {advice.check.drills} drill
-                {advice.check.drills === 1 ? '' : 's'}, {pct(advice.check.accuracy)} right. Ready after {READY_DRILLS} drills at{' '}
-                {Math.round(READY_ACCURACY * 100)}% or better.
+              <p key={advice.track} className="hint">
+                {advice.track === 'reading' ? 'Reading' : 'Spelling'} pointer, {advice.current.name}: {advice.check.drills}{' '}
+                {advice.track === 'reading' ? 'visual' : 'auditory'} drill{advice.check.drills === 1 ? '' : 's'},{' '}
+                {pct(advice.check.accuracy)} right. Ready after {READY_DRILLS} drills at {Math.round(READY_ACCURACY * 100)}% or better.
               </p>
-            ))}
+            ),
+          )}
           <table className="word-table">
             <thead>
               <tr>
                 <th>Skill</th>
-                <th>Drills</th>
-                <th>Right</th>
+                <th>Reading</th>
+                <th>Spelling</th>
               </tr>
             </thead>
             <tbody>
-              {checks.slice(0, 8).map((c) => (
-                <tr key={c.skill.id} className={c.accuracy !== null && c.accuracy < 0.8 ? 'low' : ''}>
-                  <td>
-                    {c.skill.position}. {c.skill.name}
-                  </td>
-                  <td>{c.drills}</td>
-                  <td>{pct(c.accuracy)}</td>
-                </tr>
-              ))}
+              {reading.slice(0, 8).map((c) => {
+                const sp = spelling.find((x) => x.skill.id === c.skill.id);
+                const low = (x: number | null | undefined) => x !== null && x !== undefined && x < 0.8;
+                return (
+                  <tr key={c.skill.id}>
+                    <td>
+                      {c.skill.position}. {c.skill.name}
+                    </td>
+                    <td className={low(c.accuracy) ? 'low' : ''}>{pct(c.accuracy)}</td>
+                    <td className={low(sp?.accuracy) ? 'low' : ''}>{pct(sp?.accuracy ?? null)}</td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
-          <p className="hint">The newest 8 skills in play, from visual and auditory drills in these dates. Under 80% is marked.</p>
+          <p className="hint">
+            Share right in these dates: reading from visual drills, spelling from auditory drills. The newest 8 reading skills
+            in play; under 80% is marked.
+          </p>
         </div>
       )}
 

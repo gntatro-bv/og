@@ -184,6 +184,16 @@ your Supabase address and public key, but not your vault code, so a student
 screen can't open your data. **New screen code** stops old screens from getting
 anything.
 
+**Reading and spelling pointers**
+
+Each group or student has a **reading pointer** and a **spelling pointer**
+(Settings → Groups & students). Spelling starts as "Same as reading". Set it
+to an earlier skill when spelling is behind. Reading drives the visual drill,
+review and new words, blending, the game and reading. Spelling drives the
+auditory drill, review and new spelling, and dictation. The mastery check
+looks at each one separately (visual drills for reading, auditory drills for
+spelling). Moving the reading pointer on there leaves spelling where it was.
+
 ## Where the data lives
 
 Everything is always saved in the browser on the device you use. When the app

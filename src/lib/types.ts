@@ -69,8 +69,13 @@ export interface Skill {
 export type SkillMode = 'through-pointer' | 'ticked';
 
 export interface SkillSettings {
-  /** Skill id of the mastery pointer. null means nothing taught yet. */
+  /** Skill id of the mastery pointer (reading). null means nothing taught yet. */
   pointerSkillId: string | null;
+  /**
+   * Spelling mastery pointer, when spelling is behind (or ahead of) reading.
+   * Missing means spelling follows the reading pointer.
+   */
+  spellingPointerSkillId?: string | null;
   mode: SkillMode;
   tickedSkillIds: string[];
   /** How many cards the auditory drill gives. Missing means the default (10). */

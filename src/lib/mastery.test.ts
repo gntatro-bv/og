@@ -58,3 +58,13 @@ describe('mastery check', () => {
     expect(pointerAdvice(d, group, '2026-12-01', '2026-12-31')!.ready).toBe(false); // 8 of 9 = 89%
   });
 });
+
+describe('two pointers', () => {
+  it('moving reading on leaves spelling where it was; spelling moves on its own', () => {
+    const d = sampleData();
+    const moved = movePointer(d, group, 'sk-th');
+    expect(moved.groups[0].settings).toMatchObject({ pointerSkillId: 'sk-th', spellingPointerSkillId: 'sk-sh' });
+    const both = movePointer(moved, group, 'sk-th', 'spelling');
+    expect(both.groups[0].settings).toMatchObject({ pointerSkillId: 'sk-th', spellingPointerSkillId: 'sk-th' });
+  });
+});

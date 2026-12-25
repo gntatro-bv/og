@@ -1,7 +1,7 @@
 // Drills: which cards to show, and how misses are recorded.
 // Only misses are recorded, never right answers.
 
-import { activeSkills, cardsForSkills, effectiveStudentSettings, shuffle } from './gating';
+import { activeSkills, cardsForSkills, effectiveStudentSettings, shuffle, trackSettings, type Track } from './gating';
 import { localDate, newId } from './store';
 import type { AppData, Card, DrillSession, LessonComponent, MissRecord, Skill, SkillSettings } from './types';
 
@@ -13,15 +13,23 @@ export interface DrillCard {
 }
 
 /** The settings that drive a drill: the group's, or the student's effective ones. */
-export function targetSettings(data: AppData, target: DrillTarget): SkillSettings | null {
-  if (target.kind === 'group') return data.groups.find((g) => g.id === target.groupId)?.settings ?? null;
-  const student = data.students.find((s) => s.id === target.studentId);
-  return student ? effectiveStudentSettings(data, student) : null;
+export function targetSettings(data: AppData, target: DrillTarget, track: Track = 'reading'): SkillSettings | null {
+  const raw =
+    target.kind === 'group'
+      ? (data.groups.find((g) => g.id === target.groupId)?.settings ?? null)
+      : (() => {
+          const student = data.students.find((s) => s.id === target.studentId);
+          return student ? effectiveStudentSettings(data, student) : null;
+        })();
+  return raw ? trackSettings(raw, track) : null;
 }
 
-/** Cards in play for a group (group settings) or a single student (their effective settings). */
-export function drillCards(data: AppData, target: DrillTarget): DrillCard[] {
-  const settings = targetSettings(data, target);
+/**
+ * Cards in play for a group (group settings) or a single student (their effective settings).
+ * The visual drill reads (reading pointer); the auditory drill spells (spelling pointer).
+ */
+export function drillCards(data: AppData, target: DrillTarget, track: Track = 'reading'): DrillCard[] {
+  const settings = targetSettings(data, target, track);
   return settings ? cardsForSkills(activeSkills(data.skills, settings)) : [];
 }
 

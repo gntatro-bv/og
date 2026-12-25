@@ -66,3 +66,21 @@ describe('buildLesson', () => {
     expect(lesson.parts.find((p) => p.component === 'blending-drill')!.items!.length).toBe(8);
   });
 });
+
+describe('reading and spelling pointers', () => {
+  it('spelling parts and the auditory drill follow the spelling pointer when it is behind', async () => {
+    const { buildAuditoryQueue } = await import('./auditory');
+    const { drillCards } = await import('./drill');
+    const data = sampleData();
+    data.groups[0].settings.spellingPointerSkillId = 'sk-blroc'; // spelling behind reading (sh)
+    const lesson = buildLesson(data, target, { parts: [...LESSON_COMPONENTS], newSkillId: 'sk-sh', counts: DEFAULT_COUNTS, random: seq() });
+    const words = (c: string) =>
+      lesson.parts.find((p) => p.component === c)!.wordIds!.map((id) => data.words.find((w) => w.id === id)!.text);
+    expect(words('new-words').every((w) => w.includes('sh'))).toBe(true);
+    for (const c of ['review-spelling', 'new-spelling', 'dictation']) expect(words(c).some((w) => /sh|ch|th|ck/.test(w))).toBe(false);
+    const visual = drillCards(data, target).map((c) => c.card.grapheme);
+    const auditory = buildAuditoryQueue(data, target, '2026-12-20').map((c) => c.card.grapheme);
+    expect(visual).toContain('sh');
+    expect(auditory).not.toContain('sh');
+  });
+});

@@ -28,6 +28,17 @@ export function activeSkills(skills: Skill[], settings: SkillSettings): Skill[] 
   return upTo.filter((s) => ticked.has(s.id));
 }
 
+/** Reading drives the visual drill and reading parts; spelling drives the auditory drill and spelling parts. */
+export type Track = 'reading' | 'spelling';
+
+/** Settings for one track: spelling swaps in its own pointer when it has one. */
+export function trackSettings(settings: SkillSettings, track: Track): SkillSettings {
+  if (track === 'spelling' && settings.spellingPointerSkillId !== undefined) {
+    return { ...settings, pointerSkillId: settings.spellingPointerSkillId };
+  }
+  return settings;
+}
+
 /** The group a student belongs to (first match), if any. */
 export function groupForStudent(groups: Group[], studentId: string): Group | undefined {
   return groups.find((g) => g.studentIds.includes(studentId));
