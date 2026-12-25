@@ -39,7 +39,7 @@ export function scriptFor(data: AppData, component: LessonComponent): string {
   return own !== undefined && own.trim() ? own : DEFAULT_SCRIPTS[component];
 }
 
-const PARA_KEY = 'og-lesson-app:para-view';
+const PARA_KEY = 'structured-literacy:para-view';
 
 /** Para view is kept per device, so a para's iPad stays in it. */
 export function loadParaView(): boolean {

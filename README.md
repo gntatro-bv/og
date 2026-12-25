@@ -1,4 +1,7 @@
-# OG Lessons
+# Structured Literacy
+
+The app was called OG Lessons until Dec 2026. Anything saved in a browser
+under the old name moves over the first time the new version opens.
 
 An Orton-Gillingham (structured literacy) lesson-planning app for individual
 students and small groups. This is the **first slice**: settings and the visual
@@ -90,7 +93,7 @@ concept, new words, new spelling, dictation, game, reading).
   **+ Correct / − Incorrect** buttons. Number goals get a box. A student with
   "No PA goal" just gets notes, so a group can mix both. PA scores show in the
   Report tab, and **Copy PA scores** gives them to you to enter in the student
-  app, since the student app keeps its data on your device where the OG app
+  app, since the student app keeps its data on your device where the Structured Literacy app
   can't write to it.
 - **Reading:** sentences students can read, ones that use the new concept
   first. A sentence comes up only when every word in it uses skills in play
@@ -333,7 +336,7 @@ The test link only has made-up students.
 
 ### How the Supabase copy is protected
 
-The OG app works like your student data app: data is locked (AES-256-GCM
+The Structured Literacy app works like your student data app: data is locked (AES-256-GCM
 encryption) on the device **before** it is sent, so Supabase only ever holds
 scrambled text. The key comes from your **vault code**, 13 groups of 4 letters
 and numbers that the app makes for you. The code stays on your devices and is
@@ -344,12 +347,12 @@ copy on each device is still there).
 
 ### Connecting to Supabase (one time)
 
-The OG app uses the **same Supabase project as the student data app**, but its
-own table, `og_vault`. Nothing in the student app's tables is changed.
+The Structured Literacy app uses the **same Supabase project as the student data app**, but its
+own table, `sl_vault`. Nothing in the student app's tables is changed.
 
 1. **Add the table.** In the Supabase dashboard open **SQL Editor → New
-   query**, paste everything in `supabase/migrations/0001_og_first_slice.sql`,
-   and press **Run**. It only adds the `og_vault` table and two functions the
+   query**, paste everything in `supabase/migrations/0001_structured_literacy.sql`,
+   and press **Run**. It only adds the `sl_vault` table and two functions the
    app uses to read and write one row by its hashed name. Nobody can list or
    read the table directly. It's safe to run twice.
 2. In the app, open **Settings → Supabase**. Enter the project address and
@@ -359,7 +362,7 @@ own table, `og_vault`. Nothing in the student app's tables is changed.
 3. **First device:** press **Make a new vault code**, save the code, tick
    "I've saved this code", and press **Start saving to Supabase**.
    **Other devices:** enter the same address, key and vault code under
-   "Another device", and press **Open my OG data**. That device's own copy is
+   "Another device", and press **Open my Structured Literacy data**. That device's own copy is
    set aside in the browser first, just in case.
 
 You can also put the address and key in a `.env.local` file (see
@@ -462,6 +465,15 @@ lined up with your K to 3 scope and sequences (Settings → Red words shows
 "taught at 1"). Phrases, sentences, passages and dictation at a skill use only
 red words taught by then. A word stays red only until its own phonics skill is
 in play.
+
+**Your word sheet.** Settings → Word bank → Import reads a sheet laid out
+like "Words Utilizing Only Introduced Letters and Spelling Patterns": one
+column per skill ("Skill 1", "Skill 2"... across the top, skill names in row
+2). Download it from Google Sheets as a .csv (File → Download → Comma
+Separated Values) and choose that file, or copy the whole sheet and paste it.
+Each word gets its column's skill. Names keep their capital and get the tag
+"name". A word whose spelling looks like a later skill gets a "Check" note in
+the preview, and keeps its column's skill.
 
 **Resources tab.** Download any printable, everything for one skill, or every
 skill's copy of one kind (all dictation, say). A download of more than one

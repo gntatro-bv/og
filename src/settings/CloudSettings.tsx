@@ -41,7 +41,7 @@ export default function CloudSettings({ status, config, connect, disconnect, rel
         <h2>Supabase</h2>
         <p className={status.kind === 'error' ? 'notice error' : 'notice'}>{statusText(status)}</p>
         <p className="hint">
-          Your OG data is locked on this device before it goes to Supabase, so Supabase only holds scrambled text. To
+          Your Structured Literacy data is locked on this device before it goes to Supabase, so Supabase only holds scrambled text. To
           open it on another device, enter the same address, anon key and vault code there.
         </p>
         <div className="form-actions">
@@ -73,7 +73,7 @@ export default function CloudSettings({ status, config, connect, disconnect, rel
     <section>
       <h2>Supabase</h2>
       <p className="hint">
-        Saves a locked copy of your OG data to the same Supabase project as your student data app, so it's backed up
+        Saves a locked copy of your Structured Literacy data to the same Supabase project as your student data app, so it's backed up
         and opens on your other devices. Like your student app, everything is locked on this device first. First run
         the SQL file once (see the README), then fill this in. Both values are under Project Settings → API in
         Supabase. Use the <strong>anon public</strong> key, never the service_role key.
@@ -139,7 +139,7 @@ export default function CloudSettings({ status, config, connect, disconnect, rel
           disabled={!ready || !parseCode(code)}
           onClick={() => connect({ url: url.trim(), anonKey: anonKey.trim(), code: code.trim() })}
         >
-          Open my OG data
+          Open my Structured Literacy data
         </button>
         <p className="hint">
           This replaces what's on this device with the copy in Supabase. This device's copy is set aside in the browser

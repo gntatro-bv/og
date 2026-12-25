@@ -1,4 +1,4 @@
-// Locking the OG data before it leaves the device, the same way the student
+// Locking the Structured Literacy data before it leaves the device, the same way the student
 // data app does: Supabase only ever holds scrambled (encrypted) data.
 //
 // A vault code is 32 random bytes, shown as letters and numbers for the

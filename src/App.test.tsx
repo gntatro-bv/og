@@ -12,7 +12,7 @@ import { act, configure, waitFor } from '@testing-library/react';
 // Locking messages for student screens takes longer when the computer is busy running every test at once.
 configure({ asyncUtilTimeout: 4000 });
 
-const STORAGE_KEY = 'og-lesson-app:v1';
+const STORAGE_KEY = 'structured-literacy:v1';
 
 beforeEach(() => {
   localStorage.clear();
@@ -279,7 +279,7 @@ describe('supabase settings', () => {
     const puts: string[] = [];
     vi.stubGlobal('fetch', async (url: string, init: RequestInit) => {
       const body = JSON.parse(init.body as string);
-      if (url.endsWith('og_vault_get')) return new Response('[]', { status: 200 });
+      if (url.endsWith('sl_vault_get')) return new Response('[]', { status: 200 });
       puts.push(body.p_payload);
       return new Response(JSON.stringify('2026-12-19T03:00:00Z'), { status: 200 });
     });
@@ -537,7 +537,7 @@ describe('backup', () => {
     fireEvent.click(screen.getByText('Paste a copied backup instead'));
     fireEvent.change(screen.getByLabelText('Backup text'), { target: { value: '{"hello":1}' } });
     fireEvent.click(screen.getByRole('button', { name: 'Load pasted backup' }));
-    expect(await screen.findByText(/isn't an OG Lessons backup/)).toBeTruthy();
+    expect(await screen.findByText(/isn't a Structured Literacy backup/)).toBeTruthy();
 
     const copy = { ...saved(), words: [{ id: 'w-x', text: 'zzz', skillIds: [], tags: [] }] };
     fireEvent.change(screen.getByLabelText('Backup text'), { target: { value: JSON.stringify(copy) } });
@@ -596,7 +596,7 @@ describe('pick from 2, 3 or 4', () => {
     expect(within(field).getAllByRole('button')).toHaveLength(3);
     fireEvent.click(within(field).getByRole('button', { name: 't' }));
     expect(within(field).getByRole('button', { name: 't' }).className).toContain('right');
-    expect(JSON.parse(localStorage.getItem('og-lesson-app:screens')!).choices).toBe(3);
+    expect(JSON.parse(localStorage.getItem('structured-literacy:screens')!).choices).toBe(3);
   });
 });
 
@@ -763,12 +763,12 @@ describe('para view', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Para view' }));
     expect(screen.getByLabelText('What to say and do').textContent).toContain('Big strokes in the air first.');
     expect(screen.queryByRole('button', { name: 'Lesson plan' })).toBeNull();
-    expect(localStorage.getItem('og-lesson-app:para-view')).toBe('on');
+    expect(localStorage.getItem('structured-literacy:para-view')).toBe('on');
     fireEvent.click(screen.getByRole('button', { name: /Done · next: Visual drill/ }));
     expect(screen.getByLabelText('What to say and do').textContent).toContain('Show each card');
     fireEvent.click(screen.getByRole('button', { name: 'Teacher view' }));
     expect(screen.getByRole('button', { name: 'Lesson plan' })).toBeTruthy();
-    expect(localStorage.getItem('og-lesson-app:para-view')).toBeNull();
+    expect(localStorage.getItem('structured-literacy:para-view')).toBeNull();
   });
 });
 
@@ -885,7 +885,7 @@ describe('scan to join', () => {
     const teacher = await openScreenLink({ code: 'ABCD-EFGH-JKMN-PQRS' }, () => {}, () => {});
     await act(() => teacher.send({ type: 'show', to: 'Screen 5', text: 'chop', style: 'word' }));
     await waitFor(() => expect(screen.getByText('chop')).toBeTruthy());
-    expect(localStorage.getItem('og-lesson-app:screen-name')).toBe('Screen 5');
+    expect(localStorage.getItem('structured-literacy:screen-name')).toBe('Screen 5');
     fireEvent.click(screen.getByRole('button', { name: 'Leave' }));
     teacher.close();
   });

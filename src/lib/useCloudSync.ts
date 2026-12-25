@@ -9,7 +9,7 @@ export type CloudStatus =
   | { kind: 'saving' }
   | { kind: 'error'; message: string };
 
-const BEFORE_SYNC_KEY = 'og-lesson-app:v1:before-first-sync';
+const BEFORE_SYNC_KEY = 'structured-literacy:v1:before-first-sync';
 
 /**
  * Keeps a locked copy of the app's data in Supabase while connected.

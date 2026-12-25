@@ -3,6 +3,10 @@ import ReactDOM from 'react-dom/client';
 import App from './App';
 import { ConfirmProvider } from './lib/confirm';
 import './styles.css';
+import { moveOldKeys } from './lib/renameKeys';
+
+// Saved data from when the app was called OG Lessons.
+moveOldKeys();
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>

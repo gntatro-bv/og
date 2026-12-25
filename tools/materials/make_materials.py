@@ -401,26 +401,28 @@ def dictation(cfg, out):
             y -= 0.34 * IN
             d.text(M + 0.3 * IN, y, f'{n}.  {item}', 14)
     d.page()
-    # Student pages: numbered handwriting lines, up to 10 to a page.
-    per = 10
+    # Student pages: numbered triline writing lines (solid top, dashed middle,
+    # solid base, darker), 5 to a page, with room between the lines and between items.
+    per = 5
     pages = (len(items) + per - 1) // per
     for pg in range(pages):
         y = d.folder_header(f"Dictation · {cfg['label']}", f'Page {pg + 1} of {pages}')
-        gap = (y - M) / per
+        slot = (y - M) / per
+        hgt = 1.0 * IN  # top line to base line: half an inch between each line
+        assert hgt < slot - 0.45 * IN, 'writing lines would crowd each other'
         for i in range(min(per, len(items) - pg * per)):
-            top = y - i * gap - 0.15 * IN
-            hgt = gap * 0.62
+            top = y - i * slot - (slot - hgt) / 2
             base = top - hgt
             mid = base + hgt / 2
-            d.text(M, base + 4, f'{pg * per + i + 1}.', 14)
-            x1, x2 = M + 0.35 * IN, W - M
-            d.c.setLineWidth(0.6)
-            d.c.setDash(2, 3)
-            d.c.line(x1, top, x2, top)  # top line, dotted
-            d.c.line(x1, mid, x2, mid)  # middle line, dotted
-            d.c.setDash()
+            x1, x2 = M + 0.4 * IN, W - M
+            d.text(M, base + 6, f'{pg * per + i + 1}.', 18)
             d.c.setLineWidth(1.2)
-            d.c.line(x1, base, x2, base)  # base line
+            d.c.line(x1, top, x2, top)  # top line
+            d.c.setDash(8, 5)
+            d.c.line(x1, mid, x2, mid)  # dashed middle line, same weight so it shows
+            d.c.setDash()
+            d.c.setLineWidth(2.5)
+            d.c.line(x1, base, x2, base)  # base line, darker
         d.page()
     d.save()
 

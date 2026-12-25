@@ -79,3 +79,36 @@ describe('previewImport and applyImport', () => {
     ]);
   });
 });
+
+describe('one column per skill', () => {
+  const data = sampleData();
+  const sheet = [
+    ['Skill 1', 'Skill 7', 'Skill 18'],
+    ['t,p,n,a,m', 'ch /ch/', 'VC/CV Words\n(RABBIT) Words'],
+    ['man', 'chip', 'magnet'],
+    ['Pam', 'bench', 'dolphin'],
+    ['ant', '', ''],
+  ]
+    .map((r) => r.map((c) => (/[\n,]/.test(c) ? `"${c}"` : c)).join(','))
+    .join('\n');
+
+  it("reads each column's words with that skill, skips the names row, and keeps names capitalised", () => {
+    const rows = previewImport(sheet, { ...data, words: [] });
+    expect(rows.map((r) => r.text)).toEqual(['man', 'Pam', 'ant', 'chip', 'bench', 'magnet', 'dolphin']);
+    expect(rows.find((r) => r.text === 'man')!.sheetSkillId).toBe('sk-tpnam');
+    expect(rows.find((r) => r.text === 'Pam')!.tags).toContain('name');
+  });
+
+  it('flags words that need a later skill, and keeps the sheet skill', () => {
+    const rows = previewImport(sheet, { ...data, words: [] });
+    expect(rows.find((r) => r.text === 'ant')!.note).toMatch(/13\. final l-blends, after skill 1/);
+    expect(rows.find((r) => r.text === 'bench')!.note).toMatch(/after skill 7/);
+    // magnet's gn isn't silent, so it isn't flagged.
+    expect(rows.find((r) => r.text === 'magnet')!.note).toBeUndefined();
+    const dolphin = rows.find((r) => r.text === 'dolphin')!;
+    expect(dolphin.note).toMatch(/96\. ph/);
+    expect(dolphin.skillIds).not.toContain('sk-ph');
+    expect(dolphin.skillIds).toContain('sk-vc-cv');
+    expect(rows.find((r) => r.text === 'man')!.note).toBeUndefined();
+  });
+});

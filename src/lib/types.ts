@@ -1,4 +1,4 @@
-// Core data shapes for the OG lesson app.
+// Core data shapes for the Structured Literacy app.
 //
 // The model is built around the scope and sequence: an ordered list of
 // skills. Each skill introduces one or more cards (graphemes like "sh").

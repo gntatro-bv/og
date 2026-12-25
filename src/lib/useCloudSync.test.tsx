@@ -47,7 +47,7 @@ describe('useCloudSync', () => {
     await waitFor(() => expect(replace).toHaveBeenCalledWith(remote));
     expect(result.current.status).toEqual({ kind: 'saved', at: '2026-12-18T20:00:00Z' });
     expect(mocks.stored).toEqual(config);
-    expect(JSON.parse(localStorage.getItem('og-lesson-app:v1:before-first-sync')!).words.length).toBe(local.words.length);
+    expect(JSON.parse(localStorage.getItem('structured-literacy:v1:before-first-sync')!).words.length).toBe(local.words.length);
     expect(mocks.saveRemote).not.toHaveBeenCalled();
   });
 
@@ -73,7 +73,7 @@ describe('useCloudSync', () => {
 
   it('shows a plain error, and stops on disconnect', async () => {
     mocks.stored = config;
-    mocks.loadRemote.mockRejectedValue(new Error('The OG tables are not in Supabase yet.'));
+    mocks.loadRemote.mockRejectedValue(new Error('The Structured Literacy tables are not in Supabase yet.'));
     const data = sampleData();
     const replace = vi.fn();
     const { result } = renderHook(() => useCloudSync(data, replace));

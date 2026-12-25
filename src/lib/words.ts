@@ -88,7 +88,11 @@ export function suggestSkillIds(text: string, skills: Skill[]): string[] {
   const concepts = conceptSkillIds(text).filter((id) => ids.has(id));
   // -ed only says /əd/ after t or d: drop that card's skill when another -ed skill applies.
   const ed = concepts.some((id) => id === 'sk-ed-d' || id === 'sk-ed-t');
-  return [...new Set([...fromCards.filter((id) => !(ed && id === 'sk-ed-ed')), ...concepts])];
+  const w = text.trim().toLowerCase();
+  // Silent gn and mb are only silent at the start or end (gnat, sign, lamb), not in magnet or number.
+  const notHere = (id: string) =>
+    (id === 'sk-gn' && !/^gn|gn$/.test(w)) || (id === 'sk-mb' && !/mb$/.test(w)) || (ed && id === 'sk-ed-ed');
+  return [...new Set([...fromCards.filter((id) => !notHere(id)), ...concepts])];
 }
 
 const VOWEL = /[aeiouy]/;
@@ -99,7 +103,9 @@ const INITIAL_R = ['br', 'cr', 'dr', 'fr', 'gr', 'pr', 'tr'];
 const FINAL_S = ['sk', 'sp', 'st'];
 const FINAL_L = ['ld', 'lf', 'lk', 'lp', 'lt'];
 /** Two different consonant sounds at the end (nest, jump, milk, bench), not a digraph or a double letter. */
-function finalBlend(base: string): boolean {
+function finalBlend(word: string): boolean {
+  // A plural or verb -s isn't a blend: chips, shops, cats (but nests still ends in st).
+  const base = /[^aeiouys]s$/.test(word) && word.length > 3 ? word.slice(0, -1) : word;
   const tail = base.replace(/(tch|ch|sh|th|ck|ng|nk|ph|wh)$/, (d) => (d === 'ch' || d === 'tch' ? '#' : d === 'sh' || d === 'th' ? '%' : ''));
   // A consonant before a ch/sh/th ending (bench, filth) counts too.
   const m = tail.match(/([bcdfghjklmnpqrstvwxz])([bcdfghjklmnpqrstvwxz#%])$/);
@@ -111,7 +117,7 @@ function finalBlend(base: string): boolean {
   return a !== 'r' && a !== 'w' && a !== 'y'; // ar, or, er... and vowel teams aren't blends
 }
 
-const NOT_ED = new Set(['bed', 'red', 'fed', 'led', 'wed', 'shed', 'sled', 'fled', 'sped', 'bled', 'bred', 'ted', 'need', 'seed', 'feed', 'weed', 'reed', 'speed', 'greed', 'breed']);
+const NOT_ED = new Set(['hundred', 'indeed', 'kindred', 'sacred', 'bed', 'red', 'fed', 'led', 'wed', 'shed', 'sled', 'fled', 'sped', 'bled', 'bred', 'ted', 'need', 'seed', 'feed', 'weed', 'reed', 'speed', 'greed', 'breed']);
 
 /**
  * Skills a word needs that aren't one spelling, which the cards alone can't

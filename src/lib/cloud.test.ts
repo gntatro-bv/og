@@ -10,12 +10,12 @@ function fakeSupabase() {
   vi.stubGlobal('fetch', async (url: string, init: RequestInit) => {
     const body = JSON.parse(init.body as string);
     calls.push({ url, headers: init.headers as Record<string, string>, body });
-    if (url.endsWith('/rpc/og_vault_put')) {
+    if (url.endsWith('/rpc/sl_vault_put')) {
       const at = '2026-12-19T03:00:00+00:00';
       rows.set(body.p_id, { payload: body.p_payload, updated_at: at });
       return new Response(JSON.stringify(at), { status: 200 });
     }
-    if (url.endsWith('/rpc/og_vault_get')) {
+    if (url.endsWith('/rpc/sl_vault_get')) {
       const row = rows.get(body.p_id);
       return new Response(JSON.stringify(row ? [row] : []), { status: 200 });
     }
@@ -51,9 +51,9 @@ describe('cloud', () => {
   });
 
   it('explains when the SQL has not been run', async () => {
-    vi.stubGlobal('fetch', async () => new Response('{"message":"Could not find the function public.og_vault_get"}', { status: 404 }));
+    vi.stubGlobal('fetch', async () => new Response('{"message":"Could not find the function public.sl_vault_get"}', { status: 404 }));
     await expect(loadRemote({ url: 'https://abc.supabase.co', anonKey: 'k', code: formatCode(randomSecret()) })).rejects.toThrow(
-      'Run supabase/migrations/0001_og_first_slice.sql first',
+      'Run supabase/migrations/0001_structured_literacy.sql first',
     );
   });
 });
