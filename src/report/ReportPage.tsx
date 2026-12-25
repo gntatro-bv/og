@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import { COMPONENT_LABEL } from '../lib/lesson';
 import {
   byPart,
@@ -41,7 +41,7 @@ export default function ReportPage({ data, update }: Pick<PageProps, 'data'> & {
       ? [who.slice(2)]
       : [];
   const filter = { studentIds, from, to, components: part === 'all' ? ('all' as const) : [part] };
-  const misses = useMemo(() => filterMisses(data, filter), [data, who, from, to, part]); // eslint-disable-line react-hooks/exhaustive-deps
+  const misses = filterMisses(data, filter);
   const sessions = sessionCount(data, filter);
   const target: DrillTarget | null = who.startsWith('g:')
     ? { kind: 'group', groupId: who.slice(2) }

@@ -482,3 +482,25 @@ describe('mastery check', () => {
     expect(saved().groups[0].settings.pointerSkillId).not.toBe('sk-sh');
   });
 });
+
+describe('backup', () => {
+  it('refuses a pasted file that isn\'t a backup, and loads one that is', async () => {
+    render(
+      <ConfirmProvider>
+        <App />
+      </ConfirmProvider>,
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Backup' }));
+    fireEvent.click(screen.getByText('Paste a copied backup instead'));
+    fireEvent.change(screen.getByLabelText('Backup text'), { target: { value: '{"hello":1}' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Load pasted backup' }));
+    expect(await screen.findByText(/isn't an OG Lessons backup/)).toBeTruthy();
+
+    const copy = { ...saved(), words: [{ id: 'w-x', text: 'zzz', skillIds: [], tags: [] }] };
+    fireEvent.change(screen.getByLabelText('Backup text'), { target: { value: JSON.stringify(copy) } });
+    fireEvent.click(screen.getByRole('button', { name: 'Load pasted backup' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Replace' }));
+    await waitFor(() => expect(saved().words).toHaveLength(1));
+  });
+});

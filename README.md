@@ -251,7 +251,7 @@ opened online.
 
 ## Running it on your computer
 
-You need [Node.js](https://nodejs.org) (version 20 or newer).
+You need [Node.js](https://nodejs.org) (version 22 or newer).
 
 ```
 npm install
@@ -260,11 +260,14 @@ npm run dev
 
 Then open the address it prints (usually http://localhost:5173). To use it from
 an iPad on the same Wi-Fi, run `npm run dev -- --host` and open the "Network"
-address it prints on the iPad.
+address it prints on the iPad. (Student screens and Supabase locking need a
+secure https address, so try those from the web address instead.)
 
 Other commands:
 
 - `npm test` runs the automatic checks.
+- `npm run lint` looks over the code for mistakes.
+- `npm run check` runs the type check, the code check and the tests together.
 - `npm run build` makes the finished files in `dist/` for hosting.
 
 ## How the code is laid out

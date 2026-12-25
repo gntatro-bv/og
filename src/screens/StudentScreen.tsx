@@ -35,12 +35,14 @@ export default function StudentScreen({ join, onLeave }: { join: JoinInfo; onLea
         setStatus(s);
         if (s === 'open') void opened?.send({ type: 'hello', screen: name });
       },
-    ).then((l) => {
-      if (cancelled) return l.close();
-      opened = l;
-      link.current = l;
-      void l.send({ type: 'hello', screen: name });
-    });
+    )
+      .then((l) => {
+        if (cancelled) return l.close();
+        opened = l;
+        link.current = l;
+        void l.send({ type: 'hello', screen: name });
+      })
+      .catch(() => !cancelled && setStatus('error'));
     return () => {
       cancelled = true;
       opened?.close();

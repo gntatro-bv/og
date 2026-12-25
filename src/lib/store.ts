@@ -62,25 +62,33 @@ export class BrowserStore implements Store {
 }
 
 /** Fill in anything missing from older saved data so the app never crashes on load. */
-export function migrate(input: Partial<AppData>): AppData {
+/** Does this look like OG Lessons data (from a backup file or saved copy)? */
+export function looksLikeAppData(x: unknown): x is Partial<AppData> {
+  return !!x && typeof x === 'object' && !Array.isArray(x) && Array.isArray((x as Partial<AppData>).skills);
+}
+
+/** Fill in anything missing or damaged, so older or partial data still opens. */
+export function migrate(raw: unknown): AppData {
   const base = sampleData();
+  const input: Partial<AppData> = raw && typeof raw === 'object' && !Array.isArray(raw) ? (raw as Partial<AppData>) : {};
+  const list = <T,>(x: T[] | undefined, fallback: T[]): T[] => (Array.isArray(x) ? x : fallback);
+  const reasons = list(input.missReasons, base.missReasons);
+  const prefs = input.prefs && typeof input.prefs === 'object' ? input.prefs : ({} as Partial<AppData['prefs']>);
   return {
     version: 1,
-    skills: input.skills ?? base.skills,
-    students: input.students ?? [],
-    groups: input.groups ?? [],
-    words: input.words ?? [],
+    skills: list(input.skills, base.skills),
+    students: list(input.students, []),
+    groups: list(input.groups, []),
+    words: list(input.words, []),
     // Data saved before the reading part had no sentences: start with the samples.
-    sentences: input.sentences ?? base.sentences,
+    sentences: list(input.sentences, base.sentences),
     // Keep the teacher's reasons, and add any new built-in ones they don't have yet.
-    missReasons: input.missReasons
-      ? [...input.missReasons, ...base.missReasons.filter((r) => !input.missReasons!.some((x) => x.id === r.id))]
-      : base.missReasons,
-    sessions: input.sessions ?? [],
-    misses: input.misses ?? [],
-    lessons: input.lessons ?? [],
-    paScores: input.paScores ?? [],
-    prefs: { ...base.prefs, ...(input.prefs ?? {}), handwriting: { ...base.prefs.handwriting, ...(input.prefs?.handwriting ?? {}) } },
+    missReasons: [...reasons, ...base.missReasons.filter((r) => !reasons.some((x) => x.id === r.id))],
+    sessions: list(input.sessions, []),
+    misses: list(input.misses, []),
+    lessons: list(input.lessons, []),
+    paScores: list(input.paScores, []),
+    prefs: { ...base.prefs, ...prefs, handwriting: { ...base.prefs.handwriting, ...(prefs.handwriting ?? {}) } },
   };
 }
 
