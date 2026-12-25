@@ -819,3 +819,29 @@ describe('sound boxes', () => {
     expect(screen.queryByRole('dialog', { name: 'Sound boxes' })).toBeNull();
   });
 });
+
+describe('scan to join', () => {
+  it('shows a QR code for each screen from settings', () => {
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Student screens' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Show QR codes to scan' }));
+    const panel = screen.getByRole('dialog', { name: 'Scan to join' });
+    expect(within(panel).getByRole('img', { name: 'QR code for Screen 1' })).toBeTruthy();
+    fireEvent.click(within(panel).getByRole('radio', { name: '4' }));
+    expect(within(panel).getByRole('img', { name: 'QR code for Screen 4' })).toBeTruthy();
+    fireEvent.click(within(panel).getByRole('button', { name: 'Done' }));
+    expect(screen.queryByRole('dialog', { name: 'Scan to join' })).toBeNull();
+  });
+
+  it('a scanned code for one screen opens straight to it, with no picking', async () => {
+    window.location.hash = '#screen=ABCD-EFGH-JKMN-PQRS&n=5';
+    render(<App />);
+    const teacher = await openScreenLink({ code: 'ABCD-EFGH-JKMN-PQRS' }, () => {}, () => {});
+    await act(() => teacher.send({ type: 'show', to: 'Screen 5', text: 'chop', style: 'word' }));
+    await waitFor(() => expect(screen.getByText('chop')).toBeTruthy());
+    expect(localStorage.getItem('og-lesson-app:screen-name')).toBe('Screen 5');
+    fireEvent.click(screen.getByRole('button', { name: 'Leave' }));
+    teacher.close();
+  });
+});

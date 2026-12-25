@@ -80,7 +80,18 @@ function loadName(): string {
 
 /** A student's iPad: shows whatever the teacher's device sends, big. */
 export default function StudentScreen({ join, onLeave }: { join: JoinInfo; onLeave: () => void }) {
-  const [name, setName] = useState(loadName);
+  // A screen's own QR code or link names it; otherwise ask which screen this is.
+  const [name, setName] = useState(() => {
+    if (join.name) {
+      try {
+        localStorage.setItem(NAME_KEY, join.name);
+      } catch {
+        /* storage blocked */
+      }
+      return join.name;
+    }
+    return loadName();
+  });
   const [status, setStatus] = useState<LinkStatus>('connecting');
   const [shown, setShown] = useState<{ text: string; style: ScreenStyle; choices?: string[] } | null>(null);
   const [divider, setDivider] = useState<DividerContent | null>(null);

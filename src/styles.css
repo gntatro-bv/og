@@ -475,3 +475,18 @@ textarea {
 .tile { min-width: min(13vw, 7rem); height: min(13vw, 7rem); padding: 0 0.6rem; border-radius: 12px; border: 2px solid #c98a00; background: #fff4cc; font-size: min(7vw, 4rem); font-weight: 700; color: var(--ink); }
 .tile:disabled { background: var(--bg); border: 2px dashed var(--line); }
 .tiles-actions { display: flex; gap: 0.6rem; }
+
+/* Scan to join */
+.qr-panel { max-width: 520px; }
+.qr-big { display: flex; flex-direction: column; align-items: center; gap: 0.3rem; margin: 0.8rem 0; }
+.qr-code { display: block; max-width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); }
+.qr-caption { margin: 0; font-weight: 700; font-size: 1.2rem; }
+.qr-print { display: none; }
+@media print {
+  html.print-qr body * { visibility: hidden; }
+  html.print-qr .qr-print, html.print-qr .qr-print * { visibility: visible; }
+  html.print-qr .qr-print { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.4in; position: absolute; inset: 0; padding: 0.4in; background: #fff; }
+  html.print-qr .qr-card { display: flex; flex-direction: column; align-items: center; break-inside: avoid; }
+  html.print-qr .qr-card p { margin: 0.1in 0 0; font: 700 16pt system-ui, sans-serif; color: #000; }
+  html.print-qr .qr-code { border: none; width: 2.4in; height: 2.4in; }
+}

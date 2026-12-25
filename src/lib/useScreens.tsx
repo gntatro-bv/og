@@ -54,6 +54,8 @@ export interface JoinInfo {
   code: string;
   url?: string;
   anonKey?: string;
+  /** A link for one screen ("Screen 2") opens straight to it. */
+  name?: string;
 }
 
 export function joinLink(base: string, info: JoinInfo): string {
@@ -62,6 +64,8 @@ export function joinLink(base: string, info: JoinInfo): string {
     params.set('u', info.url);
     params.set('k', info.anonKey);
   }
+  const n = info.name?.match(/^Screen ([1-8])$/)?.[1];
+  if (n) params.set('n', n);
   return `${base.split('#')[0]}#${params.toString()}`;
 }
 
@@ -72,7 +76,9 @@ export function parseJoinHash(hash: string): JoinInfo | null {
   if (!code) return null;
   const url = params.get('u') ?? undefined;
   const anonKey = params.get('k') ?? undefined;
-  return url && anonKey ? { code, url, anonKey } : { code };
+  const n = params.get('n');
+  const name = n && /^[1-8]$/.test(n) ? { name: `Screen ${n}` } : {};
+  return url && anonKey ? { code, url, anonKey, ...name } : { code, ...name };
 }
 
 export function loadJoin(): JoinInfo | null {
