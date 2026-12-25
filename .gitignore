@@ -4,3 +4,5 @@ dist
 .env.local
 *.log
 *.tsbuildinfo
+# Printables are made by npm run materials (and in CI)
+public/materials/

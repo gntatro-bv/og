@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "test": "vitest run",
     "lint": "eslint .",
-    "check": "tsc -b && eslint . && vitest run"
+    "check": "tsc -b && eslint . && vitest run",
+    "materials": "python3 tools/materials/publish.py"
   },
   "dependencies": {
     "qrcode-generator": "^2.0.4",
