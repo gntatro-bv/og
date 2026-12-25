@@ -98,6 +98,19 @@ const INITIAL_L = ['bl', 'cl', 'fl', 'gl', 'pl', 'sl'];
 const INITIAL_R = ['br', 'cr', 'dr', 'fr', 'gr', 'pr', 'tr'];
 const FINAL_S = ['sk', 'sp', 'st'];
 const FINAL_L = ['ld', 'lf', 'lk', 'lp', 'lt'];
+/** Two different consonant sounds at the end (nest, jump, milk, bench), not a digraph or a double letter. */
+function finalBlend(base: string): boolean {
+  const tail = base.replace(/(tch|ch|sh|th|ck|ng|nk|ph|wh)$/, (d) => (d === 'ch' || d === 'tch' ? '#' : d === 'sh' || d === 'th' ? '%' : ''));
+  // A consonant before a ch/sh/th ending (bench, filth) counts too.
+  const m = tail.match(/([bcdfghjklmnpqrstvwxz])([bcdfghjklmnpqrstvwxz#%])$/);
+  if (!m) return false;
+  const [, a, b] = m;
+  if (a === b) return false; // ll, ss, ff...
+  if (base.endsWith('ng') || base.endsWith('nk')) return false; // their own skills
+  if (FINAL_L.includes(a + b)) return true;
+  return a !== 'r' && a !== 'w' && a !== 'y'; // ar, or, er... and vowel teams aren't blends
+}
+
 const NOT_ED = new Set(['bed', 'red', 'fed', 'led', 'wed', 'shed', 'sled', 'fled', 'sped', 'bled', 'bred', 'ted', 'need', 'seed', 'feed', 'weed', 'reed', 'speed', 'greed', 'breed']);
 
 /**
@@ -131,7 +144,11 @@ export function conceptSkillIds(text: string): string[] {
   const end = base.slice(-2);
   const oneSyllable = (base.match(/[aeiou]+/g) ?? []).length === 1 && !base.endsWith('e');
   if (oneSyllable && FINAL_S.includes(end)) out.push('sk-final-s-blends');
-  if (oneSyllable && FINAL_L.includes(end) && !/(ild|ind|old|olt|ost|oll)$/.test(base)) out.push('sk-final-l-blends');
+  else if (oneSyllable && !/(ild|ind|old|olt|ost|oll)$/.test(base) && finalBlend(base)) {
+    // Final l-blends, and (Garrett, Dec 2026) every other final blend (mp, nd, nt, ft, pt...), which his
+    // sequence teaches with final blends though it doesn't name them.
+    out.push('sk-final-l-blends');
+  }
   return out;
 }
 

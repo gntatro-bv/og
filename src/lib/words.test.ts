@@ -32,6 +32,9 @@ describe('suggestSkillIds', () => {
     expect(suggestSkillIds('milk', skills)).toContain('sk-final-l-blends');
     expect(suggestSkillIds('ship', skills)).not.toContain('sk-initial-s-blends');
     expect(suggestSkillIds('cold', skills)).not.toContain('sk-final-l-blends');
+    // Other final blends wait for final blends too (Garrett, Dec 2026).
+    for (const w of ['jump', 'sand', 'tent', 'soft', 'bench']) expect(suggestSkillIds(w, skills)).toContain('sk-final-l-blends');
+    for (const w of ['duck', 'sing', 'pink', 'bell', 'farm', 'box']) expect(suggestSkillIds(w, skills)).not.toContain('sk-final-l-blends');
   });
   it('sends care to -are, not a-e', () => {
     expect(suggestSkillIds('care', skills).sort()).toEqual(['sk-are', 'sk-blroc'].sort());
