@@ -3,6 +3,7 @@
 
 import { DEFAULT_QUEUE_ORDER, type AppData, type Card, type MissReason, type Sentence, type Skill, type SkillCategory, type Word } from './types';
 import { suggestSkillIds } from './words';
+import { addRedWordsToBank, defaultRedWords } from './hfw';
 
 type SeedSkill = [id: string, name: string, category: SkillCategory, graphemes: string[], vowel?: boolean];
 
@@ -254,7 +255,7 @@ export function sampleData(): AppData {
         settings: { pointerSkillId: pointer, mode: 'through-pointer', tickedSkillIds: [] },
       },
     ],
-    words: sampleWords(skills),
+    words: addRedWordsToBank(sampleWords(skills), defaultRedWords(), (r) => `word-${r.id}`),
     sentences: sampleSentences(),
     missReasons: defaultMissReasons(),
     sessions: [],
@@ -263,7 +264,7 @@ export function sampleData(): AppData {
     paScores: [],
     serviceLog: [],
     pictures: [],
-    redWords: [],
+    redWords: defaultRedWords(),
     prefs: {
       shuffleVisualDrill: true,
       shuffleAuditoryDrill: true,

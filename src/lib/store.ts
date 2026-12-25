@@ -5,6 +5,7 @@
 // (see supabase/migrations and the README), without changing the screens.
 
 import { sampleData } from './seed';
+import { addRedWordsToBank, defaultRedWords } from './hfw';
 import type { AppData } from './types';
 
 export interface Store {
@@ -73,13 +74,19 @@ export function migrate(raw: unknown): AppData {
   const input: Partial<AppData> = raw && typeof raw === 'object' && !Array.isArray(raw) ? (raw as Partial<AppData>) : {};
   const list = <T,>(x: T[] | undefined, fallback: T[]): T[] => (Array.isArray(x) ? x : fallback);
   const reasons = list(input.missReasons, base.missReasons);
+  // Data from before the red word order gets Garrett's HFW list to start, with its words in the bank.
+  const startRed = !Array.isArray(input.redWords);
+  const redWords = list(input.redWords, defaultRedWords()).filter(
+    (r): r is AppData['redWords'][number] => !!r && typeof r.id === 'string' && typeof r.text === 'string' && !!r.text.trim(),
+  );
+  const words = list(input.words, []);
   const prefs = input.prefs && typeof input.prefs === 'object' ? input.prefs : ({} as Partial<AppData['prefs']>);
   return {
     version: 1,
     skills: list(input.skills, base.skills),
     students: list(input.students, []),
     groups: list(input.groups, []),
-    words: list(input.words, []),
+    words: startRed ? addRedWordsToBank(words, redWords, (r) => `word-${r.id}`) : words,
     // Data saved before the reading part had no sentences: start with the samples.
     sentences: list(input.sentences, base.sentences),
     // Keep the teacher's reasons, and add any new built-in ones they don't have yet.
@@ -90,9 +97,7 @@ export function migrate(raw: unknown): AppData {
     paScores: list(input.paScores, []),
     serviceLog: list(input.serviceLog, []),
     pictures: list(input.pictures, []),
-    redWords: list(input.redWords, []).filter(
-      (r): r is AppData['redWords'][number] => !!r && typeof r.id === 'string' && typeof r.text === 'string' && !!r.text.trim(),
-    ),
+    redWords,
     prefs: { ...base.prefs, ...prefs, handwriting: { ...base.prefs.handwriting, ...(prefs.handwriting ?? {}) } },
   };
 }

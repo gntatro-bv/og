@@ -886,15 +886,25 @@ describe('take-home sheets', () => {
 });
 
 describe('red word tracker', () => {
-  it('loads an order, puts red words up to the pointer in lessons, and shows each student in the report', () => {
-    render(<App />);
+  it('loads an order, puts red words up to the pointer in lessons, and shows each student in the report', async () => {
+    render(
+      <ConfirmProvider>
+        <App />
+      </ConfirmProvider>,
+    );
     fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
     fireEvent.click(screen.getByRole('button', { name: 'Red words' }));
+    // It starts with the HFW list.
+    expect(screen.getByText(/Your order · 205 words/)).toBeTruthy();
+    expect(screen.getByText('Kindergarten')).toBeTruthy();
+    fireEvent.click(screen.getByText('Replace the whole order'));
     fireEvent.change(screen.getByLabelText('Paste your red word order'), {
       target: { value: 'List 1: the, said, was\nList 2: of, to, from, what' },
     });
     expect(screen.getByText(/7 words/)).toBeTruthy();
-    fireEvent.click(screen.getByRole('button', { name: 'Use this order' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Replace my red word order' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Replace' }));
+    await waitFor(() => expect(saved().redWords).toHaveLength(7));
     expect(saved().redWords.map((r: { text: string }) => r.text)).toEqual(['the', 'said', 'was', 'of', 'to', 'from', 'what']);
     expect(screen.getByText(/Your order · 7 words/)).toBeTruthy();
     expect(screen.getByText('List 2')).toBeTruthy();

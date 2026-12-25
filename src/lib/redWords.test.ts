@@ -107,3 +107,18 @@ describe('red word tracking', () => {
     expect(advice.next.map((r) => r.text)).toEqual(['from', 'what']);
   });
 });
+
+describe('the starting HFW list', () => {
+  it('is Garrett\'s 205 words in his order, by grade, and new data starts with it', async () => {
+    const { HFW_LIST, defaultRedWords } = await import('./hfw');
+    expect(HFW_LIST).toHaveLength(205);
+    const order = defaultRedWords();
+    expect(order.slice(0, 5).map((r) => r.text)).toEqual(['I', 'a', 'the', 'to', 'play']);
+    expect(order[75]).toMatchObject({ text: 'of', list: '1st grade' });
+    expect(order[204]).toMatchObject({ text: 'carry', list: '3rd grade' });
+    expect(new Set(order.map((r) => r.text.toLowerCase())).size).toBe(205);
+    const data = sampleData();
+    expect(data.redWords).toHaveLength(205);
+    for (const r of data.redWords) expect(data.words.some((w) => w.text.toLowerCase() === r.text.toLowerCase())).toBe(true);
+  });
+});
