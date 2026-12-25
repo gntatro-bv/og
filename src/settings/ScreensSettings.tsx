@@ -50,6 +50,23 @@ export default function ScreensSettings({ onJoin }: { onJoin: (j: JoinInfo) => v
         {setup.mode === 'supabase' && !cloud && (
           <p className="notice">Connect Supabase first (Settings → Supabase). Screens use the same project address and key.</p>
         )}
+        <p className="field-label">What students see</p>
+        <div className="chip-row" role="group" aria-label="What students see">
+          {([0, 2, 3, 4] as const).map((n) => (
+            <button
+              key={n}
+              className={(setup.choices ?? 0) === n ? 'chip on' : 'chip'}
+              aria-pressed={(setup.choices ?? 0) === n}
+              onClick={() => change({ choices: n })}
+            >
+              {n === 0 ? 'The card or word' : `Pick from ${n}`}
+            </button>
+          ))}
+        </div>
+        <p className="hint">
+          Pick from 2, 3 or 4: you say the sound or word, and students point to or tap it, which works well for AAC users.
+          Their picks show up in the bar at the top. In this mode the auditory drill goes to the screens too.
+        </p>
         <p className="label">Screen code</p>
         <p className="vault-code">{setup.code}</p>
         <div className="form-actions">

@@ -19,9 +19,12 @@ const ALPHABET = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
 export type ScreenStyle = 'card' | 'vowel' | 'word' | 'sentence';
 
 export type ScreenMessage =
-  | { type: 'show'; to: string; text: string; style: ScreenStyle }
+  /** choices: when set, the screen shows these to pick from instead of the text itself. */
+  | { type: 'show'; to: string; text: string; style: ScreenStyle; choices?: string[] }
   | { type: 'clear'; to: string }
-  | { type: 'hello'; screen: string };
+  | { type: 'hello'; screen: string }
+  /** A student screen's pick, sent back to the teacher's device. */
+  | { type: 'answer'; screen: string; target: string; picked: string };
 
 export interface ScreenLinkConfig {
   code: string;
@@ -93,6 +96,28 @@ export async function unlockMessage(key: CryptoKey, sealed: string): Promise<Scr
   } catch {
     return null; // wrong code or damaged message
   }
+}
+
+/**
+ * A field of `size` choices: the answer plus others from the pool, mixed up.
+ * Others of the same length come first, so a card isn't given away by its size.
+ * Fewer than `size` when the pool is small; null when there's nothing to choose from.
+ */
+export function choiceField(answer: string, pool: string[], size: number, random: () => number = Math.random): string[] | null {
+  if (size < 2) return null;
+  const others = [...new Set(pool.filter((p) => p && p !== answer))];
+  if (others.length === 0) return null;
+  const mix = <T,>(xs: T[]) => {
+    const a = [...xs];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  };
+  const near = mix(others.filter((o) => Math.abs(o.length - answer.length) <= 1));
+  const far = mix(others.filter((o) => Math.abs(o.length - answer.length) > 1));
+  return mix([answer, ...[...near, ...far].slice(0, size - 1)]);
 }
 
 /** Does a message meant for `to` apply to this screen? */

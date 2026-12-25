@@ -17,7 +17,8 @@ function loadName(): string {
 export default function StudentScreen({ join, onLeave }: { join: JoinInfo; onLeave: () => void }) {
   const [name, setName] = useState(loadName);
   const [status, setStatus] = useState<LinkStatus>('connecting');
-  const [shown, setShown] = useState<{ text: string; style: ScreenStyle } | null>(null);
+  const [shown, setShown] = useState<{ text: string; style: ScreenStyle; choices?: string[] } | null>(null);
+  const [picked, setPicked] = useState<string | null>(null);
   const link = useRef<ScreenLink | null>(null);
 
   useEffect(() => {
@@ -27,8 +28,10 @@ export default function StudentScreen({ join, onLeave }: { join: JoinInfo; onLea
     openScreenLink(
       { code: join.code, cloud: join.url && join.anonKey ? { url: join.url, anonKey: join.anonKey } : null },
       (m) => {
-        if (m.type === 'show' && isForScreen(m.to, name)) setShown({ text: m.text, style: m.style });
-        else if (m.type === 'clear' && isForScreen(m.to, name)) setShown(null);
+        if (m.type === 'show' && isForScreen(m.to, name)) {
+          setShown({ text: m.text, style: m.style, choices: m.choices });
+          setPicked(null);
+        } else if (m.type === 'clear' && isForScreen(m.to, name)) setShown(null);
       },
       (s) => {
         if (cancelled) return;
@@ -78,8 +81,27 @@ export default function StudentScreen({ join, onLeave }: { join: JoinInfo; onLea
   }
 
   return (
-    <div className={`student-screen ${shown?.style ?? ''}`} aria-label="Student screen">
-      {shown ? <span className="student-text">{shown.text}</span> : <span className="screen-wait">Ready</span>}
+    <div className={`student-screen ${shown?.choices ? 'choosing' : (shown?.style ?? '')}`} aria-label="Student screen">
+      {shown?.choices ? (
+        <div className={`choice-field n${shown.choices.length}`}>
+          {shown.choices.map((c) => (
+            <button
+              key={c}
+              className={picked === c ? 'choice picked' : 'choice'}
+              onClick={() => {
+                setPicked(c);
+                void link.current?.send({ type: 'answer', screen: name, target: shown.text, picked: c });
+              }}
+            >
+              {c}
+            </button>
+          ))}
+        </div>
+      ) : shown ? (
+        <span className="student-text">{shown.text}</span>
+      ) : (
+        <span className="screen-wait">Ready</span>
+      )}
       <div className="screen-corner">
         <span>
           {name} ·{' '}

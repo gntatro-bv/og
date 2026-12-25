@@ -454,6 +454,7 @@ function WordPart({
       {showing !== null && (
         <StudentView
           text={items[showing]}
+          pool={items}
           onBack={() => setShowing((i) => Math.max(0, (i ?? 0) - 1))}
           onNext={() => setShowing((i) => Math.min(items.length - 1, (i ?? 0) + 1))}
           onClose={() => setShowing(null)}
@@ -770,7 +771,7 @@ function GamePart({
   const over = played >= words.length;
   const turn = players[played % players.length];
   const word = words[played % words.length];
-  useSendToScreens(over ? null : word, 'word');
+  useSendToScreens(over ? null : word, 'word', words);
 
   if (words.length === 0) {
     return <p className="empty">No words in your bank fit this game yet. Add words in Settings → Word bank.</p>;
@@ -823,7 +824,14 @@ function GamePart({
         </>
       )}
       {showing && !over && (
-        <StudentView text={word} onBack={() => {}} onNext={() => setShowing(false)} onClose={() => setShowing(false)} />
+        <StudentView
+          text={word}
+          pool={words}
+          sendToScreens={false}
+          onBack={() => {}}
+          onNext={() => setShowing(false)}
+          onClose={() => setShowing(false)}
+        />
       )}
       {missing && !over && (
         <WordMissPanel
