@@ -1,0 +1,248 @@
+{
+  "num": 18,
+  "slug": "Skill 18",
+  "skillId": "sk-vc-cv",
+  "label": "Skill 18 · VC/CV Syllable Division",
+  "words": [
+    "rabbit",
+    "napkin",
+    "basket",
+    "sunset",
+    "magnet",
+    "mitten",
+    "kitten",
+    "muffin",
+    "insect",
+    "dentist",
+    "trumpet",
+    "problem",
+    "cobweb",
+    "invent",
+    "sudden",
+    "snippet",
+    "flatten",
+    "absent",
+    "contest",
+    "publish",
+    "goblet",
+    "velvet",
+    "bandit",
+    "nutmeg",
+    "fabric"
+  ],
+  "nonsense": [
+    "lomtip",
+    "rabnet",
+    "dugfin",
+    "sipnet",
+    "malbup"
+  ],
+  "red_words": [
+    "I",
+    "a",
+    "the",
+    "to",
+    "play",
+    "see",
+    "for",
+    "like",
+    "have",
+    "you",
+    "who",
+    "what",
+    "where",
+    "go",
+    "so",
+    "look",
+    "want",
+    "come",
+    "said",
+    "saw",
+    "be",
+    "he",
+    "she",
+    "me",
+    "we",
+    "black",
+    "blue",
+    "brown",
+    "yellow",
+    "are",
+    "little",
+    "with",
+    "find",
+    "no",
+    "they",
+    "help",
+    "jump",
+    "was",
+    "will",
+    "went",
+    "one",
+    "two",
+    "three",
+    "four",
+    "that",
+    "this",
+    "there",
+    "do",
+    "my",
+    "too",
+    "down",
+    "must",
+    "now",
+    "well",
+    "new",
+    "all",
+    "good",
+    "say",
+    "of",
+    "his",
+    "her",
+    "him",
+    "had",
+    "some",
+    "as",
+    "then",
+    "could",
+    "when",
+    "were",
+    "them",
+    "put",
+    "take",
+    "ask",
+    "an",
+    "over",
+    "just",
+    "from",
+    "any",
+    "how",
+    "know",
+    "every",
+    "old",
+    "by",
+    "after",
+    "pull",
+    "sit",
+    "tell",
+    "best",
+    "both",
+    "fast",
+    "wash",
+    "wish",
+    "six",
+    "seven"
+  ],
+  "sort": {
+    "title": "Sort the Words",
+    "groups": [
+      [
+        "same: rabbit",
+        [
+          "rabbit",
+          "mitten",
+          "kitten",
+          "bonnet"
+        ]
+      ],
+      [
+        "not the same: napkin",
+        [
+          "napkin",
+          "basket",
+          "magnet",
+          "sunset"
+        ]
+      ]
+    ],
+    "directions": "Cut out the words. Read each one. Glue it under same or not the same middle letters."
+  },
+  "sentences": [
+    "The rabbit hid in the basket.",
+    "Put the napkin on the desk.",
+    "The insect is on the mitten.",
+    "My dentist is fun.",
+    "The sunset is red.",
+    "Did you invent that?",
+    "A goblin hid in the cobweb.",
+    "Seven kids had muffins.",
+    "I can play the trumpet.",
+    "Six kittens sat in a basket."
+  ],
+  "passages": [
+    {
+      "title": "The Rabbit",
+      "lines": [
+        "A rabbit hid in a basket.",
+        "The basket had a napkin in it.",
+        "The rabbit sat on the napkin.",
+        "Then the rabbit had a nap.",
+        "What a fun basket!"
+      ]
+    },
+    {
+      "title": "The Contest",
+      "lines": [
+        "We had a contest.",
+        "Seven kids sat on a mat.",
+        "The kids had to hum on a trumpet.",
+        "Pam was the best.",
+        "Pam got a ribbon and a muffin.",
+        "It was a fun contest."
+      ]
+    },
+    {
+      "title": "Sunset",
+      "lines": [
+        "We sat on a hill at sunset.",
+        "The sun was red.",
+        "Bats went past us.",
+        "An insect sat on my mitten.",
+        "Then we went in.",
+        "What a sunset!"
+      ]
+    }
+  ],
+  "dictation": {
+    "sounds": [
+      "/ă/",
+      "/ĕ/",
+      "/ĭ/",
+      "/ŏ/",
+      "/ŭ/"
+    ],
+    "words": [
+      "rabbit",
+      "napkin",
+      "basket",
+      "sunset",
+      "magnet"
+    ],
+    "phrases": [
+      "a rabbit in a basket",
+      "seven napkins",
+      "the red sunset",
+      "a big magnet",
+      "an insect on a mitten",
+      "play the trumpet"
+    ],
+    "sentences": [
+      "The rabbit hid in the basket.",
+      "Did you invent that?",
+      "The insect is on the mitten.",
+      "I can play the trumpet."
+    ]
+  },
+  "sound_cards": [
+    {
+      "card": "VC|CV",
+      "sound": "split between the two consonants",
+      "key": "rab|bit"
+    },
+    {
+      "card": "closed",
+      "sound": "short vowel, ends with a consonant",
+      "key": "nap"
+    }
+  ]
+}

@@ -1,0 +1,290 @@
+{
+  "num": 13,
+  "slug": "Skill 13",
+  "skillId": "sk-final-l-blends",
+  "label": "Skill 13 · Final Blends",
+  "words": [
+    "jump",
+    "hand",
+    "tent",
+    "raft",
+    "lamp",
+    "sand",
+    "soft",
+    "camp",
+    "mint",
+    "bend",
+    "help",
+    "milk",
+    "belt",
+    "weld",
+    "held",
+    "silt",
+    "felt",
+    "melt",
+    "pelt",
+    "tilt",
+    "elf",
+    "self",
+    "gulp",
+    "kelp",
+    "pulp"
+  ],
+  "nonsense": [
+    "lomp",
+    "fent",
+    "gulk",
+    "pand",
+    "rilt"
+  ],
+  "red_words": [
+    "I",
+    "a",
+    "the",
+    "to",
+    "play",
+    "see",
+    "for",
+    "like",
+    "have",
+    "you",
+    "who",
+    "what",
+    "where",
+    "go",
+    "so",
+    "look",
+    "want",
+    "come",
+    "said",
+    "saw",
+    "be",
+    "he",
+    "she",
+    "me",
+    "we",
+    "black",
+    "blue",
+    "brown",
+    "yellow",
+    "are",
+    "little",
+    "with",
+    "find",
+    "no",
+    "they",
+    "help",
+    "jump",
+    "was",
+    "will",
+    "went",
+    "one",
+    "two",
+    "three",
+    "four",
+    "that",
+    "this",
+    "there",
+    "do",
+    "my",
+    "too",
+    "down",
+    "must",
+    "now",
+    "well",
+    "new",
+    "all",
+    "good",
+    "say",
+    "of",
+    "his",
+    "her",
+    "him",
+    "had",
+    "some",
+    "as",
+    "then",
+    "could",
+    "when",
+    "were",
+    "them",
+    "put",
+    "take",
+    "ask",
+    "an",
+    "over",
+    "just"
+  ],
+  "sort": {
+    "title": "Sort the Words",
+    "groups": [
+      [
+        "-lt",
+        [
+          "belt",
+          "melt",
+          "felt",
+          "tilt"
+        ]
+      ],
+      [
+        "-mp",
+        [
+          "jump",
+          "lamp",
+          "camp",
+          "stomp"
+        ]
+      ],
+      [
+        "-nd",
+        [
+          "hand",
+          "sand",
+          "pond",
+          "bend"
+        ]
+      ],
+      [
+        "-nt",
+        [
+          "tent",
+          "went",
+          "mint",
+          "hunt"
+        ]
+      ]
+    ],
+    "directions": "Cut out the words. Read each one. Glue it under the blend at the end."
+  },
+  "sentences": [
+    "Help me lift the box.",
+    "The milk is in the cup.",
+    "We had lunch on the bench.",
+    "Jump in the pond!",
+    "The elf has a belt.",
+    "The tent is wet and soft.",
+    "Stomp on the mat.",
+    "Six ants went up the plant.",
+    "Send the raft to Mom.",
+    "The pup can yelp and jump."
+  ],
+  "passages": [
+    {
+      "title": "The Camp",
+      "lines": [
+        "We went to camp.",
+        "Dad set up the tent.",
+        "Mom lit a lamp.",
+        "We had hot ham and milk.",
+        "Then we slept in the tent.",
+        "It was the best camp!"
+      ]
+    },
+    {
+      "title": "The Elf",
+      "lines": [
+        "An elf sat on a shelf.",
+        "The elf had a red belt.",
+        "The elf felt sad.",
+        "Help! said the elf.",
+        "I want to jump down.",
+        "Kim held up a hand.",
+        "The elf did a big jump!"
+      ]
+    },
+    {
+      "title": "Lunch",
+      "lines": [
+        "We sit on the bench for lunch.",
+        "Max has ham and milk.",
+        "Jen has a plum and a mint.",
+        "Gus spilt his milk!",
+        "Jen and Max help him.",
+        "Then we munch and munch."
+      ]
+    }
+  ],
+  "dictation": {
+    "sounds": [
+      "/lt/",
+      "/mp/",
+      "/nd/",
+      "/nt/",
+      "/ft/"
+    ],
+    "words": [
+      "belt",
+      "jump",
+      "hand",
+      "tent",
+      "raft"
+    ],
+    "phrases": [
+      "a soft raft",
+      "help the elf",
+      "jump and stomp",
+      "lunch on the bench",
+      "a red belt",
+      "the milk and the ham"
+    ],
+    "sentences": [
+      "Help me lift the box.",
+      "We had lunch on the bench.",
+      "The tent is wet and soft.",
+      "Send the raft to Mom."
+    ]
+  },
+  "sound_cards": [
+    {
+      "card": "ld",
+      "sound": "/ld/",
+      "key": "held"
+    },
+    {
+      "card": "lt",
+      "sound": "/lt/",
+      "key": "belt"
+    },
+    {
+      "card": "lp",
+      "sound": "/lp/",
+      "key": "help"
+    },
+    {
+      "card": "lk",
+      "sound": "/lk/",
+      "key": "milk"
+    },
+    {
+      "card": "lf",
+      "sound": "/lf/",
+      "key": "elf"
+    },
+    {
+      "card": "mp",
+      "sound": "/mp/",
+      "key": "jump"
+    },
+    {
+      "card": "nd",
+      "sound": "/nd/",
+      "key": "hand"
+    },
+    {
+      "card": "nt",
+      "sound": "/nt/",
+      "key": "tent"
+    },
+    {
+      "card": "ft",
+      "sound": "/ft/",
+      "key": "raft"
+    },
+    {
+      "card": "pt",
+      "sound": "/pt/",
+      "key": "kept"
+    }
+  ]
+}

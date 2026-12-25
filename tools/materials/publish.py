@@ -24,7 +24,7 @@ PUBLIC = os.path.join(REPO, 'public', 'materials')
 
 # [id, file name the maker writes (after "Skill N "), name shown, one line on what it is]
 KINDS = [
-    ['sound-cards', 'Sound Cards', 'Sound cards', 'The skill\'s sounds for the quick drill, 3 by 3, with a key page.'],
+    ['sound-cards', 'Sound Cards', 'Sound cards', 'The skill\'s sounds for the quick drill, 2 by 2, with a key page.'],
     ['word-cards', 'Word Cards', 'Word cards', '3 by 3, no lines, for a paper cutter. Red words too.'],
     ['word-lists', 'Word Lists', 'Word lists', 'Eight random lists of 10.'],
     ['teacher-list', 'Word List - Teacher', 'Teacher word list', 'Every real, made-up and red word for the skill.'],

@@ -1,0 +1,280 @@
+{
+  "num": 14,
+  "slug": "Skill 14",
+  "skillId": "sk-initial-r-blends",
+  "label": "Skill 14 · Initial r-Blends",
+  "words": [
+    "frog",
+    "crab",
+    "drum",
+    "grip",
+    "trip",
+    "brag",
+    "prop",
+    "grin",
+    "brat",
+    "bran",
+    "trap",
+    "grid",
+    "drug",
+    "crop",
+    "brim",
+    "fret",
+    "brig",
+    "drip",
+    "grim",
+    "grump",
+    "trot",
+    "cram",
+    "drab",
+    "drop",
+    "crib"
+  ],
+  "nonsense": [
+    "brin",
+    "trop",
+    "grut",
+    "fram",
+    "drek"
+  ],
+  "red_words": [
+    "I",
+    "a",
+    "the",
+    "to",
+    "play",
+    "see",
+    "for",
+    "like",
+    "have",
+    "you",
+    "who",
+    "what",
+    "where",
+    "go",
+    "so",
+    "look",
+    "want",
+    "come",
+    "said",
+    "saw",
+    "be",
+    "he",
+    "she",
+    "me",
+    "we",
+    "black",
+    "blue",
+    "brown",
+    "yellow",
+    "are",
+    "little",
+    "with",
+    "find",
+    "no",
+    "they",
+    "help",
+    "jump",
+    "was",
+    "will",
+    "went",
+    "one",
+    "two",
+    "three",
+    "four",
+    "that",
+    "this",
+    "there",
+    "do",
+    "my",
+    "too",
+    "down",
+    "must",
+    "now",
+    "well",
+    "new",
+    "all",
+    "good",
+    "say",
+    "of",
+    "his",
+    "her",
+    "him",
+    "had",
+    "some",
+    "as",
+    "then",
+    "could",
+    "when",
+    "were",
+    "them",
+    "put",
+    "take",
+    "ask",
+    "an",
+    "over",
+    "just",
+    "from",
+    "any"
+  ],
+  "sort": {
+    "title": "Sort the Words",
+    "groups": [
+      [
+        "br",
+        [
+          "brat",
+          "brim",
+          "brag"
+        ]
+      ],
+      [
+        "cr",
+        [
+          "crab",
+          "crop",
+          "crib"
+        ]
+      ],
+      [
+        "dr",
+        [
+          "drip",
+          "drop",
+          "drum"
+        ]
+      ],
+      [
+        "gr",
+        [
+          "grip",
+          "grab",
+          "grin"
+        ]
+      ],
+      [
+        "tr",
+        [
+          "trip",
+          "trap",
+          "trim"
+        ]
+      ]
+    ],
+    "directions": "Cut out the words. Read each one. Glue it under the blend at the start."
+  },
+  "sentences": [
+    "The frog sat on a log.",
+    "Drop the crab in the tub.",
+    "Fred has a drum.",
+    "Trim the plant.",
+    "The crab is from the pond.",
+    "Is there any jam?",
+    "Brad can grab the cup.",
+    "I trip on the rug.",
+    "The crib has a red quilt.",
+    "Pam will drag the bag."
+  ],
+  "passages": [
+    {
+      "title": "The Frog",
+      "lines": [
+        "A frog sat on a log.",
+        "The frog was big and fat.",
+        "A bug went past.",
+        "The frog did a big jump.",
+        "The frog got the bug!",
+        "Then the frog sat on the log."
+      ]
+    },
+    {
+      "title": "The Drum",
+      "lines": [
+        "Fred has a drum.",
+        "Fred can drum and drum.",
+        "Brad has a drum, too.",
+        "Then the two of them drum.",
+        "Mom said, Stop!",
+        "Fred and Brad grin."
+      ]
+    },
+    {
+      "title": "The Crab",
+      "lines": [
+        "Brit got a crab from the pond.",
+        "The crab was red.",
+        "Brit put the crab in a tub.",
+        "The crab can grip and grab.",
+        "Then Brit let the crab go.",
+        "The crab swam in the pond."
+      ]
+    }
+  ],
+  "dictation": {
+    "sounds": [
+      "/br/",
+      "/cr/",
+      "/dr/",
+      "/gr/",
+      "/tr/"
+    ],
+    "words": [
+      "frog",
+      "crab",
+      "drum",
+      "grip",
+      "trip"
+    ],
+    "phrases": [
+      "a big frog",
+      "grab the cup",
+      "from the pond",
+      "trim the plant",
+      "a red drum",
+      "any crab"
+    ],
+    "sentences": [
+      "The frog sat on a log.",
+      "Fred has a drum.",
+      "Drop the crab in the tub.",
+      "Brad can grab the cup."
+    ]
+  },
+  "sound_cards": [
+    {
+      "card": "br",
+      "sound": "/br/",
+      "key": "brag"
+    },
+    {
+      "card": "cr",
+      "sound": "/cr/",
+      "key": "crab"
+    },
+    {
+      "card": "dr",
+      "sound": "/dr/",
+      "key": "drum"
+    },
+    {
+      "card": "fr",
+      "sound": "/fr/",
+      "key": "frog"
+    },
+    {
+      "card": "gr",
+      "sound": "/gr/",
+      "key": "grab"
+    },
+    {
+      "card": "pr",
+      "sound": "/pr/",
+      "key": "prop"
+    },
+    {
+      "card": "tr",
+      "sound": "/tr/",
+      "key": "trip"
+    }
+  ]
+}

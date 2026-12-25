@@ -1,0 +1,246 @@
+{
+  "num": 22,
+  "slug": "Skill 22",
+  "skillId": "sk-e_e",
+  "label": "Skill 22 · e-e",
+  "words": [
+    "eve",
+    "theme",
+    "these",
+    "eke",
+    "mete",
+    "complete",
+    "compete",
+    "concrete",
+    "athlete",
+    "extreme",
+    "supreme",
+    "serene",
+    "trapeze",
+    "stampede",
+    "deplete"
+  ],
+  "nonsense": [
+    "bele",
+    "deme",
+    "plete",
+    "stene",
+    "tefe"
+  ],
+  "red_words": [
+    "I",
+    "a",
+    "the",
+    "to",
+    "play",
+    "see",
+    "for",
+    "like",
+    "have",
+    "you",
+    "who",
+    "what",
+    "where",
+    "go",
+    "so",
+    "look",
+    "want",
+    "come",
+    "said",
+    "saw",
+    "be",
+    "he",
+    "she",
+    "me",
+    "we",
+    "black",
+    "blue",
+    "brown",
+    "yellow",
+    "are",
+    "little",
+    "with",
+    "find",
+    "no",
+    "they",
+    "help",
+    "jump",
+    "was",
+    "will",
+    "went",
+    "one",
+    "two",
+    "three",
+    "four",
+    "that",
+    "this",
+    "there",
+    "do",
+    "my",
+    "too",
+    "down",
+    "must",
+    "now",
+    "well",
+    "new",
+    "all",
+    "good",
+    "say",
+    "our",
+    "out",
+    "eat",
+    "soon",
+    "please",
+    "of",
+    "his",
+    "her",
+    "him",
+    "had",
+    "some",
+    "as",
+    "then",
+    "could",
+    "when",
+    "were",
+    "them",
+    "put",
+    "take",
+    "ask",
+    "an",
+    "over",
+    "just",
+    "from",
+    "any",
+    "how",
+    "know",
+    "every",
+    "old",
+    "by",
+    "after",
+    "think",
+    "let",
+    "going",
+    "walk",
+    "again",
+    "may",
+    "pull",
+    "sit",
+    "tell",
+    "best",
+    "both",
+    "fast",
+    "wash",
+    "wish",
+    "six",
+    "seven",
+    "eight",
+    "much"
+  ],
+  "sort": {
+    "title": "Sort the Words",
+    "groups": [
+      [
+        "short e",
+        [
+          "pet",
+          "met",
+          "bed",
+          "them"
+        ]
+      ],
+      [
+        "e-e",
+        [
+          "eve",
+          "theme",
+          "these",
+          "mete"
+        ]
+      ]
+    ],
+    "directions": "Cut out the words. Read each one. Glue it under the vowel sound."
+  },
+  "sentences": [
+    "Pete can compete.",
+    "These are complete.",
+    "Steve is an athlete.",
+    "The theme is fun.",
+    "Eve sat on the concrete.",
+    "It was an extreme stampede.",
+    "The kids may compete again.",
+    "The athlete is on the trapeze.",
+    "These cats are serene.",
+    "Pete and Eve compete."
+  ],
+  "passages": [
+    {
+      "title": "The Athlete",
+      "lines": [
+        "Steve is an athlete.",
+        "Steve can run fast.",
+        "Steve will compete.",
+        "The track is concrete.",
+        "Steve wins!",
+        "It was a complete win."
+      ]
+    },
+    {
+      "title": "The Stampede",
+      "lines": [
+        "A stampede!",
+        "Six big elks ran fast.",
+        "They ran on the concrete.",
+        "Then they went to the hills.",
+        "Now it is serene."
+      ]
+    },
+    {
+      "title": "Pete and Eve",
+      "lines": [
+        "Pete and Eve play a game.",
+        "The theme is cats.",
+        "Pete makes a cat mask.",
+        "Eve makes a cat mask, too.",
+        "These masks are complete.",
+        "They may play again."
+      ]
+    }
+  ],
+  "dictation": {
+    "sounds": [
+      "/ē/",
+      "/ĕ/",
+      "/th/",
+      "/p/",
+      "/t/"
+    ],
+    "words": [
+      "these",
+      "theme",
+      "eve",
+      "compete",
+      "complete"
+    ],
+    "phrases": [
+      "these cats",
+      "an extreme stampede",
+      "compete again",
+      "a fun theme",
+      "the concrete step",
+      "Pete and Eve"
+    ],
+    "sentences": [
+      "Pete can compete.",
+      "The theme is fun.",
+      "These are complete.",
+      "Steve is an athlete."
+    ]
+  },
+  "sound_cards": [
+    {
+      "card": "e_e",
+      "sound": "/ē/",
+      "key": "these"
+    }
+  ]
+}

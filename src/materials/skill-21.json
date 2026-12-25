@@ -1,0 +1,254 @@
+{
+  "num": 21,
+  "slug": "Skill 21",
+  "skillId": "sk-i_e",
+  "label": "Skill 21 · i-e",
+  "words": [
+    "kite",
+    "bike",
+    "five",
+    "hide",
+    "time",
+    "smile",
+    "slide",
+    "bite",
+    "dime",
+    "file",
+    "life",
+    "line",
+    "mine",
+    "pipe",
+    "ripe",
+    "side",
+    "size",
+    "wife",
+    "dive",
+    "hive",
+    "like",
+    "live",
+    "rise",
+    "vibe",
+    "wive"
+  ],
+  "nonsense": [
+    "bime",
+    "rike",
+    "tife",
+    "plime",
+    "drite"
+  ],
+  "red_words": [
+    "I",
+    "a",
+    "the",
+    "to",
+    "play",
+    "see",
+    "for",
+    "like",
+    "have",
+    "you",
+    "who",
+    "what",
+    "where",
+    "go",
+    "so",
+    "look",
+    "want",
+    "come",
+    "said",
+    "saw",
+    "be",
+    "he",
+    "she",
+    "me",
+    "we",
+    "black",
+    "blue",
+    "brown",
+    "yellow",
+    "are",
+    "little",
+    "with",
+    "find",
+    "no",
+    "they",
+    "help",
+    "jump",
+    "was",
+    "will",
+    "went",
+    "one",
+    "two",
+    "three",
+    "four",
+    "that",
+    "this",
+    "there",
+    "do",
+    "my",
+    "too",
+    "down",
+    "must",
+    "now",
+    "well",
+    "new",
+    "all",
+    "good",
+    "say",
+    "our",
+    "out",
+    "eat",
+    "soon",
+    "please",
+    "of",
+    "his",
+    "her",
+    "him",
+    "had",
+    "some",
+    "as",
+    "then",
+    "could",
+    "when",
+    "were",
+    "them",
+    "put",
+    "take",
+    "ask",
+    "an",
+    "over",
+    "just",
+    "from",
+    "any",
+    "how",
+    "know",
+    "every",
+    "old",
+    "by",
+    "after",
+    "think",
+    "let",
+    "going",
+    "walk",
+    "pull",
+    "sit",
+    "tell",
+    "best",
+    "both",
+    "fast",
+    "wash",
+    "wish",
+    "six",
+    "seven",
+    "eight",
+    "much"
+  ],
+  "sort": {
+    "title": "Sort the Words",
+    "groups": [
+      [
+        "short i",
+        [
+          "pin",
+          "kit",
+          "rid",
+          "dim"
+        ]
+      ],
+      [
+        "i-e",
+        [
+          "pine",
+          "kite",
+          "ride",
+          "dime"
+        ]
+      ]
+    ],
+    "directions": "Cut out the words. Read each one. Glue it under the vowel sound."
+  },
+  "sentences": [
+    "I like to ride my bike.",
+    "The kite can dive.",
+    "Mike has five dimes.",
+    "Please slide down the slide.",
+    "It is time to eat.",
+    "The vine has grapes.",
+    "We hike up the hill.",
+    "Nine kids hide.",
+    "Smile at me.",
+    "Stand in line."
+  ],
+  "passages": [
+    {
+      "title": "The Kite",
+      "lines": [
+        "Mike has a red kite.",
+        "He can make it rise.",
+        "The kite went up, up, up.",
+        "Then it did a dive!",
+        "Mike ran and ran.",
+        "The kite is fine."
+      ]
+    },
+    {
+      "title": "The Hike",
+      "lines": [
+        "We will hike up a hill.",
+        "It is a big hike.",
+        "I like to hike.",
+        "We stop at the top.",
+        "We eat lunch and rest.",
+        "Then we walk back down."
+      ]
+    },
+    {
+      "title": "Time to Hide",
+      "lines": [
+        "We play a game.",
+        "Five kids hide.",
+        "Mike hides by a pine.",
+        "I see him.",
+        "Mike is it now."
+      ]
+    }
+  ],
+  "dictation": {
+    "sounds": [
+      "/ī/",
+      "/ĭ/",
+      "/k/",
+      "/d/",
+      "/m/"
+    ],
+    "words": [
+      "kite",
+      "bike",
+      "five",
+      "hide",
+      "time"
+    ],
+    "phrases": [
+      "a red kite",
+      "five dimes",
+      "ride a bike",
+      "hide in the pines",
+      "time to eat",
+      "please smile"
+    ],
+    "sentences": [
+      "I like to ride my bike.",
+      "Mike has five dimes.",
+      "It is time to eat.",
+      "We hike up the hill."
+    ]
+  },
+  "sound_cards": [
+    {
+      "card": "i_e",
+      "sound": "/ī/",
+      "key": "kite"
+    }
+  ]
+}

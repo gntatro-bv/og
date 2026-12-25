@@ -313,7 +313,7 @@ def fluency(cfg, out, rnd):
     for title, pool in (('Read the Words', cfg['words']), ('Read the Words and Nonsense Words', cfg['words'] + cfg['nonsense'])):
         y = d.name_date(title)
         d.text(M, y, 'Read across each row. Read as many as you can in one minute.', 18)
-        cols, rows = 5, 8
+        cols, rows = (5 if max(map(len, pool)) <= 6 else 4), 8  # four across when words are long
         grid_top = y - 0.45 * IN
         grid_bottom = M + 0.75 * IN
         row_h = (grid_top - grid_bottom) / rows
@@ -324,7 +324,7 @@ def fluency(cfg, out, rnd):
             for col in range(cols):
                 w = rnd.choice([p for p in pool if p != last])
                 last = w
-                d.text(M + col * col_w + 8, yy, w, 28)
+                d.text(M + col * col_w + 8, yy, w, fit(w, 'Tatro', 28, col_w - 16))
             d.text(W - M, yy + 4, str((r + 1) * cols), 14, align='right')
             d.c.setLineWidth(0.5)
             d.c.line(M, grid_top - (r + 1) * row_h, W - M, grid_top - (r + 1) * row_h)
@@ -591,13 +591,13 @@ def field_of_4(cfg, out, rnd):
 
 
 def sound_cards(cfg, out):
-    """The skill's sound cards for the quick drill: one big spelling per card, 3 by 3 with no
+    """The skill's sound cards for the quick drill: one big spelling per card, 2 by 2 with no
     lines like the word cards, then a key page for the teacher with each sound and a key word."""
     cards = cfg.get('sound_cards') or []
     if not cards:
         return
     d = Doc(os.path.join(out, f"{cfg['slug']} Sound Cards.pdf"), f"{cfg['label']} Sound Cards", land=True)
-    grid_cards(d, list(dict.fromkeys(c['card'] for c in cards)), 3, 3, cfg['label'], 130, lines=False)
+    grid_cards(d, list(dict.fromkeys(c['card'] for c in cards)), 2, 2, cfg['label'], 200, lines=False)
     d.save()
     # Key page (adult-facing) in its own file, combined after the cards.
     k = Doc(os.path.join(out, f"{cfg['slug']} Sound Cards Key.pdf"), f"{cfg['label']} Sound Card Key")
@@ -607,16 +607,17 @@ def sound_cards(cfg, out):
     y -= 0.45 * IN
     k.text(M, y, 'Show a card. Students say the sound. Say the key word if they need help.', 14)
     y -= 0.55 * IN
-    for head, x in (('Card', M), ('Sound', M + 1.6 * IN), ('Key word', M + 3.8 * IN)):
+    xs = (M, M + 1.4 * IN, W - M - 1.6 * IN)
+    for head, x in zip(('Card', 'Sound', 'Key word'), xs):
         k.text(x, y, head, 18, bold=True)
     y -= 0.15 * IN
     k.c.setLineWidth(0.75)
     k.c.line(M, y, W - M, y)
     y -= 0.4 * IN
     for c in cards:
-        k.text(M, y, c['card'], 18)
-        k.text(M + 1.6 * IN, y, c['sound'], 18)
-        k.text(M + 3.8 * IN, y, c['key'], 18)
+        k.text(xs[0], y, c['card'], fit(c['card'], 'Tatro', 18, xs[1] - xs[0] - 10))
+        k.text(xs[1], y, c['sound'], max(12, fit(c['sound'], 'Tatro', 18, xs[2] - xs[1] - 12)))
+        k.text(xs[2], y, c['key'], 18)
         y -= 0.45 * IN
     k.page()
     k.save()
@@ -653,7 +654,7 @@ def review_mix(cfg, out, rnd):
     W, H = d.W, d.H
     y = d.name_date('Review: Read the Words')
     d.text(M, y, 'Read across each row. Some words are from earlier skills.', 18)
-    cols, rows = 5, 8
+    cols, rows = (5 if max(map(len, cfg['words'] + old_words)) <= 6 else 4), 8
     grid_top = y - 0.45 * IN
     grid_bottom = M + 0.4 * IN
     row_h = (grid_top - grid_bottom) / rows
@@ -665,7 +666,7 @@ def review_mix(cfg, out, rnd):
             pool = cfg['words'] if (r * cols + col) % 2 == 0 else old_words
             w = rnd.choice([p for p in pool if p != last])
             last = w
-            d.text(M + col * col_w + 8, yy, w, 28)
+            d.text(M + col * col_w + 8, yy, w, fit(w, 'Tatro', 28, col_w - 16))
         d.c.setLineWidth(0.5)
         d.c.line(M, grid_top - (r + 1) * row_h, W - M, grid_top - (r + 1) * row_h)
     d.footer_label(cfg['label'])

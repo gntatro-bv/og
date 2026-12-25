@@ -1,0 +1,277 @@
+{
+  "num": 15,
+  "slug": "Skill 15",
+  "skillId": "sk-initial-3-blends",
+  "label": "Skill 15 · Initial 3-Letter Blends",
+  "words": [
+    "scrap",
+    "scram",
+    "scrub",
+    "splat",
+    "split",
+    "sprig",
+    "strap",
+    "strep",
+    "strip",
+    "strut",
+    "strum",
+    "shrug",
+    "shred",
+    "shrub",
+    "shrimp",
+    "thrash",
+    "thrust",
+    "throb",
+    "splash",
+    "splint",
+    "sprint",
+    "strand",
+    "strict"
+  ],
+  "nonsense": [
+    "strim",
+    "splog",
+    "scrup",
+    "shrab",
+    "thrip"
+  ],
+  "red_words": [
+    "I",
+    "a",
+    "the",
+    "to",
+    "play",
+    "see",
+    "for",
+    "like",
+    "have",
+    "you",
+    "who",
+    "what",
+    "where",
+    "go",
+    "so",
+    "look",
+    "want",
+    "come",
+    "said",
+    "saw",
+    "be",
+    "he",
+    "she",
+    "me",
+    "we",
+    "black",
+    "blue",
+    "brown",
+    "yellow",
+    "are",
+    "little",
+    "with",
+    "find",
+    "no",
+    "they",
+    "help",
+    "jump",
+    "was",
+    "will",
+    "went",
+    "one",
+    "two",
+    "three",
+    "four",
+    "that",
+    "this",
+    "there",
+    "do",
+    "my",
+    "too",
+    "down",
+    "must",
+    "now",
+    "well",
+    "new",
+    "all",
+    "good",
+    "say",
+    "of",
+    "his",
+    "her",
+    "him",
+    "had",
+    "some",
+    "as",
+    "then",
+    "could",
+    "when",
+    "were",
+    "them",
+    "put",
+    "take",
+    "ask",
+    "an",
+    "over",
+    "just",
+    "from",
+    "any",
+    "how",
+    "know",
+    "best",
+    "both",
+    "fast",
+    "wash",
+    "wish"
+  ],
+  "sort": {
+    "title": "Sort the Words",
+    "groups": [
+      [
+        "str",
+        [
+          "strap",
+          "strip",
+          "strum"
+        ]
+      ],
+      [
+        "scr",
+        [
+          "scrap",
+          "scrub",
+          "scram"
+        ]
+      ],
+      [
+        "spl",
+        [
+          "splat",
+          "split",
+          "splash"
+        ]
+      ],
+      [
+        "shr",
+        [
+          "shrug",
+          "shred",
+          "shrub"
+        ]
+      ]
+    ],
+    "directions": "Cut out the words. Read each one. Glue it under the blend at the start."
+  },
+  "sentences": [
+    "Strap the bag on.",
+    "Scrub the pot.",
+    "The fish can splash.",
+    "Split the plum.",
+    "Shred the ham.",
+    "The cat can strut.",
+    "I know how to scrub the pan.",
+    "Both of us can sprint.",
+    "Wash the shrimp.",
+    "The shrub has a bug on it."
+  ],
+  "passages": [
+    {
+      "title": "Splash!",
+      "lines": [
+        "We went to the pond.",
+        "The pond was big.",
+        "Max did a big jump.",
+        "Splash!",
+        "Max had mud on his legs.",
+        "Mom said, Scrub it!",
+        "Then Max had to scrub and scrub."
+      ]
+    },
+    {
+      "title": "The Shrub",
+      "lines": [
+        "We have a shrub.",
+        "A bug sat on the shrub.",
+        "The bug can strut on a stem.",
+        "Then the bug went up and up.",
+        "I know that bug!"
+      ]
+    },
+    {
+      "title": "Shrimp",
+      "lines": [
+        "Dad got shrimp.",
+        "I had to wash the shrimp.",
+        "Dad had to split them.",
+        "Then Dad put the shrimp in a pan.",
+        "Both of us had shrimp for lunch.",
+        "How fun!"
+      ]
+    }
+  ],
+  "dictation": {
+    "sounds": [
+      "/str/",
+      "/scr/",
+      "/spl/",
+      "/spr/",
+      "/shr/"
+    ],
+    "words": [
+      "strap",
+      "scrub",
+      "split",
+      "sprint",
+      "shrug"
+    ],
+    "phrases": [
+      "scrub the pot",
+      "a big splash",
+      "strap it on",
+      "wash the shrimp",
+      "both of us",
+      "shred the ham"
+    ],
+    "sentences": [
+      "Strap the bag on.",
+      "Scrub the pot.",
+      "The fish can splash.",
+      "Wash the shrimp."
+    ]
+  },
+  "sound_cards": [
+    {
+      "card": "str",
+      "sound": "/str/",
+      "key": "strap"
+    },
+    {
+      "card": "scr",
+      "sound": "/scr/",
+      "key": "scrub"
+    },
+    {
+      "card": "spl",
+      "sound": "/spl/",
+      "key": "split"
+    },
+    {
+      "card": "spr",
+      "sound": "/spr/",
+      "key": "sprint"
+    },
+    {
+      "card": "squ",
+      "sound": "/skw/",
+      "key": "squid"
+    },
+    {
+      "card": "thr",
+      "sound": "/thr/",
+      "key": "thrust"
+    },
+    {
+      "card": "shr",
+      "sound": "/shr/",
+      "key": "shrub"
+    }
+  ]
+}

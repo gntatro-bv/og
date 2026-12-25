@@ -1,0 +1,249 @@
+{
+  "num": 20,
+  "slug": "Skill 20",
+  "skillId": "sk-a_e",
+  "label": "Skill 20 · a-e",
+  "words": [
+    "cake",
+    "game",
+    "tape",
+    "snake",
+    "gate",
+    "cave",
+    "wave",
+    "name",
+    "pave",
+    "spade",
+    "bane",
+    "date",
+    "lake",
+    "brave",
+    "flake",
+    "case",
+    "trade",
+    "crate",
+    "same",
+    "take",
+    "craze",
+    "bale",
+    "rave",
+    "lane",
+    "graze"
+  ],
+  "nonsense": [
+    "zade",
+    "pame",
+    "bafe",
+    "glate",
+    "trabe"
+  ],
+  "red_words": [
+    "I",
+    "a",
+    "the",
+    "to",
+    "play",
+    "see",
+    "for",
+    "like",
+    "have",
+    "you",
+    "who",
+    "what",
+    "where",
+    "go",
+    "so",
+    "look",
+    "want",
+    "come",
+    "said",
+    "saw",
+    "be",
+    "he",
+    "she",
+    "me",
+    "we",
+    "black",
+    "blue",
+    "brown",
+    "yellow",
+    "are",
+    "little",
+    "with",
+    "find",
+    "no",
+    "they",
+    "help",
+    "jump",
+    "was",
+    "will",
+    "went",
+    "one",
+    "two",
+    "three",
+    "four",
+    "that",
+    "this",
+    "there",
+    "do",
+    "my",
+    "too",
+    "down",
+    "must",
+    "now",
+    "well",
+    "new",
+    "all",
+    "good",
+    "say",
+    "our",
+    "out",
+    "of",
+    "his",
+    "her",
+    "him",
+    "had",
+    "some",
+    "as",
+    "then",
+    "could",
+    "when",
+    "were",
+    "them",
+    "put",
+    "take",
+    "ask",
+    "an",
+    "over",
+    "just",
+    "from",
+    "any",
+    "how",
+    "know",
+    "every",
+    "old",
+    "by",
+    "after",
+    "think",
+    "let",
+    "pull",
+    "sit",
+    "tell",
+    "best",
+    "both",
+    "fast",
+    "wash",
+    "wish",
+    "six",
+    "seven",
+    "eight",
+    "much"
+  ],
+  "sort": {
+    "title": "Sort the Words",
+    "groups": [
+      [
+        "short a",
+        [
+          "cap",
+          "tap",
+          "man",
+          "mad"
+        ]
+      ],
+      [
+        "a-e",
+        [
+          "cape",
+          "tape",
+          "mane",
+          "made"
+        ]
+      ]
+    ],
+    "directions": "Cut out the words. Read each one. Glue it under the vowel sound."
+  },
+  "sentences": [
+    "Jake made a cake.",
+    "The game is fun.",
+    "We can bake a cake.",
+    "Take the tape.",
+    "The snake is in the cave.",
+    "Kate can skate.",
+    "Save a plate for me.",
+    "Wave to the man.",
+    "Our gate is black.",
+    "Let me think."
+  ],
+  "passages": [
+    {
+      "title": "The Cake",
+      "lines": [
+        "Kate and Jake bake a cake.",
+        "They mix it in a pan.",
+        "Then they take it out.",
+        "The cake is hot.",
+        "They let it sit.",
+        "Then Kate and Jake have cake!"
+      ]
+    },
+    {
+      "title": "The Snake",
+      "lines": [
+        "A snake is in the cave.",
+        "The snake is tan.",
+        "It can shake and shake.",
+        "Dave saw the snake.",
+        "Dave did not wake it.",
+        "Dave ran to the gate."
+      ]
+    },
+    {
+      "title": "The Lake",
+      "lines": [
+        "We went to the lake.",
+        "We swam and swam.",
+        "Then we sat in the shade.",
+        "Mom gave us grapes.",
+        "We will come back to the lake."
+      ]
+    }
+  ],
+  "dictation": {
+    "sounds": [
+      "/ā/",
+      "/ă/",
+      "/k/",
+      "/t/",
+      "/m/"
+    ],
+    "words": [
+      "cake",
+      "game",
+      "tape",
+      "snake",
+      "gate"
+    ],
+    "phrases": [
+      "a big cake",
+      "take the tape",
+      "in the shade",
+      "wave to Mom",
+      "save a plate",
+      "the snake in the cave"
+    ],
+    "sentences": [
+      "Jake made a cake.",
+      "Take the tape.",
+      "The snake is in the cave.",
+      "Wave to the man."
+    ]
+  },
+  "sound_cards": [
+    {
+      "card": "a_e",
+      "sound": "/ā/",
+      "key": "cake"
+    }
+  ]
+}

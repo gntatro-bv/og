@@ -1,0 +1,256 @@
+{
+  "num": 19,
+  "slug": "Skill 19",
+  "skillId": "sk-vcccv",
+  "label": "Skill 19 · VCCCV Syllable Division",
+  "words": [
+    "pumpkin",
+    "sandwich",
+    "hundred",
+    "instant",
+    "pilgrim",
+    "ostrich",
+    "inspect",
+    "contrast",
+    "district",
+    "address",
+    "children",
+    "contract",
+    "disgust",
+    "subtract",
+    "conflict",
+    "distract",
+    "distress",
+    "complex"
+  ],
+  "nonsense": [
+    "lumpkis",
+    "ostrat",
+    "panstrem",
+    "monstrep",
+    "hilbrin"
+  ],
+  "red_words": [
+    "I",
+    "a",
+    "the",
+    "to",
+    "play",
+    "see",
+    "for",
+    "like",
+    "have",
+    "you",
+    "who",
+    "what",
+    "where",
+    "go",
+    "so",
+    "look",
+    "want",
+    "come",
+    "said",
+    "saw",
+    "be",
+    "he",
+    "she",
+    "me",
+    "we",
+    "black",
+    "blue",
+    "brown",
+    "yellow",
+    "are",
+    "little",
+    "with",
+    "find",
+    "no",
+    "they",
+    "help",
+    "jump",
+    "was",
+    "will",
+    "went",
+    "one",
+    "two",
+    "three",
+    "four",
+    "that",
+    "this",
+    "there",
+    "do",
+    "my",
+    "too",
+    "down",
+    "must",
+    "now",
+    "well",
+    "new",
+    "all",
+    "good",
+    "say",
+    "of",
+    "his",
+    "her",
+    "him",
+    "had",
+    "some",
+    "as",
+    "then",
+    "could",
+    "when",
+    "were",
+    "them",
+    "put",
+    "take",
+    "ask",
+    "an",
+    "over",
+    "just",
+    "from",
+    "any",
+    "how",
+    "know",
+    "every",
+    "old",
+    "by",
+    "after",
+    "pull",
+    "sit",
+    "tell",
+    "best",
+    "both",
+    "fast",
+    "wash",
+    "wish",
+    "six",
+    "seven",
+    "eight",
+    "much"
+  ],
+  "sort": {
+    "title": "Sort the Words",
+    "groups": [
+      [
+        "short a",
+        [
+          "sandwich",
+          "address"
+        ]
+      ],
+      [
+        "short i",
+        [
+          "pilgrim",
+          "district",
+          "inspect"
+        ]
+      ],
+      [
+        "short o",
+        [
+          "ostrich",
+          "conflict",
+          "contrast"
+        ]
+      ],
+      [
+        "short u",
+        [
+          "pumpkin",
+          "subtract",
+          "hundred"
+        ]
+      ]
+    ],
+    "directions": "Cut out the words. Read each one. Glue it under the vowel sound in the first syllable."
+  },
+  "sentences": [
+    "The children had a sandwich.",
+    "Inspect the pumpkin.",
+    "Eight pilgrims went on a ship.",
+    "Do not distract him.",
+    "I got a hundred on the test.",
+    "Subtract six from ten.",
+    "Much of the pumpkin was rotten.",
+    "The address is on the box.",
+    "An ostrich can run fast.",
+    "The district has a contest."
+  ],
+  "passages": [
+    {
+      "title": "The Pumpkin",
+      "lines": [
+        "The children got a pumpkin.",
+        "It was a big pumpkin.",
+        "They had to inspect it.",
+        "Then Dad cut the pumpkin.",
+        "The children had pumpkin muffins.",
+        "Yum!"
+      ]
+    },
+    {
+      "title": "The Ostrich",
+      "lines": [
+        "An ostrich can run fast.",
+        "It has a big neck.",
+        "An ostrich is not a pet.",
+        "Eight children went to see an ostrich.",
+        "It was in a pen.",
+        "The children had to sit and look."
+      ]
+    },
+    {
+      "title": "The Sandwich",
+      "lines": [
+        "Fran had a sandwich.",
+        "It had ham in it.",
+        "Fran had to subtract the crust.",
+        "Then Fran had much of it.",
+        "Yum, said Fran."
+      ]
+    }
+  ],
+  "dictation": {
+    "sounds": [
+      "/ă/",
+      "/ĭ/",
+      "/ŏ/",
+      "/ŭ/",
+      "/ĕ/"
+    ],
+    "words": [
+      "pumpkin",
+      "sandwich",
+      "hundred",
+      "instant",
+      "pilgrim"
+    ],
+    "phrases": [
+      "a big pumpkin",
+      "eight children",
+      "inspect the box",
+      "a ham sandwich",
+      "an ostrich in a pen",
+      "much of it"
+    ],
+    "sentences": [
+      "The children had a sandwich.",
+      "Inspect the pumpkin.",
+      "An ostrich can run fast.",
+      "Do not distract him."
+    ]
+  },
+  "sound_cards": [
+    {
+      "card": "VC|CCV",
+      "sound": "split before the blend",
+      "key": "os|trich"
+    },
+    {
+      "card": "VCC|CV",
+      "sound": "split after the blend",
+      "key": "pump|kin"
+    }
+  ]
+}
