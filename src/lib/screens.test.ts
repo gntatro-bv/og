@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { channelName, choiceField, cleanScreenCode, newScreenCode, openScreenLink, type ScreenMessage } from './screens';
+import { channelName, cleanStyle, choiceField, cleanScreenCode, newScreenCode, openScreenLink, type ScreenMessage } from './screens';
 import { joinLink, parseJoinHash } from './useScreens';
 
 const tick = (ms = 20) => new Promise((r) => setTimeout(r, ms));
@@ -117,5 +117,14 @@ describe('pick from 2, 3 or 4', () => {
     expect(choiceField('sh', ['sh'], 3)).toBeNull();
     expect(choiceField('sh', ['ch'], 4)).toHaveLength(2);
     expect(choiceField('sh', ['ch', 'th'], 0)).toBeNull();
+  });
+});
+
+describe('screen styles', () => {
+  it('keeps known styles and turns anything else into a plain word', () => {
+    expect(cleanStyle('passage')).toBe('passage');
+    expect(cleanStyle('grid')).toBe('grid');
+    expect(cleanStyle('x" onload')).toBe('word');
+    expect(cleanStyle(undefined)).toBe('word');
   });
 });

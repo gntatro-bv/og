@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { Fragment, useEffect, useMemo, useState } from 'react';
 import Drill, { StudentView } from '../drill/Drill';
 import { type DrillTarget } from '../lib/drill';
 import { sortedSkills } from '../lib/gating';
@@ -568,6 +568,8 @@ function WordPart({
     savePart({ skippedItems: skipped.has(w) ? [...skipped].filter((x) => x !== w) : [...skipped, w] });
   const [boxes, setBoxes] = useState(false);
 
+  const readAloud = part.component === 'dictation' && ((part.phrases?.length ?? 0) > 0 || (part.dictSentences?.length ?? 0) > 0);
+  if (items.length === 0 && readAloud) return <ReadAloud part={part} />;
   if (items.length === 0) {
     return (
       <p className="empty">
@@ -623,6 +625,7 @@ function WordPart({
           ),
         )}
       </div>
+      {readAloud && <ReadAloud part={part} />}
       {open && (
         <WordMissPanel
           data={data}
@@ -857,7 +860,7 @@ function ReadingPart({
   const toggleSkip = (t: string) =>
     savePart({ skippedItems: skipped.has(t) ? [...skipped].filter((x) => x !== t) : [...skipped, t] });
 
-  if (sentences.length === 0) {
+  if (sentences.length === 0 && !part.passage) {
     return (
       <p className="empty">
         No sentences fit what these students can read yet. Add sentences in Settings → Sentences. A sentence comes up once
@@ -908,6 +911,10 @@ function ReadingPart({
           </li>
         ))}
       </ol>
+      {part.passage && <PassageBox passage={part.passage} />}
+      {part.fluency && part.fluency.length > 0 && (
+        <FluencyDrill rows={part.fluency} result={part.fluencyResult} onSave={(fluencyResult) => savePart({ fluencyResult })} />
+      )}
       {open && (
         <WordMissPanel
           data={data}
@@ -1542,6 +1549,194 @@ function TilesRunner({ data, words, onClose }: { data: AppData; words: string[];
         </button>
         <button onClick={onClose}>Close</button>
       </div>
+    </div>
+  );
+}
+
+/** Dictation phrases and sentences for the teacher to read. Students write on paper. */
+function ReadAloud({ part }: { part: LessonPart }) {
+  return (
+    <div className="read-aloud">
+      <p className="hint">Read each one twice. Students say it back, then write it on paper. These stay on your screen only.</p>
+      {(part.phrases?.length ?? 0) > 0 && (
+        <>
+          <h3>Phrases</h3>
+          <ol>
+            {part.phrases!.map((t) => (
+              <li key={t}>{t}</li>
+            ))}
+          </ol>
+        </>
+      )}
+      {(part.dictSentences?.length ?? 0) > 0 && (
+        <>
+          <h3>Sentences</h3>
+          <ol>
+            {part.dictSentences!.map((t) => (
+              <li key={t}>{t}</li>
+            ))}
+          </ol>
+        </>
+      )}
+    </div>
+  );
+}
+
+/** The skill's decodable passage, with a button to put it on the student screen. */
+function PassageBox({ passage }: { passage: { title: string; lines: string[] } }) {
+  const [showing, setShowing] = useState(false);
+  return (
+    <div className="passage-box">
+      <h3>Passage: {passage.title}</h3>
+      <div className="part-tools">
+        <button className="quiet" onClick={() => setShowing(true)}>
+          Show passage
+        </button>
+      </div>
+      <div className="passage-lines">
+        {passage.lines.map((line, i) => (
+          <p key={i}>{line}</p>
+        ))}
+      </div>
+      {showing && (
+        <StudentView
+          text={passage.lines.join('\n')}
+          style="passage"
+          onBack={() => undefined}
+          onNext={() => undefined}
+          onClose={() => setShowing(false)}
+        />
+      )}
+    </div>
+  );
+}
+
+/**
+ * A one-minute fluency drill. While the minute runs, tap each word they miss.
+ * When time is up, tap the last word they read.
+ */
+function FluencyDrill({
+  rows,
+  result,
+  onSave,
+}: {
+  rows: string[][];
+  result?: { read: number; errors: number };
+  onSave: (r: { read: number; errors: number }) => void;
+}) {
+  const words = rows.flat();
+  const cols = rows[0]?.length ?? 5;
+  const [phase, setPhase] = useState<'ready' | 'running' | 'stop' | 'done'>('ready');
+  const [left, setLeft] = useState(60);
+  const [errors, setErrors] = useState<Set<number>>(new Set());
+  const [stopAt, setStopAt] = useState<number | null>(null);
+  const [showing, setShowing] = useState(false);
+
+  useEffect(() => {
+    if (phase !== 'running') return;
+    const t = window.setInterval(() => {
+      setLeft((n) => {
+        if (n <= 1) {
+          setPhase('stop');
+          return 0;
+        }
+        return n - 1;
+      });
+    }, 1000);
+    return () => window.clearInterval(t);
+  }, [phase]);
+
+  const start = () => {
+    setErrors(new Set());
+    setStopAt(null);
+    setLeft(60);
+    setPhase('running');
+  };
+  const tap = (i: number) => {
+    if (phase === 'running') {
+      setErrors((old) => {
+        const next = new Set(old);
+        if (next.has(i)) next.delete(i);
+        else next.add(i);
+        return next;
+      });
+    } else if (phase === 'stop' || phase === 'done') {
+      setStopAt(i);
+      setPhase('done');
+    }
+  };
+  const read = stopAt === null ? 0 : stopAt + 1;
+  const missed = [...errors].filter((i) => stopAt !== null && i <= stopAt).length;
+
+  return (
+    <div className="passage-box">
+      <h3>Fluency drill</h3>
+      <div className="part-tools">
+        <button className="quiet" onClick={() => setShowing(true)}>
+          Show the words
+        </button>
+        {phase === 'ready' && <button onClick={start}>Start 1 minute</button>}
+        {phase === 'running' && (
+          <>
+            <span className="fluency-timer" aria-live="polite">
+              0:{String(left).padStart(2, '0')}
+            </span>
+            <button className="quiet" onClick={() => setPhase('stop')}>
+              Stop early
+            </button>
+          </>
+        )}
+        {phase === 'done' && (
+          <>
+            <button onClick={() => onSave({ read, errors: missed })}>Save</button>
+            <button className="quiet" onClick={start}>
+              Try again
+            </button>
+          </>
+        )}
+      </div>
+      <p className="hint">
+        {phase === 'ready'
+          ? 'Students read across each row. Start the minute when they begin.'
+          : phase === 'running'
+            ? 'Tap each word they miss. Tap it again to take it back.'
+            : phase === 'stop'
+              ? 'Time. Tap the last word they read.'
+              : `${read} words read, ${missed} error${missed === 1 ? '' : 's'}, ${read - missed} correct in a minute. Tap another word to change where they stopped.`}
+      </p>
+      {result && phase === 'ready' && (
+        <p className="fluency-result">
+          Saved: {result.read - result.errors} correct in a minute ({result.read} read, {result.errors} error{result.errors === 1 ? '' : 's'}).
+        </p>
+      )}
+      <div className="fluency-grid">
+        {rows.map((row, r) => (
+          <Fragment key={r}>
+            {row.map((w, c) => {
+              const i = r * cols + c;
+              const cls = ['fluency-word', errors.has(i) ? 'error' : '', stopAt === i ? 'stop' : '', stopAt !== null && i > stopAt ? 'after' : '']
+                .filter(Boolean)
+                .join(' ');
+              return (
+                <button key={i} className={cls} onClick={() => tap(i)} aria-label={`${w}, word ${i + 1}`}>
+                  {w}
+                </button>
+              );
+            })}
+            <span className="fluency-count">{(r + 1) * cols}</span>
+          </Fragment>
+        ))}
+      </div>
+      {showing && (
+        <StudentView
+          text={rows.map((r) => r.join('  ')).join('\n')}
+          style="grid"
+          onBack={() => undefined}
+          onNext={() => undefined}
+          onClose={() => setShowing(false)}
+        />
+      )}
+      {words.length === 0 && <p className="empty">No words for a fluency drill yet.</p>}
     </div>
   );
 }

@@ -67,7 +67,14 @@ export function cleanSchedule(raw: unknown): ScheduleItem[] | undefined {
   return items.length ? items : undefined;
 }
 
-export type ScreenStyle = 'card' | 'vowel' | 'word' | 'sentence';
+export type ScreenStyle = 'card' | 'vowel' | 'word' | 'sentence' | 'passage' | 'grid';
+
+const SCREEN_STYLES: readonly ScreenStyle[] = ['card', 'vowel', 'word', 'sentence', 'passage', 'grid'];
+
+/** A style from a message, or 'word' when it isn't one we know. */
+export function cleanStyle(style: unknown): ScreenStyle {
+  return SCREEN_STYLES.includes(style as ScreenStyle) ? (style as ScreenStyle) : 'word';
+}
 
 export type ScreenMessage =
   /** choices: when set, the screen shows these to pick from instead of the text itself. */

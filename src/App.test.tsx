@@ -347,6 +347,29 @@ describe('reading and game', () => {
     expect(saved().misses[0]).toMatchObject({ component: 'reading', word: text, studentId: 'st-3', reasonIds: ['mr-read-skip'] });
   });
 
+  it('shows the skill passage, runs a fluency drill, and lists dictation phrases to read aloud', () => {
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: 'Start the lesson' }));
+    const parts = document.querySelector('.part-list') as HTMLElement;
+    fireEvent.click(within(parts).getByRole('button', { name: /Reading/ }));
+    expect(screen.getByText('Passage: Pam')).toBeTruthy();
+    expect(screen.getByText('I am at the mat.')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Start 1 minute' }));
+    expect(screen.getByText('0:60')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: /word 2$/ })); // a miss
+    fireEvent.click(screen.getByRole('button', { name: 'Stop early' }));
+    expect(screen.getByText('Time. Tap the last word they read.')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: /word 6$/ }));
+    expect(screen.getByText(/6 words read, 1 error, 5 correct in a minute/)).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Save' }));
+    const reading = saved().lessons[0].parts.find((p: { component: string }) => p.component === 'reading');
+    expect(reading.fluencyResult).toEqual({ read: 6, errors: 1 });
+
+    fireEvent.click(within(parts).getByRole('button', { name: /Dictation/ }));
+    expect(screen.getByRole('heading', { name: 'Phrases' })).toBeTruthy();
+    expect(screen.getByText(/These stay on your screen only/)).toBeTruthy();
+  });
+
   it('takes turns, scores points, and logs a missed word for the player whose turn it is', () => {
     render(<App />);
     fireEvent.click(screen.getByRole('button', { name: 'Start the lesson' }));

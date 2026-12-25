@@ -232,6 +232,15 @@ export interface LessonPart {
   skippedItems?: string[];
   /** Reminder picture on this part's divider page, if picked in the lesson ('' = none). */
   pictureId?: string;
+  /** Reading part: a decodable passage from the skill's materials. */
+  passage?: { title: string; lines: string[] };
+  /** Reading part: a one-minute fluency drill, rows of words. */
+  fluency?: string[][];
+  /** Reading part: the last fluency try. */
+  fluencyResult?: { read: number; errors: number };
+  /** Dictation part: phrases and sentences for the teacher to read aloud. */
+  phrases?: string[];
+  dictSentences?: string[];
 }
 
 /** A token board kept with a lesson. */

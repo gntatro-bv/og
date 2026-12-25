@@ -4,6 +4,8 @@ import WhoPicker from '../ui/WhoPicker';
 import { buildMisses, drillCards, startSession, summarizeMisses, type DrillCard, type DrillTarget } from '../lib/drill';
 import { auditoryCount, buildAuditoryQueue, SOURCE_LABEL, type QueuedCard } from '../lib/auditory';
 import type { AppData, DrillSession } from '../lib/types';
+import type { ScreenStyle } from '../lib/screens';
+import ScreenText from '../ui/ScreenText';
 
 export type DrillKind = 'visual-drill' | 'auditory-drill';
 
@@ -490,6 +492,7 @@ export function StudentView({
   text,
   vowel,
   pool,
+  style: forcedStyle,
   sendToScreens = true,
   onBack,
   onNext,
@@ -499,13 +502,15 @@ export function StudentView({
   vowel?: boolean;
   /** Others to choose from in choose mode (cards or words in play). */
   pool?: string[];
+  /** Passage or fluency grid; otherwise picked from the text. */
+  style?: ScreenStyle;
   /** Off when the page around it already sends to the student screens. */
   sendToScreens?: boolean;
   onBack: () => void;
   onNext: () => void;
   onClose: () => void;
 }) {
-  const style = vowel ? 'vowel' : text.length <= 3 ? 'card' : text.includes(' ') ? 'sentence' : 'word';
+  const style: ScreenStyle = forcedStyle ?? (vowel ? 'vowel' : text.length <= 3 ? 'card' : text.includes(' ') ? 'sentence' : 'word');
   useSendToScreens(sendToScreens ? text : null, style, pool);
   const screens = useScreens();
   const choices = useChoiceField(text, pool);
@@ -545,7 +550,7 @@ export function StudentView({
           ))}
         </div>
       ) : (
-        <span className="student-text">{text}</span>
+        <ScreenText text={text} style={style} />
       )}
       <div className="student-tools" onClick={(e) => e.stopPropagation()}>
         {pool && screens && (

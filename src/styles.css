@@ -565,3 +565,27 @@ textarea {
 .red-dots .dot.wrong { background: var(--danger); }
 .red-skill { max-width: 10rem; overflow: hidden; text-overflow: ellipsis; min-height: 32px; padding: 0 0.5rem; font-size: 0.78rem; border-radius: 999px; color: var(--muted); background: var(--bg); border: 1px solid var(--line); white-space: nowrap; }
 .red-decodable { margin: 0.3rem 0 0; font-size: 0.9rem; color: var(--muted); }
+
+/* Passage and fluency grid on the student screen */
+.student-passage { max-width: 92vw; text-align: left; color: var(--ink); }
+.student-passage p { font-size: min(6vw, 8vh); line-height: 1.35; margin: 0 0 0.25em; font-weight: 500; }
+.student-grid { display: grid; gap: 0.4em 1.2em; width: 92vw; color: var(--ink); font-size: min(5vw, 6.5vh); font-weight: 500; }
+.student-grid span { text-align: left; }
+
+/* Reading part: passage and fluency drill */
+.passage-box { border-top: 1px solid var(--line); margin-top: 1.2rem; padding-top: 0.8rem; }
+.passage-box h3 { margin: 0 0 0.4rem; }
+.passage-lines p { font-size: 1.6rem; line-height: 2.2rem; margin: 0.2rem 0; }
+.fluency-grid { display: grid; grid-template-columns: repeat(5, 1fr) 3rem; gap: 0.3rem; align-items: center; margin: 0.6rem 0; }
+.fluency-word { font-size: 1.4rem; min-height: 52px; padding: 0.2rem 0.3rem; }
+.fluency-word.error { text-decoration: line-through; color: var(--danger, #b42318); border-color: var(--danger, #b42318); }
+.fluency-word.stop { outline: 3px solid var(--accent); }
+.fluency-word.after { opacity: 0.35; }
+.fluency-count { text-align: right; color: var(--muted); font-size: 0.95rem; }
+.fluency-timer { font-size: 2.4rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.fluency-result { font-size: 1.2rem; font-weight: 600; }
+
+/* Dictation part: phrases and sentences to read aloud */
+.read-aloud { border-top: 1px solid var(--line); margin-top: 1.2rem; padding-top: 0.8rem; }
+.read-aloud h3 { margin: 0.6rem 0 0.3rem; font-size: 1.05rem; color: var(--muted); }
+.read-aloud li { font-size: 1.7rem; line-height: 2.3rem; }
