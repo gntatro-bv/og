@@ -1,0 +1,275 @@
+{
+  "num": 17,
+  "slug": "Skill 17",
+  "skillId": "sk-floss",
+  "label": "Skill 17 · FLOSS Rule",
+  "words": [
+    "hill",
+    "off",
+    "kiss",
+    "buzz",
+    "bell",
+    "cuff",
+    "jiff",
+    "puff",
+    "ruff",
+    "huff",
+    "stuff",
+    "cliff",
+    "gruff",
+    "scuff",
+    "sniff",
+    "staff",
+    "ill",
+    "dill",
+    "well",
+    "doll",
+    "fell",
+    "mill",
+    "pill",
+    "sell",
+    "tell"
+  ],
+  "nonsense": [
+    "biff",
+    "tull",
+    "zess",
+    "puzz",
+    "vill"
+  ],
+  "red_words": [
+    "I",
+    "a",
+    "the",
+    "to",
+    "play",
+    "see",
+    "for",
+    "like",
+    "have",
+    "you",
+    "who",
+    "what",
+    "where",
+    "go",
+    "so",
+    "look",
+    "want",
+    "come",
+    "said",
+    "saw",
+    "be",
+    "he",
+    "she",
+    "me",
+    "we",
+    "black",
+    "blue",
+    "brown",
+    "yellow",
+    "are",
+    "little",
+    "with",
+    "find",
+    "no",
+    "they",
+    "help",
+    "jump",
+    "was",
+    "will",
+    "went",
+    "one",
+    "two",
+    "three",
+    "four",
+    "that",
+    "this",
+    "there",
+    "do",
+    "my",
+    "too",
+    "down",
+    "must",
+    "now",
+    "well",
+    "new",
+    "all",
+    "good",
+    "say",
+    "of",
+    "his",
+    "her",
+    "him",
+    "had",
+    "some",
+    "as",
+    "then",
+    "could",
+    "when",
+    "were",
+    "them",
+    "put",
+    "take",
+    "ask",
+    "an",
+    "over",
+    "just",
+    "from",
+    "any",
+    "how",
+    "know",
+    "every",
+    "old",
+    "by",
+    "after",
+    "pull",
+    "sit",
+    "tell",
+    "best",
+    "both",
+    "fast",
+    "wash",
+    "wish"
+  ],
+  "sort": {
+    "title": "Sort the Words",
+    "groups": [
+      [
+        "ff",
+        [
+          "off",
+          "puff",
+          "cliff",
+          "stuff"
+        ]
+      ],
+      [
+        "ll",
+        [
+          "hill",
+          "bell",
+          "doll",
+          "fill"
+        ]
+      ],
+      [
+        "ss",
+        [
+          "kiss",
+          "mess",
+          "boss",
+          "miss"
+        ]
+      ],
+      [
+        "zz",
+        [
+          "buzz",
+          "fizz",
+          "jazz",
+          "fuzz"
+        ]
+      ]
+    ],
+    "directions": "Cut out the words. Read each one. Glue it under the letters at the end."
+  },
+  "sentences": [
+    "The bell is on the hill.",
+    "Do not fuss.",
+    "Pull the sled up the hill.",
+    "The bug can buzz.",
+    "Jill fell off the step.",
+    "Tell me after lunch.",
+    "Kiss the doll.",
+    "Toss the stick to the dog.",
+    "The pup will sniff the plant.",
+    "Sit by the hill."
+  ],
+  "passages": [
+    {
+      "title": "Up the Hill",
+      "lines": [
+        "Jill and Bill went up a hill.",
+        "The hill was big.",
+        "Bill fell.",
+        "Jill did not fuss.",
+        "She held his hand.",
+        "Then they sat at the top of the hill."
+      ]
+    },
+    {
+      "title": "The Buzz",
+      "lines": [
+        "A big bug went buzz, buzz.",
+        "It sat on the doll.",
+        "Then it sat on my cuff.",
+        "I did not fuss.",
+        "I let it sit.",
+        "Then it went off to the hill."
+      ]
+    },
+    {
+      "title": "The Mess",
+      "lines": [
+        "Russ had a mess.",
+        "The mess was on his desk.",
+        "Mom said, Fix this mess!",
+        "Russ had to toss the stuff.",
+        "Russ put the trash in the bin.",
+        "Now the desk is not a mess."
+      ]
+    }
+  ],
+  "dictation": {
+    "sounds": [
+      "/f/ ff",
+      "/l/ ll",
+      "/s/ ss",
+      "/z/ zz",
+      "/ŭ/"
+    ],
+    "words": [
+      "hill",
+      "off",
+      "kiss",
+      "buzz",
+      "bell"
+    ],
+    "phrases": [
+      "up the hill",
+      "a big mess",
+      "buzz and buzz",
+      "fell off",
+      "toss the stick",
+      "tell me"
+    ],
+    "sentences": [
+      "The bell is on the hill.",
+      "Do not fuss.",
+      "Jill fell off the step.",
+      "Toss the stick to the dog."
+    ]
+  },
+  "sound_cards": [
+    {
+      "card": "ff",
+      "sound": "/f/",
+      "key": "puff"
+    },
+    {
+      "card": "ll",
+      "sound": "/l/",
+      "key": "bell"
+    },
+    {
+      "card": "ss",
+      "sound": "/s/",
+      "key": "kiss"
+    },
+    {
+      "card": "zz",
+      "sound": "/z/",
+      "key": "buzz"
+    }
+  ]
+}

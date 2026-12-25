@@ -1,0 +1,237 @@
+{
+  "num": 16,
+  "slug": "Skill 16",
+  "skillId": "sk-ck",
+  "label": "Skill 16 · ck",
+  "words": [
+    "back",
+    "buck",
+    "hack",
+    "jock",
+    "lack",
+    "luck",
+    "muck",
+    "pick",
+    "rack",
+    "rock",
+    "sick",
+    "tack",
+    "tuck",
+    "dock",
+    "lick",
+    "neck",
+    "pack",
+    "sock",
+    "tick",
+    "nick",
+    "deck",
+    "duck",
+    "kick",
+    "lock",
+    "mock"
+  ],
+  "nonsense": [
+    "dack",
+    "mick",
+    "jeck",
+    "fock",
+    "zuck"
+  ],
+  "red_words": [
+    "I",
+    "a",
+    "the",
+    "to",
+    "play",
+    "see",
+    "for",
+    "like",
+    "have",
+    "you",
+    "who",
+    "what",
+    "where",
+    "go",
+    "so",
+    "look",
+    "want",
+    "come",
+    "said",
+    "saw",
+    "be",
+    "he",
+    "she",
+    "me",
+    "we",
+    "black",
+    "blue",
+    "brown",
+    "yellow",
+    "are",
+    "little",
+    "with",
+    "find",
+    "no",
+    "they",
+    "help",
+    "jump",
+    "was",
+    "will",
+    "went",
+    "one",
+    "two",
+    "three",
+    "four",
+    "that",
+    "this",
+    "there",
+    "do",
+    "my",
+    "too",
+    "down",
+    "must",
+    "now",
+    "well",
+    "new",
+    "all",
+    "good",
+    "say",
+    "of",
+    "his",
+    "her",
+    "him",
+    "had",
+    "some",
+    "as",
+    "then",
+    "could",
+    "when",
+    "were",
+    "them",
+    "put",
+    "take",
+    "ask",
+    "an",
+    "over",
+    "just",
+    "from",
+    "any",
+    "how",
+    "know",
+    "every",
+    "old",
+    "best",
+    "both",
+    "fast",
+    "wash",
+    "wish"
+  ],
+  "sort": {
+    "title": "Sort the Words",
+    "groups": [
+      [
+        "ck",
+        [
+          "back",
+          "sock",
+          "duck",
+          "neck"
+        ]
+      ],
+      [
+        "k",
+        [
+          "milk",
+          "desk",
+          "tusk",
+          "silk"
+        ]
+      ]
+    ],
+    "directions": "Cut out the words. Read each one. Glue it under ck or k."
+  },
+  "sentences": [
+    "The duck is in the pond.",
+    "Pack a snack for lunch.",
+    "My sock is black.",
+    "Jack can kick the rock.",
+    "Lock the shed.",
+    "The chick is so little.",
+    "Every duck can swim.",
+    "Pick up the stick.",
+    "Dad has a truck.",
+    "Tick, tock, tick, tock."
+  ],
+  "passages": [
+    {
+      "title": "The Duck",
+      "lines": [
+        "A duck is in the pond.",
+        "The duck has a black neck.",
+        "The duck can quack.",
+        "Quack, quack, quack!",
+        "The duck swims back to the dock.",
+        "Every duck has a nest."
+      ]
+    },
+    {
+      "title": "The Snack",
+      "lines": [
+        "Nick and Jack want a snack.",
+        "Nick packs a bag.",
+        "Jack has a stack of chips.",
+        "They sit on a big rock.",
+        "Crack! The chips snap.",
+        "That was a good snack!"
+      ]
+    },
+    {
+      "title": "The Truck",
+      "lines": [
+        "Dad has an old truck.",
+        "The truck is black.",
+        "The truck got stuck in the mud.",
+        "Dad and I had to dig.",
+        "Then the truck went back on the track.",
+        "Dad was glad."
+      ]
+    }
+  ],
+  "dictation": {
+    "sounds": [
+      "/k/ ck",
+      "/k/ k",
+      "/ă/",
+      "/ĭ/",
+      "/ŏ/"
+    ],
+    "words": [
+      "duck",
+      "sock",
+      "pack",
+      "kick",
+      "neck"
+    ],
+    "phrases": [
+      "a black duck",
+      "pack a snack",
+      "lock the shed",
+      "kick the rock",
+      "every chick",
+      "an old truck"
+    ],
+    "sentences": [
+      "The duck is in the pond.",
+      "Lock the shed.",
+      "Dad has a truck.",
+      "Pack a snack for lunch."
+    ]
+  },
+  "sound_cards": [
+    {
+      "card": "ck",
+      "sound": "/k/",
+      "key": "duck"
+    }
+  ]
+}
