@@ -16,7 +16,22 @@ describe('suggestSkillIds', () => {
   });
   it('only treats -ed as a suffix at the end after a vowel', () => {
     expect(suggestSkillIds('bed', skills).sort()).toEqual(['sk-blroc', 'sk-dgsih', 'sk-fjwzke'].sort());
-    expect(suggestSkillIds('jumped', skills)).toContain('sk-ed-ed');
+    // jumped says /t/ at the end, so it needs -ed /t/, not -ed /əd/.
+    expect(suggestSkillIds('jumped', skills)).toContain('sk-ed-t');
+    expect(suggestSkillIds('jumped', skills)).not.toContain('sk-ed-ed');
+    expect(suggestSkillIds('rested', skills)).toContain('sk-ed-ed');
+    expect(suggestSkillIds('yelled', skills)).toContain('sk-ed-d');
+    expect(suggestSkillIds('hopped', skills)).toEqual(expect.arrayContaining(['sk-ed-t', 'sk-gsr-1']));
+  });
+  it('knows blends, which no single card shows', () => {
+    expect(suggestSkillIds('frog', skills)).toContain('sk-initial-r-blends');
+    expect(suggestSkillIds('glad', skills)).toContain('sk-initial-l-blends');
+    expect(suggestSkillIds('swim', skills)).toContain('sk-initial-s-blends');
+    expect(suggestSkillIds('strap', skills)).toContain('sk-initial-3-blends');
+    expect(suggestSkillIds('nest', skills)).toContain('sk-final-s-blends');
+    expect(suggestSkillIds('milk', skills)).toContain('sk-final-l-blends');
+    expect(suggestSkillIds('ship', skills)).not.toContain('sk-initial-s-blends');
+    expect(suggestSkillIds('cold', skills)).not.toContain('sk-final-l-blends');
   });
   it('sends care to -are, not a-e', () => {
     expect(suggestSkillIds('care', skills).sort()).toEqual(['sk-are', 'sk-blroc'].sort());

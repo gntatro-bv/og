@@ -24,7 +24,7 @@ const BUILT_IN: Record<Slot, string[]> = {
   // Words that only fit people and animals.
   feel: ['sad', 'mad', 'glad', 'sick', 'fast', 'quick', 'cute', 'fat'],
   past: ['sat', 'ran', 'hid', 'fell', 'dug', 'swam', 'sang', 'slept', 'hopped', 'napped', 'jumped', 'rested', 'yelled'],
-  action: ['get', 'fix', 'hit', 'pat', 'rub', 'tug', 'kick', 'lick', 'mop', 'pack', 'grab', 'hug', 'pet', 'dig', 'catch', 'fetch', 'wash'],
+  action: ['get', 'fix', 'hit', 'pat', 'rub', 'tug', 'kick', 'lick', 'mop', 'pack', 'grab', 'hug', 'pet', 'dig', 'catch', 'fetch'],
   does: ['sits', 'runs', 'digs', 'naps', 'hops', 'jumps', 'swims', 'rests', 'yells', 'hums', 'sings'],
 };
 
@@ -95,7 +95,10 @@ export function makeSentences(
   const made = new Set<string>();
   const focused: string[] = [];
   const others: string[] = [];
-  for (let tries = 0; tries < count * 60 && focused.length + others.length < count * 3; tries++) {
+  // Keep going until there are enough, and (with a new skill) enough that use it.
+  const enough = () =>
+    focused.length + others.length >= count * 3 && (!focusSkillId || focused.length >= Math.ceil(count / 2));
+  for (let tries = 0; tries < count * 60 && !enough(); tries++) {
     const pattern = pick(PATTERNS);
     let ok = true;
     const used = new Set<string>();

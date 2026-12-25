@@ -246,6 +246,17 @@ const same = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLow
  * already in the bank are left as they are, so a decodable word on the list
  * (like "black") still comes up in the phonics parts too.
  */
+/**
+ * The skills an HFW word needs in the word bank: its own skill, plus the
+ * guessed ones that come before it. Later guesses are dropped, since the word's
+ * skill says when it's decodable ("very" isn't an er word).
+ */
+export function hfwSkillIds(text: string, skillId: string, skills: Skill[]): string[] {
+  const at = skills.find((k) => k.id === skillId)?.position ?? Infinity;
+  const before = suggestSkillIds(text, skills).filter((id) => (skills.find((k) => k.id === id)?.position ?? Infinity) <= at);
+  return [...new Set([...before, skillId])];
+}
+
 /** The skill each word on the HFW list needs, by the word. */
 export function hfwSkill(text: string): string | null | undefined {
   const row = HFW_LIST.find(([w]) => w.toLowerCase() === text.trim().toLowerCase());
@@ -272,7 +283,7 @@ export function addRedWordsToBank(
           ? {
               id: newWordId(r),
               text: r.text,
-              skillIds: [...new Set([...suggestSkillIds(r.text, skills), r.skillId])],
+              skillIds: hfwSkillIds(r.text, r.skillId, skills),
               tags: ['hfw'],
             }
           : { id: newWordId(r), text: r.text, skillIds: [], tags: ['red word'] },
@@ -283,8 +294,10 @@ export function addRedWordsToBank(
 /** Bank words added from the HFW list before skills were known: give the decodable ones their skills. */
 export function fixHfwBankWords(words: Word[], skills: Skill[]): Word[] {
   return words.map((w) => {
-    if (!/^word-hfw-\d+$/.test(w.id) || w.skillIds.length || w.tags.join() !== 'red word') return w;
+    if (!/^word-hfw-\d+$/.test(w.id)) return w;
+    const added = w.tags.join() === 'red word' && !w.skillIds.length; // added before skills were known
+    if (!added && w.tags.join() !== 'hfw') return w; // the teacher changed it: leave it
     const skillId = hfwSkill(w.text);
-    return skillId ? { ...w, skillIds: [...new Set([...suggestSkillIds(w.text, skills), skillId])], tags: ['hfw'] } : w;
+    return skillId ? { ...w, skillIds: hfwSkillIds(w.text, skillId, skills), tags: ['hfw'] } : w;
   });
 }
