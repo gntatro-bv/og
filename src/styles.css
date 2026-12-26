@@ -498,6 +498,21 @@ textarea {
   font-weight: 400;
   font-display: swap;
 }
+@font-face {
+  font-family: 'Tatro Print';
+  src: url('./assets/TatroPrint-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-display: swap;
+}
+:root { --tatro: 'Tatro Print', 'Didact Gothic', 'Century Gothic', system-ui, sans-serif; }
+
+/* Everything students see on a student screen or the student view is in Tatro Print. */
+.student-screen, .student-screen *, .student-view, .student-view * { font-family: var(--tatro) !important; }
+
+/* Everything the app prints (lesson plan, take-home sheets, progress snapshot, QR codes) is in Tatro Print. */
+@media print {
+  body, body * { font-family: var(--tatro) !important; }
+}
 .take-home-card { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.8rem; }
 .take-home-card > div { flex: 1 1 320px; }
 .take-home-page { background: var(--bg); }
