@@ -278,11 +278,7 @@ function realtimeLink(
         JSON.stringify({
           topic,
           event: 'phx_join',
-          payload: {
-            config: { broadcast: { self: false, ack: false }, presence: { key: '' }, private: false },
-            // Only an old-style anon key is a token; a new sb_publishable_ key goes in the address alone.
-            ...(cloud.anonKey.startsWith('eyJ') ? { access_token: cloud.anonKey } : {}),
-          },
+          payload: { config: { broadcast: { self: false, ack: false }, presence: { key: '' }, private: false }, access_token: cloud.anonKey },
           ref: String(++ref),
           join_ref: '1',
         }),
