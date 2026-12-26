@@ -6,6 +6,7 @@ Run:  python3 tools/materials/make_materials.py src/materials/skill-01.json OUTD
 """
 
 import json
+import re
 import os
 import random
 import sys
@@ -593,12 +594,16 @@ def teacher_list(cfg, out):
     d.text(M, y, cfg['label'], fit(cfg['label'], 'TatroB', 22, d.W - 2 * M), bold=True)
     y -= 0.55 * IN
     earlier = earlier_materials(cfg)
-    before = set(max(earlier, key=lambda m: m['num'])['red_words']) if earlier else set()
-    new_red = [w for w in cfg['red_words'] if w not in before]
+    prev = max(earlier, key=lambda m: m['num']) if earlier else None
+    # A word whose own phonics skill is already taught isn't a red word any more.
+    still_red = lambda words, n: [w for w in words if decodable_from(w, cfg) is None or decodable_from(w, cfg) > n]
+    before = set(still_red(prev['red_words'], prev['num'])) if prev else set()
+    red_now = still_red(cfg['red_words'], cfg['num'])
+    new_red = [w for w in red_now if w not in before]
     groups = [('Real words', cfg['words']), ('Made-up words', cfg['nonsense'])]
     if new_red:
         groups.append(('New red words at this skill', new_red))
-    groups.append(('Red words taught by now', cfg['red_words']))
+    groups.append(('Red words taught by now', red_now))
     for head, words in groups:
         if y < M + 1 * IN:
             d.footer_label(cfg['label'])
@@ -769,6 +774,25 @@ def sound_cards(cfg, out):
     d.page()
     d.page()  # blank back of the key page, so the next set starts on a new sheet
     d.save()
+
+
+_DECODABLE = None
+
+
+def decodable_from(word, cfg):
+    """The skill number where a red word becomes decodable (src/lib/hfw.ts), or None if it never does."""
+    global _DECODABLE
+    if _DECODABLE is None:
+        here = os.path.dirname(os.path.abspath(cfg['_path']))
+        num = {}
+        for name in os.listdir(here):
+            if name.startswith('skill-') and name.endswith('.json'):
+                m = json.load(open(os.path.join(here, name)))
+                num[m['skillId']] = m['num']
+        src = open(os.path.join(here, '..', 'lib', 'hfw.ts')).read()
+        found = re.findall(r"""^  \[(['"])(.+?)\1, '(?:K|1|2|3)', (?:null|'([^']+)')\]""", src, re.M)
+        _DECODABLE = {w.lower(): num.get(sk) if sk else None for _, w, sk in found}
+    return _DECODABLE.get(word.lower())
 
 
 def earlier_materials(cfg):
