@@ -187,6 +187,8 @@ export function ScreensProvider({ children }: { children: ReactNode }) {
         else {
           opened = l;
           link.current = l;
+          // A same-device link opens before this point, so a card sent then went nowhere: send what's showing now.
+          for (const msg of [...last.current.values(), ...lastTokens.current.values()]) void l.send(msg);
         }
       })
       .catch(() => {
