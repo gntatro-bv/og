@@ -1,34 +1,38 @@
 {
   "num": 70,
   "slug": "Skill 70",
-  "skillId": "sk-ear",
-  "label": "Skill 70 · -ear",
+  "skillId": "sk-ore",
+  "label": "Skill 70 · -ore",
   "words": [
-    "ear",
-    "hear",
-    "near",
-    "dear",
-    "fear",
-    "year",
-    "clear",
-    "tear",
-    "beard",
-    "spear",
-    "smear",
-    "rear",
-    "appear",
-    "shear",
-    "dreary",
-    "weary",
-    "nearby",
-    "fearful"
+    "more",
+    "store",
+    "shore",
+    "core",
+    "bore",
+    "chore",
+    "score",
+    "snore",
+    "sore",
+    "wore",
+    "tore",
+    "scoreboard",
+    "ignore",
+    "ore",
+    "pore",
+    "spore",
+    "swore",
+    "before",
+    "explore",
+    "restore",
+    "seashore",
+    "bookstore"
   ],
   "nonsense": [
-    "zear",
-    "glear",
-    "frear",
-    "snear",
-    "plear"
+    "zore",
+    "blore",
+    "frore",
+    "plore",
+    "glore"
   ],
   "red_words": [
     "I",
@@ -226,105 +230,105 @@
     "title": "Sort the Words",
     "groups": [
       [
-        "ea",
+        "or",
         [
-          "sea",
-          "leaf",
-          "team",
-          "beach"
+          "corn",
+          "fork",
+          "horn",
+          "storm"
         ]
       ],
       [
-        "ear",
+        "ore",
         [
-          "ear",
-          "hear",
-          "near",
-          "year"
+          "more",
+          "store",
+          "shore",
+          "chore"
         ]
       ]
     ],
-    "directions": "Cut out the words. Read each one. Glue it under the sound."
+    "directions": "Cut out the words. Read each one. Glue it under its spelling of /or/."
   },
   "sentences": [
-    "I can hear you.",
-    "Come near me.",
-    "I have no fear.",
-    "It is a new year.",
-    "The sky is clear.",
-    "A tear fell.",
-    "Dad has a beard.",
-    "The bug is in my ear.",
-    "Sit in the rear.",
-    "Dear Mom, I miss you."
+    "Can I have more?",
+    "We went to the store.",
+    "The shore is sandy.",
+    "Dad will snore.",
+    "My arm is sore.",
+    "Do your chores.",
+    "What is the score?",
+    "I wore a hat.",
+    "Toss the core in the trash.",
+    "I tore my pants."
   ],
   "passages": [
     {
-      "title": "The Ear",
+      "title": "The Store",
       "lines": [
-        "I have two ears.",
-        "I can hear with my ears.",
-        "I hear a bird near me.",
-        "It sings clear and sweet.",
-        "I like to hear birds."
+        "We went to the store.",
+        "We had a list.",
+        "Mom said, “Do we need more milk?”",
+        "“Yes, we need more.”",
+        "We went home with lots of bags."
       ]
     },
     {
-      "title": "New Year",
+      "title": "The Shore",
       "lines": [
-        "It is a new year.",
-        "We stay up late.",
-        "The sky is clear.",
-        "We hear a loud bang.",
-        "Happy new year!"
+        "We went to the shore.",
+        "I wore my hat.",
+        "We swam by the shore.",
+        "My legs were sore.",
+        "We will go back for more fun."
       ]
     },
     {
-      "title": "The Beard",
+      "title": "Chores",
       "lines": [
-        "Dad has a beard.",
-        "It is near his ears.",
-        "The baby pulls the beard.",
-        "Dad has no fear.",
-        "He just smiles."
+        "I have chores.",
+        "I sweep the porch.",
+        "I feed the dog.",
+        "Then I rest on the couch.",
+        "Dad is there. Dad can snore!"
       ]
     }
   ],
   "dictation": {
     "sounds": [
-      "/ear/",
-      "/h/",
-      "/n/",
-      "/y/",
-      "/kl/"
+      "/or/",
+      "/m/",
+      "/st/",
+      "/sh/",
+      "/ch/"
     ],
     "words": [
-      "ear",
-      "hear",
-      "near",
-      "year",
-      "clear"
+      "more",
+      "store",
+      "shore",
+      "chore",
+      "score"
     ],
     "phrases": [
-      "my left ear",
-      "I can hear",
-      "come near",
-      "a new year",
-      "a clear sky",
-      "no fear"
+      "some more",
+      "go to the store",
+      "by the shore",
+      "do the chores",
+      "the score",
+      "a sore arm"
     ],
     "sentences": [
-      "I can hear you.",
-      "Come near me.",
-      "It is a new year.",
-      "The sky is clear."
+      "Can I have more?",
+      "We went to the store.",
+      "My arm is sore.",
+      "What is the score?"
     ]
   },
   "sound_cards": [
     {
-      "card": "ear",
-      "sound": "/ear/",
-      "key": "ear"
+      "card": "ore",
+      "sound": "/or/",
+      "key": "score"
     }
   ]
 }

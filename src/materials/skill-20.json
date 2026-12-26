@@ -1,41 +1,34 @@
 {
   "num": 20,
   "slug": "Skill 20",
-  "skillId": "sk-a_e",
-  "label": "Skill 20 · a-e",
+  "skillId": "sk-vcccv",
+  "label": "Skill 20 · VCCCV Syllable Division",
   "words": [
-    "cake",
-    "game",
-    "tape",
-    "snake",
-    "gate",
-    "cave",
-    "wave",
-    "name",
-    "pave",
-    "spade",
-    "bane",
-    "date",
-    "lake",
-    "brave",
-    "flake",
-    "case",
-    "trade",
-    "crate",
-    "same",
-    "take",
-    "craze",
-    "bale",
-    "rave",
-    "lane",
-    "graze"
+    "pumpkin",
+    "sandwich",
+    "hundred",
+    "imprint",
+    "pilgrim",
+    "ostrich",
+    "inspect",
+    "contrast",
+    "district",
+    "address",
+    "children",
+    "contract",
+    "disgust",
+    "subtract",
+    "conflict",
+    "distract",
+    "distress",
+    "complex"
   ],
   "nonsense": [
-    "zade",
-    "pame",
-    "bafe",
-    "glate",
-    "trabe"
+    "lumpkis",
+    "ostrat",
+    "panstrem",
+    "monstrep",
+    "hilbrin"
   ],
   "red_words": [
     "I",
@@ -96,8 +89,6 @@
     "all",
     "good",
     "say",
-    "our",
-    "out",
     "of",
     "his",
     "her",
@@ -124,8 +115,6 @@
     "old",
     "by",
     "after",
-    "think",
-    "let",
     "pull",
     "sit",
     "tell",
@@ -145,105 +134,123 @@
       [
         "short a",
         [
-          "cap",
-          "tap",
-          "man",
-          "mad"
+          "sandwich",
+          "address"
         ]
       ],
       [
-        "a-e",
+        "short i",
         [
-          "cape",
-          "tape",
-          "mane",
-          "made"
+          "pilgrim",
+          "district",
+          "inspect"
+        ]
+      ],
+      [
+        "short o",
+        [
+          "ostrich",
+          "conflict",
+          "contrast"
+        ]
+      ],
+      [
+        "short u",
+        [
+          "pumpkin",
+          "subtract",
+          "hundred"
         ]
       ]
     ],
-    "directions": "Cut out the words. Read each one. Glue it under the vowel sound."
+    "directions": "Cut out the words. Read each one. Glue it under the vowel sound in the first syllable."
   },
   "sentences": [
-    "Jake made a cake.",
-    "The game is fun.",
-    "We can bake a cake.",
-    "Take the tape.",
-    "The snake is in the cave.",
-    "Kate can skate.",
-    "Save a plate for me.",
-    "Wave to the man.",
-    "Our gate is black.",
-    "Let me think."
+    "The children had a sandwich.",
+    "Inspect the pumpkin.",
+    "Eight pilgrims went on a ship.",
+    "Do not distract him.",
+    "I got a hundred on the test.",
+    "Subtract six from ten.",
+    "Much of the pumpkin was rotten.",
+    "The address is on the box.",
+    "An ostrich can run fast.",
+    "The district has a contest."
   ],
   "passages": [
     {
-      "title": "The Cake",
+      "title": "The Pumpkin",
       "lines": [
-        "Kate and Jake bake a cake.",
-        "They mix it in a pan.",
-        "Then they take it out.",
-        "The cake is hot.",
-        "They let it sit.",
-        "Then Kate and Jake have cake!"
+        "The children got a pumpkin.",
+        "It was a big pumpkin.",
+        "They had to inspect it.",
+        "Then Dad cut the pumpkin.",
+        "The children had pumpkin muffins.",
+        "Yum!"
       ]
     },
     {
-      "title": "The Snake",
+      "title": "The Ostrich",
       "lines": [
-        "A snake is in the cave.",
-        "The snake is tan.",
-        "It can shake and shake.",
-        "Dave saw the snake.",
-        "Dave did not wake it.",
-        "Dave ran to the gate."
+        "An ostrich can run fast.",
+        "It has a big neck.",
+        "An ostrich is not a pet.",
+        "Eight children went to see an ostrich.",
+        "It was in a pen.",
+        "The children had to sit and look."
       ]
     },
     {
-      "title": "The Lake",
+      "title": "The Sandwich",
       "lines": [
-        "We went to the lake.",
-        "We swam and swam.",
-        "Then we sat in the shade.",
-        "Mom gave us grapes.",
-        "We will come back to the lake."
+        "Fran had a sandwich.",
+        "It had ham in it.",
+        "Fran had to subtract the crust.",
+        "Then Fran had much of it.",
+        "“Yum,” said Fran."
       ]
     }
   ],
   "dictation": {
     "sounds": [
-      "/ā/",
       "/ă/",
-      "/k/",
-      "/t/",
-      "/m/"
+      "/ĭ/",
+      "/ŏ/",
+      "/ŭ/",
+      "/ĕ/"
     ],
     "words": [
-      "cake",
-      "game",
-      "tape",
-      "snake",
-      "gate"
+      "pumpkin",
+      "sandwich",
+      "hundred",
+      "imprint",
+      "pilgrim"
     ],
     "phrases": [
-      "a big cake",
-      "take the tape",
-      "in the shade",
-      "wave to Mom",
-      "save a plate",
-      "the snake in the cave"
+      "a big pumpkin",
+      "eight children",
+      "inspect the box",
+      "a ham sandwich",
+      "an ostrich in a pen",
+      "much of it"
     ],
     "sentences": [
-      "Jake made a cake.",
-      "Take the tape.",
-      "The snake is in the cave.",
-      "Wave to the man."
+      "The children had a sandwich.",
+      "Inspect the pumpkin.",
+      "An ostrich can run fast.",
+      "Do not distract him."
     ]
   },
   "sound_cards": [
     {
-      "card": "a_e",
-      "sound": "/ā/",
-      "key": "cake"
+      "card": "VC|CCV",
+      "sound": "split before the blend",
+      "key": "os|trich"
+    },
+    {
+      "card": "VCC|CV",
+      "sound": "split after the blend",
+      "key": "pump|kin"
     }
   ]
 }

@@ -1,41 +1,29 @@
 {
   "num": 40,
   "slug": "Skill 40",
-  "skillId": "sk-ai",
-  "label": "Skill 40 · ai",
+  "skillId": "sk-oe",
+  "label": "Skill 40 · oe",
   "words": [
-    "rain",
-    "mail",
-    "tail",
-    "sail",
-    "pail",
-    "paint",
-    "train",
-    "snail",
-    "wait",
-    "nail",
-    "chain",
-    "brain",
-    "main",
-    "trail",
-    "aim",
-    "aid",
-    "maid",
-    "paid",
-    "raid",
-    "braid",
-    "pain",
-    "plain",
-    "stain",
-    "saint",
-    "claim"
+    "toe",
+    "hoe",
+    "foe",
+    "doe",
+    "woe",
+    "tiptoe",
+    "roe",
+    "sloe",
+    "floe",
+    "throe",
+    "oboe",
+    "aloe",
+    "backhoe"
   ],
   "nonsense": [
-    "blain",
-    "zaim",
-    "fraip",
-    "naig",
-    "glait"
+    "ploe",
+    "spoe",
+    "stoe",
+    "gloe",
+    "broe"
   ],
   "red_words": [
     "I",
@@ -197,105 +185,111 @@
     "title": "Sort the Words",
     "groups": [
       [
-        "a-e",
+        "o-e",
         [
-          "cake",
-          "made",
-          "gate",
-          "tape"
+          "rope",
+          "bone",
+          "home"
         ]
       ],
       [
-        "ai",
+        "oa",
         [
-          "rain",
-          "tail",
-          "mail",
-          "paint"
+          "boat",
+          "coat",
+          "soap"
+        ]
+      ],
+      [
+        "oe",
+        [
+          "toe",
+          "hoe",
+          "doe"
         ]
       ]
     ],
-    "directions": "Cut out the words. Read each one. Glue it under its spelling."
+    "directions": "Cut out the words. Read each one. Glue it under its spelling of /ō/."
   },
   "sentences": [
-    "The snail is on the trail.",
-    "It will rain.",
-    "Wait for me.",
-    "The dog wags its tail.",
-    "We can paint.",
-    "The train is fast.",
-    "Fill the pail.",
-    "The mail came.",
-    "Hit the nail.",
-    "The ship can sail."
+    "I hit my toe.",
+    "Joe has a hoe.",
+    "A doe ran by.",
+    "Tiptoe to bed.",
+    "Joe can dig with the hoe.",
+    "The cat sat on my toe.",
+    "I have ten toes.",
+    "Joe will tiptoe.",
+    "The doe is by the pond.",
+    "I can tap my toes."
   ],
   "passages": [
     {
-      "title": "The Snail",
+      "title": "Joe and the Hoe",
       "lines": [
-        "A snail is on the trail.",
-        "The snail is not fast.",
-        "It has to wait in the rain.",
-        "Then the sun came out.",
-        "The snail is glad."
+        "Joe has a hoe.",
+        "He digs with the hoe.",
+        "He digs and digs.",
+        "Then the hoe hit his toe!",
+        "Joe is fine."
       ]
     },
     {
-      "title": "The Train",
+      "title": "The Doe",
       "lines": [
-        "We went on a train.",
-        "The train is long and fast.",
-        "It went in the rain.",
-        "We had to wait.",
-        "Then we went home."
+        "A doe is by the pond.",
+        "The doe is brown.",
+        "It sips from the pond.",
+        "Then it runs away.",
+        "So long, doe!"
       ]
     },
     {
-      "title": "Paint",
+      "title": "Tiptoe",
       "lines": [
-        "Gail has paint.",
-        "She paints a sail.",
-        "The sail is red and blue.",
-        "She paints a snail too.",
-        "Gail is happy."
+        "The baby is in bed.",
+        "Joe and I tiptoe.",
+        "We go on our toes.",
+        "We will not wake the baby.",
+        "Shh!"
       ]
     }
   ],
   "dictation": {
     "sounds": [
-      "/ā/",
-      "/r/",
-      "/m/",
+      "/ō/",
       "/t/",
-      "/s/"
+      "/h/",
+      "/d/",
+      "/j/"
     ],
     "words": [
-      "rain",
-      "mail",
-      "tail",
-      "paint",
-      "train"
+      "toe",
+      "hoe",
+      "doe",
+      "woe",
+      "tiptoe"
     ],
     "phrases": [
-      "in the rain",
-      "wait for me",
-      "paint the sail",
-      "a long tail",
-      "the fast train",
-      "a snail on the trail"
+      "a doe by the pond",
+      "ten toes",
+      "dig with a hoe",
+      "tiptoe to bed",
+      "hit my toe",
+      "Joe and the doe"
     ],
     "sentences": [
-      "It will rain.",
-      "Wait for me.",
-      "The train is fast.",
-      "Fill the pail."
+      "I hit my toe.",
+      "A doe ran by.",
+      "Tiptoe to bed.",
+      "Joe has a hoe."
     ]
   },
   "sound_cards": [
     {
-      "card": "ai",
-      "sound": "/ā/",
-      "key": "rain"
+      "card": "oe",
+      "sound": "/ō/",
+      "key": "toe"
     }
   ]
 }

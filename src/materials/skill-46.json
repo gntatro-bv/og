@@ -1,41 +1,37 @@
 {
   "num": 46,
   "slug": "Skill 46",
-  "skillId": "sk-ea-long-e",
-  "label": "Skill 46 · ea /ē/",
+  "skillId": "sk-aw",
+  "label": "Skill 46 · aw",
   "words": [
-    "sea",
-    "tea",
-    "team",
-    "beach",
-    "leaf",
-    "meat",
-    "seal",
-    "dream",
-    "peach",
-    "heat",
-    "bean",
-    "speak",
-    "eat",
-    "pea",
-    "each",
-    "reach",
-    "teach",
-    "beam",
-    "cream",
-    "scream",
-    "steam",
-    "stream",
-    "mean",
-    "clean",
-    "bead"
+    "paw",
+    "claw",
+    "jaw",
+    "law",
+    "raw",
+    "straw",
+    "yawn",
+    "lawn",
+    "crawl",
+    "hawk",
+    "dawn",
+    "fawn",
+    "shawl",
+    "saw",
+    "draw",
+    "flaw",
+    "thaw",
+    "brawl",
+    "drawn",
+    "awful",
+    "squawk"
   ],
   "nonsense": [
-    "zeap",
-    "bleam",
-    "feak",
-    "sneat",
-    "preal"
+    "blaw",
+    "zawn",
+    "fawp",
+    "snawk",
+    "glaw"
   ],
   "red_words": [
     "I",
@@ -204,105 +200,105 @@
     "title": "Sort the Words",
     "groups": [
       [
-        "ee",
+        "au",
         [
-          "tree",
-          "feet",
-          "seed",
-          "sheep"
+          "haul",
+          "fault",
+          "pause",
+          "launch"
         ]
       ],
       [
-        "ea",
+        "aw",
         [
-          "sea",
-          "leaf",
-          "team",
-          "beach"
+          "paw",
+          "claw",
+          "yawn",
+          "lawn"
         ]
       ]
     ],
     "directions": "Cut out the words. Read each one. Glue it under its spelling."
   },
   "sentences": [
-    "We swim in the sea.",
-    "The seal can swim.",
-    "I eat a peach.",
-    "The leaf fell.",
-    "We are a team.",
-    "I had a dream.",
-    "The beach is hot.",
-    "Mom has tea.",
-    "I like beans.",
-    "Speak up!"
+    "The cat has a paw.",
+    "I saw a hawk.",
+    "The baby can crawl.",
+    "Sip with a straw.",
+    "The lawn is green.",
+    "I yawn at night.",
+    "The fawn is by the pond.",
+    "The crab has a claw.",
+    "Do not eat raw fish.",
+    "Draw a hawk."
   ],
   "passages": [
     {
-      "title": "The Beach",
+      "title": "The Fawn",
       "lines": [
-        "We went to the beach.",
-        "The sea is blue.",
-        "We swim in the sea.",
-        "We eat peaches on the sand.",
-        "It was a fun day."
+        "At dawn, a fawn came out.",
+        "It ate the lawn.",
+        "Then it saw a hawk.",
+        "The fawn ran away.",
+        "So long, fawn!"
       ]
     },
     {
-      "title": "The Seal",
+      "title": "The Kitten",
       "lines": [
-        "A seal is in the sea.",
-        "The seal can swim fast.",
-        "It eats fish.",
-        "Then it naps on a rock in the heat.",
-        "What a happy seal!"
+        "I have a kitten.",
+        "The kitten has soft paws.",
+        "It likes to crawl on the lawn.",
+        "It plays with a straw.",
+        "Then it yawns and naps."
       ]
     },
     {
-      "title": "The Team",
+      "title": "The Crab",
       "lines": [
-        "We are a team.",
-        "We play a game.",
-        "We run and jump.",
-        "Our team wins!",
-        "Then we eat a treat."
+        "A crab is on the sand.",
+        "It has a big claw.",
+        "I saw it crawl.",
+        "I will draw the crab.",
+        "It is a funny crab."
       ]
     }
   ],
   "dictation": {
     "sounds": [
-      "/ē/",
-      "/s/",
-      "/l/",
-      "/t/",
-      "/b/"
+      "/aw/",
+      "/p/",
+      "/kl/",
+      "/str/",
+      "/y/"
     ],
     "words": [
-      "sea",
-      "leaf",
-      "team",
-      "beach",
-      "peach"
+      "paw",
+      "claw",
+      "straw",
+      "yawn",
+      "lawn"
     ],
     "phrases": [
-      "swim in the sea",
-      "a green leaf",
-      "our team",
-      "a hot beach",
-      "eat a peach",
-      "a bad dream"
+      "a soft paw",
+      "the big claw",
+      "sip with a straw",
+      "on the lawn",
+      "a hawk at dawn",
+      "crawl away"
     ],
     "sentences": [
-      "We swim in the sea.",
-      "I eat a peach.",
-      "We are a team.",
-      "The beach is hot."
+      "The cat has a paw.",
+      "I saw a hawk.",
+      "The baby can crawl.",
+      "Sip with a straw."
     ]
   },
   "sound_cards": [
     {
-      "card": "ea",
-      "sound": "/ē/",
-      "key": "leaf"
+      "card": "aw",
+      "sound": "/aw/",
+      "key": "straw"
     }
   ]
 }

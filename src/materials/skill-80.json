@@ -1,41 +1,37 @@
 {
   "num": 80,
   "slug": "Skill 80",
-  "skillId": "sk-c-le",
-  "label": "Skill 80 · Consonant + le Syllable & Division",
+  "skillId": "sk-dge",
+  "label": "Skill 80 · ge/dge",
   "words": [
-    "table",
-    "apple",
-    "candle",
-    "puzzle",
-    "bubble",
-    "purple",
-    "turtle",
-    "simple",
-    "jungle",
-    "giggle",
-    "middle",
-    "handle",
-    "maple",
-    "title",
-    "cable",
-    "able",
-    "little",
-    "paddle",
-    "puddle",
-    "saddle",
-    "riddle",
-    "bundle",
-    "sample",
-    "cattle",
-    "bottle"
+    "badge",
+    "bridge",
+    "edge",
+    "fudge",
+    "judge",
+    "ledge",
+    "hedge",
+    "lodge",
+    "ridge",
+    "nudge",
+    "budge",
+    "dodge",
+    "smudge",
+    "wedge",
+    "pledge",
+    "grudge",
+    "trudge",
+    "fridge",
+    "gadget",
+    "cartridge",
+    "porridge"
   ],
   "nonsense": [
-    "bimple",
-    "zuggle",
-    "tromble",
-    "plimble",
-    "sopple"
+    "zadge",
+    "blidge",
+    "frodge",
+    "snedge",
+    "plage"
   ],
   "red_words": [
     "I",
@@ -232,117 +228,116 @@
     "carry",
     "hot",
     "never",
-    "laugh",
-    "shall"
+    "laugh"
   ],
   "sort": {
     "title": "Sort the Words",
     "groups": [
       [
-        "closed syllable + le",
+        "ge after a long vowel",
         [
-          "apple",
-          "candle",
-          "puzzle",
-          "bubble"
+          "cage",
+          "page",
+          "huge",
+          "stage"
         ]
       ],
       [
-        "open syllable + le",
+        "dge after a short vowel",
         [
-          "table",
-          "maple",
-          "title",
-          "cable"
+          "badge",
+          "edge",
+          "fudge",
+          "bridge"
         ]
       ]
     ],
-    "directions": "Cut out the words. Read each one. Glue it under the first syllable type."
+    "directions": "Cut out the words. Read each one. Glue it under its spelling of /j/."
   },
   "sentences": [
-    "Sit at the table.",
-    "I ate an apple.",
-    "Light the candle.",
-    "Do the puzzle.",
-    "Blow a bubble.",
-    "The turtle is slow.",
-    "I like purple.",
-    "We giggle and play.",
-    "The cup has a handle.",
-    "That is simple."
+    "Cross the bridge.",
+    "Do not stand on the edge.",
+    "I like fudge.",
+    "The judge is fair.",
+    "Trim the hedge.",
+    "The cat sat on the ledge.",
+    "Nudge the box.",
+    "It will not budge.",
+    "Dodge the snowball.",
+    "I have a badge."
   ],
   "passages": [
     {
-      "title": "The Turtle",
+      "title": "The Bridge",
       "lines": [
-        "A turtle sat in the middle of the path.",
-        "It was slow.",
-        "A little kid saw the turtle.",
-        "She set it on the grass.",
-        "The turtle was safe."
+        "We walk on a bridge.",
+        "It is over a river.",
+        "Do not go near the edge.",
+        "We see a duck on a ledge.",
+        "We cross to the far side."
       ]
     },
     {
-      "title": "The Puzzle",
+      "title": "Fudge",
       "lines": [
-        "We have a puzzle.",
-        "It is on the table.",
-        "It has a purple apple on it.",
-        "The puzzle is not simple.",
-        "We giggle and keep going."
+        "Mom made fudge.",
+        "I had a big slice.",
+        "There is a smudge on my face.",
+        "Mom said, “Wipe it off!”",
+        "Yum, fudge!"
       ]
     },
     {
-      "title": "Bubbles",
+      "title": "The Badge",
       "lines": [
-        "We blow bubbles.",
-        "The bubbles are big.",
-        "One bubble is purple!",
-        "It pops on my nose.",
-        "We giggle."
+        "The judge has a badge.",
+        "The badge is gold.",
+        "He is fair.",
+        "He will judge the cakes.",
+        "My cake is the best!"
       ]
     }
   ],
   "dictation": {
     "sounds": [
-      "/əl/",
-      "/ā/",
+      "/j/",
       "/ă/",
-      "/ŭ/",
-      "/ĭ/"
+      "/ĕ/",
+      "/ĭ/",
+      "/ŭ/"
     ],
     "words": [
-      "table",
-      "apple",
-      "candle",
-      "puzzle",
-      "bubble"
+      "badge",
+      "bridge",
+      "edge",
+      "fudge",
+      "judge"
     ],
     "phrases": [
-      "at the table",
-      "a red apple",
-      "light a candle",
-      "a big puzzle",
-      "blow a bubble",
-      "a slow turtle"
+      "cross the bridge",
+      "on the edge",
+      "a slice of fudge",
+      "a fair judge",
+      "a gold badge",
+      "trim the hedge"
     ],
     "sentences": [
-      "Sit at the table.",
-      "I ate an apple.",
-      "Blow a bubble.",
-      "The turtle is slow."
+      "Cross the bridge.",
+      "I like fudge.",
+      "The judge is fair.",
+      "Trim the hedge."
     ]
   },
   "sound_cards": [
     {
-      "card": "C+le",
-      "sound": "/əl/ syllable at the end",
-      "key": "table"
+      "card": "dge",
+      "sound": "/j/ after a short vowel",
+      "key": "bridge"
     },
     {
-      "card": "ap|ple",
-      "sound": "split before the consonant + le",
-      "key": "apple"
+      "card": "ge",
+      "sound": "/j/ after a long vowel",
+      "key": "cage"
     }
   ]
 }

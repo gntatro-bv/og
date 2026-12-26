@@ -204,7 +204,7 @@
     {
       "card": "th",
       "sound": "/th/ unvoiced",
-      "key": "thin"
+      "key": "thumb"
     },
     {
       "card": "th",
@@ -214,12 +214,12 @@
     {
       "card": "sh",
       "sound": "/sh/",
-      "key": "ship"
+      "key": "shoe"
     },
     {
       "card": "ch",
       "sound": "/ch/",
-      "key": "chin"
+      "key": "chair"
     }
   ]
 }

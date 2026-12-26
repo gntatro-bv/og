@@ -1,39 +1,38 @@
 {
   "num": 64,
   "slug": "Skill 64",
-  "skillId": "sk-ew",
-  "label": "Skill 64 · ew /ū/",
+  "skillId": "sk-oo-short",
+  "label": "Skill 64 · oo /ŏŏ/",
   "words": [
-    "few",
-    "stew",
-    "chew",
-    "grew",
-    "flew",
-    "drew",
-    "blew",
-    "crew",
-    "dew",
-    "screw",
-    "threw",
-    "new",
-    "hew",
-    "pew",
-    "brew",
-    "slew",
-    "view",
-    "news",
-    "newt",
-    "jewel",
-    "curfew",
-    "renew",
-    "review"
+    "book",
+    "cook",
+    "foot",
+    "wood",
+    "hood",
+    "hook",
+    "stood",
+    "wool",
+    "brook",
+    "shook",
+    "took",
+    "crook",
+    "look",
+    "good",
+    "soot",
+    "hoof",
+    "nook",
+    "childhood",
+    "cookbook",
+    "footprint",
+    "notebook",
+    "woodland"
   ],
   "nonsense": [
-    "zew",
-    "frew",
-    "snew",
-    "plewt",
-    "glew"
+    "zook",
+    "bloot",
+    "froog",
+    "smook",
+    "plook"
   ],
   "red_words": [
     "I",
@@ -186,12 +185,7 @@
     "which",
     "many",
     "found",
-    "because",
-    "upon",
-    "read",
     "first",
-    "light",
-    "keep",
     "start",
     "show",
     "six",
@@ -216,19 +210,13 @@
     "own",
     "clean",
     "draw",
-    "grow",
-    "fall",
-    "small",
-    "carry",
-    "hot",
-    "never",
-    "laugh"
+    "grow"
   ],
   "sort": {
     "title": "Sort the Words",
     "groups": [
       [
-        "oo",
+        "oo as in moon",
         [
           "moon",
           "food",
@@ -237,101 +225,96 @@
         ]
       ],
       [
-        "ew",
+        "oo as in book",
         [
-          "new",
-          "few",
-          "stew",
-          "chew"
+          "book",
+          "foot",
+          "wood",
+          "hook"
         ]
       ]
     ],
-    "directions": "Cut out the words. Read each one. Glue it under its spelling."
+    "directions": "Cut out the words. Read each one. Glue it under the sound oo makes."
   },
   "sentences": [
-    "We had stew.",
-    "Chew your food.",
-    "The bird flew away.",
-    "I drew a cat.",
-    "The wind blew.",
-    "The plant grew.",
-    "I have a new hat.",
-    "A few kids came.",
-    "The crew is on the ship.",
-    "He threw the stick."
+    "I have a good book.",
+    "Look at the cook.",
+    "Put on your hood.",
+    "My foot is wet.",
+    "Stack the wood.",
+    "Hang it on the hook.",
+    "He stood by the brook.",
+    "The dog shook.",
+    "The wool is soft.",
+    "The cook made a pie."
   ],
   "passages": [
     {
-      "title": "The Stew",
+      "title": "The Book",
       "lines": [
-        "Mom made stew.",
-        "It is a new stew.",
-        "I chew and chew.",
-        "I had a few bites.",
-        "Yum!"
+        "I took a book from the shelf.",
+        "It is a good book.",
+        "A cook is in the book.",
+        "The cook made a pie.",
+        "I like this book."
       ]
     },
     {
-      "title": "The Wind",
+      "title": "The Brook",
       "lines": [
-        "The wind blew.",
-        "It blew my hat away!",
-        "My hat flew up high.",
-        "A few kids ran after it.",
-        "They threw it back to me."
+        "We went to the woods.",
+        "We stood by the brook.",
+        "My foot fell in!",
+        "My sock is wet.",
+        "Dad shook his head and gave me a smile."
       ]
     },
     {
-      "title": "The Plant",
+      "title": "The Hood",
       "lines": [
-        "I have a plant.",
-        "It grew and grew.",
-        "It is a big plant now.",
-        "I drew the plant.",
-        "Dew is on the leaf."
+        "It is cold.",
+        "Put up your hood.",
+        "Look at the snow!",
+        "We stood in the snow.",
+        "Then we went in to be warm."
       ]
     }
   ],
   "dictation": {
     "sounds": [
-      "/ū/",
+      "/ŏŏ/",
       "/ōō/",
-      "/st/",
-      "/ch/",
-      "/fl/"
+      "/b/",
+      "/k/",
+      "/f/"
     ],
     "words": [
-      "new",
-      "few",
-      "stew",
-      "chew",
-      "flew"
+      "book",
+      "cook",
+      "foot",
+      "wood",
+      "hook"
     ],
     "phrases": [
-      "a new hat",
-      "a few kids",
-      "hot stew",
-      "chew it",
-      "the bird flew",
-      "the wind blew"
+      "a good book",
+      "look at the cook",
+      "my wet foot",
+      "stack the wood",
+      "hang it on the hook",
+      "by the brook"
     ],
     "sentences": [
-      "We had stew.",
-      "The bird flew away.",
-      "The wind blew.",
-      "The plant grew."
+      "I have a good book.",
+      "My foot is wet.",
+      "Stack the wood.",
+      "Hang it on the hook."
     ]
   },
   "sound_cards": [
     {
-      "card": "ew",
-      "sound": "/ū/",
-      "key": "few"
-    },
-    {
-      "card": "ew",
-      "sound": "/ōō/",
-      "key": "flew"
+      "card": "oo",
+      "sound": "/ŏŏ/",
+      "key": "book"
     }
   ]
 }

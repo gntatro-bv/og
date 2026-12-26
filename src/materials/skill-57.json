@@ -1,41 +1,41 @@
 {
   "num": 57,
   "slug": "Skill 57",
-  "skillId": "sk-ed-d",
-  "label": "Skill 57 · -ed /d/",
+  "skillId": "sk-ed-ed",
+  "label": "Skill 57 · -ed /əd/",
   "words": [
-    "played",
-    "rained",
-    "filled",
-    "yelled",
-    "smiled",
-    "spilled",
-    "cleaned",
-    "turned",
-    "named",
-    "stayed",
-    "snowed",
-    "sailed",
-    "buzzed",
-    "slowed",
-    "owned",
-    "gained",
-    "trained",
-    "dreamed",
-    "seemed",
-    "spelled",
-    "called",
-    "rolled",
-    "mailed",
-    "boiled",
-    "joined"
+    "planted",
+    "landed",
+    "rested",
+    "melted",
+    "painted",
+    "handed",
+    "hunted",
+    "needed",
+    "waited",
+    "added",
+    "ended",
+    "lifted",
+    "printed",
+    "tested",
+    "drifted",
+    "started",
+    "sorted",
+    "mended",
+    "blended",
+    "folded",
+    "roasted",
+    "heated",
+    "loaded",
+    "floated",
+    "treated"
   ],
   "nonsense": [
-    "blained",
-    "zelled",
-    "trumled",
-    "snowled",
-    "glurned"
+    "drented",
+    "bramded",
+    "plosted",
+    "vunded",
+    "trested"
   ],
   "red_words": [
     "I",
@@ -214,105 +214,105 @@
     "title": "Sort the Words",
     "groups": [
       [
-        "-ed says /əd/",
+        "base word",
         [
-          "planted",
-          "landed",
-          "rested",
-          "melted"
+          "plant",
+          "rest",
+          "paint",
+          "hunt"
         ]
       ],
       [
-        "-ed says /d/",
+        "word with -ed",
         [
-          "played",
-          "rained",
-          "filled",
-          "yelled"
+          "landed",
+          "melted",
+          "needed",
+          "waited"
         ]
       ]
     ],
-    "directions": "Cut out the words. Read each one. Glue it under the sound -ed makes."
+    "directions": "Cut out the words. Read each one. Glue it under base word or word with -ed."
   },
   "sentences": [
-    "We played a game.",
-    "It rained all day.",
-    "I filled the cup.",
-    "She yelled, Stop!",
-    "Mom smiled.",
-    "He spilled the milk.",
-    "We stayed home.",
-    "It snowed.",
-    "The boat sailed.",
-    "I turned left."
+    "We planted a seed.",
+    "The jet landed.",
+    "I rested on the bed.",
+    "The snow melted.",
+    "She painted a ship.",
+    "Mom handed me a cup.",
+    "We waited for the bus.",
+    "The game ended.",
+    "Dad lifted the box.",
+    "We needed rain."
   ],
   "passages": [
     {
-      "title": "Rain",
+      "title": "The Seed",
       "lines": [
-        "It rained all day.",
-        "We stayed inside.",
-        "We played a game.",
+        "We planted a seed.",
+        "We waited and waited.",
+        "We needed rain.",
+        "Then the seed was a plant!",
+        "We painted a pot for it."
+      ]
+    },
+    {
+      "title": "The Snowman",
+      "lines": [
+        "We made a snowman.",
         "Then the sun came out.",
-        "We smiled."
+        "The snowman melted.",
+        "We waited for snow.",
+        "It did not snow. The fun ended."
       ]
     },
     {
-      "title": "The Spill",
+      "title": "The Jet",
       "lines": [
-        "I filled my cup.",
-        "Then I spilled it!",
-        "Mom cleaned it up.",
-        "I yelled, Sorry!",
-        "Mom gave me a hug."
-      ]
-    },
-    {
-      "title": "Snow",
-      "lines": [
-        "It snowed.",
-        "We played in the snow.",
-        "Then Mom called us.",
-        "We stayed inside.",
-        "It was fun."
+        "The jet landed.",
+        "We rested a bit.",
+        "Dad lifted the bags.",
+        "We needed a cab.",
+        "Then we went home."
       ]
     }
   ],
   "dictation": {
     "sounds": [
-      "/d/",
       "/əd/",
-      "/ā/",
-      "/l/",
-      "/m/"
+      "/t/",
+      "/d/",
+      "/ĕ/",
+      "/ă/"
     ],
     "words": [
-      "played",
-      "rained",
-      "filled",
-      "yelled",
-      "smiled"
+      "planted",
+      "landed",
+      "rested",
+      "melted",
+      "painted"
     ],
     "phrases": [
-      "we played",
-      "it rained",
-      "I filled it",
-      "she smiled",
-      "we stayed home",
-      "it snowed"
+      "we planted",
+      "the jet landed",
+      "the snow melted",
+      "she painted",
+      "we waited",
+      "the game ended"
     ],
     "sentences": [
-      "We played a game.",
-      "It rained all day.",
-      "I filled the cup.",
-      "We stayed home."
+      "We planted a seed.",
+      "The jet landed.",
+      "The snow melted.",
+      "We waited for the bus."
     ]
   },
   "sound_cards": [
     {
       "card": "-ed",
-      "sound": "/d/",
-      "key": "played"
+      "sound": "/əd/ after t or d",
+      "key": "planted"
     }
   ]
 }

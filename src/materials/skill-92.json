@@ -1,35 +1,32 @@
 {
   "num": 92,
   "slug": "Skill 92",
-  "skillId": "sk-ue-oo",
-  "label": "Skill 92 · ue /ōō/",
+  "skillId": "sk-ei",
+  "label": "Skill 92 · ei /ē/",
   "words": [
-    "glue",
-    "true",
-    "clue",
-    "due",
-    "flue",
-    "avenue",
-    "tissue",
-    "pursue",
-    "untrue",
-    "blue",
-    "sue",
-    "construe",
-    "subdue",
-    "accrue",
-    "revue",
-    "bluebird",
-    "bluebell",
-    "undue",
-    "overdue"
+    "ceiling",
+    "receive",
+    "deceive",
+    "seize",
+    "either",
+    "neither",
+    "protein",
+    "receiver",
+    "deceiver",
+    "conceive",
+    "conceited",
+    "perceive",
+    "seizure",
+    "caffeine",
+    "deceit",
+    "conceit"
   ],
   "nonsense": [
-    "zlue",
-    "smue",
-    "drue",
-    "grue",
-    "vlue"
+    "zeive",
+    "bleim",
+    "freize",
+    "pleish",
+    "geid"
   ],
   "red_words": [
     "I",
@@ -235,105 +232,105 @@
     "title": "Sort the Words",
     "groups": [
       [
-        "ue says /ū/",
+        "ie says /ē/",
         [
-          "cue",
-          "argue",
-          "rescue",
-          "value"
+          "field",
+          "chief",
+          "thief",
+          "shield"
         ]
       ],
       [
-        "ue says /ōō/",
+        "ei says /ē/",
         [
-          "blue",
-          "glue",
-          "true",
-          "clue"
+          "ceiling",
+          "receive",
+          "seize",
+          "either"
         ]
       ]
     ],
-    "directions": "Cut out the words. Read each one. Glue it under the sound ue makes."
+    "directions": "Cut out the words. Read each one. Glue it under its spelling of /ē/."
   },
   "sentences": [
-    "The sky is blue.",
-    "Use glue on the paper.",
-    "That is true.",
-    "I found a clue.",
-    "The book is due today.",
-    "Sue has a blue hat.",
-    "Hand me a tissue.",
-    "Is it true?",
-    "The clue is in the box.",
-    "Glue the stars on."
+    "Look at the ceiling.",
+    "I will receive a letter.",
+    "Seize the day!",
+    "I like either one.",
+    "Neither cat is mine.",
+    "Eat your protein.",
+    "Do not be conceited.",
+    "Do not deceive me.",
+    "The ceiling is high.",
+    "Did you receive my note?"
   ],
   "passages": [
     {
-      "title": "The Clue",
+      "title": "The Ceiling",
       "lines": [
-        "Sue found a clue.",
-        "The clue was blue.",
-        "It said, Look under the bed.",
-        "Sue found a box.",
-        "It was true!"
+        "A bug is on the ceiling.",
+        "It is up high.",
+        "Neither Mom nor Dad can reach it.",
+        "I use a broom.",
+        "The bug flew out the window."
       ]
     },
     {
-      "title": "Glue",
+      "title": "The Letter",
       "lines": [
-        "We made a card.",
-        "We used glue.",
-        "The glue was on my hands!",
-        "I used a tissue.",
-        "The card is blue and pretty."
+        "I will receive a letter.",
+        "It came today!",
+        "It is from my grandma.",
+        "She sent a card.",
+        "I will write back."
       ]
     },
     {
-      "title": "Due Today",
+      "title": "Either One",
       "lines": [
-        "My book is due today.",
-        "I must take it back.",
-        "Is that true?",
-        "Yes, it is due.",
-        "I will take it back now."
+        "Do you want the red cup or the blue cup?",
+        "Either one is fine.",
+        "Neither one is big.",
+        "I pick the red one.",
+        "Seize the cup!"
       ]
     }
   ],
   "dictation": {
     "sounds": [
-      "/ōō/",
-      "/ū/",
-      "/gl/",
-      "/kl/",
-      "/tr/"
+      "/ē/",
+      "/s/",
+      "/z/",
+      "/th/",
+      "/r/"
     ],
     "words": [
-      "blue",
-      "glue",
-      "true",
-      "clue",
-      "due"
+      "ceiling",
+      "receive",
+      "seize",
+      "either",
+      "neither"
     ],
     "phrases": [
-      "a blue hat",
-      "use glue",
-      "it is true",
-      "find a clue",
-      "due today",
-      "a tissue"
+      "on the ceiling",
+      "receive a letter",
+      "seize the day",
+      "either one",
+      "neither one",
+      "eat protein"
     ],
     "sentences": [
-      "The sky is blue.",
-      "That is true.",
-      "I found a clue.",
-      "Hand me a tissue."
+      "Look at the ceiling.",
+      "I will receive a letter.",
+      "Seize the day!",
+      "Do not be conceited."
     ]
   },
   "sound_cards": [
     {
-      "card": "ue",
-      "sound": "/ōō/",
-      "key": "glue"
+      "card": "ei",
+      "sound": "/ē/",
+      "key": "ceiling"
     }
   ]
 }

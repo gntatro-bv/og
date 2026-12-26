@@ -1,38 +1,34 @@
 {
   "num": 63,
   "slug": "Skill 63",
-  "skillId": "sk-oo-short",
-  "label": "Skill 63 · oo /ŏŏ/",
+  "skillId": "sk-ie-long-e",
+  "label": "Skill 63 · ie /ē/",
   "words": [
-    "book",
-    "cook",
-    "foot",
-    "wood",
-    "hood",
-    "hook",
-    "stood",
-    "wool",
-    "brook",
-    "shook",
-    "took",
-    "crook",
-    "look",
-    "good",
-    "soot",
-    "hoof",
-    "nook",
-    "childhood",
-    "cookbook",
-    "footprint",
-    "notebook",
-    "woodland"
+    "field",
+    "chief",
+    "thief",
+    "brief",
+    "shield",
+    "shriek",
+    "grief",
+    "yield",
+    "priest",
+    "wield",
+    "believe",
+    "relief",
+    "relieve",
+    "retrieve",
+    "collie",
+    "diesel",
+    "zombie",
+    "goalie"
   ],
   "nonsense": [
-    "zook",
-    "bloot",
-    "froog",
-    "smook",
-    "plook"
+    "bliet",
+    "zief",
+    "snield",
+    "priem",
+    "glief"
   ],
   "red_words": [
     "I",
@@ -183,7 +179,6 @@
     "goes",
     "use",
     "which",
-    "many",
     "found",
     "first",
     "start",
@@ -216,105 +211,105 @@
     "title": "Sort the Words",
     "groups": [
       [
-        "oo as in moon",
+        "ie as in pie",
         [
-          "moon",
-          "food",
-          "pool",
-          "spoon"
+          "pie",
+          "tie",
+          "lie",
+          "cried"
         ]
       ],
       [
-        "oo as in book",
+        "ie as in field",
         [
-          "book",
-          "foot",
-          "wood",
-          "hook"
+          "field",
+          "chief",
+          "thief",
+          "shield"
         ]
       ]
     ],
-    "directions": "Cut out the words. Read each one. Glue it under the sound oo makes."
+    "directions": "Cut out the words. Read each one. Glue it under the sound ie makes."
   },
   "sentences": [
-    "I have a good book.",
-    "Look at the cook.",
-    "Put on your hood.",
-    "My foot is wet.",
-    "Stack the wood.",
-    "Hang it on the hook.",
-    "He stood by the brook.",
-    "The dog shook.",
-    "The wool is soft.",
-    "The cook made a pie."
+    "The field is green.",
+    "The chief is kind.",
+    "The thief ran!",
+    "Hold the shield.",
+    "The baby will shriek.",
+    "Be brief.",
+    "We ran in the field.",
+    "The thief hid.",
+    "The chief has a hat.",
+    "Yield to the bus."
   ],
   "passages": [
     {
-      "title": "The Book",
+      "title": "The Thief",
       "lines": [
-        "I took a book from the shelf.",
-        "It is a good book.",
-        "A cook is in the book.",
-        "The cook made a pie.",
-        "I like this book."
+        "A thief ran in the field.",
+        "The chief saw him.",
+        "The chief ran fast.",
+        "The thief hid.",
+        "The chief found him!"
       ]
     },
     {
-      "title": "The Brook",
+      "title": "The Field",
       "lines": [
-        "We went to the woods.",
-        "We stood by the brook.",
-        "My foot fell in!",
-        "My sock is wet.",
-        "Dad shook his head and smiled."
+        "We play in a field.",
+        "The field is big and green.",
+        "We run and shriek.",
+        "Then we rest.",
+        "It was a fun day in the field."
       ]
     },
     {
-      "title": "The Hood",
+      "title": "The Shield",
       "lines": [
-        "It is cold.",
-        "Put up your hood.",
-        "Look at the snow!",
-        "We stood in the snow.",
-        "Then we went in to be warm."
+        "The king has a shield.",
+        "It is gold.",
+        "The shield is big.",
+        "The chief has a shield too.",
+        "They are brave."
       ]
     }
   ],
   "dictation": {
     "sounds": [
-      "/ŏŏ/",
-      "/ōō/",
-      "/b/",
-      "/k/",
-      "/f/"
+      "/ē/",
+      "/ī/",
+      "/f/",
+      "/ch/",
+      "/th/"
     ],
     "words": [
-      "book",
-      "cook",
-      "foot",
-      "wood",
-      "hook"
+      "field",
+      "chief",
+      "thief",
+      "shield",
+      "brief"
     ],
     "phrases": [
-      "a good book",
-      "look at the cook",
-      "my wet foot",
-      "stack the wood",
-      "hang it on the hook",
-      "by the brook"
+      "a green field",
+      "the kind chief",
+      "the thief ran",
+      "a gold shield",
+      "be brief",
+      "in the field"
     ],
     "sentences": [
-      "I have a good book.",
-      "My foot is wet.",
-      "Stack the wood.",
-      "Hang it on the hook."
+      "The field is green.",
+      "The chief is kind.",
+      "The thief ran!",
+      "Hold the shield."
     ]
   },
   "sound_cards": [
     {
-      "card": "oo",
-      "sound": "/ŏŏ/",
-      "key": "book"
+      "card": "ie",
+      "sound": "/ē/",
+      "key": "chief"
     }
   ]
 }

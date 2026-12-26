@@ -1,41 +1,41 @@
 {
   "num": 49,
   "slug": "Skill 49",
-  "skillId": "sk-or",
-  "label": "Skill 49 · or",
+  "skillId": "sk-ar",
+  "label": "Skill 49 · ar",
   "words": [
-    "horn",
-    "corn",
-    "fork",
-    "storm",
-    "sport",
-    "horse",
-    "north",
-    "short",
-    "port",
-    "born",
-    "torn",
-    "morning",
-    "or",
-    "for",
-    "nor",
-    "thorn",
-    "cord",
-    "lord",
-    "cork",
-    "pork",
-    "stork",
-    "fort",
-    "sort",
-    "snort",
-    "form"
+    "car",
+    "star",
+    "farm",
+    "park",
+    "jar",
+    "arm",
+    "barn",
+    "cart",
+    "dark",
+    "shark",
+    "yard",
+    "hard",
+    "card",
+    "art",
+    "smart",
+    "bar",
+    "far",
+    "ark",
+    "yarn",
+    "mark",
+    "bark",
+    "spark",
+    "start",
+    "chart",
+    "sharp"
   ],
   "nonsense": [
-    "zorn",
-    "blork",
-    "snorp",
-    "gorm",
-    "vorst"
+    "zar",
+    "blarm",
+    "sparp",
+    "varn",
+    "glark"
   ],
   "red_words": [
     "I",
@@ -204,6 +204,15 @@
     "title": "Sort the Words",
     "groups": [
       [
+        "short a",
+        [
+          "cat",
+          "hat",
+          "map",
+          "bag"
+        ]
+      ],
+      [
         "ar",
         [
           "car",
@@ -211,98 +220,89 @@
           "farm",
           "park"
         ]
-      ],
-      [
-        "or",
-        [
-          "corn",
-          "fork",
-          "horn",
-          "storm"
-        ]
       ]
     ],
     "directions": "Cut out the words. Read each one. Glue it under the vowel sound."
   },
   "sentences": [
-    "The corn is sweet.",
-    "Use a fork.",
-    "The storm is bad.",
-    "Honk the horn.",
-    "The horse can run.",
-    "I was born in March.",
-    "My pants are torn.",
-    "It is morning.",
-    "He is short.",
-    "We go north."
+    "The car is red.",
+    "I see a star.",
+    "We went to the farm.",
+    "Play at the park.",
+    "The jar has jam.",
+    "It is dark.",
+    "The shark can swim.",
+    "The barn is big.",
+    "Pull the cart.",
+    "Art is fun."
   ],
   "passages": [
     {
-      "title": "The Storm",
+      "title": "The Farm",
       "lines": [
-        "A storm came.",
-        "The wind was strong.",
-        "It was dark in the morning.",
-        "We stay inside.",
-        "Then the storm went away."
+        "We went to a farm.",
+        "The farm has a big barn.",
+        "A goat is in the yard.",
+        "We fed the goat.",
+        "It was a fun farm."
       ]
     },
     {
-      "title": "The Horse",
+      "title": "The Park",
       "lines": [
-        "A horse is on the farm.",
-        "The horse eats corn.",
-        "It can run far.",
-        "I sit on the horse.",
-        "The horse is my pal."
+        "We went to the park.",
+        "We ran and ran.",
+        "Then it was dark.",
+        "We saw a star.",
+        "We went home in the car."
       ]
     },
     {
-      "title": "The Fork",
+      "title": "The Shark",
       "lines": [
-        "I have a fork.",
-        "I eat corn with my fork.",
-        "My fork fell.",
-        "The dog ran with my fork!",
-        "Silly dog!"
+        "A shark is in the sea.",
+        "It is a big shark.",
+        "It swims hard and fast.",
+        "It has sharp teeth.",
+        "Stay away, shark!"
       ]
     }
   ],
   "dictation": {
     "sounds": [
-      "/or/",
+      "/ar/",
       "/k/",
+      "/st/",
       "/f/",
-      "/h/",
-      "/st/"
+      "/p/"
     ],
     "words": [
-      "corn",
-      "fork",
-      "horn",
-      "storm",
-      "short"
+      "car",
+      "star",
+      "farm",
+      "park",
+      "dark"
     ],
     "phrases": [
-      "sweet corn",
-      "a big fork",
-      "honk the horn",
-      "a bad storm",
-      "in the morning",
-      "a fast horse"
+      "a red car",
+      "a bright star",
+      "the big barn",
+      "play at the park",
+      "a dark night",
+      "pull the cart"
     ],
     "sentences": [
-      "The corn is sweet.",
-      "Use a fork.",
-      "Honk the horn.",
-      "It is morning."
+      "The car is red.",
+      "I see a star.",
+      "We went to the farm.",
+      "Pull the cart."
     ]
   },
   "sound_cards": [
     {
-      "card": "or",
-      "sound": "/or/",
-      "key": "corn"
+      "card": "ar",
+      "sound": "/ar/",
+      "key": "car"
     }
   ]
 }

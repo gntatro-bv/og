@@ -1,41 +1,24 @@
 {
   "num": 10,
   "slug": "Skill 10",
-  "skillId": "sk-initial-s-blends",
-  "label": "Skill 10 · Initial s-Blends",
+  "skillId": "sk-wh",
+  "label": "Skill 10 · wh /w/",
   "words": [
-    "stop",
-    "step",
-    "stem",
-    "stub",
-    "stab",
-    "spin",
-    "spot",
-    "sped",
-    "spit",
-    "spun",
-    "snap",
-    "snip",
-    "snug",
-    "smog",
-    "smug",
-    "skip",
-    "skin",
-    "skid",
-    "swim",
-    "swam",
-    "scab",
-    "scan",
-    "stun",
-    "span",
-    "spat"
+    "when",
+    "which",
+    "whip",
+    "whiz",
+    "wham",
+    "whim",
+    "whet",
+    "whit"
   ],
   "nonsense": [
-    "stip",
-    "spab",
-    "snog",
-    "smip",
-    "swub"
+    "whep",
+    "whib",
+    "whab",
+    "whuz",
+    "whum"
   ],
   "red_words": [
     "I",
@@ -109,161 +92,134 @@
     "were",
     "them",
     "put",
-    "take",
-    "ask",
-    "an"
+    "take"
   ],
   "sort": {
     "title": "Sort the Words",
     "groups": [
       [
-        "st",
+        "wh",
         [
-          "stop",
-          "step",
-          "stub"
+          "when",
+          "which",
+          "whip",
+          "whiz"
         ]
       ],
       [
-        "sp",
+        "th",
         [
-          "spin",
-          "spot",
-          "spun"
-        ]
-      ],
-      [
-        "sn",
-        [
-          "snap",
-          "snip",
-          "snug"
-        ]
-      ],
-      [
-        "sk",
-        [
-          "skip",
-          "skin",
-          "skid"
+          "then",
+          "them",
+          "that",
+          "this"
         ]
       ]
     ],
-    "directions": "Cut out the words. Read each one. Glue it under the blend at the start."
+    "directions": "Cut out the words. Read each one. Glue it under its first sound."
   },
   "sentences": [
-    "Stop the bus!",
-    "I can skip to the van.",
-    "The top can spin.",
-    "We swim with Dad.",
-    "Ask him to stop.",
-    "The cat is snug in bed.",
-    "Step on the mat.",
-    "The dog has a spot on his skin.",
-    "Snap the lid on the box.",
-    "An ox can swim."
+    "Which hat is his?",
+    "When will the bus come?",
+    "Whip up the mix in a dish.",
+    "Max is a math whiz.",
+    "Wham! The box hit the rug.",
+    "Which pup is wet?",
+    "When the sun is up, we run.",
+    "I had a whim to chop the log.",
+    "Which fish do you want?",
+    "Mom will whip up some fish."
   ],
   "passages": [
     {
-      "title": "Swim",
+      "title": "Which Pup?",
       "lines": [
-        "Ted can swim.",
-        "Ted swam to Mom.",
-        "Then Ted had to stop.",
-        "Ted sat in the sun.",
-        "His skin was hot.",
-        "Then Ted had a nap."
+        "Which pup do you want?",
+        "I want the one with the tan chin.",
+        "When can we take him?",
+        "Dad said, “We can go now.”",
+        "The pup sat with me.",
+        "He is such a good pup!"
       ]
     },
     {
-      "title": "The Top",
+      "title": "The Math Whiz",
       "lines": [
-        "I have a red top.",
-        "The top can spin.",
-        "Spin, top, spin!",
-        "The top spun on the rug.",
-        "Then the top hit the bed.",
-        "Stop, top, stop!"
+        "Beth is a math whiz.",
+        "She can do ten sums.",
+        "When she is up, the kids look.",
+        "Which sum is this?",
+        "Beth can get it!",
+        "What a whiz!"
       ]
     },
     {
-      "title": "Skip to the Bus",
+      "title": "Wham!",
       "lines": [
-        "Sam can skip.",
-        "Sam skips to the bus.",
-        "Sam has a scab on his leg.",
-        "Ask Sam to stop.",
-        "Sam will not stop!",
-        "Sam skips up to the bus.",
-        "Then Sam sits."
+        "Chip had a big box.",
+        "He ran down the path with it.",
+        "Wham! The box hit the mud.",
+        "What was in it?",
+        "It was a moth!",
+        "When Chip sat, the moth went up, up, up."
       ]
     }
   ],
   "dictation": {
     "sounds": [
-      "/st/",
-      "/sp/",
-      "/sn/",
-      "/sk/",
-      "/sw/"
+      "/w/",
+      "/th/",
+      "/sh/",
+      "/ch/",
+      "/ĭ/"
     ],
     "words": [
-      "stop",
-      "spin",
-      "snap",
-      "skip",
-      "swim"
+      "when",
+      "which",
+      "whip",
+      "whiz",
+      "wham"
     ],
     "phrases": [
-      "stop the bus",
-      "a top can spin",
-      "snug in bed",
-      "skip to the van",
-      "swim with Dad",
-      "ask him"
+      "which hat",
+      "when he ran",
+      "a math whiz",
+      "whip it up",
+      "which path",
+      "a big wham"
     ],
     "sentences": [
-      "Stop the bus!",
-      "The top can spin.",
-      "Ask him to stop.",
-      "Step on the mat."
+      "Which hat is his?",
+      "When will the bus come?",
+      "Max is a math whiz.",
+      "Which pup is wet?"
     ]
   },
   "sound_cards": [
     {
-      "card": "st",
-      "sound": "/st/",
-      "key": "stop"
+      "card": "wh",
+      "sound": "/w/",
+      "key": "whale"
     },
     {
-      "card": "sp",
-      "sound": "/sp/",
-      "key": "spin"
+      "card": "th",
+      "sound": "/th/ unvoiced",
+      "key": "thumb"
     },
     {
-      "card": "sn",
-      "sound": "/sn/",
-      "key": "snap"
+      "card": "th",
+      "sound": "/th/ voiced",
+      "key": "this"
     },
     {
-      "card": "sm",
-      "sound": "/sm/",
-      "key": "smog"
+      "card": "sh",
+      "sound": "/sh/",
+      "key": "shoe"
     },
     {
-      "card": "sk",
-      "sound": "/sk/",
-      "key": "skip"
-    },
-    {
-      "card": "sc",
-      "sound": "/sk/",
-      "key": "scab"
-    },
-    {
-      "card": "sw",
-      "sound": "/sw/",
-      "key": "swim"
+      "card": "ch",
+      "sound": "/ch/",
+      "key": "chair"
     }
   ]
 }

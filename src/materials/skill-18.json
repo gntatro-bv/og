@@ -1,41 +1,41 @@
 {
   "num": 18,
   "slug": "Skill 18",
-  "skillId": "sk-vc-cv",
-  "label": "Skill 18 · VC/CV Syllable Division",
+  "skillId": "sk-floss",
+  "label": "Skill 18 · FLOSS Rule",
   "words": [
-    "rabbit",
-    "napkin",
-    "basket",
-    "sunset",
-    "magnet",
-    "mitten",
-    "kitten",
-    "muffin",
-    "insect",
-    "dentist",
-    "trumpet",
-    "problem",
-    "cobweb",
-    "invent",
-    "sudden",
-    "snippet",
-    "flatten",
-    "absent",
-    "contest",
-    "publish",
-    "goblet",
-    "velvet",
-    "bandit",
-    "nutmeg",
-    "fabric"
+    "hill",
+    "off",
+    "kiss",
+    "buzz",
+    "bell",
+    "cuff",
+    "jiff",
+    "puff",
+    "ruff",
+    "huff",
+    "stuff",
+    "cliff",
+    "gruff",
+    "scuff",
+    "sniff",
+    "staff",
+    "ill",
+    "dill",
+    "well",
+    "doll",
+    "fell",
+    "mill",
+    "pill",
+    "sell",
+    "tell"
   ],
   "nonsense": [
-    "lomtip",
-    "rabnet",
-    "dugfin",
-    "sipnet",
-    "malbup"
+    "zuff",
+    "tull",
+    "zess",
+    "puzz",
+    "vill"
   ],
   "red_words": [
     "I",
@@ -129,120 +129,147 @@
     "both",
     "fast",
     "wash",
-    "wish",
-    "six",
-    "seven"
+    "wish"
   ],
   "sort": {
     "title": "Sort the Words",
     "groups": [
       [
-        "same: rabbit",
+        "ff",
         [
-          "rabbit",
-          "mitten",
-          "kitten",
-          "bonnet"
+          "off",
+          "puff",
+          "cliff",
+          "stuff"
         ]
       ],
       [
-        "not the same: napkin",
+        "ll",
         [
-          "napkin",
-          "basket",
-          "magnet",
-          "sunset"
+          "hill",
+          "bell",
+          "doll",
+          "fill"
+        ]
+      ],
+      [
+        "ss",
+        [
+          "kiss",
+          "mess",
+          "boss",
+          "miss"
+        ]
+      ],
+      [
+        "zz",
+        [
+          "buzz",
+          "fizz",
+          "jazz",
+          "fuzz"
         ]
       ]
     ],
-    "directions": "Cut out the words. Read each one. Glue it under same or not the same middle letters."
+    "directions": "Cut out the words. Read each one. Glue it under the letters at the end."
   },
   "sentences": [
-    "The rabbit hid in the basket.",
-    "Put the napkin on the desk.",
-    "The insect is on the mitten.",
-    "My dentist is fun.",
-    "The sunset is red.",
-    "Did you invent that?",
-    "A goblin hid in the cobweb.",
-    "Seven kids had muffins.",
-    "I can play the trumpet.",
-    "Six kittens sat in a basket."
+    "The bell is on the hill.",
+    "Do not fuss.",
+    "Pull the sled up the hill.",
+    "The bug can buzz.",
+    "Jill fell off the step.",
+    "Tell me after lunch.",
+    "Kiss the doll.",
+    "Toss the stick to the dog.",
+    "The pup will sniff the plant.",
+    "Sit by the hill."
   ],
   "passages": [
     {
-      "title": "The Rabbit",
+      "title": "Up the Hill",
       "lines": [
-        "A rabbit hid in a basket.",
-        "The basket had a napkin in it.",
-        "The rabbit sat on the napkin.",
-        "Then the rabbit had a nap.",
-        "What a fun basket!"
+        "Jill and Bill went up a hill.",
+        "The hill was big.",
+        "Bill fell.",
+        "Jill did not fuss.",
+        "She held his hand.",
+        "Then they sat at the top of the hill."
       ]
     },
     {
-      "title": "The Contest",
+      "title": "The Buzz",
       "lines": [
-        "We had a contest.",
-        "Seven kids sat on a mat.",
-        "The kids had to hum on a trumpet.",
-        "Pam was the best.",
-        "Pam got a ribbon and a muffin.",
-        "It was a fun contest."
+        "A big bug went buzz, buzz.",
+        "It sat on the doll.",
+        "Then it sat on my cuff.",
+        "I did not fuss.",
+        "I let it sit.",
+        "Then it went off to the hill."
       ]
     },
     {
-      "title": "Sunset",
+      "title": "The Mess",
       "lines": [
-        "We sat on a hill at sunset.",
-        "The sun was red.",
-        "Bats went past us.",
-        "An insect sat on my mitten.",
-        "Then we went in.",
-        "What a sunset!"
+        "Russ had a mess.",
+        "The mess was on his desk.",
+        "Mom said, “Fix this mess!”",
+        "Russ had to toss the stuff.",
+        "Russ put the trash in the bin.",
+        "Now the desk is not a mess."
       ]
     }
   ],
   "dictation": {
     "sounds": [
-      "/ă/",
-      "/ĕ/",
-      "/ĭ/",
-      "/ŏ/",
+      "/f/ ff",
+      "/l/ ll",
+      "/s/ ss",
+      "/z/ zz",
       "/ŭ/"
     ],
     "words": [
-      "rabbit",
-      "napkin",
-      "basket",
-      "sunset",
-      "magnet"
+      "hill",
+      "off",
+      "kiss",
+      "buzz",
+      "bell"
     ],
     "phrases": [
-      "a rabbit in a basket",
-      "seven napkins",
-      "the red sunset",
-      "a big magnet",
-      "an insect on a mitten",
-      "play the trumpet"
+      "up the hill",
+      "a big mess",
+      "buzz and buzz",
+      "fell off",
+      "toss the stick",
+      "tell me"
     ],
     "sentences": [
-      "The rabbit hid in the basket.",
-      "Did you invent that?",
-      "The insect is on the mitten.",
-      "I can play the trumpet."
+      "The bell is on the hill.",
+      "Do not fuss.",
+      "Jill fell off the step.",
+      "Toss the stick to the dog."
     ]
   },
   "sound_cards": [
     {
-      "card": "VC|CV",
-      "sound": "split between the two consonants",
-      "key": "rab|bit"
+      "card": "ff",
+      "sound": "/f/",
+      "key": "puff"
     },
     {
-      "card": "closed",
-      "sound": "short vowel, ends with a consonant",
-      "key": "nap"
+      "card": "ll",
+      "sound": "/l/",
+      "key": "bell"
+    },
+    {
+      "card": "ss",
+      "sound": "/s/",
+      "key": "kiss"
+    },
+    {
+      "card": "zz",
+      "sound": "/z/",
+      "key": "buzz"
     }
   ]
 }

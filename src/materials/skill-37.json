@@ -1,34 +1,38 @@
 {
   "num": 37,
   "slug": "Skill 37",
-  "skillId": "sk-igh",
-  "label": "Skill 37 · igh",
+  "skillId": "sk-vowel-team-syllable",
+  "label": "Skill 37 · Vowel Team Syllable",
   "words": [
-    "high",
-    "night",
-    "might",
-    "sight",
-    "bright",
-    "flight",
-    "tight",
-    "sigh",
-    "fright",
-    "thigh",
-    "fight",
-    "light",
-    "right",
-    "slight",
-    "delight",
-    "midnight",
-    "tonight",
-    "sunlight"
+    "sixteen",
+    "fifteen",
+    "between",
+    "feedback",
+    "indeed",
+    "sheepdog",
+    "beehive",
+    "treetop",
+    "weekend",
+    "freedom",
+    "greedy",
+    "sleepy",
+    "speedy",
+    "coffee",
+    "nineteen",
+    "canteen",
+    "seedling",
+    "sweeping",
+    "sweeten",
+    "degree",
+    "esteem",
+    "redeem"
   ],
   "nonsense": [
-    "bligh",
-    "zight",
-    "plight",
-    "snigh",
-    "trighp"
+    "pimteen",
+    "fobee",
+    "zeemet",
+    "streemup",
+    "lindeen"
   ],
   "red_words": [
     "I",
@@ -184,113 +188,110 @@
     "title": "Sort the Words",
     "groups": [
       [
-        "i-e",
+        "closed syllable",
         [
-          "bike",
-          "time",
-          "ride"
+          "fix",
+          "tub",
+          "bed",
+          "sad"
         ]
       ],
       [
-        "igh",
+        "vowel team syllable",
         [
-          "night",
-          "high",
-          "sigh"
-        ]
-      ],
-      [
-        "y",
-        [
-          "my",
-          "sky",
-          "fly"
+          "teen",
+          "bee",
+          "feet",
+          "tree"
         ]
       ]
     ],
-    "directions": "Cut out the words. Read each one. Glue it under its spelling of /ī/."
+    "directions": "Cut out the words. Read each one. Glue it under its syllable type."
   },
   "sentences": [
-    "The kite is high.",
-    "It is night.",
-    "The sun is bright.",
-    "I might go.",
-    "Hold on tight.",
-    "What a sight!",
-    "We had a fright.",
-    "The flight was fun.",
-    "Do not fight.",
-    "I sigh and sit."
+    "The cat is sleepy.",
+    "Sit between us.",
+    "We are speedy.",
+    "The beehive is in the tree.",
+    "We went up to the treetop.",
+    "This weekend we will swim.",
+    "Bees are in the beehive.",
+    "Fifteen kids ran.",
+    "The sleepy pup is on the bed.",
+    "Sixteen ducks swim in the pond."
   ],
   "passages": [
     {
-      "title": "At Night",
+      "title": "The Beehive",
       "lines": [
-        "It is night.",
-        "The sky is black.",
-        "I can see bright dots in the sky.",
-        "They are up so high.",
-        "I wish I could fly up.",
-        "Then I go to bed."
+        "A beehive is in the treetop.",
+        "Fifteen bees fly in and out.",
+        "The bees make sweet stuff.",
+        "Do not go between the bees!",
+        "They can sting."
       ]
     },
     {
-      "title": "The Kite",
+      "title": "The Weekend",
       "lines": [
-        "We fly a kite.",
-        "Hold on tight!",
-        "The kite went up high.",
-        "What a sight!",
-        "It is a bright red kite."
+        "This weekend we went to the lake.",
+        "We swim and we fish.",
+        "Then we had a picnic.",
+        "The baby was sleepy.",
+        "It was a fun weekend."
       ]
     },
     {
-      "title": "The Fright",
+      "title": "Sleepy",
       "lines": [
-        "Mike had a fright.",
-        "It was night.",
-        "He saw a big shape.",
-        "He gave a yell!",
-        "It was his cat.",
-        "Mike had to smile."
+        "My dog is sleepy.",
+        "He is on the rug.",
+        "The cat is sleepy too.",
+        "The cat is between the dog and me.",
+        "It is nap time."
       ]
     }
   ],
   "dictation": {
     "sounds": [
-      "/ī/",
-      "/t/",
-      "/n/",
-      "/h/",
-      "/f/"
+      "/ē/",
+      "/ĭ/",
+      "/ă/",
+      "/ŭ/",
+      "/ŏ/"
     ],
     "words": [
-      "high",
-      "night",
-      "bright",
-      "tight",
-      "sight"
+      "sixteen",
+      "fifteen",
+      "between",
+      "sleepy",
+      "beehive"
     ],
     "phrases": [
-      "a bright kite",
-      "up so high",
-      "hold on tight",
-      "at night",
-      "what a sight",
-      "a big fright"
+      "fifteen bees",
+      "a sleepy cat",
+      "between us",
+      "the beehive",
+      "up in the treetop",
+      "this weekend"
     ],
     "sentences": [
-      "The kite is high.",
-      "It is night.",
-      "Hold on tight.",
-      "The sun is bright."
+      "The cat is sleepy.",
+      "We are speedy.",
+      "Fifteen kids ran.",
+      "The beehive is in the tree."
     ]
   },
   "sound_cards": [
     {
-      "card": "igh",
-      "sound": "/ī/",
-      "key": "night"
+      "card": "VT",
+      "sound": "two vowels team up for one sound",
+      "key": "tree"
+    },
+    {
+      "card": "fif|teen",
+      "sound": "split, then read each part",
+      "key": "fifteen"
     }
   ]
 }

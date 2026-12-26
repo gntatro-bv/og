@@ -1,25 +1,34 @@
 {
   "num": 71,
   "slug": "Skill 71",
-  "skillId": "sk-ere",
-  "label": "Skill 71 · -ere",
+  "skillId": "sk-ear",
+  "label": "Skill 71 · -ear",
   "words": [
-    "here",
-    "mere",
-    "severe",
-    "interfere",
-    "adhere",
-    "revere",
-    "austere",
-    "persevere",
-    "cohere"
+    "ear",
+    "hear",
+    "near",
+    "dear",
+    "fear",
+    "year",
+    "clear",
+    "tear",
+    "beard",
+    "spear",
+    "smear",
+    "rear",
+    "gear",
+    "shear",
+    "dreary",
+    "weary",
+    "nearby",
+    "fearful"
   ],
   "nonsense": [
-    "zere",
-    "blere",
-    "frere",
-    "snere",
-    "plere"
+    "zear",
+    "glear",
+    "frear",
+    "snear",
+    "plear"
   ],
   "red_words": [
     "I",
@@ -177,7 +186,6 @@
     "read",
     "work",
     "first",
-    "off",
     "light",
     "keep",
     "start",
@@ -218,65 +226,67 @@
     "title": "Sort the Words",
     "groups": [
       [
+        "ea",
+        [
+          "sea",
+          "leaf",
+          "team",
+          "beach"
+        ]
+      ],
+      [
         "ear",
         [
           "ear",
           "hear",
-          "near"
-        ]
-      ],
-      [
-        "ere",
-        [
-          "here",
-          "mere",
-          "severe"
+          "near",
+          "year"
         ]
       ]
     ],
-    "directions": "Cut out the words. Read each one. Glue it under its spelling of /ear/."
+    "directions": "Cut out the words. Read each one. Glue it under the sound."
   },
   "sentences": [
-    "Come here.",
-    "Sit here with me.",
-    "Here is my hat.",
-    "It is a severe storm.",
-    "Do not interfere.",
-    "Here comes the bus.",
-    "Put it here.",
-    "Here is a snack.",
-    "The cold is severe.",
-    "I like it here."
+    "I can hear you.",
+    "Come near me.",
+    "I have no fear.",
+    "It is a new year.",
+    "The sky is clear.",
+    "A tear fell.",
+    "Dad has a beard.",
+    "The bug is in my ear.",
+    "Sit in the rear.",
+    "Dear Mom, I miss you."
   ],
   "passages": [
     {
-      "title": "Come Here",
+      "title": "The Ear",
       "lines": [
-        "Come here, pup!",
-        "Here is your bowl.",
-        "Here is your bed.",
-        "The pup ran here fast.",
-        "Good pup!"
+        "I have two ears.",
+        "I can hear with my ears.",
+        "I hear a bird near me.",
+        "It sings clear and sweet.",
+        "I like to hear birds."
       ]
     },
     {
-      "title": "The Storm",
+      "title": "New Year",
       "lines": [
-        "A severe storm is near.",
-        "Come in here.",
-        "We sit here and wait.",
-        "The storm went past.",
-        "We are safe here."
+        "It is a new year.",
+        "We stay up late.",
+        "The sky is clear.",
+        "We hear a loud bang.",
+        "Happy new year!"
       ]
     },
     {
-      "title": "Here and There",
+      "title": "The Beard",
       "lines": [
-        "Here is my cat.",
-        "There is my dog.",
-        "The cat is here.",
-        "The dog is there.",
-        "They are pals."
+        "Dad has a beard.",
+        "It is near his ears.",
+        "The baby pulls the beard.",
+        "Dad has no fear.",
+        "He just smiles."
       ]
     }
   ],
@@ -284,37 +294,37 @@
     "sounds": [
       "/ear/",
       "/h/",
-      "/v/",
-      "/s/",
-      "/r/"
+      "/n/",
+      "/y/",
+      "/kl/"
     ],
     "words": [
-      "here",
-      "mere",
-      "severe",
-      "interfere",
-      "adhere"
+      "ear",
+      "hear",
+      "near",
+      "year",
+      "clear"
     ],
     "phrases": [
-      "come here",
-      "sit here",
-      "a severe storm",
-      "do not interfere",
-      "here is my hat",
-      "right here"
+      "my left ear",
+      "I can hear",
+      "come near",
+      "a new year",
+      "a clear sky",
+      "no fear"
     ],
     "sentences": [
-      "Come here.",
-      "Here is my hat.",
-      "It is a severe storm.",
-      "Do not interfere."
+      "I can hear you.",
+      "Come near me.",
+      "It is a new year.",
+      "The sky is clear."
     ]
   },
   "sound_cards": [
     {
-      "card": "ere",
+      "card": "ear",
       "sound": "/ear/",
-      "key": "here"
+      "key": "ear"
     }
   ]
 }

@@ -1,35 +1,41 @@
 {
   "num": 24,
   "slug": "Skill 24",
-  "skillId": "sk-u_e",
-  "label": "Skill 24 · u-e",
+  "skillId": "sk-o_e",
+  "label": "Skill 24 · o-e",
   "words": [
-    "cube",
-    "mule",
-    "cute",
-    "tube",
-    "flute",
-    "tune",
-    "use",
-    "dude",
-    "fuse",
-    "duke",
-    "mute",
-    "rude",
-    "dune",
-    "fume",
-    "juke",
-    "rule",
-    "plume",
-    "prune",
-    "crude"
+    "bone",
+    "hope",
+    "rope",
+    "home",
+    "stone",
+    "hole",
+    "nose",
+    "rode",
+    "code",
+    "mole",
+    "pole",
+    "rote",
+    "vote",
+    "cone",
+    "hose",
+    "mode",
+    "robe",
+    "woke",
+    "cope",
+    "dome",
+    "joke",
+    "lone",
+    "mope",
+    "poke",
+    "tone"
   ],
   "nonsense": [
-    "bute",
-    "mude",
-    "glune",
-    "tuke",
-    "frube"
+    "mobe",
+    "stope",
+    "plone",
+    "zote",
+    "grome"
   ],
   "red_words": [
     "I",
@@ -97,9 +103,6 @@
     "please",
     "under",
     "into",
-    "pretty",
-    "funny",
-    "away",
     "of",
     "his",
     "her",
@@ -134,8 +137,6 @@
     "may",
     "stop",
     "fly",
-    "round",
-    "give",
     "pull",
     "sit",
     "tell",
@@ -153,110 +154,106 @@
     "title": "Sort the Words",
     "groups": [
       [
-        "short u",
+        "short o",
         [
-          "cub",
-          "tub",
-          "cut",
-          "hug"
+          "hop",
+          "rob",
+          "not",
+          "cod"
         ]
       ],
       [
-        "u-e",
+        "o-e",
         [
-          "cube",
-          "tube",
-          "cute",
-          "mule"
+          "hope",
+          "robe",
+          "note",
+          "code"
         ]
       ]
     ],
     "directions": "Cut out the words. Read each one. Glue it under the vowel sound."
   },
   "sentences": [
-    "The cube is blue.",
-    "The mule is cute.",
-    "Use the tube.",
-    "Play a tune on the flute.",
-    "Do not be rude.",
-    "Give me a prune.",
-    "The dune is so big.",
-    "That is the rule.",
-    "The cute pup ran away.",
-    "Funny Duke has a tube."
+    "The dog has a bone.",
+    "I hope we can go home.",
+    "Grab the rope.",
+    "The mole dug a hole.",
+    "We rode the bus home.",
+    "Smell the rose.",
+    "Jake made a joke.",
+    "The stone is in the hole.",
+    "We drove to the lake.",
+    "The cone fell under the bench."
   ],
   "passages": [
     {
-      "title": "The Mule",
+      "title": "The Mole",
       "lines": [
-        "Luke has a mule.",
-        "The mule is cute.",
-        "The mule likes to nap.",
-        "Luke rides the mule.",
-        "Luke and the mule are pals."
+        "A mole dug a hole.",
+        "The hole was by a big stone.",
+        "The mole went into the hole.",
+        "It is home for the mole.",
+        "The mole will doze in the hole."
       ]
     },
     {
-      "title": "The Flute",
+      "title": "The Joke",
       "lines": [
-        "June has a flute.",
-        "She can play a tune.",
-        "The tune is pretty.",
-        "June can play the flute at home.",
-        "Her mom likes the tune."
+        "Jake has a joke.",
+        "He tells it to Rose.",
+        "Rose smiles.",
+        "Then Rose has a joke.",
+        "Jake grins.",
+        "What fun jokes!"
       ]
     },
     {
-      "title": "The Dune",
+      "title": "The Rope",
       "lines": [
-        "We went to the dunes.",
-        "The sand was hot.",
-        "We slid down a dune.",
-        "It was so much fun!",
-        "Then we went home."
+        "We have a rope.",
+        "We hop on the rope.",
+        "Then the rope broke!",
+        "We fell on the grass.",
+        "We had to go home."
       ]
     }
   ],
   "dictation": {
     "sounds": [
-      "/ū/",
-      "/ōō/",
-      "/ŭ/",
-      "/k/",
-      "/t/"
+      "/ō/",
+      "/ŏ/",
+      "/h/",
+      "/r/",
+      "/b/"
     ],
     "words": [
-      "cube",
-      "mule",
-      "cute",
-      "tube",
-      "flute"
+      "bone",
+      "hope",
+      "rope",
+      "home",
+      "stone"
     ],
     "phrases": [
-      "a cute mule",
-      "use the tube",
-      "a pretty tune",
-      "the big dune",
-      "a rule to use",
-      "give me a cube"
+      "a big bone",
+      "hope to go",
+      "the mole in the hole",
+      "drove home",
+      "a red rose",
+      "under the stone"
     ],
     "sentences": [
-      "The mule is cute.",
-      "Use the tube.",
-      "Play a tune on the flute.",
-      "That is the rule."
+      "The dog has a bone.",
+      "Grab the rope.",
+      "The mole dug a hole.",
+      "We drove to the lake."
     ]
   },
   "sound_cards": [
     {
-      "card": "u_e",
-      "sound": "/ū/",
-      "key": "cube"
-    },
-    {
-      "card": "u_e",
-      "sound": "/ōō/",
-      "key": "flute"
+      "card": "o_e",
+      "sound": "/ō/",
+      "key": "bone"
     }
   ]
 }

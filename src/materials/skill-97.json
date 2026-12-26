@@ -1,34 +1,34 @@
 {
   "num": 97,
   "slug": "Skill 97",
-  "skillId": "sk-ch-k",
-  "label": "Skill 97 · ch /k/",
+  "skillId": "sk-ph",
+  "label": "Skill 97 · ph /f/",
   "words": [
-    "school",
-    "chorus",
-    "echo",
-    "stomach",
-    "ache",
-    "anchor",
-    "character",
-    "chrome",
-    "orchestra",
-    "chemical",
-    "chaos",
-    "scheme",
-    "mechanic",
-    "chord",
-    "chronic",
-    "monarch",
-    "orchid",
-    "epoch"
+    "phone",
+    "photo",
+    "graph",
+    "dolphin",
+    "elephant",
+    "alphabet",
+    "trophy",
+    "phonics",
+    "nephew",
+    "gopher",
+    "orphan",
+    "phrase",
+    "phase",
+    "phantom",
+    "prophet",
+    "triumph",
+    "physics",
+    "hyphen"
   ],
   "nonsense": [
-    "chrob",
-    "scheb",
-    "chlom",
-    "anchet",
-    "echib"
+    "phob",
+    "phim",
+    "zaph",
+    "glophet",
+    "phrud"
   ],
   "red_words": [
     "I",
@@ -234,105 +234,105 @@
     "title": "Sort the Words",
     "groups": [
       [
-        "ch says /ch/",
+        "f",
         [
-          "chin",
-          "chop",
-          "much",
-          "rich"
+          "fan",
+          "fun",
+          "fish",
+          "fox"
         ]
       ],
       [
-        "ch says /k/",
+        "ph",
         [
-          "school",
-          "echo",
-          "ache",
-          "anchor"
+          "phone",
+          "photo",
+          "graph",
+          "dolphin"
         ]
       ]
     ],
-    "directions": "Cut out the words. Read each one. Glue it under the sound ch makes."
+    "directions": "Cut out the words. Read each one. Glue it under its spelling of /f/."
   },
   "sentences": [
-    "We go to school.",
-    "I hear an echo.",
-    "My stomach hurts.",
-    "I have an ache.",
-    "Drop the anchor.",
-    "Sing in the chorus.",
-    "The mechanic fixed the car.",
-    "Chris is my pal.",
-    "What a character!",
-    "The ship has an anchor."
+    "The phone is ringing.",
+    "Take a photo.",
+    "Make a graph.",
+    "The dolphin can swim.",
+    "The elephant is big.",
+    "Say the alphabet.",
+    "We got a trophy.",
+    "We like phonics.",
+    "My nephew is six.",
+    "Read the phrase."
   ],
   "passages": [
     {
-      "title": "School",
+      "title": "The Dolphin",
       "lines": [
-        "We go to school.",
-        "We sing in the chorus.",
-        "Our song has an echo.",
-        "Chris sings the best.",
-        "School is fun."
+        "A dolphin is in the sea.",
+        "It can jump high.",
+        "I took a photo of it.",
+        "I sent it on my phone.",
+        "Dolphins are fun."
       ]
     },
     {
-      "title": "The Ship",
+      "title": "The Trophy",
       "lines": [
-        "A ship is in the bay.",
-        "They drop the anchor.",
-        "The anchor is heavy.",
-        "The crew is happy.",
-        "They will stay all day."
+        "Our team got a trophy!",
+        "We took a photo.",
+        "Coach made a graph of our wins.",
+        "We are proud.",
+        "Go team!"
       ]
     },
     {
-      "title": "The Ache",
+      "title": "The Elephant",
       "lines": [
-        "I have a stomach ache.",
-        "I ate too much candy.",
-        "Mom gave me a hug.",
-        "I rested on the couch.",
-        "Now my stomach is fine."
+        "An elephant is at the zoo.",
+        "It has a long trunk.",
+        "It can spray mud.",
+        "I took a photo with my phone.",
+        "What a big elephant!"
       ]
     }
   ],
   "dictation": {
     "sounds": [
-      "/k/",
-      "/ch/",
-      "/sk/",
-      "/ā/",
+      "/f/",
+      "/ō/",
+      "/ă/",
+      "/ŏ/",
       "/ĕ/"
     ],
     "words": [
-      "school",
-      "echo",
-      "ache",
-      "anchor",
-      "chorus"
+      "phone",
+      "photo",
+      "graph",
+      "dolphin",
+      "trophy"
     ],
     "phrases": [
-      "go to school",
-      "an echo",
-      "a stomach ache",
-      "drop the anchor",
-      "sing in the chorus",
-      "the mechanic"
+      "my phone",
+      "take a photo",
+      "make a graph",
+      "a gray dolphin",
+      "a gold trophy",
+      "the big elephant"
     ],
     "sentences": [
-      "We go to school.",
-      "I hear an echo.",
-      "Drop the anchor.",
-      "Sing in the chorus."
+      "Take a photo.",
+      "Make a graph.",
+      "The dolphin can swim.",
+      "We got a trophy."
     ]
   },
   "sound_cards": [
     {
-      "card": "ch",
-      "sound": "/k/",
-      "key": "school"
+      "card": "ph",
+      "sound": "/f/",
+      "key": "phone"
     }
   ]
 }

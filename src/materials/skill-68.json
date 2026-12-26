@@ -1,33 +1,40 @@
 {
   "num": 68,
   "slug": "Skill 68",
-  "skillId": "sk-oar",
-  "label": "Skill 68 · -oar",
+  "skillId": "sk-are",
+  "label": "Skill 68 · -are",
   "words": [
-    "oar",
-    "roar",
-    "soar",
-    "boar",
-    "board",
-    "hoard",
-    "aboard",
-    "uproar",
-    "cardboard",
-    "surfboard",
-    "hoarse",
-    "coarse",
-    "billboard",
-    "dartboard",
-    "seaboard",
-    "washboard",
-    "clipboard"
+    "care",
+    "bare",
+    "dare",
+    "share",
+    "scare",
+    "stare",
+    "spare",
+    "square",
+    "glare",
+    "rare",
+    "hare",
+    "flare",
+    "hardware",
+    "compare",
+    "beware",
+    "fare",
+    "mare",
+    "pare",
+    "ware",
+    "blare",
+    "snare",
+    "declare",
+    "prepare",
+    "nightmare"
   ],
   "nonsense": [
-    "zoar",
-    "bloar",
-    "froard",
-    "snoar",
-    "ploar"
+    "zare",
+    "frare",
+    "plare",
+    "vlare",
+    "trare"
   ],
   "red_words": [
     "I",
@@ -225,105 +232,103 @@
     "title": "Sort the Words",
     "groups": [
       [
-        "oa",
+        "air",
         [
-          "boat",
-          "coat",
-          "road",
-          "soap"
+          "hair",
+          "chair",
+          "pair"
         ]
       ],
       [
-        "oar",
+        "are",
         [
-          "roar",
-          "board",
-          "soar",
-          "oar"
+          "care",
+          "share",
+          "scare"
         ]
       ]
     ],
-    "directions": "Cut out the words. Read each one. Glue it under the sound."
+    "directions": "Cut out the words. Read each one. Glue it under its spelling of /air/."
   },
   "sentences": [
-    "Row with the oar.",
-    "The boar can roar.",
-    "The bird can soar.",
-    "Write on the board.",
-    "All aboard!",
-    "The boar is in the woods.",
-    "I made a cardboard box.",
-    "The surfboard is long.",
-    "There was an uproar.",
-    "There was a loud roar."
+    "Share with me.",
+    "Do not scare the cat.",
+    "I care for my dog.",
+    "Do not stare.",
+    "The tree is bare.",
+    "Draw a square.",
+    "I dare you!",
+    "We have a spare sock.",
+    "The hare ran fast.",
+    "Beware of the dog!"
   ],
   "passages": [
     {
-      "title": "The Boat",
+      "title": "Share",
       "lines": [
-        "We went aboard a boat.",
-        "Dad has an oar.",
-        "We row and row.",
-        "A bird can soar up high.",
-        "What a fun day!"
+        "I have a snack.",
+        "Jill has no snack.",
+        "I will share.",
+        "We each have some.",
+        "It is good to share."
       ]
     },
     {
-      "title": "The Boar",
+      "title": "The Hare",
       "lines": [
-        "A boar is in the woods.",
-        "It can roar!",
-        "The roar is loud.",
-        "Kids jump back.",
-        "Then the boar naps."
+        "A hare ran in the field.",
+        "A fox gave it a scare.",
+        "The hare ran fast.",
+        "The fox did not dare go on.",
+        "The hare is safe."
       ]
     },
     {
-      "title": "Cardboard",
+      "title": "The Square",
       "lines": [
-        "I have a big cardboard box.",
-        "I made a boat.",
-        "I made an oar.",
-        "I sit on board.",
-        "Row, row!"
+        "Draw a square.",
+        "Take care with the lines.",
+        "Do not rush.",
+        "Look at it.",
+        "It is a good square!"
       ]
     }
   ],
   "dictation": {
     "sounds": [
-      "/or/",
-      "/r/",
-      "/s/",
-      "/b/",
-      "/d/"
+      "/air/",
+      "/sh/",
+      "/sk/",
+      "/k/",
+      "/st/"
     ],
     "words": [
-      "oar",
-      "roar",
-      "soar",
-      "board",
-      "boar"
+      "care",
+      "share",
+      "scare",
+      "stare",
+      "square"
     ],
     "phrases": [
-      "row with an oar",
-      "a loud roar",
-      "the birds soar",
-      "on the board",
-      "all aboard",
-      "a cardboard box"
+      "take care",
+      "share with me",
+      "a big scare",
+      "do not stare",
+      "draw a square",
+      "a fast hare"
     ],
     "sentences": [
-      "Row with the oar.",
-      "The boar can roar.",
-      "All aboard!",
-      "The bird can soar."
+      "Share with me.",
+      "Do not stare.",
+      "Draw a square.",
+      "I care for my dog."
     ]
   },
   "sound_cards": [
     {
-      "card": "oar",
-      "sound": "/or/",
-      "key": "roar"
+      "card": "are",
+      "sound": "/air/",
+      "key": "square"
     }
   ]
 }

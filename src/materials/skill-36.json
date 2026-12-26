@@ -1,38 +1,41 @@
 {
   "num": 36,
   "slug": "Skill 36",
-  "skillId": "sk-vowel-team-syllable",
-  "label": "Skill 36 · Vowel Team Syllable",
+  "skillId": "sk-ee",
+  "label": "Skill 36 · ee",
   "words": [
-    "sixteen",
-    "fifteen",
-    "between",
-    "asleep",
-    "indeed",
-    "agree",
-    "beehive",
-    "treetop",
-    "weekend",
-    "freedom",
-    "greedy",
-    "sleepy",
-    "speedy",
-    "coffee",
-    "nineteen",
-    "canteen",
-    "seedling",
-    "sweeping",
-    "sweeten",
-    "degree",
-    "esteem",
-    "redeem"
+    "tree",
+    "bee",
+    "feet",
+    "seed",
+    "week",
+    "sheep",
+    "jeep",
+    "free",
+    "deep",
+    "need",
+    "feel",
+    "meet",
+    "teeth",
+    "sweet",
+    "street",
+    "see",
+    "three",
+    "green",
+    "queen",
+    "seen",
+    "sheet",
+    "keep",
+    "sleep",
+    "heel",
+    "feed"
   ],
   "nonsense": [
-    "pimteen",
-    "fobee",
-    "zeemet",
-    "streemup",
-    "lindeen"
+    "zeet",
+    "bleem",
+    "cheet",
+    "sheek",
+    "fleep"
   ],
   "red_words": [
     "I",
@@ -178,120 +181,111 @@
     "myself",
     "only",
     "better",
-    "warm",
-    "own",
-    "clean",
-    "draw",
-    "grow"
+    "warm"
   ],
   "sort": {
     "title": "Sort the Words",
     "groups": [
       [
-        "closed syllable",
+        "short e",
         [
-          "fix",
-          "tub",
           "bed",
-          "sad"
+          "pet",
+          "step",
+          "red"
         ]
       ],
       [
-        "vowel team syllable",
+        "ee",
         [
-          "teen",
           "bee",
           "feet",
-          "tree"
+          "seed",
+          "sheep"
         ]
       ]
     ],
-    "directions": "Cut out the words. Read each one. Glue it under its syllable type."
+    "directions": "Cut out the words. Read each one. Glue it under the vowel sound."
   },
   "sentences": [
-    "The cat is asleep.",
-    "Sit between us.",
-    "We agree.",
-    "The beehive is in the tree.",
-    "We went up to the treetop.",
-    "This weekend we will swim.",
-    "Bees are in the beehive.",
-    "Fifteen kids ran.",
-    "The pup is asleep on the bed.",
-    "Sixteen ducks swim in the pond."
+    "The bee is on the tree.",
+    "I see three sheep.",
+    "Wipe the mud off my feet.",
+    "We need a seed.",
+    "The pond is deep.",
+    "Meet me by the tree.",
+    "I brush my teeth.",
+    "The candy is sweet.",
+    "We will go next week.",
+    "The jeep is on the street."
   ],
   "passages": [
     {
-      "title": "The Beehive",
+      "title": "The Bee",
       "lines": [
-        "A beehive is in the treetop.",
-        "Fifteen bees fly in and out.",
-        "The bees make sweet stuff.",
-        "Do not go between the bees!",
-        "They can sting."
+        "A bee is in the tree.",
+        "The bee likes sweet things.",
+        "The bee will fly to me.",
+        "I feel the bee on my hand!",
+        "Then the bee went back to the tree."
       ]
     },
     {
-      "title": "The Weekend",
+      "title": "The Sheep",
       "lines": [
-        "This weekend we went to the lake.",
-        "We swim and we fish.",
-        "Then we had a picnic.",
-        "The baby fell asleep.",
-        "It was a fun weekend."
+        "Three sheep are in the pen.",
+        "They need to eat.",
+        "We feed the sheep.",
+        "The sheep are happy.",
+        "See you next week, sheep!"
       ]
     },
     {
-      "title": "Asleep",
+      "title": "The Seed",
       "lines": [
-        "My dog is asleep.",
-        "He is on the rug.",
-        "The cat is asleep too.",
-        "The cat is between the dog and me.",
-        "It is nap time."
+        "I have a seed.",
+        "I dig a deep hole.",
+        "I put the seed in the hole.",
+        "The seed will need sun.",
+        "Soon it will be a tree!"
       ]
     }
   ],
   "dictation": {
     "sounds": [
       "/ē/",
-      "/ĭ/",
-      "/ă/",
-      "/ŭ/",
-      "/ŏ/"
+      "/ĕ/",
+      "/f/",
+      "/sh/",
+      "/th/"
     ],
     "words": [
-      "sixteen",
-      "fifteen",
-      "between",
-      "asleep",
-      "beehive"
+      "bee",
+      "tree",
+      "feet",
+      "seed",
+      "sheep"
     ],
     "phrases": [
-      "fifteen bees",
-      "fast asleep",
-      "between us",
-      "the beehive",
-      "up in the treetop",
-      "this weekend"
+      "three sheep",
+      "a sweet bee",
+      "wipe my feet",
+      "a deep hole",
+      "meet me",
+      "next week"
     ],
     "sentences": [
-      "The cat is asleep.",
-      "We agree.",
-      "Fifteen kids ran.",
-      "The beehive is in the tree."
+      "The bee is on the tree.",
+      "Wipe the mud off my feet.",
+      "We need a seed.",
+      "I brush my teeth."
     ]
   },
   "sound_cards": [
     {
-      "card": "VT",
-      "sound": "two vowels team up for one sound",
-      "key": "tree"
-    },
-    {
-      "card": "fif|teen",
-      "sound": "split, then read each part",
-      "key": "fifteen"
+      "card": "ee",
+      "sound": "/ē/",
+      "key": "eel"
     }
   ]
 }

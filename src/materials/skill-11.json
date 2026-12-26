@@ -1,41 +1,41 @@
 {
   "num": 11,
   "slug": "Skill 11",
-  "skillId": "sk-final-s-blends",
-  "label": "Skill 11 · Final s-Blends",
+  "skillId": "sk-initial-s-blends",
+  "label": "Skill 11 · Initial s-Blends",
   "words": [
-    "best",
-    "fast",
-    "last",
-    "past",
-    "nest",
-    "pest",
-    "rest",
-    "test",
-    "vest",
-    "west",
-    "fist",
-    "list",
-    "mist",
-    "dust",
-    "rust",
-    "gust",
-    "gasp",
-    "task",
-    "mask",
-    "desk",
-    "tusk",
-    "husk",
-    "risk",
-    "ask",
-    "disk"
+    "stop",
+    "step",
+    "stem",
+    "stub",
+    "stab",
+    "spin",
+    "spot",
+    "sped",
+    "spit",
+    "spun",
+    "snap",
+    "snip",
+    "snug",
+    "smog",
+    "smug",
+    "skip",
+    "skin",
+    "skid",
+    "swim",
+    "swam",
+    "scab",
+    "scan",
+    "stun",
+    "span",
+    "spat"
   ],
   "nonsense": [
-    "dask",
-    "mest",
-    "fisp",
-    "lusk",
-    "hest"
+    "stip",
+    "spab",
+    "snup",
+    "smip",
+    "swub"
   ],
   "red_words": [
     "I",
@@ -117,126 +117,153 @@
     "title": "Sort the Words",
     "groups": [
       [
-        "-st",
+        "st",
         [
-          "best",
-          "fast",
-          "nest",
-          "dust"
+          "stop",
+          "step",
+          "stub"
         ]
       ],
       [
-        "-sk",
+        "sp",
         [
-          "mask",
-          "desk",
-          "task",
-          "tusk"
+          "spin",
+          "spot",
+          "spun"
         ]
       ],
       [
-        "-sp",
+        "sn",
         [
-          "gasp",
-          "wisp",
-          "rasp"
+          "snap",
+          "snip",
+          "snug"
+        ]
+      ],
+      [
+        "sk",
+        [
+          "skip",
+          "skin",
+          "skid"
         ]
       ]
     ],
-    "directions": "Cut out the words. Read each one. Glue it under the blend at the end."
+    "directions": "Cut out the words. Read each one. Glue it under the blend at the start."
   },
   "sentences": [
-    "The dog is the best.",
-    "Put the mask on.",
-    "We ran fast.",
-    "A bug is in the nest.",
-    "Sit at the desk.",
-    "I must rest.",
-    "The vest is red.",
-    "Dust is on the desk.",
-    "Ask Dad to help with the task.",
-    "I am last!"
+    "Stop the bus!",
+    "I can skip to the van.",
+    "The top can spin.",
+    "We swim with Dad.",
+    "Ask him to stop.",
+    "The cat is snug in bed.",
+    "Step on the mat.",
+    "The dog has a spot on his skin.",
+    "Snap the lid on the box.",
+    "An ox can swim."
   ],
   "passages": [
     {
-      "title": "The Test",
+      "title": "Swim",
       "lines": [
-        "Max has a test.",
-        "Max sits at his desk.",
-        "Max must do his best.",
-        "The test is not fast.",
-        "Max is the last kid to finish.",
-        "Max did his best!"
+        "Ted can swim.",
+        "Ted swam to Mom.",
+        "Then Ted had to stop.",
+        "Ted sat in the sun.",
+        "His skin was hot.",
+        "Then Ted had a nap."
       ]
     },
     {
-      "title": "The Nest",
+      "title": "The Top",
       "lines": [
-        "We saw a nest.",
-        "The nest was on the shed.",
-        "A big gust hit the shed.",
-        "The nest did not tip.",
-        "Then we had to rest.",
-        "It was the best nest!"
+        "I have a red top.",
+        "The top can spin.",
+        "Spin, top, spin!",
+        "The top spun on the rug.",
+        "Then the top hit the bed.",
+        "Stop, top, stop!"
       ]
     },
     {
-      "title": "The Mask",
+      "title": "Skip to the Bus",
       "lines": [
-        "Gus has a mask.",
-        "The mask is red.",
-        "Gus put the mask on.",
-        "Gus ran fast.",
-        "Gus hid at the desk.",
-        "Ask Gus to rest!"
+        "Sam can skip.",
+        "Sam skips to the bus.",
+        "Sam has a scab on his leg.",
+        "Ask Sam to stop.",
+        "Sam will not stop!",
+        "Sam skips up to the bus.",
+        "Then Sam sits."
       ]
     }
   ],
   "dictation": {
     "sounds": [
       "/st/",
-      "/sk/",
       "/sp/",
-      "/ĕ/",
-      "/ă/"
+      "/sn/",
+      "/sk/",
+      "/sw/"
     ],
     "words": [
-      "best",
-      "fast",
-      "mask",
-      "desk",
-      "nest"
+      "stop",
+      "spin",
+      "snap",
+      "skip",
+      "swim"
     ],
     "phrases": [
-      "the best vest",
-      "run fast",
-      "at the desk",
-      "a red mask",
-      "rest in the sun",
-      "the last test"
+      "stop the bus",
+      "a top can spin",
+      "snug in bed",
+      "skip to the van",
+      "swim with Dad",
+      "ask him"
     ],
     "sentences": [
-      "We ran fast.",
-      "Sit at the desk.",
-      "I must rest.",
-      "The vest is red."
+      "Stop the bus!",
+      "The top can spin.",
+      "Ask him to stop.",
+      "Step on the mat."
     ]
   },
   "sound_cards": [
     {
-      "card": "-st",
+      "card": "st",
       "sound": "/st/",
-      "key": "nest"
+      "key": "stop"
     },
     {
-      "card": "-sk",
-      "sound": "/sk/",
-      "key": "desk"
-    },
-    {
-      "card": "-sp",
+      "card": "sp",
       "sound": "/sp/",
-      "key": "gasp"
+      "key": "spin"
+    },
+    {
+      "card": "sn",
+      "sound": "/sn/",
+      "key": "snap"
+    },
+    {
+      "card": "sm",
+      "sound": "/sm/",
+      "key": "smog"
+    },
+    {
+      "card": "sk",
+      "sound": "/sk/",
+      "key": "skip"
+    },
+    {
+      "card": "sc",
+      "sound": "/sk/",
+      "key": "scab"
+    },
+    {
+      "card": "sw",
+      "sound": "/sw/",
+      "key": "swim"
     }
   ]
 }

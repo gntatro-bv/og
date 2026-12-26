@@ -24,7 +24,7 @@ interface RedWords {
 const KINDS = resources.kinds as Kind[];
 const RED = resources.redWords as RedWords;
 const SKILLS = resources.skills as SkillSet[];
-const TOTAL_SKILLS = 97;
+const TOTAL_SKILLS = 98;
 /** The test copy keeps only each skill's one-PDF set and the all-of-one-kind PDFs. */
 const LITE = import.meta.env.VITE_TEST_COPY === '1';
 

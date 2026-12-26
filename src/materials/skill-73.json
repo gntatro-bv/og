@@ -1,33 +1,29 @@
 {
   "num": 73,
   "slug": "Skill 73",
-  "skillId": "sk-kn",
-  "label": "Skill 73 · Silent Letters: kn",
+  "skillId": "sk-gn",
+  "label": "Skill 73 · Silent Letters: gn",
   "words": [
-    "knee",
-    "knot",
-    "knit",
-    "knife",
-    "knock",
-    "knob",
-    "knight",
-    "kneel",
-    "knack",
-    "knelt",
-    "known",
-    "knew",
-    "know",
-    "knead",
-    "knoll",
-    "kneecap",
-    "knapsack"
+    "gnat",
+    "gnaw",
+    "sign",
+    "design",
+    "gnome",
+    "signpost",
+    "resign",
+    "gnarl",
+    "gnash",
+    "gnu",
+    "consign",
+    "benign",
+    "ensign"
   ],
   "nonsense": [
-    "knop",
-    "knib",
-    "knuv",
-    "knesh",
-    "knad"
+    "gnop",
+    "gnif",
+    "zign",
+    "plign",
+    "gnuv"
   ],
   "red_words": [
     "I",
@@ -226,105 +222,105 @@
     "title": "Sort the Words",
     "groups": [
       [
-        "kn",
+        "gn at the start",
         [
-          "knee",
-          "knot",
-          "knit",
-          "knob"
+          "gnat",
+          "gnaw",
+          "gnome",
+          "gnarl"
         ]
       ],
       [
-        "n",
+        "gn at the end",
         [
-          "net",
-          "nut",
-          "nap",
-          "nod"
+          "sign",
+          "design",
+          "consign",
+          "resign"
         ]
       ]
     ],
-    "directions": "Cut out the words. Read each one. Glue it under its spelling of /n/."
+    "directions": "Cut out the words. Read each one. Glue it under where the gn is."
   },
   "sentences": [
-    "I hurt my knee.",
-    "Tie a knot.",
-    "Grandma can knit.",
-    "Knock on the gate.",
-    "Turn the knob.",
-    "Cut it with a knife.",
-    "The knight has a shield.",
-    "Kneel down.",
-    "Do you know the way?",
-    "I have a knack for it."
+    "A gnat is on my arm.",
+    "The dog can gnaw a bone.",
+    "Stop at the sign.",
+    "The gnome is in the garden.",
+    "Sign your name.",
+    "Design a hat.",
+    "The rat will gnaw the box.",
+    "Look at the sign.",
+    "A gnome has a red hat.",
+    "The gnat flew away."
   ],
   "passages": [
     {
-      "title": "The Knight",
+      "title": "The Gnome",
       "lines": [
-        "A knight rode a horse.",
-        "He had a shield.",
-        "He fell off and hurt his knee.",
-        "He did not cry.",
-        "The knight was brave."
+        "A gnome is in our garden.",
+        "It has a red hat.",
+        "A gnat sat on the gnome.",
+        "The gnat flew off.",
+        "The gnome did not care."
       ]
     },
     {
-      "title": "Knit",
+      "title": "The Sign",
       "lines": [
-        "My mom can knit.",
-        "She made me a hat.",
-        "It has a knot on top.",
-        "I wore it in the snow.",
-        "My head is warm."
+        "We made a sign.",
+        "It said, “Bake Sale!”",
+        "We sign our names.",
+        "Kids came to the sale.",
+        "Our sign worked!"
       ]
     },
     {
-      "title": "Knock, Knock",
+      "title": "The Dog",
       "lines": [
-        "Knock, knock!",
-        "Who is it?",
-        "I turn the knob.",
-        "It is my pal Kate.",
-        "Come in, Kate!"
+        "My dog likes to gnaw.",
+        "She can gnaw a bone.",
+        "She can gnaw a stick.",
+        "Do not gnaw my sock!",
+        "Bad dog!"
       ]
     }
   ],
   "dictation": {
     "sounds": [
       "/n/",
-      "/ē/",
-      "/ŏ/",
-      "/ĭ/",
-      "/ī/"
+      "/g/",
+      "/ī/",
+      "/ā/",
+      "/ō/"
     ],
     "words": [
-      "knee",
-      "knot",
-      "knit",
-      "knob",
-      "knife"
+      "gnat",
+      "gnaw",
+      "sign",
+      "gnome",
+      "design"
     ],
     "phrases": [
-      "my left knee",
-      "tie a knot",
-      "turn the knob",
-      "knit a hat",
-      "a brave knight",
-      "kneel down"
+      "a little gnat",
+      "gnaw a bone",
+      "stop at the sign",
+      "a garden gnome",
+      "sign your name",
+      "design a hat"
     ],
     "sentences": [
-      "I hurt my knee.",
-      "Tie a knot.",
-      "Turn the knob.",
-      "Kneel down."
+      "A gnat is on my arm.",
+      "Stop at the sign.",
+      "Sign your name.",
+      "The gnome is in the garden."
     ]
   },
   "sound_cards": [
     {
-      "card": "kn",
+      "card": "gn",
       "sound": "/n/",
-      "key": "knee"
+      "key": "gnome"
     }
   ]
 }

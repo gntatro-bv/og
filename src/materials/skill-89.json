@@ -1,32 +1,41 @@
 {
   "num": 89,
   "slug": "Skill 89",
-  "skillId": "sk-ue-long-u",
-  "label": "Skill 89 · ue /ū/",
+  "skillId": "sk-gsr-2",
+  "label": "Skill 89 · Great Spelling Rule #2: Silent e",
   "words": [
-    "cue",
-    "hue",
-    "argue",
-    "value",
-    "rescue",
-    "statue",
-    "continue",
-    "venue",
-    "barbecue",
-    "virtue",
-    "avenue",
-    "residue",
-    "fuel",
-    "cruel",
-    "imbue",
-    "revenue"
+    "making",
+    "hoping",
+    "riding",
+    "baking",
+    "hiking",
+    "smiling",
+    "skating",
+    "baked",
+    "hoped",
+    "used",
+    "cuter",
+    "latest",
+    "wider",
+    "nicest",
+    "taking",
+    "hiding",
+    "biting",
+    "writing",
+    "sharing",
+    "caring",
+    "biking",
+    "driving",
+    "diving",
+    "racing",
+    "dancing"
   ],
   "nonsense": [
-    "zue",
-    "frue",
-    "snue",
-    "plue",
-    "vrue"
+    "zaking",
+    "bliping",
+    "frobed",
+    "snuting",
+    "plided"
   ],
   "red_words": [
     "I",
@@ -232,105 +241,105 @@
     "title": "Sort the Words",
     "groups": [
       [
-        "u-e",
+        "drop the e",
         [
-          "cube",
-          "mule",
-          "cute",
-          "use"
+          "making",
+          "hoping",
+          "riding",
+          "baked"
         ]
       ],
       [
-        "ue",
+        "double the letter",
         [
-          "cue",
-          "argue",
-          "value",
-          "rescue"
+          "hopping",
+          "running",
+          "stopped",
+          "sitting"
         ]
       ]
     ],
-    "directions": "Cut out the words. Read each one. Glue it under its spelling of /ū/."
+    "directions": "Cut out the words. Read each one. Glue it under how the ending was added."
   },
   "sentences": [
-    "Do not argue.",
-    "We will rescue the cat.",
-    "The statue is big.",
-    "Wait for your cue.",
-    "What is the value of this coin?",
-    "We had a barbecue.",
-    "The sky has a blue hue.",
-    "Keep going and continue.",
-    "The dog was rescued.",
-    "We will continue to play."
+    "We are baking a cake.",
+    "I am hoping for snow.",
+    "We went riding.",
+    "Dad is smiling.",
+    "We went hiking.",
+    "I am skating on the ice.",
+    "She baked a pie.",
+    "I used the pencil.",
+    "This is the latest news.",
+    "The road is wider here."
   ],
   "passages": [
     {
-      "title": "The Rescue",
+      "title": "Baking",
       "lines": [
-        "A cat was in a tree.",
-        "We had to rescue it.",
-        "Dad used a ladder.",
-        "He saved the cat.",
-        "What a rescue!"
+        "We are baking a cake.",
+        "I am mixing the eggs.",
+        "Mom is smiling.",
+        "We baked it for a long time.",
+        "The cake is the nicest I have had."
       ]
     },
     {
-      "title": "The Statue",
+      "title": "Hiking",
       "lines": [
-        "We saw a big statue.",
-        "It is in the park.",
-        "It has a lot of value.",
-        "We sat by the statue.",
-        "Then we had a barbecue."
+        "We went hiking.",
+        "We were hoping to see an animal.",
+        "We used a map.",
+        "We hiked up the hill.",
+        "We saw a rabbit!"
       ]
     },
     {
-      "title": "Do Not Argue",
+      "title": "Skating",
       "lines": [
-        "My sister and I argue.",
-        "Mom said, Do not argue!",
-        "We stop and think.",
-        "We continue to play.",
-        "Now we are pals."
+        "We are skating on the ice.",
+        "I am gliding on the ice.",
+        "Dad is skating too.",
+        "He is smiling.",
+        "Skating is fun."
       ]
     }
   ],
   "dictation": {
     "sounds": [
-      "/ū/",
-      "/k/",
-      "/v/",
-      "/r/",
-      "/st/"
+      "/ā/",
+      "/ō/",
+      "/ī/",
+      "/ng/",
+      "/d/"
     ],
     "words": [
-      "cue",
-      "argue",
-      "value",
-      "rescue",
-      "statue"
+      "making",
+      "hoping",
+      "riding",
+      "baked",
+      "smiling"
     ],
     "phrases": [
-      "wait for your cue",
-      "do not argue",
-      "a big statue",
-      "rescue the cat",
-      "continue to play",
-      "a big barbecue"
+      "making a cake",
+      "hoping for snow",
+      "riding a bike",
+      "she baked",
+      "smiling kids",
+      "we used it"
     ],
     "sentences": [
-      "Do not argue.",
-      "We will rescue the cat.",
-      "The statue is big.",
-      "Wait for your cue."
+      "We are baking a cake.",
+      "I am hoping for snow.",
+      "Dad is smiling.",
+      "She baked a pie."
     ]
   },
   "sound_cards": [
     {
-      "card": "ue",
-      "sound": "/ū/",
-      "key": "rescue"
+      "card": "-e",
+      "sound": "drop the e before a vowel ending",
+      "key": "making"
     }
   ]
 }

@@ -1,32 +1,31 @@
 {
   "num": 30,
   "slug": "Skill 30",
-  "skillId": "sk-all",
-  "label": "Skill 30 · -all",
+  "skillId": "sk-wild-old-2",
+  "label": "Skill 30 · Wild Old Words: olt, ost, oll",
   "words": [
-    "all",
-    "ball",
-    "call",
-    "fall",
-    "hall",
-    "mall",
-    "tall",
-    "wall",
-    "gall",
-    "small",
-    "stall",
-    "squall",
-    "install",
-    "baseball",
-    "pitfall",
-    "windfall"
+    "bolt",
+    "colt",
+    "jolt",
+    "volt",
+    "molt",
+    "most",
+    "host",
+    "post",
+    "roll",
+    "toll",
+    "poll",
+    "troll",
+    "stroll",
+    "scroll",
+    "droll"
   ],
   "nonsense": [
-    "zall",
-    "vall",
-    "frall",
-    "jall",
-    "plall"
+    "zolt",
+    "drolt",
+    "nost",
+    "voll",
+    "spolt"
   ],
   "red_words": [
     "I",
@@ -137,7 +136,6 @@
     "open",
     "has",
     "live",
-    "thank",
     "pull",
     "sit",
     "tell",
@@ -146,9 +144,6 @@
     "fast",
     "wash",
     "wish",
-    "call",
-    "cold",
-    "sing",
     "six",
     "seven",
     "eight",
@@ -167,106 +162,122 @@
     "title": "Sort the Words",
     "groups": [
       [
-        "all",
+        "olt",
         [
-          "ball",
-          "call",
-          "fall",
-          "tall"
+          "bolt",
+          "colt",
+          "jolt",
+          "volt"
         ]
       ],
       [
-        "short a",
+        "ost",
         [
-          "bat",
-          "cap",
-          "ham",
-          "tan"
+          "most",
+          "host",
+          "post"
+        ]
+      ],
+      [
+        "oll",
+        [
+          "roll",
+          "toll",
+          "troll",
+          "stroll"
         ]
       ]
     ],
-    "directions": "Cut out the words. Read each one. Glue it under the vowel sound."
+    "directions": "Cut out the words. Read each one. Glue it under its ending."
   },
   "sentences": [
-    "Call me at home.",
-    "The ball is small.",
-    "Do not fall!",
-    "The wall is tall.",
-    "We went to the mall.",
-    "All of us can play baseball.",
-    "Thank you for the ball.",
-    "Sing in the hall.",
-    "It is cold in the hall.",
-    "The colt is in the stall."
+    "The colt can run.",
+    "Roll the log.",
+    "Most kids like to play.",
+    "The post is old.",
+    "The troll is big.",
+    "We had a jolt.",
+    "Stroll to the pond.",
+    "Bolt the gate.",
+    "The host has a scroll.",
+    "Where do you live?"
   ],
   "passages": [
     {
-      "title": "Baseball",
+      "title": "The Colt",
       "lines": [
-        "We play baseball.",
-        "I hit the ball.",
-        "The ball went over the wall!",
-        "All the kids ran.",
-        "Then we had a small snack."
+        "A colt was in the pen.",
+        "The colt was the most fun.",
+        "It can roll in the grass.",
+        "It can jolt and run.",
+        "Then it naps by the post."
       ]
     },
     {
-      "title": "The Tall Wall",
+      "title": "The Troll",
       "lines": [
-        "The wall is tall.",
-        "A small cat is on the wall.",
-        "Will it fall?",
-        "Call the cat!",
-        "The cat jumps down.",
-        "It did not fall."
+        "A troll lives under a rock.",
+        "The troll has a scroll.",
+        "The scroll is old.",
+        "Most kids think the troll is bad.",
+        "But the troll is kind!"
       ]
     },
     {
-      "title": "The Mall",
+      "title": "The Stroll",
       "lines": [
-        "We went to the mall.",
-        "The mall was big.",
-        "We went to all the shops.",
-        "I got a small ball.",
-        "Then we went home."
+        "We went on a stroll.",
+        "We went past the post.",
+        "We saw a colt.",
+        "Then it was cold, so we went home."
       ]
     }
   ],
   "dictation": {
     "sounds": [
-      "/ŏl/",
-      "/ŏ/",
-      "/b/",
-      "/t/",
-      "/k/"
+      "/ōlt/",
+      "/ōst/",
+      "/ōl/",
+      "/ō/",
+      "/l/"
     ],
     "words": [
-      "ball",
-      "call",
-      "tall",
-      "small",
-      "wall"
+      "colt",
+      "most",
+      "roll",
+      "bolt",
+      "post"
     ],
     "phrases": [
-      "a small ball",
-      "call me",
-      "the tall wall",
-      "all of us",
-      "do not fall",
-      "in the hall"
+      "a fast colt",
+      "roll the log",
+      "most of the kids",
+      "an old post",
+      "bolt the gate",
+      "the troll"
     ],
     "sentences": [
-      "Call me at home.",
-      "The ball is small.",
-      "Do not fall!",
-      "The wall is tall."
+      "The colt can run.",
+      "Roll the log.",
+      "Bolt the gate.",
+      "The post is old."
     ]
   },
   "sound_cards": [
     {
-      "card": "all",
-      "sound": "/ŏl/",
-      "key": "ball"
+      "card": "olt",
+      "sound": "/ōlt/",
+      "key": "bolt"
+    },
+    {
+      "card": "ost",
+      "sound": "/ōst/",
+      "key": "post"
+    },
+    {
+      "card": "oll",
+      "sound": "/ōl/",
+      "key": "troll"
     }
   ]
 }

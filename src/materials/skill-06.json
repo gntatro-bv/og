@@ -201,7 +201,7 @@
         "Dad has a new van.",
         "The van is tan.",
         "We all sit in the van.",
-        "Dad said, we can go!",
+        "Dad said, “We can go!”",
         "The van went to the lot.",
         "We had fun in the van."
       ]
@@ -246,7 +246,7 @@
     {
       "card": "e",
       "sound": "/ĕ/",
-      "key": "egg"
+      "key": "echo"
     },
     {
       "card": "i",

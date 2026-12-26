@@ -1,41 +1,41 @@
 {
   "num": 88,
   "slug": "Skill 88",
-  "skillId": "sk-gsr-2",
-  "label": "Skill 88 · Great Spelling Rule #2: Silent e",
+  "skillId": "sk-gsr-1",
+  "label": "Skill 88 · Great Spelling Rule #1: Doubling",
   "words": [
-    "making",
-    "hoping",
-    "riding",
-    "baking",
-    "hiking",
-    "smiling",
-    "skating",
-    "baked",
-    "hoped",
-    "used",
-    "cuter",
-    "latest",
-    "wider",
-    "nicest",
-    "taking",
-    "hiding",
-    "biting",
-    "writing",
-    "sharing",
-    "caring",
-    "biking",
-    "driving",
-    "diving",
-    "racing",
-    "dancing"
+    "hopping",
+    "running",
+    "sitting",
+    "swimming",
+    "stopped",
+    "hopped",
+    "bigger",
+    "biggest",
+    "hottest",
+    "shopping",
+    "clapping",
+    "dropped",
+    "planned",
+    "wettest",
+    "digging",
+    "stopping",
+    "planning",
+    "jogging",
+    "getting",
+    "dropping",
+    "grabbing",
+    "hugging",
+    "winning",
+    "spinning",
+    "slipping"
   ],
   "nonsense": [
-    "zaking",
-    "bliping",
-    "frobed",
-    "snuting",
-    "plided"
+    "zopping",
+    "blitted",
+    "frumming",
+    "glodded",
+    "plinner"
   ],
   "red_words": [
     "I",
@@ -241,105 +241,105 @@
     "title": "Sort the Words",
     "groups": [
       [
-        "drop the e",
-        [
-          "making",
-          "hoping",
-          "riding",
-          "baked"
-        ]
-      ],
-      [
-        "double the letter",
+        "double the last letter",
         [
           "hopping",
           "running",
-          "stopped",
-          "sitting"
+          "sitting",
+          "stopped"
+        ]
+      ],
+      [
+        "just add the ending",
+        [
+          "jumping",
+          "resting",
+          "helped",
+          "played"
         ]
       ]
     ],
     "directions": "Cut out the words. Read each one. Glue it under how the ending was added."
   },
   "sentences": [
-    "We are baking a cake.",
-    "I am hoping for snow.",
-    "We went riding.",
-    "Dad is smiling.",
-    "We went hiking.",
-    "I am skating on the ice.",
-    "She baked a pie.",
-    "I used the pencil.",
-    "This is the latest news.",
-    "The road is wider here."
+    "The frog is hopping.",
+    "We are running.",
+    "I am sitting on the rug.",
+    "The bus stopped.",
+    "We went swimming.",
+    "This box is bigger.",
+    "It is the hottest day.",
+    "We went shopping.",
+    "The kids are clapping.",
+    "I dropped my hat."
   ],
   "passages": [
     {
-      "title": "Baking",
+      "title": "Swimming",
       "lines": [
-        "We are baking a cake.",
-        "I am mixing the eggs.",
-        "Mom is smiling.",
-        "We baked it for a long time.",
-        "The cake is the nicest I have had."
+        "We went swimming.",
+        "It was the hottest day.",
+        "We were hopping in the pool.",
+        "Then the rain started.",
+        "We stopped swimming and ran home."
       ]
     },
     {
-      "title": "Hiking",
+      "title": "The Race",
       "lines": [
-        "We went hiking.",
-        "We were hoping to see a deer.",
-        "We used a map.",
-        "We hiked up the hill.",
-        "We saw a deer!"
+        "We are running in a race.",
+        "I am running fast.",
+        "Max is bigger, but I am faster.",
+        "I win!",
+        "The kids are clapping."
       ]
     },
     {
-      "title": "Skating",
+      "title": "Shopping",
       "lines": [
-        "We are skating on the ice.",
-        "I am gliding on the ice.",
-        "Dad is skating too.",
-        "He is smiling.",
-        "Skating is fun."
+        "We went shopping.",
+        "I dropped the eggs!",
+        "Mom stopped and looked.",
+        "Only one egg cracked.",
+        "We had eggs for lunch."
       ]
     }
   ],
   "dictation": {
     "sounds": [
-      "/ā/",
-      "/ō/",
-      "/ī/",
+      "/ĭ/",
+      "/ŏ/",
+      "/ŭ/",
       "/ng/",
-      "/d/"
+      "/t/"
     ],
     "words": [
-      "making",
-      "hoping",
-      "riding",
-      "baked",
-      "smiling"
+      "hopping",
+      "running",
+      "sitting",
+      "stopped",
+      "bigger"
     ],
     "phrases": [
-      "making a cake",
-      "hoping for snow",
-      "riding a bike",
-      "she baked",
-      "smiling kids",
-      "we used it"
+      "a hopping frog",
+      "running fast",
+      "sitting down",
+      "the bus stopped",
+      "the biggest box",
+      "went shopping"
     ],
     "sentences": [
-      "We are baking a cake.",
-      "I am hoping for snow.",
-      "Dad is smiling.",
-      "She baked a pie."
+      "The frog is hopping.",
+      "We are running.",
+      "The bus stopped.",
+      "I dropped my hat."
     ]
   },
   "sound_cards": [
     {
-      "card": "-e",
-      "sound": "drop the e before a vowel ending",
-      "key": "making"
+      "card": "1-1-1",
+      "sound": "one syllable, one vowel, one last consonant: double it",
+      "key": "hopping"
     }
   ]
 }

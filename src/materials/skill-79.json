@@ -1,37 +1,41 @@
 {
   "num": 79,
   "slug": "Skill 79",
-  "skillId": "sk-dge",
-  "label": "Skill 79 · ge/dge",
+  "skillId": "sk-soft-g",
+  "label": "Skill 79 · Soft g (ge, gi, gy = /j/)",
   "words": [
-    "badge",
-    "bridge",
-    "edge",
-    "fudge",
-    "judge",
-    "ledge",
-    "hedge",
-    "lodge",
-    "ridge",
-    "nudge",
-    "budge",
-    "dodge",
-    "smudge",
-    "wedge",
-    "pledge",
-    "grudge",
-    "trudge",
-    "fridge",
-    "gadget",
-    "knowledge",
-    "porridge"
+    "gem",
+    "gym",
+    "logic",
+    "giraffe",
+    "ginger",
+    "magic",
+    "page",
+    "stage",
+    "cage",
+    "huge",
+    "large",
+    "change",
+    "gerbil",
+    "germ",
+    "gel",
+    "gent",
+    "rage",
+    "sage",
+    "wage",
+    "range",
+    "strange",
+    "hinge",
+    "cringe",
+    "fringe",
+    "plunge"
   ],
   "nonsense": [
-    "zadge",
-    "blidge",
-    "frodge",
-    "snedge",
-    "plage"
+    "gim",
+    "gep",
+    "zage",
+    "blige",
+    "gyb"
   ],
   "red_words": [
     "I",
@@ -190,8 +194,6 @@
     "work",
     "first",
     "off",
-    "if",
-    "pick",
     "long",
     "got",
     "light",
@@ -234,110 +236,115 @@
     "title": "Sort the Words",
     "groups": [
       [
-        "ge after a long vowel",
+        "hard g",
         [
-          "cage",
-          "page",
-          "huge",
-          "stage"
+          "gas",
+          "gum",
+          "go",
+          "gap"
         ]
       ],
       [
-        "dge after a short vowel",
+        "soft g",
         [
-          "badge",
-          "edge",
-          "fudge",
-          "bridge"
+          "gem",
+          "gym",
+          "page",
+          "cage"
         ]
       ]
     ],
-    "directions": "Cut out the words. Read each one. Glue it under its spelling of /j/."
+    "directions": "Cut out the words. Read each one. Glue it under the sound g makes."
   },
   "sentences": [
-    "Cross the bridge.",
-    "Do not stand on the edge.",
-    "I like fudge.",
-    "The judge is fair.",
-    "Trim the hedge.",
-    "The cat sat on the ledge.",
-    "Nudge the box.",
-    "It will not budge.",
-    "Dodge the snowball.",
-    "I have a badge."
+    "The gem is red.",
+    "We play in the gym.",
+    "Turn the page.",
+    "The bird is in the cage.",
+    "The stage is huge.",
+    "I pet the gerbil.",
+    "The giraffe has a long neck.",
+    "It is magic!",
+    "Go on the stage.",
+    "Wash off the germs."
   ],
   "passages": [
     {
-      "title": "The Bridge",
+      "title": "The Red Gem",
       "lines": [
-        "We walk on a bridge.",
-        "It is over a river.",
-        "Do not go near the edge.",
-        "We see a duck on a ledge.",
-        "We cross to the other side."
+        "I have a huge red gem.",
+        "It is a strange gem.",
+        "I got it from Dad.",
+        "I keep it on my desk.",
+        "Is it a magic gem?"
       ]
     },
     {
-      "title": "Fudge",
+      "title": "The Stage",
       "lines": [
-        "Mom made fudge.",
-        "I had a big slice.",
-        "There is a smudge on my face.",
-        "Mom said, Wipe it off!",
-        "Yum, fudge!"
+        "We went on the stage.",
+        "We did a magic trick.",
+        "A bird came out of a cage!",
+        "The kids had to clap.",
+        "It was fun."
       ]
     },
     {
-      "title": "The Badge",
+      "title": "The Giraffe",
       "lines": [
-        "The judge has a badge.",
-        "The badge is gold.",
-        "He is fair.",
-        "He will judge the cakes.",
-        "My cake won!"
+        "A giraffe is at the zoo.",
+        "It has a long neck.",
+        "It is so large!",
+        "It eats leaves from the top of the tree.",
+        "Be kind to it."
       ]
     }
   ],
   "dictation": {
     "sounds": [
       "/j/",
-      "/ă/",
+      "/g/",
       "/ĕ/",
-      "/ĭ/",
-      "/ŭ/"
+      "/ā/",
+      "/ī/"
     ],
     "words": [
-      "badge",
-      "bridge",
-      "edge",
-      "fudge",
-      "judge"
+      "gem",
+      "page",
+      "cage",
+      "huge",
+      "large"
     ],
     "phrases": [
-      "cross the bridge",
-      "on the edge",
-      "a slice of fudge",
-      "a fair judge",
-      "a gold badge",
-      "trim the hedge"
+      "a red gem",
+      "turn the page",
+      "a bird in a cage",
+      "a strange bug",
+      "a large gerbil",
+      "on the stage"
     ],
     "sentences": [
-      "Cross the bridge.",
-      "I like fudge.",
-      "The judge is fair.",
-      "Trim the hedge."
+      "The gem is red.",
+      "Turn the page.",
+      "The stage is huge.",
+      "Go on the stage."
     ]
   },
   "sound_cards": [
     {
-      "card": "dge",
-      "sound": "/j/ after a short vowel",
-      "key": "badge"
+      "card": "ge",
+      "sound": "/j/",
+      "key": "page"
     },
     {
-      "card": "ge",
-      "sound": "/j/ after a long vowel",
-      "key": "cage"
+      "card": "gi",
+      "sound": "/j/",
+      "key": "giraffe"
+    },
+    {
+      "card": "gy",
+      "sound": "/j/",
+      "key": "gym"
     }
   ]
 }

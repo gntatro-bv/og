@@ -144,6 +144,15 @@ function TeacherApp({ onJoin }: { onJoin: (j: JoinInfo) => void }) {
           to copy your work out.
         </p>
       )}
+      {!!data.prefs.whAddedNotice?.length && (
+        <div className="notice" role="status">
+          <p>
+            wh /w/ is now skill 10, and every later skill moved up one. These were already past skill 9, so the app now
+            counts wh as covered for them, though it hasn't been taught: {data.prefs.whAddedNotice.join(', ')}.
+          </p>
+          <button onClick={() => update((d) => ({ ...d, prefs: { ...d.prefs, whAddedNotice: undefined } }))}>Got it</button>
+        </div>
+      )}
       <main>
         {page === 'lesson' && <LessonPage data={data} update={update} />}
         {page === 'drill' && <Drill key="visual" kind="visual-drill" data={data} update={update} />}

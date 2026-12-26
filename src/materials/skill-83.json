@@ -1,41 +1,38 @@
 {
   "num": 83,
   "slug": "Skill 83",
-  "skillId": "sk-schwa-initial",
-  "label": "Skill 83 · Schwa a: initial position",
+  "skillId": "sk-sion",
+  "label": "Skill 83 · Final Stable Syllable (sion)",
   "words": [
-    "ago",
-    "alone",
-    "awake",
-    "along",
-    "afraid",
-    "alive",
-    "amaze",
-    "ahead",
-    "asleep",
-    "across",
-    "about",
-    "above",
-    "around",
-    "aware",
-    "away",
-    "alike",
-    "aside",
-    "agree",
-    "apart",
-    "attend",
-    "attack",
-    "allow",
-    "amount",
-    "aloud",
-    "ajar"
+    "mansion",
+    "tension",
+    "vision",
+    "television",
+    "division",
+    "explosion",
+    "confusion",
+    "decision",
+    "pension",
+    "extension",
+    "version",
+    "occasion",
+    "mission",
+    "passion",
+    "session",
+    "permission",
+    "discussion",
+    "expression",
+    "depression",
+    "impression",
+    "conclusion",
+    "invasion"
   ],
   "nonsense": [
-    "abop",
-    "afim",
-    "azest",
-    "aplun",
-    "avost"
+    "blansion",
+    "frension",
+    "smusion",
+    "plosion",
+    "tavision"
   ],
   "red_words": [
     "I",
@@ -208,8 +205,6 @@
     "seven",
     "eight",
     "much",
-    "about",
-    "done",
     "together",
     "ten",
     "bring",
@@ -241,105 +236,110 @@
     "title": "Sort the Words",
     "groups": [
       [
-        "a says /ă/",
+        "sion says /shən/",
         [
-          "apple",
-          "ant",
-          "add",
-          "ask"
+          "mansion",
+          "tension",
+          "pension",
+          "extension"
         ]
       ],
       [
-        "a says /ə/",
+        "sion says /zhən/",
         [
-          "ago",
-          "alone",
-          "awake",
-          "along"
+          "vision",
+          "television",
+          "division",
+          "decision"
         ]
       ]
     ],
-    "directions": "Cut out the words. Read each one. Glue it under the sound the first a makes."
+    "directions": "Cut out the words. Read each one. Glue it under the sound sion makes."
   },
   "sentences": [
-    "I was alone.",
-    "Are you awake?",
-    "Come along with me.",
-    "Do not be afraid.",
-    "The fish is alive.",
-    "That was long ago.",
-    "Run ahead.",
-    "Swim across the pond.",
-    "The cat is asleep.",
-    "You amaze me!"
+    "The mansion is big.",
+    "We like television.",
+    "I can do division.",
+    "Make a decision.",
+    "My vision is good.",
+    "The toy is a new version.",
+    "There was confusion.",
+    "Feel the tension.",
+    "The rocket had an explosion.",
+    "It is a big occasion."
   ],
   "passages": [
     {
-      "title": "Alone",
+      "title": "The Mansion",
       "lines": [
-        "I was alone at home.",
-        "I was not afraid.",
-        "My dog came along.",
-        "We sat on the couch.",
-        "Soon Mom came home."
+        "A man lives in a mansion.",
+        "It has ten rooms.",
+        "He has a big television.",
+        "He turns it on each night.",
+        "It is a fun mansion."
       ]
     },
     {
-      "title": "Awake",
+      "title": "Division",
       "lines": [
-        "Are you awake?",
-        "The sun is up.",
-        "The birds are awake.",
-        "We walk along the road.",
-        "We run ahead to the park."
+        "We did division in math.",
+        "It was hard at first.",
+        "There was confusion.",
+        "Then my teacher helped.",
+        "Now I can do division!"
       ]
     },
     {
-      "title": "The Pond",
+      "title": "The Decision",
       "lines": [
-        "We swam across the pond.",
-        "A frog was alive in the reeds.",
-        "It jumped ahead of us.",
-        "We were not afraid.",
-        "What a fun day!"
+        "We had to make a decision.",
+        "Hot dogs or chicken?",
+        "There was tension!",
+        "We picked hot dogs.",
+        "It was a good decision."
       ]
     }
   ],
   "dictation": {
     "sounds": [
-      "/ə/",
+      "/shən/",
+      "/zhən/",
       "/ă/",
-      "/l/",
-      "/w/",
-      "/f/"
+      "/ĭ/",
+      "/ĕ/"
     ],
     "words": [
-      "ago",
-      "alone",
-      "awake",
-      "along",
-      "afraid"
+      "mansion",
+      "vision",
+      "division",
+      "decision",
+      "tension"
     ],
     "phrases": [
-      "long ago",
-      "all alone",
-      "wide awake",
-      "come along",
-      "not afraid",
-      "swim across"
+      "a big mansion",
+      "a big television",
+      "do division",
+      "make a decision",
+      "good vision",
+      "a new version"
     ],
     "sentences": [
-      "I was alone.",
-      "Are you awake?",
-      "Come along with me.",
-      "Do not be afraid."
+      "The mansion is big.",
+      "We like television.",
+      "Make a decision.",
+      "My vision is good."
     ]
   },
   "sound_cards": [
     {
-      "card": "a",
-      "sound": "/ə/ at the start",
-      "key": "alone"
+      "card": "sion",
+      "sound": "/shən/",
+      "key": "mansion"
+    },
+    {
+      "card": "sion",
+      "sound": "/zhən/",
+      "key": "vision"
     }
   ]
 }

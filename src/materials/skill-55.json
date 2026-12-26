@@ -1,41 +1,38 @@
 {
   "num": 55,
   "slug": "Skill 55",
-  "skillId": "sk-ur",
-  "label": "Skill 55 · ur",
+  "skillId": "sk-ir",
+  "label": "Skill 55 · ir",
   "words": [
-    "fur",
-    "burn",
-    "turn",
-    "curl",
-    "surf",
-    "nurse",
-    "purse",
-    "church",
-    "burst",
-    "curb",
-    "cur",
-    "blur",
-    "slur",
-    "spur",
-    "churn",
-    "urn",
-    "hurl",
-    "turf",
-    "hurt",
-    "curt",
-    "blurt",
-    "curve",
-    "hurry",
-    "return",
-    "disturb"
+    "bird",
+    "dirt",
+    "shirt",
+    "stir",
+    "third",
+    "skirt",
+    "birth",
+    "swirl",
+    "twirl",
+    "chirp",
+    "firm",
+    "thirty",
+    "birthday",
+    "sir",
+    "fir",
+    "first",
+    "smirk",
+    "dirty",
+    "thirteen",
+    "confirm",
+    "squirm",
+    "squirt"
   ],
   "nonsense": [
-    "zurt",
-    "blurn",
-    "furp",
-    "sturm",
-    "glurk"
+    "zirt",
+    "blirp",
+    "fird",
+    "stirm",
+    "glirk"
   ],
   "red_words": [
     "I",
@@ -180,9 +177,6 @@
     "goes",
     "use",
     "which",
-    "first",
-    "start",
-    "show",
     "six",
     "seven",
     "eight",
@@ -215,7 +209,8 @@
         [
           "her",
           "fern",
-          "herd"
+          "herd",
+          "term"
         ]
       ],
       [
@@ -223,99 +218,92 @@
         [
           "bird",
           "dirt",
-          "shirt"
-        ]
-      ],
-      [
-        "ur",
-        [
-          "fur",
-          "burn",
-          "turn"
+          "shirt",
+          "stir"
         ]
       ]
     ],
     "directions": "Cut out the words. Read each one. Glue it under its spelling of /er/."
   },
   "sentences": [
-    "The cat has soft fur.",
-    "It is my turn.",
-    "Do not burn the toast.",
-    "The nurse is kind.",
-    "My purse is red.",
-    "We go to church.",
-    "Curl up in bed.",
-    "I can surf.",
-    "Turn left.",
-    "It is Thursday."
+    "The bird can chirp.",
+    "My shirt is red.",
+    "Stir the pot.",
+    "The pig is in the dirt.",
+    "I am third.",
+    "Her skirt is pink.",
+    "It is my birthday.",
+    "Twirl and spin.",
+    "Thirty kids came.",
+    "The dirt is firm."
   ],
   "passages": [
     {
-      "title": "The Nurse",
+      "title": "The Bird",
       "lines": [
-        "The nurse is kind.",
-        "She helps kids.",
-        "I had a burn on my arm.",
-        "The nurse put a pad on it.",
-        "Now it is better."
+        "A bird sat on a branch.",
+        "The bird can chirp.",
+        "It hops in the dirt.",
+        "It finds a bug.",
+        "Then it is up in the sky."
       ]
     },
     {
-      "title": "Turn Left",
+      "title": "My Birthday",
       "lines": [
-        "We are in the car.",
-        "Turn left at the church.",
-        "Then stop at the curb.",
-        "We are at the park!",
-        "My turn to swing."
+        "It is my birthday.",
+        "I have a new shirt.",
+        "Mom made a cake.",
+        "I am six!",
+        "We twirl and spin."
       ]
     },
     {
-      "title": "The Cat",
+      "title": "The Dirt",
       "lines": [
-        "My cat has soft fur.",
-        "She likes to curl up.",
-        "She naps in my purse!",
-        "It is her spot.",
-        "Purr, purr!"
+        "Fern dug in the dirt.",
+        "Her shirt is a mess.",
+        "The dirt is on her skirt too.",
+        "She will have a bath.",
+        "Then she is clean."
       ]
     }
   ],
   "dictation": {
     "sounds": [
       "/er/",
-      "/f/",
-      "/t/",
-      "/n/",
-      "/k/"
+      "/b/",
+      "/d/",
+      "/sh/",
+      "/st/"
     ],
     "words": [
-      "fur",
-      "burn",
-      "turn",
-      "nurse",
-      "church"
+      "bird",
+      "dirt",
+      "shirt",
+      "stir",
+      "third"
     ],
     "phrases": [
-      "soft fur",
-      "my turn",
-      "a kind nurse",
-      "turn left",
-      "a red purse",
-      "curl up"
+      "a little bird",
+      "a red shirt",
+      "in the dirt",
+      "stir the pot",
+      "my birthday",
+      "third in line"
     ],
     "sentences": [
-      "The cat has soft fur.",
-      "It is my turn.",
-      "The nurse is kind.",
-      "Turn left."
+      "The bird can chirp.",
+      "My shirt is red.",
+      "Stir the pot.",
+      "It is my birthday."
     ]
   },
   "sound_cards": [
     {
-      "card": "ur",
+      "card": "ir",
       "sound": "/er/",
-      "key": "fur"
+      "key": "bird"
     }
   ]
 }

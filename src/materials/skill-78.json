@@ -1,41 +1,41 @@
 {
   "num": 78,
   "slug": "Skill 78",
-  "skillId": "sk-soft-g",
-  "label": "Skill 78 · Soft g (ge, gi, gy = /j/)",
+  "skillId": "sk-soft-c",
+  "label": "Skill 78 · Soft c (ce, ci, cy = /s/)",
   "words": [
-    "gem",
-    "gym",
-    "giant",
-    "giraffe",
-    "ginger",
-    "magic",
-    "page",
-    "stage",
-    "cage",
-    "huge",
-    "large",
-    "change",
-    "gentle",
-    "germ",
-    "gel",
-    "gent",
-    "rage",
-    "sage",
-    "wage",
-    "range",
-    "strange",
-    "hinge",
-    "cringe",
-    "fringe",
-    "plunge"
+    "cent",
+    "city",
+    "ice",
+    "rice",
+    "mice",
+    "face",
+    "race",
+    "place",
+    "space",
+    "dance",
+    "fence",
+    "cell",
+    "pencil",
+    "fancy",
+    "nice",
+    "slice",
+    "price",
+    "spice",
+    "center",
+    "ace",
+    "lace",
+    "trace",
+    "grace",
+    "brace",
+    "dice"
   ],
   "nonsense": [
-    "gim",
-    "gep",
-    "zage",
-    "blige",
-    "gyb"
+    "cim",
+    "cep",
+    "zace",
+    "blice",
+    "cyb"
   ],
   "red_words": [
     "I",
@@ -194,8 +194,6 @@
     "work",
     "first",
     "off",
-    "long",
-    "got",
     "light",
     "keep",
     "start",
@@ -236,115 +234,115 @@
     "title": "Sort the Words",
     "groups": [
       [
-        "hard g",
+        "hard c",
         [
-          "gas",
-          "gum",
-          "go",
-          "gap"
+          "cat",
+          "cot",
+          "cup",
+          "cut"
         ]
       ],
       [
-        "soft g",
+        "soft c",
         [
-          "gem",
-          "gym",
-          "page",
-          "cage"
+          "cent",
+          "city",
+          "ice",
+          "face"
         ]
       ]
     ],
-    "directions": "Cut out the words. Read each one. Glue it under the sound g makes."
+    "directions": "Cut out the words. Read each one. Glue it under the sound c makes."
   },
   "sentences": [
-    "The gem is red.",
-    "We play in the gym.",
-    "Turn the page.",
-    "The bird is in the cage.",
-    "The giant is huge.",
-    "Be gentle with the cat.",
-    "The giraffe has a long neck.",
-    "It is magic!",
-    "Go on the stage.",
-    "Wash off the germs."
+    "The mice ran.",
+    "I like rice.",
+    "Wash your face.",
+    "We had a race.",
+    "We can dance.",
+    "Sit on the fence.",
+    "The city is big.",
+    "Cut a slice of cake.",
+    "Use a pencil.",
+    "Put ice in the cup."
   ],
   "passages": [
     {
-      "title": "The Giant",
+      "title": "The Mice",
       "lines": [
-        "A giant lives on a hill.",
-        "He is huge.",
-        "He has a large red gem.",
-        "He is gentle and kind.",
-        "The kids like the giant."
+        "Three mice ran in the house.",
+        "They ate some rice.",
+        "Mom saw a mouse face!",
+        "The mice ran to a small space.",
+        "Nice try, mice!"
       ]
     },
     {
-      "title": "The Stage",
+      "title": "The Race",
       "lines": [
-        "We went on the stage.",
-        "We did a magic trick.",
-        "A bird came out of a cage!",
-        "The kids gave a cheer.",
-        "It was fun."
+        "We ran a race.",
+        "I ran to the fence.",
+        "I got first place!",
+        "My face was red.",
+        "We had ice pops."
       ]
     },
     {
-      "title": "The Giraffe",
+      "title": "The City",
       "lines": [
-        "A giraffe is at the zoo.",
-        "It has a long neck.",
-        "It is so large!",
-        "It eats leaves from the top of the tree.",
-        "Be gentle with it."
+        "We went to the city.",
+        "We saw a dance.",
+        "We had a slice of cake.",
+        "It was a nice day.",
+        "We will go back."
       ]
     }
   ],
   "dictation": {
     "sounds": [
-      "/j/",
-      "/g/",
-      "/ĕ/",
+      "/s/",
+      "/k/",
+      "/ī/",
       "/ā/",
-      "/ī/"
+      "/ĕ/"
     ],
     "words": [
-      "gem",
-      "page",
-      "cage",
-      "huge",
-      "large"
+      "ice",
+      "face",
+      "race",
+      "city",
+      "fence"
     ],
     "phrases": [
-      "a red gem",
-      "turn the page",
-      "a bird in a cage",
-      "a huge giant",
-      "be gentle",
-      "on the stage"
+      "a nice face",
+      "first place",
+      "the big city",
+      "a slice of cake",
+      "three mice",
+      "ice in the cup"
     ],
     "sentences": [
-      "The gem is red.",
-      "Turn the page.",
-      "The giant is huge.",
-      "Go on the stage."
+      "I like rice.",
+      "Wash your face.",
+      "We had a race.",
+      "The city is big."
     ]
   },
   "sound_cards": [
     {
-      "card": "ge",
-      "sound": "/j/",
-      "key": "page"
+      "card": "ce",
+      "sound": "/s/",
+      "key": "face"
     },
     {
-      "card": "gi",
-      "sound": "/j/",
-      "key": "giant"
+      "card": "ci",
+      "sound": "/s/",
+      "key": "circus"
     },
     {
-      "card": "gy",
-      "sound": "/j/",
-      "key": "gym"
+      "card": "cy",
+      "sound": "/s/",
+      "key": "fancy"
     }
   ]
 }

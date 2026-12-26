@@ -157,7 +157,7 @@
     {
       "card": "t",
       "sound": "/t/",
-      "key": "top"
+      "key": "toe"
     },
     {
       "card": "p",
@@ -177,7 +177,7 @@
     {
       "card": "m",
       "sound": "/m/",
-      "key": "map"
+      "key": "mouse"
     }
   ]
 }

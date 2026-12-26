@@ -153,7 +153,7 @@ describe('works inside an embedded page', () => {
     } as unknown as Storage;
     const store = new BrowserStore(blocked);
     const data = store.load();
-    expect(data.skills.length).toBe(97);
+    expect(data.skills.length).toBe(98);
     expect(() => store.save(data)).not.toThrow();
   });
 });

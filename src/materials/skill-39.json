@@ -1,29 +1,40 @@
 {
   "num": 39,
   "slug": "Skill 39",
-  "skillId": "sk-oe",
-  "label": "Skill 39 · oe",
+  "skillId": "sk-oa",
+  "label": "Skill 39 · oa",
   "words": [
-    "toe",
-    "hoe",
-    "foe",
-    "doe",
-    "woe",
-    "tiptoe",
-    "roe",
-    "sloe",
-    "floe",
-    "throe",
-    "oboe",
-    "aloe",
-    "backhoe"
+    "boat",
+    "coat",
+    "goat",
+    "road",
+    "toad",
+    "soap",
+    "coal",
+    "foam",
+    "loaf",
+    "oak",
+    "float",
+    "roast",
+    "toast",
+    "moan",
+    "oat",
+    "throat",
+    "load",
+    "coast",
+    "goal",
+    "soak",
+    "cloak",
+    "loan",
+    "groan",
+    "coach"
   ],
   "nonsense": [
-    "ploe",
-    "zoe",
-    "stoe",
-    "gloe",
-    "broe"
+    "zoat",
+    "ploam",
+    "broag",
+    "snoat",
+    "foap"
   ],
   "red_words": [
     "I",
@@ -153,10 +164,6 @@
     "why",
     "its",
     "right",
-    "around",
-    "don't",
-    "green",
-    "sleep",
     "six",
     "seven",
     "eight",
@@ -187,9 +194,10 @@
       [
         "o-e",
         [
+          "home",
           "rope",
-          "bone",
-          "home"
+          "note",
+          "bone"
         ]
       ],
       [
@@ -197,99 +205,92 @@
         [
           "boat",
           "coat",
-          "soap"
-        ]
-      ],
-      [
-        "oe",
-        [
-          "toe",
-          "hoe",
-          "doe"
+          "goat",
+          "road"
         ]
       ]
     ],
-    "directions": "Cut out the words. Read each one. Glue it under its spelling of /ō/."
+    "directions": "Cut out the words. Read each one. Glue it under its spelling."
   },
   "sentences": [
-    "I hit my toe.",
-    "Joe has a hoe.",
-    "A doe ran by.",
-    "Tiptoe to bed.",
-    "Joe can dig with the hoe.",
-    "The cat sat on my toe.",
-    "I have ten toes.",
-    "Joe will tiptoe.",
-    "The doe is by the pond.",
-    "I can tap my toes."
+    "The goat is on the road.",
+    "Put on a coat.",
+    "The boat can float.",
+    "I see a toad.",
+    "Wash with soap.",
+    "We had toast.",
+    "The oak tree is big.",
+    "The loaf is hot.",
+    "The goat ate the oats.",
+    "The toad hops on the road."
   ],
   "passages": [
     {
-      "title": "Joe and the Hoe",
+      "title": "The Goat",
       "lines": [
-        "Joe has a hoe.",
-        "He digs with the hoe.",
-        "He digs and digs.",
-        "Then the hoe hit his toe!",
-        "Joe is fine."
+        "A goat is on the road.",
+        "The goat has a coat.",
+        "The goat ate my toast!",
+        "Then the goat ran to the oak tree.",
+        "Silly goat!"
       ]
     },
     {
-      "title": "The Doe",
+      "title": "The Boat",
       "lines": [
-        "A doe is by the pond.",
-        "The doe is brown.",
-        "It sips from the pond.",
-        "Then it runs away.",
-        "So long, doe!"
+        "We have a boat.",
+        "The boat can float.",
+        "We ride the boat on the lake.",
+        "Then we go home.",
+        "We had a fun time."
       ]
     },
     {
-      "title": "Tiptoe",
+      "title": "The Toad",
       "lines": [
-        "The baby is asleep.",
-        "Joe and I tiptoe.",
-        "We go on our toes.",
-        "We will not wake the baby.",
-        "Shh!"
+        "A toad sat by the road.",
+        "The toad hops and croaks.",
+        "It hops into the foam.",
+        "The toad is wet.",
+        "It hops home."
       ]
     }
   ],
   "dictation": {
     "sounds": [
       "/ō/",
-      "/t/",
-      "/h/",
-      "/d/",
-      "/j/"
+      "/b/",
+      "/k/",
+      "/g/",
+      "/t/"
     ],
     "words": [
-      "toe",
-      "hoe",
-      "doe",
-      "woe",
-      "tiptoe"
+      "boat",
+      "coat",
+      "goat",
+      "road",
+      "soap"
     ],
     "phrases": [
-      "a doe by the pond",
-      "ten toes",
-      "dig with a hoe",
-      "tiptoe to bed",
-      "hit my toe",
-      "Joe and the doe"
+      "a goat on the road",
+      "float the boat",
+      "a hot loaf",
+      "wash with soap",
+      "an oak tree",
+      "put on a coat"
     ],
     "sentences": [
-      "I hit my toe.",
-      "A doe ran by.",
-      "Tiptoe to bed.",
-      "Joe has a hoe."
+      "The goat is on the road.",
+      "Put on a coat.",
+      "The boat can float.",
+      "Wash with soap."
     ]
   },
   "sound_cards": [
     {
-      "card": "oe",
+      "card": "oa",
       "sound": "/ō/",
-      "key": "toe"
+      "key": "oat"
     }
   ]
 }

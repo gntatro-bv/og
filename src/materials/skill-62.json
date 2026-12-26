@@ -1,34 +1,41 @@
 {
   "num": 62,
   "slug": "Skill 62",
-  "skillId": "sk-ie-long-e",
-  "label": "Skill 62 · ie /ē/",
+  "skillId": "sk-ou",
+  "label": "Skill 62 · ou /ou/",
   "words": [
-    "field",
-    "chief",
-    "thief",
-    "brief",
-    "shield",
-    "shriek",
-    "grief",
-    "yield",
-    "priest",
-    "wield",
-    "believe",
-    "relief",
-    "relieve",
-    "retrieve",
-    "collie",
-    "diesel",
-    "zombie",
-    "goalie"
+    "house",
+    "mouse",
+    "loud",
+    "cloud",
+    "shout",
+    "mouth",
+    "south",
+    "count",
+    "sound",
+    "ground",
+    "proud",
+    "couch",
+    "pouch",
+    "scout",
+    "out",
+    "ouch",
+    "slouch",
+    "crouch",
+    "mount",
+    "found",
+    "round",
+    "pound",
+    "bound",
+    "hound",
+    "snout"
   ],
   "nonsense": [
-    "bliet",
-    "zief",
-    "snield",
-    "priem",
-    "glief"
+    "zout",
+    "blound",
+    "frouch",
+    "snoup",
+    "gloud"
   ],
   "red_words": [
     "I",
@@ -172,9 +179,6 @@
     "before",
     "always",
     "friend",
-    "buy",
-    "these",
-    "those",
     "does",
     "goes",
     "use",
@@ -211,105 +215,105 @@
     "title": "Sort the Words",
     "groups": [
       [
-        "ie as in pie",
+        "ow",
         [
-          "pie",
-          "tie",
-          "lie",
-          "cried"
+          "cow",
+          "owl",
+          "clown",
+          "crown"
         ]
       ],
       [
-        "ie as in field",
+        "ou",
         [
-          "field",
-          "chief",
-          "thief",
-          "shield"
+          "house",
+          "mouse",
+          "cloud",
+          "shout"
         ]
       ]
     ],
-    "directions": "Cut out the words. Read each one. Glue it under the sound ie makes."
+    "directions": "Cut out the words. Read each one. Glue it under its spelling."
   },
   "sentences": [
-    "The field is green.",
-    "The chief is kind.",
-    "The thief ran!",
-    "Hold the shield.",
-    "The baby will shriek.",
-    "Be brief.",
-    "We ran in the field.",
-    "The thief hid.",
-    "The chief has a hat.",
-    "Yield to the bus."
+    "The mouse ran in the house.",
+    "The dog is loud.",
+    "A cloud is in the sky.",
+    "Do not shout.",
+    "Count to ten.",
+    "Sit on the couch.",
+    "I found a coin.",
+    "The birds go south.",
+    "The sound is loud.",
+    "Dig in the ground."
   ],
   "passages": [
     {
-      "title": "The Thief",
+      "title": "The Mouse",
       "lines": [
-        "A thief ran in the field.",
-        "The chief saw him.",
-        "The chief ran fast.",
-        "The thief hid.",
-        "The chief found him!"
+        "A mouse is in our house.",
+        "It ran under the couch.",
+        "Mom gave a shout!",
+        "The mouse ran out.",
+        "Now it is in the ground."
       ]
     },
     {
-      "title": "The Field",
+      "title": "The Cloud",
       "lines": [
-        "We play in a field.",
-        "The field is big and green.",
-        "We run and shriek.",
-        "Then we rest.",
-        "It was a fun day in the field."
+        "A big cloud is in the sky.",
+        "It is gray and round.",
+        "Then the cloud is loud!",
+        "Down came the rain.",
+        "We go in the house."
       ]
     },
     {
-      "title": "The Shield",
+      "title": "Count",
       "lines": [
-        "The king has a shield.",
-        "It is gold.",
-        "The shield is big.",
-        "The chief has a shield too.",
-        "They are brave."
+        "Count with me.",
+        "One, two, three.",
+        "I found ten coins.",
+        "I am proud.",
+        "I put them in a pouch."
       ]
     }
   ],
   "dictation": {
     "sounds": [
-      "/ē/",
-      "/ī/",
-      "/f/",
-      "/ch/",
-      "/th/"
+      "/ou/",
+      "/m/",
+      "/h/",
+      "/kl/",
+      "/sh/"
     ],
     "words": [
-      "field",
-      "chief",
-      "thief",
-      "shield",
-      "brief"
+      "house",
+      "mouse",
+      "cloud",
+      "shout",
+      "loud"
     ],
     "phrases": [
-      "a green field",
-      "the kind chief",
-      "the thief ran",
-      "a gold shield",
-      "be brief",
-      "in the field"
+      "a little mouse",
+      "our house",
+      "a gray cloud",
+      "do not shout",
+      "count to ten",
+      "on the couch"
     ],
     "sentences": [
-      "The field is green.",
-      "The chief is kind.",
-      "The thief ran!",
-      "Hold the shield."
+      "The dog is loud.",
+      "Do not shout.",
+      "Count to ten.",
+      "Sit on the couch."
     ]
   },
   "sound_cards": [
     {
-      "card": "ie",
-      "sound": "/ē/",
-      "key": "field"
+      "card": "ou",
+      "sound": "/ou/",
+      "key": "house"
     }
   ]
 }

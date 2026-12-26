@@ -1,29 +1,33 @@
 {
   "num": 74,
   "slug": "Skill 74",
-  "skillId": "sk-mb",
-  "label": "Skill 74 · Silent Letters: mb",
+  "skillId": "sk-kn",
+  "label": "Skill 74 · Silent Letters: kn",
   "words": [
-    "lamb",
-    "thumb",
-    "climb",
-    "comb",
-    "crumb",
-    "limb",
-    "numb",
-    "plumber",
-    "plumb",
-    "jamb",
-    "succumb",
-    "climber",
-    "thumbnail"
+    "knee",
+    "knot",
+    "knit",
+    "knife",
+    "knock",
+    "knob",
+    "knight",
+    "kneel",
+    "knack",
+    "knelt",
+    "known",
+    "knew",
+    "know",
+    "knead",
+    "knoll",
+    "kneecap",
+    "knapsack"
   ],
   "nonsense": [
-    "zamb",
-    "plomb",
-    "fumb",
-    "glimb",
-    "trumb"
+    "knop",
+    "knib",
+    "knuv",
+    "knesh",
+    "knaf"
   ],
   "red_words": [
     "I",
@@ -222,105 +226,105 @@
     "title": "Sort the Words",
     "groups": [
       [
-        "mb",
+        "kn",
         [
-          "lamb",
-          "thumb",
-          "comb",
-          "crumb"
+          "knee",
+          "knot",
+          "knit",
+          "knob"
         ]
       ],
       [
-        "m",
+        "n",
         [
-          "ham",
-          "hum",
-          "drum",
-          "swim"
+          "net",
+          "nut",
+          "nap",
+          "nod"
         ]
       ]
     ],
-    "directions": "Cut out the words. Read each one. Glue it under its spelling of /m/."
+    "directions": "Cut out the words. Read each one. Glue it under its spelling of /n/."
   },
   "sentences": [
-    "The lamb is soft.",
-    "I hurt my thumb.",
-    "Climb up the tree.",
-    "Comb your hair.",
-    "A crumb fell.",
-    "The tree has a big limb.",
-    "My hands are numb.",
-    "The plumber fixed the sink.",
-    "Thumbs up!",
-    "The lamb can climb the hill."
+    "I hurt my knee.",
+    "Tie a knot.",
+    "Dad can knit.",
+    "Knock on the gate.",
+    "Turn the knob.",
+    "Cut it with a knife.",
+    "The knight has a shield.",
+    "Kneel down.",
+    "Do you know the way?",
+    "I have a knack for it."
   ],
   "passages": [
     {
-      "title": "The Lamb",
+      "title": "The Knight",
       "lines": [
-        "A lamb is on the farm.",
-        "It is soft.",
-        "It likes to climb on hay.",
-        "It ate a crumb from my hand.",
-        "Good lamb!"
+        "A knight rode a horse.",
+        "He had a shield.",
+        "He fell off and hurt his knee.",
+        "He did not cry.",
+        "The knight was brave."
       ]
     },
     {
-      "title": "Climb",
+      "title": "Knit",
       "lines": [
-        "We climb the tree.",
-        "I hold on to a limb.",
-        "My hands are numb.",
-        "I climb down.",
-        "Thumbs up!"
+        "My mom can knit.",
+        "She made me a hat.",
+        "It has a knot on top.",
+        "I wore it in the snow.",
+        "My head is warm."
       ]
     },
     {
-      "title": "The Comb",
+      "title": "Knock, Knock",
       "lines": [
-        "I lost my comb.",
-        "I see a crumb, but no comb.",
-        "I look under the bed.",
-        "There is the comb!",
-        "I comb my hair."
+        "Knock, knock!",
+        "Who is it?",
+        "I turn the knob.",
+        "It is my pal Kate.",
+        "Come in, Kate!"
       ]
     }
   ],
   "dictation": {
     "sounds": [
-      "/m/",
-      "/ă/",
-      "/ŭ/",
-      "/ī/",
-      "/ō/"
+      "/n/",
+      "/ē/",
+      "/ŏ/",
+      "/ĭ/",
+      "/ī/"
     ],
     "words": [
-      "lamb",
-      "thumb",
-      "climb",
-      "comb",
-      "crumb"
+      "knee",
+      "knot",
+      "knit",
+      "knob",
+      "knife"
     ],
     "phrases": [
-      "a soft lamb",
-      "my thumb",
-      "climb up",
-      "comb your hair",
-      "a crumb",
-      "thumbs up"
+      "my left knee",
+      "tie a knot",
+      "turn the knob",
+      "knit a hat",
+      "a brave knight",
+      "kneel down"
     ],
     "sentences": [
-      "The lamb is soft.",
-      "I hurt my thumb.",
-      "Climb up the tree.",
-      "Comb your hair."
+      "I hurt my knee.",
+      "Tie a knot.",
+      "Turn the knob.",
+      "Kneel down."
     ]
   },
   "sound_cards": [
     {
-      "card": "mb",
-      "sound": "/m/",
-      "key": "lamb"
+      "card": "kn",
+      "sound": "/n/",
+      "key": "knight"
     }
   ]
 }

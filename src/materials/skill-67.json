@@ -1,40 +1,33 @@
 {
   "num": 67,
   "slug": "Skill 67",
-  "skillId": "sk-are",
-  "label": "Skill 67 · -are",
+  "skillId": "sk-air",
+  "label": "Skill 67 · -air",
   "words": [
-    "care",
-    "bare",
-    "dare",
-    "share",
-    "scare",
-    "stare",
-    "spare",
-    "square",
-    "glare",
-    "rare",
-    "hare",
-    "flare",
-    "aware",
-    "compare",
-    "beware",
-    "fare",
-    "mare",
-    "pare",
-    "ware",
-    "blare",
-    "snare",
-    "declare",
-    "prepare",
-    "nightmare"
+    "air",
+    "hair",
+    "pair",
+    "fair",
+    "chair",
+    "stair",
+    "flair",
+    "repair",
+    "airport",
+    "dairy",
+    "lair",
+    "despair",
+    "unfair",
+    "fairy",
+    "hairy",
+    "airplane",
+    "haircut"
   ],
   "nonsense": [
-    "zare",
-    "frare",
-    "plare",
-    "vlare",
-    "trare"
+    "zair",
+    "frair",
+    "snair",
+    "glair",
+    "plair"
   ],
   "red_words": [
     "I",
@@ -232,103 +225,105 @@
     "title": "Sort the Words",
     "groups": [
       [
+        "ai",
+        [
+          "rain",
+          "mail",
+          "tail",
+          "paint"
+        ]
+      ],
+      [
         "air",
         [
           "hair",
           "chair",
-          "pair"
-        ]
-      ],
-      [
-        "are",
-        [
-          "care",
-          "share",
-          "scare"
+          "pair",
+          "stair"
         ]
       ]
     ],
-    "directions": "Cut out the words. Read each one. Glue it under its spelling of /air/."
+    "directions": "Cut out the words. Read each one. Glue it under the sound."
   },
   "sentences": [
-    "Share with me.",
-    "Do not scare the cat.",
-    "I care for my dog.",
-    "Do not stare.",
-    "The tree is bare.",
-    "Draw a square.",
-    "I dare you!",
-    "We have a spare sock.",
-    "The hare ran fast.",
-    "Beware of the dog!"
+    "Brush your hair.",
+    "Sit on the chair.",
+    "I have a pair of socks.",
+    "Go up the stairs.",
+    "That is not fair!",
+    "The air is cold.",
+    "Dad can repair the bike.",
+    "We went to the fair.",
+    "The jet is at the airport.",
+    "The cat sat on the chair."
   ],
   "passages": [
     {
-      "title": "Share",
+      "title": "The Fair",
       "lines": [
-        "I have a snack.",
-        "Jill has no snack.",
-        "I will share.",
-        "We each have some.",
-        "It is good to share."
+        "We went to the fair.",
+        "The air was warm.",
+        "I had a pink treat.",
+        "It was in my hair!",
+        "What a fun fair."
       ]
     },
     {
-      "title": "The Hare",
+      "title": "The Chair",
       "lines": [
-        "A hare ran in the field.",
-        "A fox gave it a scare.",
-        "The hare ran fast.",
-        "The fox did not dare go on.",
-        "The hare is safe."
+        "My chair broke.",
+        "Dad will repair it.",
+        "He fixed a leg.",
+        "Now I can sit on my chair.",
+        "Thank you, Dad!"
       ]
     },
     {
-      "title": "The Square",
+      "title": "The Stairs",
       "lines": [
-        "Draw a square.",
-        "Take care with the lines.",
-        "Do not rush.",
-        "Look at it.",
-        "It is a good square!"
+        "I run up the stairs.",
+        "I have a pair of new socks.",
+        "The socks slip on the stairs!",
+        "Mom said, “Hold the rail.”",
+        "Now I go slow."
       ]
     }
   ],
   "dictation": {
     "sounds": [
       "/air/",
-      "/sh/",
-      "/sk/",
-      "/k/",
+      "/ch/",
+      "/h/",
+      "/p/",
       "/st/"
     ],
     "words": [
-      "care",
-      "share",
-      "scare",
-      "stare",
-      "square"
+      "hair",
+      "chair",
+      "pair",
+      "stair",
+      "fair"
     ],
     "phrases": [
-      "take care",
-      "share with me",
-      "a big scare",
-      "do not stare",
-      "draw a square",
-      "a fast hare"
+      "long hair",
+      "sit on the chair",
+      "a pair of socks",
+      "up the stairs",
+      "not fair",
+      "cold air"
     ],
     "sentences": [
-      "Share with me.",
-      "Do not stare.",
-      "Draw a square.",
-      "I care for my dog."
+      "Sit on the chair.",
+      "Go up the stairs.",
+      "That is not fair!",
+      "The air is cold."
     ]
   },
   "sound_cards": [
     {
-      "card": "are",
+      "card": "air",
       "sound": "/air/",
-      "key": "care"
+      "key": "hair"
     }
   ]
 }

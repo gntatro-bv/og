@@ -1,34 +1,40 @@
 {
   "num": 44,
   "slug": "Skill 44",
-  "skillId": "sk-oy",
-  "label": "Skill 44 · oy",
+  "skillId": "sk-ay",
+  "label": "Skill 44 · ay",
   "words": [
-    "boy",
-    "toy",
-    "joy",
-    "soy",
-    "enjoy",
-    "annoy",
-    "destroy",
-    "ploy",
-    "coy",
-    "employ",
-    "decoy",
-    "convoy",
-    "tomboy",
-    "royal",
-    "loyal",
-    "envoy",
-    "deploy",
-    "joystick"
+    "day",
+    "way",
+    "stay",
+    "gray",
+    "tray",
+    "clay",
+    "spray",
+    "pay",
+    "hay",
+    "ray",
+    "sway",
+    "bay",
+    "lay",
+    "may",
+    "say",
+    "play",
+    "pray",
+    "stray",
+    "today",
+    "delay",
+    "display",
+    "highway",
+    "runway",
+    "subway"
   ],
   "nonsense": [
-    "proy",
-    "zoy",
-    "groy",
-    "snoy",
-    "floy"
+    "blay",
+    "zay",
+    "vay",
+    "snay",
+    "glay"
   ],
   "red_words": [
     "I",
@@ -162,8 +168,6 @@
     "don't",
     "green",
     "sleep",
-    "their",
-    "us",
     "six",
     "seven",
     "eight",
@@ -192,105 +196,105 @@
     "title": "Sort the Words",
     "groups": [
       [
-        "oi",
+        "ai",
         [
-          "coin",
-          "oil",
-          "soil",
-          "point"
+          "rain",
+          "mail",
+          "tail",
+          "paint"
         ]
       ],
       [
-        "oy",
+        "ay",
         [
-          "boy",
-          "toy",
-          "joy",
-          "enjoy"
+          "day",
+          "stay",
+          "tray",
+          "clay"
         ]
       ]
     ],
     "directions": "Cut out the words. Read each one. Glue it under its spelling."
   },
   "sentences": [
-    "The boy has a toy.",
-    "I enjoy the game.",
-    "Roy is a happy boy.",
-    "Do not annoy the dog.",
-    "The toy is in the box.",
-    "The baby has joy.",
-    "We enjoy the sunshine.",
-    "The boys play with toys.",
-    "Roy will not destroy it.",
-    "Jump for joy!"
+    "We will stay all day.",
+    "The tray is gray.",
+    "I can play with clay.",
+    "Pay the man.",
+    "The hay is in the shed.",
+    "Spray the plants.",
+    "Is this the way home?",
+    "Stay with me.",
+    "The sun has a bright ray.",
+    "May I play?"
   ],
   "passages": [
     {
-      "title": "The Toy",
+      "title": "Clay",
       "lines": [
-        "Roy has a new toy.",
-        "It is a toy boat.",
-        "Roy can float the toy in the tub.",
-        "Roy enjoys the boat.",
-        "He jumps for joy."
+        "We have clay.",
+        "It is gray clay.",
+        "I make a snail.",
+        "Jay makes a tray.",
+        "We play with clay all day."
       ]
     },
     {
-      "title": "The Boys",
+      "title": "The Hay",
       "lines": [
-        "Two boys play.",
-        "They play with a toy train.",
-        "The train is fast.",
-        "The boys enjoy the train.",
-        "What fun!"
+        "Ray has a lot of hay.",
+        "The hay is for the goat.",
+        "The goat has hay all day.",
+        "Then it naps in the hay.",
+        "Stay, goat, stay!"
       ]
     },
     {
-      "title": "Do Not Annoy",
+      "title": "Rainy Day",
       "lines": [
-        "My dog naps.",
-        "Do not annoy the dog.",
-        "Let the dog rest.",
-        "Then he will play with the boy.",
-        "The dog and the boy enjoy the day."
+        "It is a rainy day.",
+        "We stay inside.",
+        "We play a game.",
+        "Then the rain stops.",
+        "Yay! We can go play."
       ]
     }
   ],
   "dictation": {
     "sounds": [
-      "/oi/",
-      "/b/",
-      "/t/",
-      "/j/",
-      "/r/"
+      "/ā/",
+      "/d/",
+      "/st/",
+      "/gr/",
+      "/tr/"
     ],
     "words": [
-      "boy",
-      "toy",
-      "joy",
-      "enjoy",
-      "annoy"
+      "day",
+      "stay",
+      "gray",
+      "tray",
+      "clay"
     ],
     "phrases": [
-      "a happy boy",
-      "a new toy",
-      "jump for joy",
-      "enjoy the day",
-      "do not annoy",
-      "a toy boat"
+      "all day",
+      "a gray tray",
+      "play with clay",
+      "stay with me",
+      "pay the man",
+      "a rainy day"
     ],
     "sentences": [
-      "The boy has a toy.",
-      "I enjoy the game.",
-      "Jump for joy!",
-      "The toy is in the box."
+      "We will stay all day.",
+      "The tray is gray.",
+      "Pay the man.",
+      "Stay with me."
     ]
   },
   "sound_cards": [
     {
-      "card": "oy",
-      "sound": "/oi/",
-      "key": "boy"
+      "card": "ay",
+      "sound": "/ā/",
+      "key": "hay"
     }
   ]
 }

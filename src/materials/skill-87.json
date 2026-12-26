@@ -1,41 +1,41 @@
 {
   "num": 87,
   "slug": "Skill 87",
-  "skillId": "sk-gsr-1",
-  "label": "Skill 87 · Great Spelling Rule #1: Doubling",
+  "skillId": "sk-schwa-medial",
+  "label": "Skill 87 · Schwa a: medial position",
   "words": [
-    "hopping",
-    "running",
-    "sitting",
-    "swimming",
-    "stopped",
-    "hopped",
-    "bigger",
-    "biggest",
-    "hottest",
-    "shopping",
-    "clapping",
-    "dropped",
-    "planned",
-    "wettest",
-    "digging",
-    "stopping",
-    "planning",
-    "jogging",
-    "getting",
-    "dropping",
-    "grabbing",
-    "hugging",
-    "winning",
-    "spinning",
-    "slipping"
+    "animal",
+    "human",
+    "pleasant",
+    "canvas",
+    "distant",
+    "signal",
+    "balance",
+    "carnival",
+    "final",
+    "salad",
+    "banana",
+    "pelican",
+    "hospital",
+    "capital",
+    "festival",
+    "comical",
+    "sandal",
+    "pedal",
+    "medal",
+    "metal",
+    "total",
+    "local",
+    "vocal",
+    "oval",
+    "buffalo"
   ],
   "nonsense": [
-    "zopping",
-    "blitted",
-    "frumming",
-    "glodded",
-    "plinner"
+    "bimapod",
+    "zolavin",
+    "trenamup",
+    "plasabin",
+    "dotamel"
   ],
   "red_words": [
     "I",
@@ -241,105 +241,111 @@
     "title": "Sort the Words",
     "groups": [
       [
-        "double the last letter",
+        "/ə/ at the start",
         [
-          "hopping",
-          "running",
-          "sitting",
-          "stopped"
+          "alone",
+          "ago",
+          "awake"
         ]
       ],
       [
-        "just add the ending",
+        "/ə/ in the middle",
         [
-          "jumping",
-          "resting",
-          "helped",
-          "played"
+          "animal",
+          "human",
+          "signal"
+        ]
+      ],
+      [
+        "/ə/ at the end",
+        [
+          "sofa",
+          "panda",
+          "pizza"
         ]
       ]
     ],
-    "directions": "Cut out the words. Read each one. Glue it under how the ending was added."
+    "directions": "Cut out the words. Read each one. Glue it under where the /ə/ is."
   },
   "sentences": [
-    "The frog is hopping.",
-    "We are running.",
-    "I am sitting on the rug.",
-    "The bus stopped.",
-    "We went swimming.",
-    "This box is bigger.",
-    "It is the hottest day.",
-    "We went shopping.",
-    "The kids are clapping.",
-    "I dropped my hat."
+    "The animal is in the cage.",
+    "A human can think.",
+    "The man is pleasant.",
+    "Paint on the canvas.",
+    "The hill is distant.",
+    "Wait for the signal.",
+    "Keep your balance.",
+    "We went to the carnival.",
+    "It is Saturday.",
+    "The final game is today."
   ],
   "passages": [
     {
-      "title": "Swimming",
+      "title": "The Carnival",
       "lines": [
-        "We went swimming.",
-        "It was the hottest day.",
-        "We were hopping in the pool.",
-        "Then the rain started.",
-        "We stopped swimming and ran home."
+        "On Saturday, we went to the carnival.",
+        "We saw an animal show.",
+        "A clown did tricks.",
+        "She kept her balance on a ball.",
+        "It was the best carnival."
       ]
     },
     {
-      "title": "The Race",
+      "title": "The Painter",
       "lines": [
-        "We are running in a race.",
-        "I am running fast.",
-        "Max is bigger, but I am faster.",
-        "I win!",
-        "The kids are clapping."
+        "Carmen has a canvas.",
+        "She paints a distant hill.",
+        "She paints an animal.",
+        "It is a pelican.",
+        "The painting is done."
       ]
     },
     {
-      "title": "Shopping",
+      "title": "The Signal",
       "lines": [
-        "We went shopping.",
-        "I dropped the eggs!",
-        "Mom stopped and looked.",
-        "Only one egg cracked.",
-        "We had eggs for lunch."
+        "Wait for the signal.",
+        "The light is red.",
+        "Now it is green.",
+        "That is the signal to go.",
+        "We walk across."
       ]
     }
   ],
   "dictation": {
     "sounds": [
+      "/ə/",
+      "/ă/",
       "/ĭ/",
-      "/ŏ/",
-      "/ŭ/",
-      "/ng/",
-      "/t/"
+      "/m/",
+      "/n/"
     ],
     "words": [
-      "hopping",
-      "running",
-      "sitting",
-      "stopped",
-      "bigger"
+      "animal",
+      "human",
+      "metal",
+      "canvas",
+      "signal"
     ],
     "phrases": [
-      "a hopping frog",
-      "running fast",
-      "sitting down",
-      "the bus stopped",
-      "the biggest box",
-      "went shopping"
+      "a big animal",
+      "a pleasant day",
+      "a human hand",
+      "paint the canvas",
+      "wait for the signal",
+      "keep your balance"
     ],
     "sentences": [
-      "The frog is hopping.",
-      "We are running.",
-      "The bus stopped.",
-      "I dropped my hat."
+      "The man is pleasant.",
+      "Wait for the signal.",
+      "Keep your balance.",
+      "We went to the carnival."
     ]
   },
   "sound_cards": [
     {
-      "card": "1-1-1",
-      "sound": "one syllable, one vowel, one last consonant: double it",
-      "key": "hopping"
+      "card": "a",
+      "sound": "/ə/ in the middle",
+      "key": "animal"
     }
   ]
 }

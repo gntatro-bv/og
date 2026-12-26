@@ -1,41 +1,35 @@
 {
   "num": 93,
   "slug": "Skill 93",
-  "skillId": "sk-gsr-3",
-  "label": "Skill 93 · Great Spelling Rule #3: Y Rule",
+  "skillId": "sk-ue-oo",
+  "label": "Skill 93 · ue /ōō/",
   "words": [
-    "babies",
-    "puppies",
-    "ponies",
-    "cities",
-    "happier",
-    "happiest",
-    "funnier",
-    "tried",
-    "carried",
-    "played",
-    "toys",
-    "days",
-    "stayed",
-    "enjoyed",
-    "cries",
-    "tries",
-    "flies",
-    "dries",
-    "fries",
-    "spies",
-    "replies",
-    "ladies",
-    "bunnies",
-    "candies",
-    "pennies"
+    "glue",
+    "true",
+    "clue",
+    "due",
+    "flue",
+    "clueless",
+    "blueprint",
+    "pursue",
+    "untrue",
+    "blue",
+    "sue",
+    "construe",
+    "subdue",
+    "accrue",
+    "revue",
+    "bluebird",
+    "bluebell",
+    "undue",
+    "overdue"
   ],
   "nonsense": [
-    "blappies",
-    "zonnier",
-    "frimmies",
-    "glaried",
-    "snoyed"
+    "zlue",
+    "smue",
+    "drue",
+    "grue",
+    "vlue"
   ],
   "red_words": [
     "I",
@@ -241,105 +235,105 @@
     "title": "Sort the Words",
     "groups": [
       [
-        "change y to i",
+        "ue says /ū/",
         [
-          "babies",
-          "puppies",
-          "happier",
-          "cried"
+          "cue",
+          "argue",
+          "rescue",
+          "value"
         ]
       ],
       [
-        "keep the y",
+        "ue says /ōō/",
         [
-          "played",
-          "toys",
-          "days",
-          "enjoyed"
+          "blue",
+          "glue",
+          "true",
+          "clue"
         ]
       ]
     ],
-    "directions": "Cut out the words. Read each one. Glue it under what happened to the y."
+    "directions": "Cut out the words. Read each one. Glue it under the sound ue makes."
   },
   "sentences": [
-    "The puppies are cute.",
-    "She is the happiest kid.",
-    "The babies are asleep.",
-    "We carried the bags.",
-    "He tried hard.",
-    "That joke is funnier.",
-    "We played all day.",
-    "I have two toys.",
-    "We stayed home.",
-    "The cities are big."
+    "The sky is blue.",
+    "Use glue on the paper.",
+    "That is true.",
+    "I found a clue.",
+    "The book is due today.",
+    "Sue has a blue hat.",
+    "Hand me the glue.",
+    "Is it true?",
+    "The clue is in the box.",
+    "Glue the stars on."
   ],
   "passages": [
     {
-      "title": "Puppies",
+      "title": "The Clue",
       "lines": [
-        "Our dog had puppies.",
-        "The puppies are tiny.",
-        "They are the happiest pups!",
-        "We carried them to a bed.",
-        "They played all day."
+        "Sue found a clue.",
+        "The clue was blue.",
+        "It said, “Look under the bed.”",
+        "Sue found a box.",
+        "It was true!"
       ]
     },
     {
-      "title": "The Cities",
+      "title": "Glue",
       "lines": [
-        "We went to two cities.",
-        "We stayed for five days.",
-        "I tried new food.",
-        "The food was tastier than I thought.",
-        "We enjoyed the trip."
+        "We made a card.",
+        "We used glue.",
+        "The glue was on my hands!",
+        "I got a wet rag.",
+        "The card is blue and pretty."
       ]
     },
     {
-      "title": "Babies",
+      "title": "Due Today",
       "lines": [
-        "There are two babies next door.",
-        "The babies cried.",
-        "Mom carried a pie to them.",
-        "The babies are happier now.",
-        "They have new toys."
+        "My book is due today.",
+        "I must take it back.",
+        "Is that true?",
+        "Yes, it is due.",
+        "I will take it back now."
       ]
     }
   ],
   "dictation": {
     "sounds": [
-      "/ē/",
-      "/ī/",
-      "/z/",
-      "/d/",
-      "/er/"
+      "/ōō/",
+      "/ū/",
+      "/gl/",
+      "/kl/",
+      "/tr/"
     ],
     "words": [
-      "babies",
-      "puppies",
-      "happier",
-      "cried",
-      "played"
+      "blue",
+      "glue",
+      "true",
+      "clue",
+      "due"
     ],
     "phrases": [
-      "two babies",
-      "cute puppies",
-      "the happiest kid",
-      "we carried it",
-      "he tried",
-      "new toys"
+      "a blue hat",
+      "use glue",
+      "it is true",
+      "find a clue",
+      "due today",
+      "a blue card"
     ],
     "sentences": [
-      "The puppies are cute.",
-      "The babies are asleep.",
-      "We carried the bags.",
-      "We played all day."
+      "The sky is blue.",
+      "That is true.",
+      "I found a clue.",
+      "Hand me the glue."
     ]
   },
   "sound_cards": [
     {
-      "card": "y to i",
-      "sound": "change y to i before an ending, not before -ing",
-      "key": "babies"
+      "card": "ue",
+      "sound": "/ōō/",
+      "key": "glue"
     }
   ]
 }

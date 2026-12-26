@@ -145,7 +145,7 @@ export default function ScopeSequence({ data, update }: PageProps) {
       <div className="form-card">
         <h3>Start over with your 95% sequence</h3>
         <p className="hint">
-          Replaces the list above with the 97 skills from your 95% Scope and Sequence PDF (Colleen Zink's version,
+          Replaces the list above with the 98 skills from your 95% Scope and Sequence PDF (Colleen Zink's version,
           updated 4-22-26), numbered like your Drive folders. Words keep their characteristics but get their skills guessed again. Any pointer on a
           skill that isn't in the new list is cleared.
         </p>

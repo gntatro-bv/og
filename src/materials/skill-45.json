@@ -1,37 +1,34 @@
 {
   "num": 45,
   "slug": "Skill 45",
-  "skillId": "sk-aw",
-  "label": "Skill 45 · aw",
+  "skillId": "sk-oy",
+  "label": "Skill 45 · oy",
   "words": [
-    "paw",
-    "claw",
-    "jaw",
-    "law",
-    "raw",
-    "straw",
-    "yawn",
-    "lawn",
-    "crawl",
-    "hawk",
-    "dawn",
-    "fawn",
-    "shawl",
-    "saw",
-    "draw",
-    "flaw",
-    "thaw",
-    "brawl",
-    "drawn",
-    "awful",
-    "squawk"
+    "boy",
+    "toy",
+    "joy",
+    "soy",
+    "enjoy",
+    "toyshop",
+    "destroy",
+    "ploy",
+    "coy",
+    "employ",
+    "decoy",
+    "convoy",
+    "tomboy",
+    "batboy",
+    "joyful",
+    "envoy",
+    "deploy",
+    "joystick"
   ],
   "nonsense": [
-    "blaw",
-    "zawn",
-    "fawp",
-    "snawk",
-    "glaw"
+    "proy",
+    "zoy",
+    "groy",
+    "snoy",
+    "floy"
   ],
   "red_words": [
     "I",
@@ -167,11 +164,6 @@
     "sleep",
     "their",
     "us",
-    "or",
-    "been",
-    "before",
-    "always",
-    "friend",
     "six",
     "seven",
     "eight",
@@ -200,105 +192,105 @@
     "title": "Sort the Words",
     "groups": [
       [
-        "au",
+        "oi",
         [
-          "haul",
-          "fault",
-          "pause",
-          "launch"
+          "coin",
+          "oil",
+          "soil",
+          "point"
         ]
       ],
       [
-        "aw",
+        "oy",
         [
-          "paw",
-          "claw",
-          "yawn",
-          "lawn"
+          "boy",
+          "toy",
+          "joy",
+          "enjoy"
         ]
       ]
     ],
     "directions": "Cut out the words. Read each one. Glue it under its spelling."
   },
   "sentences": [
-    "The cat has a paw.",
-    "I saw a hawk.",
-    "The baby can crawl.",
-    "Sip with a straw.",
-    "The lawn is green.",
-    "I yawn at night.",
-    "The fawn is by the pond.",
-    "The crab has a claw.",
-    "Do not eat raw fish.",
-    "Draw a hawk."
+    "The boy has a toy.",
+    "I enjoy the game.",
+    "Roy is a happy boy.",
+    "The dog will enjoy a nap.",
+    "The toy is in the box.",
+    "The baby has joy.",
+    "We enjoy the sunshine.",
+    "The boys play with toys.",
+    "Roy will not destroy it.",
+    "Jump for joy!"
   ],
   "passages": [
     {
-      "title": "The Fawn",
+      "title": "The Toy",
       "lines": [
-        "At dawn, a fawn came out.",
-        "It ate the lawn.",
-        "Then it saw a hawk.",
-        "The fawn ran away.",
-        "So long, fawn!"
+        "Roy has a new toy.",
+        "It is a toy boat.",
+        "Roy can float the toy in the tub.",
+        "Roy enjoys the boat.",
+        "He jumps for joy."
       ]
     },
     {
-      "title": "The Kitten",
+      "title": "The Boys",
       "lines": [
-        "I have a kitten.",
-        "The kitten has soft paws.",
-        "It likes to crawl on the lawn.",
-        "It plays with a straw.",
-        "Then it yawns and naps."
+        "Two boys play.",
+        "They play with a toy train.",
+        "The train is fast.",
+        "The boys enjoy the train.",
+        "What fun!"
       ]
     },
     {
-      "title": "The Crab",
+      "title": "The Dog Naps",
       "lines": [
-        "A crab is on the sand.",
-        "It has a big claw.",
-        "I saw it crawl.",
-        "I will draw the crab.",
-        "It is a funny crab."
+        "My dog naps.",
+        "Do not wake the dog.",
+        "Let the dog rest.",
+        "Then he will play with the boy.",
+        "The dog and the boy enjoy the day."
       ]
     }
   ],
   "dictation": {
     "sounds": [
-      "/aw/",
-      "/p/",
-      "/kl/",
-      "/str/",
-      "/y/"
+      "/oi/",
+      "/b/",
+      "/t/",
+      "/j/",
+      "/r/"
     ],
     "words": [
-      "paw",
-      "claw",
-      "straw",
-      "yawn",
-      "lawn"
+      "boy",
+      "toy",
+      "joy",
+      "enjoy",
+      "destroy"
     ],
     "phrases": [
-      "a soft paw",
-      "the big claw",
-      "sip with a straw",
-      "on the lawn",
-      "a hawk at dawn",
-      "crawl away"
+      "a happy boy",
+      "a new toy",
+      "jump for joy",
+      "enjoy the day",
+      "enjoy the toy",
+      "a toy boat"
     ],
     "sentences": [
-      "The cat has a paw.",
-      "I saw a hawk.",
-      "The baby can crawl.",
-      "Sip with a straw."
+      "The boy has a toy.",
+      "I enjoy the game.",
+      "Jump for joy!",
+      "The toy is in the box."
     ]
   },
   "sound_cards": [
     {
-      "card": "aw",
-      "sound": "/aw/",
-      "key": "paw"
+      "card": "oy",
+      "sound": "/oi/",
+      "key": "boy"
     }
   ]
 }

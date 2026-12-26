@@ -1,41 +1,31 @@
 {
   "num": 23,
   "slug": "Skill 23",
-  "skillId": "sk-o_e",
-  "label": "Skill 23 · o-e",
+  "skillId": "sk-e_e",
+  "label": "Skill 23 · e-e",
   "words": [
-    "bone",
-    "hope",
-    "rope",
-    "home",
-    "stone",
-    "hole",
-    "nose",
-    "rode",
-    "code",
-    "mole",
-    "pole",
-    "rote",
-    "vote",
-    "cone",
-    "hose",
-    "mode",
-    "robe",
-    "coke",
-    "cope",
-    "dome",
-    "joke",
-    "lone",
-    "mope",
-    "poke",
-    "tone"
+    "eve",
+    "theme",
+    "these",
+    "eke",
+    "mete",
+    "complete",
+    "compete",
+    "concrete",
+    "athlete",
+    "extreme",
+    "impede",
+    "convene",
+    "Pete",
+    "stampede",
+    "Steve"
   ],
   "nonsense": [
-    "mobe",
-    "stope",
-    "plone",
-    "zote",
-    "grome"
+    "bele",
+    "deme",
+    "plete",
+    "stene",
+    "tefe"
   ],
   "red_words": [
     "I",
@@ -101,8 +91,6 @@
     "eat",
     "soon",
     "please",
-    "under",
-    "into",
     "of",
     "his",
     "her",
@@ -135,8 +123,6 @@
     "walk",
     "again",
     "may",
-    "stop",
-    "fly",
     "pull",
     "sit",
     "tell",
@@ -154,106 +140,107 @@
     "title": "Sort the Words",
     "groups": [
       [
-        "short o",
+        "short e",
         [
-          "hop",
-          "rob",
-          "not",
-          "cod"
+          "pet",
+          "met",
+          "bed",
+          "them"
         ]
       ],
       [
-        "o-e",
+        "e-e",
         [
-          "hope",
-          "robe",
-          "note",
-          "code"
+          "eve",
+          "theme",
+          "these",
+          "mete"
         ]
       ]
     ],
     "directions": "Cut out the words. Read each one. Glue it under the vowel sound."
   },
   "sentences": [
-    "The dog has a bone.",
-    "I hope we can go home.",
-    "Grab the rope.",
-    "The mole dug a hole.",
-    "We rode the bus home.",
-    "Smell the rose.",
-    "Jake made a joke.",
-    "The stone is in the hole.",
-    "We drove to the lake.",
-    "The cone fell under the bench."
+    "Pete can compete.",
+    "These are complete.",
+    "Steve is an athlete.",
+    "The theme is fun.",
+    "Eve sat on the concrete.",
+    "It was an extreme stampede.",
+    "The kids may compete again.",
+    "The athletes ran fast.",
+    "These steps are concrete.",
+    "Pete and Eve compete."
   ],
   "passages": [
     {
-      "title": "The Mole",
+      "title": "The Athlete",
       "lines": [
-        "A mole dug a hole.",
-        "The hole was by a big stone.",
-        "The mole went into the hole.",
-        "It is home for the mole.",
-        "The mole will doze in the hole."
+        "Steve is an athlete.",
+        "Steve can run fast.",
+        "Steve will compete.",
+        "The track is concrete.",
+        "Steve wins!",
+        "It was a complete win."
       ]
     },
     {
-      "title": "The Joke",
+      "title": "The Stampede",
       "lines": [
-        "Jake has a joke.",
-        "He tells it to Rose.",
-        "Rose smiles.",
-        "Then Rose has a joke.",
-        "Jake grins.",
-        "What fun jokes!"
+        "A stampede!",
+        "Six big elk ran fast.",
+        "They ran on the concrete.",
+        "Then they went to the hills.",
+        "Now they can rest."
       ]
     },
     {
-      "title": "The Rope",
+      "title": "Pete and Eve",
       "lines": [
-        "We have a rope.",
-        "We hop on the rope.",
-        "Then the rope broke!",
-        "We fell on the grass.",
-        "We had to go home."
+        "Pete and Eve play a game.",
+        "The theme is cats.",
+        "Pete makes a cat mask.",
+        "Eve makes a cat mask, too.",
+        "These masks are complete.",
+        "They may play again."
       ]
     }
   ],
   "dictation": {
     "sounds": [
-      "/ō/",
-      "/ŏ/",
-      "/h/",
-      "/r/",
-      "/b/"
+      "/ē/",
+      "/ĕ/",
+      "/th/",
+      "/p/",
+      "/t/"
     ],
     "words": [
-      "bone",
-      "hope",
-      "rope",
-      "home",
-      "stone"
+      "these",
+      "theme",
+      "eve",
+      "compete",
+      "complete"
     ],
     "phrases": [
-      "a big bone",
-      "hope to go",
-      "the mole in the hole",
-      "drove home",
-      "a red rose",
-      "under the stone"
+      "these cats",
+      "an extreme stampede",
+      "compete again",
+      "a fun theme",
+      "the concrete step",
+      "Pete and Eve"
     ],
     "sentences": [
-      "The dog has a bone.",
-      "Grab the rope.",
-      "The mole dug a hole.",
-      "We drove to the lake."
+      "Pete can compete.",
+      "The theme is fun.",
+      "These are complete.",
+      "Steve is an athlete."
     ]
   },
   "sound_cards": [
     {
-      "card": "o_e",
-      "sound": "/ō/",
-      "key": "bone"
+      "card": "e_e",
+      "sound": "/ē/",
+      "key": "these"
     }
   ]
 }

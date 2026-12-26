@@ -27,8 +27,8 @@
   ],
   "nonsense": [
     "hig",
-    "dap",
-    "sim",
+    "pag",
+    "tid",
     "dag"
   ],
   "red_words": [
@@ -121,11 +121,11 @@
     {
       "title": "Dad",
       "lines": [
-        "Dad said, sit.",
+        "Dad said, “Sit.”",
         "I sit.",
         "Dad has a ham.",
         "I want ham.",
-        "Dad said, have the ham.",
+        "Dad said, “Have the ham.”",
         "I have the ham.",
         "I like ham!"
       ]
@@ -185,7 +185,7 @@
     {
       "card": "h",
       "sound": "/h/",
-      "key": "hat"
+      "key": "hand"
     }
   ]
 }

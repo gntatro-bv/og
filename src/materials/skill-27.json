@@ -1,41 +1,41 @@
 {
   "num": 27,
   "slug": "Skill 27",
-  "skillId": "sk-nk",
-  "label": "Skill 27 · ink, ank, onk, unk",
+  "skillId": "sk-ng",
+  "label": "Skill 27 · ing, ang, ong, ung",
   "words": [
-    "pink",
-    "link",
-    "sink",
-    "wink",
-    "think",
-    "drink",
-    "blink",
-    "clink",
-    "stink",
-    "brink",
-    "bank",
-    "rank",
-    "tank",
-    "blank",
-    "crank",
-    "drank",
-    "plank",
-    "prank",
-    "spank",
-    "thank",
-    "honk",
-    "junk",
-    "dunk",
-    "hunk",
-    "sunk"
+    "king",
+    "ring",
+    "sing",
+    "wing",
+    "thing",
+    "bring",
+    "sting",
+    "swing",
+    "spring",
+    "cling",
+    "fling",
+    "bang",
+    "hang",
+    "rang",
+    "clang",
+    "slang",
+    "long",
+    "song",
+    "gong",
+    "strong",
+    "lung",
+    "rung",
+    "hung",
+    "stung",
+    "swung"
   ],
   "nonsense": [
-    "zank",
-    "glink",
-    "vunk",
-    "shonk",
-    "prink"
+    "fing",
+    "plang",
+    "vong",
+    "shung",
+    "twing"
   ],
   "red_words": [
     "I",
@@ -142,8 +142,6 @@
     "fly",
     "round",
     "give",
-    "once",
-    "open",
     "pull",
     "sit",
     "tell",
@@ -170,138 +168,140 @@
     "title": "Sort the Words",
     "groups": [
       [
-        "ink",
+        "ing",
         [
-          "pink",
-          "sink",
-          "wink",
-          "link"
+          "king",
+          "ring",
+          "wing",
+          "sing"
         ]
       ],
       [
-        "ank",
+        "ang",
         [
-          "bank",
-          "tank",
-          "thank",
-          "drank"
+          "bang",
+          "hang",
+          "rang",
+          "sang"
         ]
       ],
       [
-        "onk",
+        "ong",
         [
-          "honk",
-          "bonk",
-          "conk"
+          "long",
+          "song",
+          "gong",
+          "strong"
         ]
       ],
       [
-        "unk",
+        "ung",
         [
-          "junk",
-          "dunk",
-          "sunk",
-          "trunk"
+          "lung",
+          "rung",
+          "hung",
+          "stung"
         ]
       ]
     ],
     "directions": "Cut out the words. Read each one. Glue it under its ending."
   },
   "sentences": [
-    "The sink is pink.",
-    "Stop and think.",
-    "I drank a drink.",
-    "Thank you!",
-    "The skunk is black.",
-    "Put the junk in the trunk.",
-    "The ship sank.",
-    "Wink at me.",
-    "Honk, honk!",
-    "The bank is shut."
+    "The king can sing.",
+    "Bring the ring to me.",
+    "The bell rang.",
+    "Swing on the swing.",
+    "The song is long.",
+    "A bug stung me.",
+    "Hang up the cape.",
+    "The duck has a wing.",
+    "It is spring.",
+    "He is strong."
   ],
   "passages": [
     {
-      "title": "The Skunk",
+      "title": "The King",
       "lines": [
-        "A skunk went by.",
-        "The skunk was black.",
-        "It had a pink nose.",
-        "The skunk did not stink.",
-        "Then it went under a plank.",
-        "So long, skunk!"
+        "A king sat on a throne.",
+        "The king had a ring.",
+        "The king likes to sing.",
+        "He sang a long song.",
+        "Ding, dong, ding!",
+        "The king is fun."
       ]
     },
     {
-      "title": "The Junk",
+      "title": "The Swing",
       "lines": [
-        "Hank had a lot of junk.",
-        "He put the junk in a trunk.",
-        "The trunk was so big.",
-        "Then the trunk sank in the pond!",
-        "Plunk!"
+        "We have a swing.",
+        "I swing up and up.",
+        "My hands cling to the swing.",
+        "Then I jump off.",
+        "I land on the grass.",
+        "Swing, swing, swing!"
       ]
     },
     {
-      "title": "Thank You",
+      "title": "The Bug",
       "lines": [
-        "Frank gave me a drink.",
-        "It was pink.",
-        "I drank it.",
-        "I said, Thank you, Frank!",
-        "Frank gave me a wink."
+        "A bug stung Kim.",
+        "It stung her on the hand.",
+        "Kim was brave.",
+        "Mom put a wet rag on the sting.",
+        "Kim is fine now."
       ]
     }
   ],
   "dictation": {
     "sounds": [
-      "/ink/",
-      "/ank/",
-      "/onk/",
-      "/unk/",
-      "/ngk/"
+      "/ing/",
+      "/ang/",
+      "/ong/",
+      "/ung/",
+      "/ng/"
     ],
     "words": [
-      "pink",
-      "bank",
-      "honk",
-      "junk",
-      "think"
+      "king",
+      "ring",
+      "song",
+      "hang",
+      "lung"
     ],
     "phrases": [
-      "a pink sink",
-      "thank you",
-      "junk in the trunk",
-      "stop and think",
-      "the skunk",
-      "a big drink"
+      "a long song",
+      "bring the ring",
+      "swing up",
+      "the strong king",
+      "it rang",
+      "hang up the cape"
     ],
     "sentences": [
-      "The sink is pink.",
-      "Thank you!",
-      "The skunk is black.",
-      "Put the junk in the trunk."
+      "The king can sing.",
+      "The song is long.",
+      "Swing on the swing.",
+      "He is strong."
     ]
   },
   "sound_cards": [
     {
-      "card": "ink",
-      "sound": "/ink/",
-      "key": "pink"
+      "card": "ing",
+      "sound": "/ing/",
+      "key": "ring"
     },
     {
-      "card": "ank",
-      "sound": "/ank/",
-      "key": "bank"
+      "card": "ang",
+      "sound": "/ang/",
+      "key": "hang"
     },
     {
-      "card": "onk",
-      "sound": "/onk/",
-      "key": "honk"
+      "card": "ong",
+      "sound": "/ong/",
+      "key": "song"
     },
     {
-      "card": "unk",
-      "sound": "/unk/",
-      "key": "junk"
+      "card": "ung",
+      "sound": "/ung/",
+      "key": "lung"
     }
   ]
 }

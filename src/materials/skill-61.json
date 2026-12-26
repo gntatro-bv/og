@@ -1,41 +1,41 @@
 {
   "num": 61,
   "slug": "Skill 61",
-  "skillId": "sk-ou",
-  "label": "Skill 61 · ou /ou/",
+  "skillId": "sk-oo-long",
+  "label": "Skill 61 · oo /ōō/",
   "words": [
-    "house",
-    "mouse",
-    "loud",
-    "cloud",
-    "shout",
-    "mouth",
-    "south",
-    "count",
-    "sound",
-    "ground",
-    "proud",
-    "couch",
-    "pouch",
-    "scout",
-    "out",
-    "ouch",
-    "slouch",
-    "crouch",
-    "mount",
-    "found",
-    "round",
-    "pound",
-    "bound",
-    "hound",
-    "snout"
+    "moon",
+    "food",
+    "pool",
+    "cool",
+    "room",
+    "boot",
+    "zoo",
+    "spoon",
+    "broom",
+    "tooth",
+    "roof",
+    "noon",
+    "hoop",
+    "bloom",
+    "goose",
+    "too",
+    "boo",
+    "moo",
+    "hoot",
+    "root",
+    "shoot",
+    "mood",
+    "boom",
+    "gloom",
+    "zoom"
   ],
   "nonsense": [
-    "zout",
-    "blound",
-    "frouch",
-    "snoup",
-    "gloud"
+    "zoop",
+    "bloon",
+    "froom",
+    "ploot",
+    "gloob"
   ],
   "red_words": [
     "I",
@@ -183,7 +183,6 @@
     "goes",
     "use",
     "which",
-    "found",
     "first",
     "start",
     "show",
@@ -215,105 +214,105 @@
     "title": "Sort the Words",
     "groups": [
       [
-        "ow",
+        "u-e",
         [
-          "cow",
-          "owl",
-          "clown",
-          "crown"
+          "tube",
+          "flute",
+          "rule",
+          "tune"
         ]
       ],
       [
-        "ou",
+        "oo",
         [
-          "house",
-          "mouse",
-          "cloud",
-          "shout"
+          "moon",
+          "food",
+          "pool",
+          "spoon"
         ]
       ]
     ],
     "directions": "Cut out the words. Read each one. Glue it under its spelling."
   },
   "sentences": [
-    "The mouse ran in the house.",
-    "The dog is loud.",
-    "A cloud is in the sky.",
-    "Do not shout.",
-    "Count to ten.",
-    "Sit on the couch.",
-    "I found a coin.",
-    "The birds go south.",
-    "The sound is loud.",
-    "Dig in the ground."
+    "The moon is bright.",
+    "We went to the zoo.",
+    "Swim in the pool.",
+    "It is cool.",
+    "Sweep with a broom.",
+    "I lost a tooth.",
+    "We eat food at noon.",
+    "Put on the boots.",
+    "Use a spoon.",
+    "The cat is on the roof."
   ],
   "passages": [
     {
-      "title": "The Mouse",
+      "title": "The Zoo",
       "lines": [
-        "A mouse is in our house.",
-        "It ran under the couch.",
-        "Mom gave a shout!",
-        "The mouse ran out.",
-        "Now it is in the ground."
+        "We went to the zoo.",
+        "We saw a big goose.",
+        "We had food at noon.",
+        "Then we went to the pool.",
+        "It was a cool day."
       ]
     },
     {
-      "title": "The Cloud",
+      "title": "The Tooth",
       "lines": [
-        "A big cloud is in the sky.",
-        "It is gray and round.",
-        "Then the cloud is loud!",
-        "Down came the rain.",
-        "We go in the house."
+        "I lost a tooth!",
+        "It fell out.",
+        "I put the tooth by my bed.",
+        "In the morning, I had a coin!",
+        "I am so glad."
       ]
     },
     {
-      "title": "Count",
+      "title": "The Moon",
       "lines": [
-        "Count with me.",
-        "One, two, three.",
-        "I found ten coins.",
-        "I am proud.",
-        "I put them in a pouch."
+        "Look at the moon.",
+        "It is big and bright.",
+        "It is up by the roof.",
+        "It is cool at night.",
+        "Soon I will go to bed."
       ]
     }
   ],
   "dictation": {
     "sounds": [
-      "/ou/",
+      "/ōō/",
       "/m/",
-      "/h/",
-      "/kl/",
-      "/sh/"
+      "/f/",
+      "/sp/",
+      "/br/"
     ],
     "words": [
-      "house",
-      "mouse",
-      "cloud",
-      "shout",
-      "loud"
+      "moon",
+      "food",
+      "pool",
+      "spoon",
+      "broom"
     ],
     "phrases": [
-      "a little mouse",
-      "our house",
-      "a gray cloud",
-      "do not shout",
-      "count to ten",
-      "on the couch"
+      "a bright moon",
+      "food at noon",
+      "swim in the pool",
+      "a big spoon",
+      "sweep with a broom",
+      "at the zoo"
     ],
     "sentences": [
-      "The dog is loud.",
-      "Do not shout.",
-      "Count to ten.",
-      "Sit on the couch."
+      "The moon is bright.",
+      "We went to the zoo.",
+      "It is cool.",
+      "Use a spoon."
     ]
   },
   "sound_cards": [
     {
-      "card": "ou",
-      "sound": "/ou/",
-      "key": "house"
+      "card": "oo",
+      "sound": "/ōō/",
+      "key": "moon"
     }
   ]
 }

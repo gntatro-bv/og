@@ -325,6 +325,12 @@ export interface AppData {
     shuffleAuditoryDrill: boolean;
     auditoryQueueOrder: QueueSource[];
     handwriting: HandwritingPrefs;
+    /**
+     * Groups and students whose pointer was already past skill 9 (th) when wh /w/
+     * was added as skill 10 (Dec 2026). The app counts wh as covered for them,
+     * though it wasn't taught. Shown once as a notice until dismissed.
+     */
+    whAddedNotice?: string[];
     /** The note to families at the top of take-home sheets, if rewritten. */
     familyNote?: string;
     /** Para view scripts the teacher rewrote, by part. */

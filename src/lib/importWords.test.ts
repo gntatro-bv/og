@@ -24,7 +24,7 @@ describe('findSkill', () => {
   const { skills } = sampleData();
   it('finds by number, name, or card', () => {
     expect(findSkill(skills, '8')?.name).toBe('sh /sh/');
-    expect(findSkill(skills, 'Skill 16')?.id).toBe('sk-ck');
+    expect(findSkill(skills, 'Skill 17')?.id).toBe('sk-ck');
     expect(findSkill(skills, 'ee')?.id).toBe('sk-ee');
     expect(findSkill(skills, 'a-e')?.id).toBe('sk-a_e');
     expect(findSkill(skills, '200')).toBeUndefined();
@@ -83,7 +83,7 @@ describe('previewImport and applyImport', () => {
 describe('one column per skill', () => {
   const data = sampleData();
   const sheet = [
-    ['Skill 1', 'Skill 7', 'Skill 18'],
+    ['Skill 1', 'Skill 7', 'Skill 19'],
     ['t,p,n,a,m', 'ch /ch/', 'VC/CV Words\n(RABBIT) Words'],
     ['man', 'chip', 'magnet'],
     ['Pam', 'bench', 'dolphin'],
@@ -101,12 +101,12 @@ describe('one column per skill', () => {
 
   it('flags words that need a later skill, and keeps the sheet skill', () => {
     const rows = previewImport(sheet, { ...data, words: [] });
-    expect(rows.find((r) => r.text === 'ant')!.note).toMatch(/13\. final l-blends, after skill 1/);
+    expect(rows.find((r) => r.text === 'ant')!.note).toMatch(/14\. Final Blends, after skill 1/);
     expect(rows.find((r) => r.text === 'bench')!.note).toMatch(/after skill 7/);
     // magnet's gn isn't silent, so it isn't flagged.
     expect(rows.find((r) => r.text === 'magnet')!.note).toBeUndefined();
     const dolphin = rows.find((r) => r.text === 'dolphin')!;
-    expect(dolphin.note).toMatch(/96\. ph/);
+    expect(dolphin.note).toMatch(/97\. ph/);
     expect(dolphin.skillIds).not.toContain('sk-ph');
     expect(dolphin.skillIds).toContain('sk-vc-cv');
     expect(rows.find((r) => r.text === 'man')!.note).toBeUndefined();

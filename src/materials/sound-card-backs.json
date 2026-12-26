@@ -244,6 +244,14 @@
   "sounds": "/th/",
   "key": "this"
  },
+ "wh|/w/": {
+  "concept": "Digraph",
+  "notes": [
+   "Comes at the start of a word. Some people say /hw/."
+  ],
+  "sounds": "/w/",
+  "key": "whale"
+ },
  "st|/st/": {
   "sounds": "/st/",
   "key": "stop",
@@ -703,7 +711,7 @@
  "all|/ŏl/": {
   "concept": "Irregular Vowel Pattern",
   "notes": [
-   "The vowel has an /aw/ sound before the l: call, talk, salt."
+   "The a sounds like /ŏ/ before l: call, ball, tall."
   ],
   "sounds": "/ŏl/",
   "key": "ball"
@@ -852,7 +860,7 @@
  "ea|/ē/": {
   "concept": "Vowel Team",
   "notes": [
-   "Other sounds: /ĕ/ or /ā/."
+   "Also says /ĕ/ or /ā/."
   ],
   "sounds": "/ē/",
   "key": "eagle"
@@ -902,7 +910,7 @@
  "ea|/ĕ/": {
   "concept": "Vowel Team",
   "notes": [
-   "Other sounds: /ē/ or /ā/."
+   "Also says /ē/ or /ā/."
   ],
   "sounds": "/ĕ/",
   "key": "bread"
@@ -974,7 +982,7 @@
  "ou|/ou/": {
   "concept": "Diphthong",
   "notes": [
-   "Other sounds: /ōō/ (soup), /ŭ/ (double), /ō/ (shoulder)."
+   "Also says /ōō/ (soup), /ŭ/ (double), /ō/ (shoulder)."
   ],
   "sounds": "/ou/",
   "key": "house"
@@ -1057,7 +1065,7 @@
  "ear|/ear/": {
   "concept": "R-Controlled",
   "notes": [
-   "Other sounds: /er/ (earn), /air/ (bear)."
+   "Also says /er/ (earn), /air/ (bear)."
   ],
   "sounds": "/ear/",
   "key": "ear"
@@ -1264,7 +1272,7 @@
  "ue|/ū/": {
   "concept": "Diphthong",
   "notes": [
-   "argue, issue"
+   "argue, value"
   ],
   "sounds": "/ū/",
   "key": "rescue"
@@ -1272,7 +1280,7 @@
  "ea|/ā/": {
   "concept": "Vowel Team",
   "notes": [
-   "Other sounds: /ē/ or /ĕ/."
+   "Also says /ē/ or /ĕ/."
   ],
   "sounds": "/ā/",
   "key": "steak"

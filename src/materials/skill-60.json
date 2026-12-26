@@ -1,41 +1,33 @@
 {
   "num": 60,
   "slug": "Skill 60",
-  "skillId": "sk-oo-long",
-  "label": "Skill 60 · oo /ōō/",
+  "skillId": "sk-ie-long-i",
+  "label": "Skill 60 · ie /ī/",
   "words": [
-    "moon",
-    "food",
-    "pool",
-    "cool",
-    "room",
-    "boot",
-    "zoo",
-    "spoon",
-    "broom",
-    "tooth",
-    "roof",
-    "noon",
-    "hoop",
-    "bloom",
-    "goose",
-    "too",
-    "boo",
-    "moo",
-    "hoot",
-    "root",
-    "shoot",
-    "mood",
-    "boom",
-    "gloom",
-    "zoom"
+    "pie",
+    "tie",
+    "lie",
+    "cried",
+    "tried",
+    "fried",
+    "dried",
+    "spied",
+    "untie",
+    "die",
+    "vie",
+    "tied",
+    "died",
+    "lied",
+    "pried",
+    "necktie",
+    "magpie"
   ],
   "nonsense": [
-    "zoop",
-    "bloon",
-    "froom",
-    "snoot",
-    "gloob"
+    "blie",
+    "zie",
+    "snied",
+    "plie",
+    "vrie"
   ],
   "red_words": [
     "I",
@@ -214,105 +206,111 @@
     "title": "Sort the Words",
     "groups": [
       [
-        "u-e",
+        "igh",
         [
-          "tube",
-          "flute",
-          "rule",
-          "tune"
+          "night",
+          "high",
+          "sigh"
         ]
       ],
       [
-        "oo",
+        "y",
         [
-          "moon",
-          "food",
-          "pool",
-          "spoon"
+          "my",
+          "sky",
+          "fly"
+        ]
+      ],
+      [
+        "ie",
+        [
+          "pie",
+          "tie",
+          "lie"
         ]
       ]
     ],
-    "directions": "Cut out the words. Read each one. Glue it under its spelling."
+    "directions": "Cut out the words. Read each one. Glue it under its spelling of /ī/."
   },
   "sentences": [
-    "The moon is bright.",
-    "We went to the zoo.",
-    "Swim in the pool.",
-    "It is cool.",
-    "Sweep with a broom.",
-    "I lost a tooth.",
-    "We eat food at noon.",
-    "Put on the boots.",
-    "Use a spoon.",
-    "The cat is on the roof."
+    "I like pie.",
+    "Dad has a tie.",
+    "Do not lie.",
+    "The baby cried.",
+    "We tried and tried.",
+    "Mom fried an egg.",
+    "The flies buzz.",
+    "Untie the rope.",
+    "The sun dried the mud.",
+    "I spied a bird."
   ],
   "passages": [
     {
-      "title": "The Zoo",
+      "title": "The Pie",
       "lines": [
-        "We went to the zoo.",
-        "We saw a big goose.",
-        "We had food at noon.",
-        "Then we went to the pool.",
-        "It was a cool day."
+        "Mom made a pie.",
+        "It is a plum pie.",
+        "I tried a bit.",
+        "Yum!",
+        "The flies came, so we put a lid on it."
       ]
     },
     {
-      "title": "The Tooth",
+      "title": "The Tie",
       "lines": [
-        "I lost a tooth!",
-        "It fell out.",
-        "I put the tooth by my bed.",
-        "In the morning, I had a coin!",
-        "I am so glad."
+        "Dad has a red tie.",
+        "He cannot tie it.",
+        "He tried and tried.",
+        "I helped Dad.",
+        "Now the tie is fine."
       ]
     },
     {
-      "title": "The Moon",
+      "title": "The Baby",
       "lines": [
-        "Look at the moon.",
-        "It is big and bright.",
-        "It is up by the roof.",
-        "It is cool at night.",
-        "Soon I will go to bed."
+        "The baby cried.",
+        "Mom tried a song.",
+        "Dad tried a toy.",
+        "Then the baby gave a smile.",
+        "Then the baby went to sleep."
       ]
     }
   ],
   "dictation": {
     "sounds": [
-      "/ōō/",
-      "/m/",
-      "/f/",
-      "/sp/",
-      "/br/"
+      "/ī/",
+      "/p/",
+      "/t/",
+      "/kr/",
+      "/fr/"
     ],
     "words": [
-      "moon",
-      "food",
-      "pool",
-      "spoon",
-      "broom"
+      "pie",
+      "tie",
+      "cried",
+      "tried",
+      "fried"
     ],
     "phrases": [
-      "a bright moon",
-      "food at noon",
-      "swim in the pool",
-      "a big spoon",
-      "sweep with a broom",
-      "at the zoo"
+      "a plum pie",
+      "a red tie",
+      "the baby cried",
+      "we tried",
+      "fried eggs",
+      "untie it"
     ],
     "sentences": [
-      "The moon is bright.",
-      "We went to the zoo.",
-      "It is cool.",
-      "Use a spoon."
+      "I like pie.",
+      "Dad has a tie.",
+      "The baby cried.",
+      "Untie the rope."
     ]
   },
   "sound_cards": [
     {
-      "card": "oo",
-      "sound": "/ōō/",
-      "key": "moon"
+      "card": "ie",
+      "sound": "/ī/",
+      "key": "tie"
     }
   ]
 }

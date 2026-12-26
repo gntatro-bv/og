@@ -1,40 +1,34 @@
 {
   "num": 38,
   "slug": "Skill 38",
-  "skillId": "sk-oa",
-  "label": "Skill 38 · oa",
+  "skillId": "sk-igh",
+  "label": "Skill 38 · igh",
   "words": [
-    "boat",
-    "coat",
-    "goat",
-    "road",
-    "toad",
-    "soap",
-    "coal",
-    "foam",
-    "loaf",
-    "oak",
-    "float",
-    "roast",
-    "toast",
-    "moan",
-    "oat",
-    "throat",
-    "load",
-    "coast",
-    "goal",
-    "soak",
-    "cloak",
-    "loan",
-    "groan",
-    "coach"
+    "high",
+    "night",
+    "might",
+    "sight",
+    "bright",
+    "flight",
+    "tight",
+    "sigh",
+    "fright",
+    "thigh",
+    "fight",
+    "light",
+    "right",
+    "slight",
+    "delight",
+    "midnight",
+    "tonight",
+    "sunlight"
   ],
   "nonsense": [
-    "zoat",
-    "ploam",
-    "broag",
-    "snoat",
-    "foap"
+    "bligh",
+    "zight",
+    "glight",
+    "snigh",
+    "vight"
   ],
   "red_words": [
     "I",
@@ -162,8 +156,6 @@
     "made",
     "write",
     "why",
-    "its",
-    "right",
     "six",
     "seven",
     "eight",
@@ -192,105 +184,113 @@
     "title": "Sort the Words",
     "groups": [
       [
-        "o-e",
+        "i-e",
         [
-          "home",
-          "rope",
-          "note",
-          "bone"
+          "bike",
+          "time",
+          "ride"
         ]
       ],
       [
-        "oa",
+        "igh",
         [
-          "boat",
-          "coat",
-          "goat",
-          "road"
+          "night",
+          "high",
+          "sigh"
+        ]
+      ],
+      [
+        "y",
+        [
+          "my",
+          "sky",
+          "fly"
         ]
       ]
     ],
-    "directions": "Cut out the words. Read each one. Glue it under its spelling."
+    "directions": "Cut out the words. Read each one. Glue it under its spelling of /ī/."
   },
   "sentences": [
-    "The goat is on the road.",
-    "Put on a coat.",
-    "The boat can float.",
-    "I see a toad.",
-    "Wash with soap.",
-    "We had toast.",
-    "The oak tree is big.",
-    "The loaf is hot.",
-    "The goat ate the oats.",
-    "The toad hops on the road."
+    "The kite is high.",
+    "It is night.",
+    "The sun is bright.",
+    "I might go.",
+    "Hold on tight.",
+    "What a sight!",
+    "We had a fright.",
+    "The flight was fun.",
+    "Do not fight.",
+    "I sigh and sit."
   ],
   "passages": [
     {
-      "title": "The Goat",
+      "title": "At Night",
       "lines": [
-        "A goat is on the road.",
-        "The goat has a coat.",
-        "The goat ate my toast!",
-        "Then the goat ran to the oak tree.",
-        "Silly goat!"
+        "It is night.",
+        "The sky is black.",
+        "I can see bright dots in the sky.",
+        "They are up so high.",
+        "I wish I could fly up.",
+        "Then I go to bed."
       ]
     },
     {
-      "title": "The Boat",
+      "title": "The Kite",
       "lines": [
-        "We have a boat.",
-        "The boat can float.",
-        "We ride the boat on the lake.",
-        "Then we go home.",
-        "We had a fun time."
+        "We fly a kite.",
+        "Hold on tight!",
+        "The kite went up high.",
+        "What a sight!",
+        "It is a bright red kite."
       ]
     },
     {
-      "title": "The Toad",
+      "title": "The Fright",
       "lines": [
-        "A toad sat by the road.",
-        "The toad hops and croaks.",
-        "It hops into the foam.",
-        "The toad is wet.",
-        "It hops home."
+        "Mike had a fright.",
+        "It was night.",
+        "He saw a big shape.",
+        "He gave a yell!",
+        "It was his cat.",
+        "Mike had to smile."
       ]
     }
   ],
   "dictation": {
     "sounds": [
-      "/ō/",
-      "/b/",
-      "/k/",
-      "/g/",
-      "/t/"
+      "/ī/",
+      "/t/",
+      "/n/",
+      "/h/",
+      "/f/"
     ],
     "words": [
-      "boat",
-      "coat",
-      "goat",
-      "road",
-      "soap"
+      "high",
+      "night",
+      "bright",
+      "tight",
+      "sight"
     ],
     "phrases": [
-      "a goat on the road",
-      "float the boat",
-      "a hot loaf",
-      "wash with soap",
-      "an oak tree",
-      "put on a coat"
+      "a bright kite",
+      "up so high",
+      "hold on tight",
+      "at night",
+      "what a sight",
+      "a big fright"
     ],
     "sentences": [
-      "The goat is on the road.",
-      "Put on a coat.",
-      "The boat can float.",
-      "Wash with soap."
+      "The kite is high.",
+      "It is night.",
+      "Hold on tight.",
+      "The sun is bright."
     ]
   },
   "sound_cards": [
     {
-      "card": "oa",
-      "sound": "/ō/",
-      "key": "boat"
+      "card": "igh",
+      "sound": "/ī/",
+      "key": "night"
     }
   ]
 }

@@ -1,41 +1,39 @@
 {
   "num": 86,
   "slug": "Skill 86",
-  "skillId": "sk-schwa-medial",
-  "label": "Skill 86 · Schwa a: medial position",
+  "skillId": "sk-schwa-final",
+  "label": "Skill 86 · Schwa a: final position",
   "words": [
-    "animal",
-    "human",
-    "woman",
-    "canvas",
-    "distant",
-    "signal",
-    "balance",
-    "carnival",
-    "final",
-    "salad",
-    "banana",
-    "family",
-    "hospital",
-    "capital",
-    "festival",
-    "comical",
-    "sandal",
-    "pedal",
-    "medal",
-    "metal",
-    "total",
-    "local",
-    "vocal",
-    "oval",
-    "buffalo"
+    "sofa",
+    "panda",
+    "pizza",
+    "delta",
+    "zebra",
+    "comma",
+    "extra",
+    "drama",
+    "llama",
+    "tuna",
+    "soda",
+    "tuba",
+    "cobra",
+    "plaza",
+    "data",
+    "china",
+    "umbrella",
+    "gorilla",
+    "magma",
+    "agenda",
+    "arena",
+    "alpaca",
+    "antenna"
   ],
   "nonsense": [
-    "bimapod",
-    "zolavin",
-    "trenamup",
-    "plasabin",
-    "dotamel"
+    "lomba",
+    "firta",
+    "zanda",
+    "plotta",
+    "drimma"
   ],
   "red_words": [
     "I",
@@ -245,15 +243,8 @@
         [
           "alone",
           "ago",
-          "awake"
-        ]
-      ],
-      [
-        "/ə/ in the middle",
-        [
-          "animal",
-          "human",
-          "signal"
+          "awake",
+          "along"
         ]
       ],
       [
@@ -261,53 +252,54 @@
         [
           "sofa",
           "panda",
-          "pizza"
+          "pizza",
+          "zebra"
         ]
       ]
     ],
     "directions": "Cut out the words. Read each one. Glue it under where the /ə/ is."
   },
   "sentences": [
-    "The animal is in the cage.",
-    "A human can talk.",
-    "The woman is kind.",
-    "Paint on the canvas.",
-    "The hill is distant.",
-    "Wait for the signal.",
-    "Keep your balance.",
-    "We went to the carnival.",
-    "It is Saturday.",
-    "The final game is today."
+    "Sit on the sofa.",
+    "The panda eats bamboo.",
+    "We had pizza.",
+    "The tuba is loud.",
+    "The zebra has stripes.",
+    "Put a comma here.",
+    "Can I have extra?",
+    "The llama is soft.",
+    "I had a tuna sandwich.",
+    "Do not drink soda."
   ],
   "passages": [
     {
-      "title": "The Carnival",
+      "title": "The Zoo",
       "lines": [
-        "On Saturday, we went to the carnival.",
-        "We saw an animal show.",
-        "A woman did tricks.",
-        "She kept her balance on a ball.",
-        "It was the best carnival."
+        "We went to the zoo.",
+        "We saw a panda.",
+        "We saw a zebra with stripes.",
+        "We saw a llama too.",
+        "Then we had pizza."
       ]
     },
     {
-      "title": "The Painter",
+      "title": "The Sofa",
       "lines": [
-        "A woman has a canvas.",
-        "She paints a distant hill.",
-        "She paints an animal.",
-        "It is a deer.",
-        "The painting is done."
+        "Our sofa is big.",
+        "The cat naps on the sofa.",
+        "I eat pizza on the sofa.",
+        "Mom said, “No food on the sofa!”",
+        "Oops."
       ]
     },
     {
-      "title": "The Signal",
+      "title": "Pizza",
       "lines": [
-        "Wait for the signal.",
-        "The light is red.",
-        "Now it is green.",
-        "That is the signal to go.",
-        "We walk across."
+        "We made a pizza.",
+        "We put on extra cheese.",
+        "We put on tuna. Yuck!",
+        "That was a joke.",
+        "The pizza was good."
       ]
     }
   ],
@@ -315,37 +307,37 @@
     "sounds": [
       "/ə/",
       "/ă/",
-      "/ĭ/",
-      "/m/",
-      "/n/"
+      "/z/",
+      "/p/",
+      "/s/"
     ],
     "words": [
-      "animal",
-      "human",
-      "woman",
-      "canvas",
-      "signal"
+      "sofa",
+      "panda",
+      "pizza",
+      "soda",
+      "zebra"
     ],
     "phrases": [
-      "a big animal",
-      "a kind woman",
-      "a human hand",
-      "paint the canvas",
-      "wait for the signal",
-      "keep your balance"
+      "on the sofa",
+      "a big panda",
+      "hot pizza",
+      "a loud tuba",
+      "a zebra with stripes",
+      "extra cheese"
     ],
     "sentences": [
-      "The woman is kind.",
-      "Wait for the signal.",
-      "Keep your balance.",
-      "We went to the carnival."
+      "Sit on the sofa.",
+      "We had pizza.",
+      "The tuba is loud.",
+      "The zebra has stripes."
     ]
   },
   "sound_cards": [
     {
       "card": "a",
-      "sound": "/ə/ in the middle",
-      "key": "animal"
+      "sound": "/ə/ at the end",
+      "key": "sofa"
     }
   ]
 }

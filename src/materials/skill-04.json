@@ -25,7 +25,7 @@
     "kit",
     "bed",
     "beg",
-    "keg",
+    "den",
     "hen",
     "leg",
     "let",
@@ -42,7 +42,7 @@
     "jat",
     "wib",
     "zom",
-    "kef"
+    "kem"
   ],
   "red_words": [
     "I",
@@ -223,7 +223,7 @@
     {
       "card": "f",
       "sound": "/f/",
-      "key": "fan"
+      "key": "fish"
     },
     {
       "card": "j",
@@ -233,22 +233,22 @@
     {
       "card": "w",
       "sound": "/w/",
-      "key": "web"
+      "key": "wig"
     },
     {
       "card": "z",
       "sound": "/z/",
-      "key": "zip"
+      "key": "zipper"
     },
     {
       "card": "k",
       "sound": "/k/",
-      "key": "kit"
+      "key": "kite"
     },
     {
       "card": "e",
       "sound": "/ĕ/",
-      "key": "egg"
+      "key": "echo"
     }
   ]
 }

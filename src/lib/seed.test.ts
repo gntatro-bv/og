@@ -4,8 +4,8 @@ import { sampleData, sampleSkills, withSequence } from './seed';
 describe('the 95% scope and sequence', () => {
   const skills = sampleSkills();
 
-  it('has 97 skills, numbered like the Drive folders', () => {
-    expect(skills).toHaveLength(97);
+  it('has 98 skills, numbered like the Drive folders, with wh at 10', () => {
+    expect(skills).toHaveLength(98);
     expect(skills.slice(0, 6).map((s) => s.name)).toEqual([
       't, p, n, a, m',
       'd, g, s, i, h',
@@ -15,12 +15,15 @@ describe('the 95% scope and sequence', () => {
       'Closed Syllable',
     ]);
     const at = (n: number) => skills[n - 1].name;
-    expect(at(16)).toMatch(/^ck/);
-    expect(at(28)).toBe('Wild Old Words: ild, ind, old');
-    expect(at(29)).toBe('Wild Old Words: olt, ost, oll');
-    expect(at(66)).toBe('-air');
-    expect(at(76)).toBe('ch/tch');
-    expect(at(96)).toBe('ph /f/');
+    expect(at(10)).toBe('wh /w/');
+    expect(at(11)).toBe('initial s-blends');
+    expect(at(14)).toBe('Final Blends');
+    expect(at(17)).toMatch(/^ck/);
+    expect(at(29)).toBe('Wild Old Words: ild, ind, old');
+    expect(at(30)).toBe('Wild Old Words: olt, ost, oll');
+    expect(at(67)).toBe('-air');
+    expect(at(77)).toBe('ch/tch');
+    expect(at(97)).toBe('ph /f/');
     expect(skills.at(-1)!.name).toBe('ch /k/');
     expect(skills.map((s) => s.position)).toEqual(skills.map((_, i) => i + 1));
   });

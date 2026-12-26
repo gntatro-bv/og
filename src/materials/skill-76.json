@@ -1,40 +1,35 @@
 {
   "num": 76,
   "slug": "Skill 76",
-  "skillId": "sk-tch",
-  "label": "Skill 76 · ch/tch",
+  "skillId": "sk-wr",
+  "label": "Skill 76 · Silent Letters: wr",
   "words": [
-    "catch",
-    "match",
-    "patch",
-    "pitch",
-    "itch",
-    "ditch",
-    "fetch",
-    "sketch",
-    "stretch",
-    "hutch",
-    "kitchen",
-    "batch",
-    "hatch",
-    "latch",
-    "snatch",
-    "scratch",
-    "witch",
-    "hitch",
-    "stitch",
-    "switch",
-    "notch",
-    "botch",
-    "crutch",
-    "clutch"
+    "wrap",
+    "wrist",
+    "wrong",
+    "wreck",
+    "wren",
+    "wrench",
+    "wreath",
+    "wrote",
+    "written",
+    "wring",
+    "write",
+    "wrung",
+    "wry",
+    "wrack",
+    "wrest",
+    "wrapper",
+    "wristband",
+    "writer",
+    "wrongful"
   ],
   "nonsense": [
-    "zatch",
-    "blitch",
-    "frotch",
-    "snetch",
-    "plutch"
+    "wrop",
+    "wrib",
+    "wrud",
+    "wresh",
+    "wrant"
   ],
   "red_words": [
     "I",
@@ -233,110 +228,105 @@
     "title": "Sort the Words",
     "groups": [
       [
-        "ch",
+        "wr",
         [
-          "chin",
-          "chop",
-          "rich",
-          "such"
+          "wrap",
+          "wrist",
+          "wren",
+          "wreck"
         ]
       ],
       [
-        "tch",
+        "r",
         [
-          "catch",
-          "match",
-          "itch",
-          "fetch"
+          "rap",
+          "rest",
+          "red",
+          "rock"
         ]
       ]
     ],
-    "directions": "Cut out the words. Read each one. Glue it under its spelling of /ch/."
+    "directions": "Cut out the words. Read each one. Glue it under its spelling of /r/."
   },
   "sentences": [
-    "Catch it!",
-    "Match the socks.",
-    "I have an itch.",
-    "The dog can fetch.",
-    "Sketch a cat.",
-    "Stretch your arms.",
-    "The bunny is in the hutch.",
-    "We cook in the kitchen.",
-    "Patch the hole.",
-    "The ball fell in a ditch."
+    "Wrap the box.",
+    "I hurt my wrist.",
+    "That is wrong.",
+    "Write your name.",
+    "The ship is a wreck.",
+    "A wren is a bird.",
+    "Hand me the wrench.",
+    "We hang a wreath.",
+    "I wrote a note.",
+    "Wring out the rag."
   ],
   "passages": [
     {
-      "title": "Fetch",
+      "title": "The Wren",
       "lines": [
-        "My dog likes to fetch.",
-        "I toss a stick.",
-        "He runs to catch it.",
-        "He drops it at my feet.",
-        "Fetch again!"
+        "A wren sat on a limb.",
+        "It is a small bird.",
+        "I wrote a note on the wren.",
+        "I drew it too.",
+        "Then the wren flew off."
       ]
     },
     {
-      "title": "The Kitchen",
+      "title": "Wrap It",
       "lines": [
-        "We cook in the kitchen.",
-        "Mom has a patch on her apron.",
-        "I stretch up for a cup.",
-        "We make lunch.",
-        "Yum, lunch!"
+        "I have a box for Mom.",
+        "I wrap it in red.",
+        "I write her name on it.",
+        "Oops, I spelled it wrong!",
+        "I fix it."
       ]
     },
     {
-      "title": "The Itch",
+      "title": "The Wreck",
       "lines": [
-        "I have an itch.",
-        "It is on my leg.",
-        "Do not scratch it!",
-        "Mom put a patch on it.",
-        "Now it does not itch."
+        "A ship hit a rock.",
+        "Now it is a wreck.",
+        "Dad has a wrench.",
+        "He fixed the boat.",
+        "It is not a wreck now."
       ]
     }
   ],
   "dictation": {
     "sounds": [
-      "/ch/",
+      "/r/",
       "/ă/",
       "/ĭ/",
-      "/ĕ/",
-      "/ŭ/"
+      "/ŏ/",
+      "/ĕ/"
     ],
     "words": [
-      "catch",
-      "match",
-      "itch",
-      "fetch",
-      "kitchen"
+      "wrap",
+      "wrist",
+      "wrong",
+      "wreck",
+      "wren"
     ],
     "phrases": [
-      "catch it",
-      "match the socks",
-      "an itch",
-      "the dog can fetch",
-      "in the kitchen",
-      "stretch up"
+      "wrap the box",
+      "my wrist",
+      "the wrong way",
+      "a ship wreck",
+      "write a note",
+      "a little wren"
     ],
     "sentences": [
-      "Catch it!",
-      "I have an itch.",
-      "The dog can fetch.",
-      "Patch the hole."
+      "Wrap the box.",
+      "I hurt my wrist.",
+      "That is wrong.",
+      "I wrote a note."
     ]
   },
   "sound_cards": [
     {
-      "card": "tch",
-      "sound": "/ch/ after a short vowel",
-      "key": "catch"
-    },
-    {
-      "card": "ch",
-      "sound": "/ch/",
-      "key": "chin"
+      "card": "wr",
+      "sound": "/r/",
+      "key": "wrist"
     }
   ]
 }

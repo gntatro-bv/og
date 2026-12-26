@@ -173,7 +173,7 @@ const NOT_ED = new Set(['alfred', 'mildred', 'winifred', 'manfred', 'hundred', '
 /**
  * Skills a word needs that aren't one spelling, which the cards alone can't
  * show: blends (fr in frog, st in nest), and -ed endings (/əd/, /d/ or /t/, with
- * doubling as in hopped). Skill ids are the 97-skill sequence's.
+ * doubling as in hopped). Skill ids are the 98-skill sequence's.
  */
 export function conceptSkillIds(text: string): string[] {
   const word = text.trim().toLowerCase().replace(/[^a-z]/g, '');

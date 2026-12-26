@@ -1,34 +1,32 @@
 {
   "num": 96,
   "slug": "Skill 96",
-  "skillId": "sk-ph",
-  "label": "Skill 96 · ph /f/",
+  "skillId": "sk-ui",
+  "label": "Skill 96 · ui /ōō/",
   "words": [
-    "phone",
-    "photo",
-    "graph",
-    "dolphin",
-    "elephant",
-    "alphabet",
-    "trophy",
-    "phonics",
-    "nephew",
-    "gopher",
-    "orphan",
-    "phrase",
-    "phase",
-    "phantom",
-    "prophet",
-    "triumph",
-    "physics",
-    "hyphen"
+    "fruit",
+    "juice",
+    "suit",
+    "cruise",
+    "bruise",
+    "recruit",
+    "nuisance",
+    "pursuit",
+    "suitcase",
+    "grapefruit",
+    "swimsuit",
+    "fruitful",
+    "fruity",
+    "suitor",
+    "bruising",
+    "cruising"
   ],
   "nonsense": [
-    "phob",
-    "phim",
-    "zaph",
-    "glophet",
-    "phrud"
+    "zuit",
+    "bluit",
+    "fruim",
+    "snuice",
+    "pluist"
   ],
   "red_words": [
     "I",
@@ -234,105 +232,111 @@
     "title": "Sort the Words",
     "groups": [
       [
-        "f",
+        "oo",
         [
-          "fan",
-          "fun",
-          "fish",
-          "fox"
+          "moon",
+          "food",
+          "pool"
         ]
       ],
       [
-        "ph",
+        "ue",
         [
-          "phone",
-          "photo",
-          "graph",
-          "dolphin"
+          "blue",
+          "glue",
+          "true"
+        ]
+      ],
+      [
+        "ui",
+        [
+          "fruit",
+          "juice",
+          "suit"
         ]
       ]
     ],
-    "directions": "Cut out the words. Read each one. Glue it under its spelling of /f/."
+    "directions": "Cut out the words. Read each one. Glue it under its spelling of /ōō/."
   },
   "sentences": [
-    "The phone is ringing.",
-    "Take a photo.",
-    "Make a graph.",
-    "The dolphin can swim.",
-    "The elephant is big.",
-    "Say the alphabet.",
-    "We won a trophy.",
-    "We like phonics.",
-    "My nephew is six.",
-    "Read the phrase."
+    "I like fruit.",
+    "Drink your juice.",
+    "Dad has a suit.",
+    "We went on a cruise.",
+    "I have a bruise.",
+    "The fruit is sweet.",
+    "Sip the juice.",
+    "The suit is blue.",
+    "The bruise is on my knee.",
+    "The fly is a nuisance."
   ],
   "passages": [
     {
-      "title": "The Dolphin",
+      "title": "Fruit",
       "lines": [
-        "A dolphin is in the sea.",
-        "It can jump high.",
-        "I took a photo of it.",
-        "I sent it on my phone.",
-        "Dolphins are fun."
+        "I like fruit.",
+        "I like apples and grapes.",
+        "Mom makes fruit juice.",
+        "I drink it all.",
+        "Yum, fruit!"
       ]
     },
     {
-      "title": "The Trophy",
+      "title": "The Cruise",
       "lines": [
-        "Our team won a trophy!",
-        "We took a photo.",
-        "Coach made a graph of our wins.",
-        "We are proud.",
-        "Go team!"
+        "We went on a cruise.",
+        "Dad wore a suit.",
+        "We swam in the pool on the ship.",
+        "I fell and had a bruise.",
+        "It was still fun."
       ]
     },
     {
-      "title": "The Elephant",
+      "title": "The Suit",
       "lines": [
-        "An elephant is at the zoo.",
-        "It has a long trunk.",
-        "It can spray mud.",
-        "I took a photo with my phone.",
-        "What a big elephant!"
+        "Dad has a new suit.",
+        "It is gray.",
+        "He spilled juice on it!",
+        "Now it has a spot.",
+        "Dad will clean the suit."
       ]
     }
   ],
   "dictation": {
     "sounds": [
-      "/f/",
-      "/ō/",
-      "/ă/",
-      "/ŏ/",
-      "/ĕ/"
+      "/ōō/",
+      "/fr/",
+      "/j/",
+      "/s/",
+      "/br/"
     ],
     "words": [
-      "phone",
-      "photo",
-      "graph",
-      "dolphin",
-      "trophy"
+      "fruit",
+      "juice",
+      "suit",
+      "cruise",
+      "bruise"
     ],
     "phrases": [
-      "my phone",
-      "take a photo",
-      "make a graph",
-      "a gray dolphin",
-      "a gold trophy",
-      "the big elephant"
+      "sweet fruit",
+      "a cup of juice",
+      "a new suit",
+      "on a cruise",
+      "a bruise on my knee",
+      "a big nuisance"
     ],
     "sentences": [
-      "Take a photo.",
-      "Make a graph.",
-      "The dolphin can swim.",
-      "We won a trophy."
+      "I like fruit.",
+      "Drink your juice.",
+      "Dad has a suit.",
+      "I have a bruise."
     ]
   },
   "sound_cards": [
     {
-      "card": "ph",
-      "sound": "/f/",
-      "key": "phone"
+      "card": "ui",
+      "sound": "/ōō/",
+      "key": "fruit"
     }
   ]
 }

@@ -1,33 +1,38 @@
 {
   "num": 66,
   "slug": "Skill 66",
-  "skillId": "sk-air",
-  "label": "Skill 66 · -air",
+  "skillId": "sk-wicked-w",
+  "label": "Skill 66 · Wicked 'W': war, wor",
   "words": [
-    "air",
-    "hair",
-    "pair",
-    "fair",
-    "chair",
-    "stair",
-    "flair",
-    "repair",
-    "airport",
-    "dairy",
-    "lair",
-    "despair",
-    "unfair",
-    "fairy",
-    "hairy",
-    "airplane",
-    "haircut"
+    "war",
+    "warm",
+    "ward",
+    "warn",
+    "swarm",
+    "wart",
+    "dwarf",
+    "word",
+    "world",
+    "worm",
+    "worth",
+    "worse",
+    "worst",
+    "reward",
+    "toward",
+    "warmth",
+    "work",
+    "worn",
+    "worship",
+    "network",
+    "homework",
+    "forward"
   ],
   "nonsense": [
-    "zair",
-    "frair",
-    "snair",
-    "glair",
-    "plair"
+    "warb",
+    "zwor",
+    "worp",
+    "swarn",
+    "worsk"
   ],
   "red_words": [
     "I",
@@ -225,105 +230,110 @@
     "title": "Sort the Words",
     "groups": [
       [
-        "ai",
+        "war says /wor/",
         [
-          "rain",
-          "mail",
-          "tail",
-          "paint"
+          "war",
+          "warm",
+          "warn",
+          "swarm"
         ]
       ],
       [
-        "air",
+        "wor says /wer/",
         [
-          "hair",
-          "chair",
-          "pair",
-          "stair"
+          "word",
+          "worm",
+          "world",
+          "worth"
         ]
       ]
     ],
     "directions": "Cut out the words. Read each one. Glue it under the sound."
   },
   "sentences": [
-    "Brush your hair.",
-    "Sit on the chair.",
-    "I have a pair of socks.",
-    "Go up the stairs.",
-    "That is not fair!",
-    "The air is cold.",
-    "Dad can repair the bike.",
-    "We went to the fair.",
-    "The jet is at the airport.",
-    "The cat sat on the chair."
+    "The worm is in the dirt.",
+    "Warm up inside.",
+    "What is that word?",
+    "The bees swarm.",
+    "Do not go to war.",
+    "Warn the kids.",
+    "This is the best in the world.",
+    "It is worth a lot.",
+    "The worm is wet.",
+    "Work hard."
   ],
   "passages": [
     {
-      "title": "The Fair",
+      "title": "The Worm",
       "lines": [
-        "We went to the fair.",
-        "The air was warm.",
-        "I had a pink treat.",
-        "It was in my hair!",
-        "What a fun fair."
+        "A worm is in the dirt.",
+        "It likes the warm sun.",
+        "The worm can work in the dirt.",
+        "It makes the dirt good.",
+        "A worm is worth a lot!"
       ]
     },
     {
-      "title": "The Chair",
+      "title": "The Word",
       "lines": [
-        "My chair broke.",
-        "Dad will repair it.",
-        "He fixed a leg.",
-        "Now I can sit on my chair.",
-        "Thank you, Dad!"
+        "I can spell a word.",
+        "The word is warm.",
+        "I can read the word.",
+        "Then I spell worm.",
+        "I am a word star!"
       ]
     },
     {
-      "title": "The Stairs",
+      "title": "The Swarm",
       "lines": [
-        "I run up the stairs.",
-        "I have a pair of new socks.",
-        "The socks slip on the stairs!",
-        "Mom said, Hold the rail.",
-        "Now I go slow."
+        "A swarm of bees came.",
+        "Mom said, “Run inside!”",
+        "She had to warn us.",
+        "We are safe.",
+        "The bees went back to work."
       ]
     }
   ],
   "dictation": {
     "sounds": [
-      "/air/",
-      "/ch/",
-      "/h/",
-      "/p/",
-      "/st/"
+      "/wor/",
+      "/wer/",
+      "/w/",
+      "/m/",
+      "/d/"
     ],
     "words": [
-      "hair",
-      "chair",
-      "pair",
-      "stair",
-      "fair"
+      "warm",
+      "worm",
+      "word",
+      "war",
+      "warn"
     ],
     "phrases": [
-      "long hair",
-      "sit on the chair",
-      "a pair of socks",
-      "up the stairs",
-      "not fair",
-      "cold air"
+      "a warm day",
+      "a wet worm",
+      "spell the word",
+      "warn the kids",
+      "a swarm of bees",
+      "the best in the world"
     ],
     "sentences": [
-      "Sit on the chair.",
-      "Go up the stairs.",
-      "That is not fair!",
-      "The air is cold."
+      "The worm is in the dirt.",
+      "What is that word?",
+      "Warn the kids.",
+      "It is worth a lot."
     ]
   },
   "sound_cards": [
     {
-      "card": "air",
-      "sound": "/air/",
-      "key": "chair"
+      "card": "war",
+      "sound": "/wor/",
+      "key": "warn"
+    },
+    {
+      "card": "wor",
+      "sound": "/wer/",
+      "key": "worm"
     }
   ]
 }
