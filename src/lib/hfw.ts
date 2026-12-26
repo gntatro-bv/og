@@ -130,7 +130,7 @@ export const HFW_LIST: [word: string, grade: HfwGrade, skillId: string | null][]
   ['give', '1', null],
   ['once', '1', null],
   ['open', '1', 'sk-open-syllable'],
-  ['has', '1', 'sk-dgsih'],
+  ['has', '1', null], // s says /z/: Garrett teaches has as red from skill 2, its first use (Dec 26)
   ['live', '1', null],
   ['thank', '1', 'sk-nk'],
   ['pull', '1', null],

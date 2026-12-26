@@ -52,7 +52,7 @@ export const RED_INTRO: [word: string, skillId: string][] = [
   ['give', 'sk-u_e'],
   ['once', 'sk-nk'],
   ['open', 'sk-nk'],
-  ['has', 'sk-wild-old-2'],
+  ['has', 'sk-dgsih'], // moved up from skill 30 to its first use (Garrett, Dec 26)
   ['live', 'sk-wild-old-2'],
   ['thank', 'sk-all'],
   // 2nd grade
