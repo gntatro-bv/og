@@ -226,7 +226,7 @@ export default function StudentScreen({ join, onLeave }: { join: JoinInfo; onLea
       <div className="screen-corner">
         <span>
           {name} ·{' '}
-          {status === 'open' ? 'connected' : status === 'connecting' ? 'connecting…' : status === 'error' ? 'trying again…' : 'closed'}
+          {status === 'open' ? (join.url && join.anonKey ? 'connected' : 'this device only') : status === 'connecting' ? 'connecting…' : status === 'error' ? 'trying again…' : 'closed'}
         </span>
         <button
           onClick={() => {

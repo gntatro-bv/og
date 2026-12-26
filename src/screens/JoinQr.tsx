@@ -68,6 +68,12 @@ export default function JoinQr({ onClose }: { onClose: () => void }) {
           <QrCode text={link(name || undefined)} label={name ? `QR code for ${name}` : 'QR code for any screen'} size={280} />
           <p className="qr-caption">{name || 'The iPad picks its number'}</p>
         </div>
+        {!info.url && (
+          <p className="notice">
+            These codes only reach other tabs on this device. For a student iPad or phone, choose Student iPads, through
+            Supabase, in Settings → Student screens.
+          </p>
+        )}
         {linkIsLocal(base) && (
           <p className="notice">
             This page's address only works on this device, so other iPads can't open these codes yet. They work once the app
