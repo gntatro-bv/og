@@ -1,41 +1,41 @@
 {
   "num": 26,
   "slug": "Skill 26",
-  "skillId": "sk-ng",
-  "label": "Skill 26 · ing, ang, ong, ung",
+  "skillId": "sk-vce-syllable",
+  "label": "Skill 26 · Vowel-Consonant-e Syllable",
   "words": [
-    "king",
-    "ring",
-    "sing",
-    "wing",
-    "thing",
-    "bring",
-    "sting",
-    "swing",
-    "spring",
-    "cling",
-    "fling",
-    "bang",
-    "hang",
-    "rang",
-    "clang",
-    "slang",
-    "long",
-    "song",
-    "gong",
-    "strong",
-    "lung",
-    "rung",
-    "hung",
-    "stung",
-    "swung"
+    "cupcake",
+    "inside",
+    "sunshine",
+    "reptile",
+    "trombone",
+    "invite",
+    "mistake",
+    "costume",
+    "pancake",
+    "sunrise",
+    "bedtime",
+    "escape",
+    "homemade",
+    "pinecone",
+    "tadpole",
+    "milkshake",
+    "bathrobe",
+    "handshake",
+    "nickname",
+    "campsite",
+    "flagpole",
+    "dislike",
+    "confuse",
+    "explode",
+    "landscape"
   ],
   "nonsense": [
-    "fing",
-    "plang",
-    "vong",
-    "shung",
-    "twing"
+    "lomtabe",
+    "pimbine",
+    "sunbape",
+    "tolbide",
+    "fimpane"
   ],
   "red_words": [
     "I",
@@ -168,140 +168,125 @@
     "title": "Sort the Words",
     "groups": [
       [
-        "ing",
+        "a-e",
         [
-          "king",
-          "ring",
-          "wing",
-          "sing"
+          "cupcake",
+          "milkshake",
+          "escape"
         ]
       ],
       [
-        "ang",
+        "i-e",
         [
-          "bang",
-          "hang",
-          "rang",
-          "sang"
+          "inside",
+          "sunrise",
+          "reptile"
         ]
       ],
       [
-        "ong",
+        "o-e",
         [
-          "long",
-          "song",
-          "gong",
-          "strong"
+          "tadpole",
+          "trombone",
+          "bathrobe"
         ]
       ],
       [
-        "ung",
+        "u-e",
         [
-          "lung",
-          "rung",
-          "hung",
-          "stung"
+          "costume",
+          "confuse",
+          "excuse"
         ]
       ]
     ],
-    "directions": "Cut out the words. Read each one. Glue it under its ending."
+    "directions": "Cut out the words. Read each one. Glue it under the vowel sound."
   },
   "sentences": [
-    "The king can sing.",
-    "Bring the ring to me.",
-    "The bell rang.",
-    "Swing on the swing.",
-    "The song is long.",
-    "A bug stung me.",
-    "Hang up the cape.",
-    "The duck has a wing.",
-    "It is spring.",
-    "He is strong."
+    "We had a cupcake.",
+    "Come inside!",
+    "The sunshine is hot.",
+    "Ten people came to the game.",
+    "Do not make a mistake.",
+    "I will invite five kids.",
+    "The reptile is in a box.",
+    "He can play the trombone.",
+    "We ate pancakes.",
+    "Bring a costume."
   ],
   "passages": [
     {
-      "title": "The King",
+      "title": "The Costume",
       "lines": [
-        "A king sat on a throne.",
-        "The king had a ring.",
-        "The king likes to sing.",
-        "He sang a long song.",
-        "Ding, dong, ding!",
-        "The king is fun."
+        "Kate has a costume.",
+        "It is a reptile costume.",
+        "The costume is tan.",
+        "Kate will invite ten kids.",
+        "They will come inside.",
+        "They will have cupcakes!"
       ]
     },
     {
-      "title": "The Swing",
+      "title": "Sunrise",
       "lines": [
-        "We have a swing.",
-        "I swing up and up.",
-        "My hands cling to the swing.",
-        "Then I jump off.",
-        "I land on the grass.",
-        "Swing, swing, swing!"
+        "We woke up at sunrise.",
+        "The sunshine came up.",
+        "We had pancakes.",
+        "Then we went on a hike.",
+        "We made it home at bedtime."
       ]
     },
     {
-      "title": "The Bug",
+      "title": "The Mistake",
       "lines": [
-        "A bug stung Kim.",
-        "It stung her on the hand.",
-        "Kim was brave.",
-        "Mom put a wet rag on the sting.",
-        "Kim is fine now."
+        "I made a mistake.",
+        "I put the cupcake on the bike!",
+        "Mom had to wipe the bike.",
+        "We all had a joke.",
+        "It was a funny mistake."
       ]
     }
   ],
   "dictation": {
     "sounds": [
-      "/ing/",
-      "/ang/",
-      "/ong/",
-      "/ung/",
-      "/ng/"
+      "/ā/",
+      "/ī/",
+      "/ō/",
+      "/ū/",
+      "/ē/"
     ],
     "words": [
-      "king",
-      "ring",
-      "song",
-      "hang",
-      "lung"
+      "cupcake",
+      "inside",
+      "sunshine",
+      "pancake",
+      "costume"
     ],
     "phrases": [
-      "a long song",
-      "bring the ring",
-      "swing up",
-      "the strong king",
-      "it rang",
-      "hang up the cape"
+      "a cupcake inside",
+      "ten people",
+      "make a mistake",
+      "the hot sunshine",
+      "bring a costume",
+      "invite five kids"
     ],
     "sentences": [
-      "The king can sing.",
-      "The song is long.",
-      "Swing on the swing.",
-      "He is strong."
+      "We had a cupcake.",
+      "Come inside!",
+      "The sunshine is hot.",
+      "Do not make a mistake."
     ]
   },
   "sound_cards": [
     {
-      "card": "ing",
-      "sound": "/ing/",
-      "key": "ring"
+      "card": "VCe",
+      "sound": "long vowel, silent e at the end",
+      "key": "cake"
     },
     {
-      "card": "ang",
-      "sound": "/ang/",
-      "key": "bang"
-    },
-    {
-      "card": "ong",
-      "sound": "/ong/",
-      "key": "song"
-    },
-    {
-      "card": "ung",
-      "sound": "/ung/",
-      "key": "lung"
+      "card": "cup|cake",
+      "sound": "split, then read each part",
+      "key": "cupcake"
     }
   ]
 }

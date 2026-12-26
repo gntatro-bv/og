@@ -24,8 +24,8 @@
     "chab",
     "chep",
     "mich",
-    "fuch",
-    "chod"
+    "chom",
+    "ched"
   ],
   "red_words": [
     "I",
@@ -203,7 +203,7 @@
     {
       "card": "ch",
       "sound": "/ch/",
-      "key": "chin"
+      "key": "chair"
     }
   ]
 }

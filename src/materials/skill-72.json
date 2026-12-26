@@ -1,29 +1,24 @@
 {
   "num": 72,
   "slug": "Skill 72",
-  "skillId": "sk-gn",
-  "label": "Skill 72 · Silent Letters: gn",
+  "skillId": "sk-ere",
+  "label": "Skill 72 · -ere",
   "words": [
-    "gnat",
-    "gnaw",
-    "sign",
-    "design",
-    "gnome",
-    "align",
-    "resign",
-    "gnarl",
-    "gnash",
-    "gnu",
-    "consign",
-    "benign",
-    "ensign"
+    "here",
+    "mere",
+    "severe",
+    "interfere",
+    "revere",
+    "austere",
+    "persevere",
+    "cohere"
   ],
   "nonsense": [
-    "gnop",
-    "gnif",
-    "zign",
-    "plign",
-    "gnuv"
+    "zere",
+    "blere",
+    "frere",
+    "snere",
+    "plere"
   ],
   "red_words": [
     "I",
@@ -222,105 +217,103 @@
     "title": "Sort the Words",
     "groups": [
       [
-        "gn at the start",
+        "ear",
         [
-          "gnat",
-          "gnaw",
-          "gnome",
-          "gnarl"
+          "ear",
+          "hear",
+          "near"
         ]
       ],
       [
-        "gn at the end",
+        "ere",
         [
-          "sign",
-          "design",
-          "align",
-          "resign"
+          "here",
+          "mere",
+          "severe"
         ]
       ]
     ],
-    "directions": "Cut out the words. Read each one. Glue it under where the gn is."
+    "directions": "Cut out the words. Read each one. Glue it under its spelling of /ear/."
   },
   "sentences": [
-    "A gnat is on my arm.",
-    "The dog can gnaw a bone.",
-    "Stop at the sign.",
-    "The gnome is in the garden.",
-    "Sign your name.",
-    "Design a hat.",
-    "The rat will gnaw the box.",
-    "Look at the sign.",
-    "A gnome has a red hat.",
-    "The gnat flew away."
+    "Come here.",
+    "Sit here with me.",
+    "Here is my hat.",
+    "It is a severe storm.",
+    "Do not interfere.",
+    "Here comes the bus.",
+    "Put it here.",
+    "Here is a snack.",
+    "The cold is severe.",
+    "I like it here."
   ],
   "passages": [
     {
-      "title": "The Gnome",
+      "title": "Come Here",
       "lines": [
-        "A gnome is in our garden.",
-        "It has a red hat.",
-        "A gnat sat on the gnome.",
-        "The gnat flew off.",
-        "The gnome did not care."
+        "Come here, pup!",
+        "Here is your bowl.",
+        "Here is your bed.",
+        "The pup ran here fast.",
+        "Good pup!"
       ]
     },
     {
-      "title": "The Sign",
+      "title": "The Storm",
       "lines": [
-        "We made a sign.",
-        "It said, Bake Sale!",
-        "We sign our names.",
-        "Kids came to the sale.",
-        "Our sign worked!"
+        "A severe storm is near.",
+        "Come in here.",
+        "We sit here and wait.",
+        "The storm went past.",
+        "We are safe here."
       ]
     },
     {
-      "title": "The Dog",
+      "title": "Here and There",
       "lines": [
-        "My dog likes to gnaw.",
-        "She can gnaw a bone.",
-        "She can gnaw a stick.",
-        "Do not gnaw my sock!",
-        "Bad dog!"
+        "Here is my cat.",
+        "There is my dog.",
+        "The cat is here.",
+        "The dog is there.",
+        "They are pals."
       ]
     }
   ],
   "dictation": {
     "sounds": [
-      "/n/",
-      "/g/",
-      "/ī/",
-      "/ā/",
-      "/ō/"
+      "/ear/",
+      "/h/",
+      "/v/",
+      "/s/",
+      "/r/"
     ],
     "words": [
-      "gnat",
-      "gnaw",
-      "sign",
-      "gnome",
-      "design"
+      "here",
+      "mere",
+      "severe",
+      "interfere",
+      "revere"
     ],
     "phrases": [
-      "a little gnat",
-      "gnaw a bone",
-      "stop at the sign",
-      "a garden gnome",
-      "sign your name",
-      "design a hat"
+      "come here",
+      "sit here",
+      "a severe storm",
+      "do not interfere",
+      "here is my hat",
+      "right here"
     ],
     "sentences": [
-      "A gnat is on my arm.",
-      "Stop at the sign.",
-      "Sign your name.",
-      "The gnome is in the garden."
+      "Come here.",
+      "Here is my hat.",
+      "It is a severe storm.",
+      "Do not interfere."
     ]
   },
   "sound_cards": [
     {
-      "card": "gn",
-      "sound": "/n/",
-      "key": "gnat"
+      "card": "ere",
+      "sound": "/ear/",
+      "key": "here"
     }
   ]
 }

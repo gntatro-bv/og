@@ -1,41 +1,41 @@
 {
   "num": 47,
   "slug": "Skill 47",
-  "skillId": "sk-ow-long-o",
-  "label": "Skill 47 · ow /ō/",
+  "skillId": "sk-ea-long-e",
+  "label": "Skill 47 · ea /ē/",
   "words": [
-    "snow",
-    "slow",
-    "low",
-    "bow",
-    "row",
-    "blow",
-    "crow",
-    "glow",
-    "bowl",
-    "mow",
-    "throw",
-    "window",
-    "pillow",
-    "tow",
-    "flow",
-    "grow",
-    "show",
-    "below",
-    "yellow",
-    "willow",
-    "shadow",
-    "follow",
-    "hollow",
-    "own",
-    "grown"
+    "sea",
+    "tea",
+    "team",
+    "beach",
+    "leaf",
+    "meat",
+    "seal",
+    "dream",
+    "peach",
+    "heat",
+    "bean",
+    "speak",
+    "eat",
+    "pea",
+    "each",
+    "reach",
+    "teach",
+    "beam",
+    "cream",
+    "scream",
+    "steam",
+    "stream",
+    "mean",
+    "clean",
+    "bead"
   ],
   "nonsense": [
-    "zow",
-    "frow",
-    "smow",
-    "trow",
-    "vlow"
+    "zeap",
+    "bleam",
+    "feak",
+    "sneat",
+    "preal"
   ],
   "red_words": [
     "I",
@@ -204,105 +204,105 @@
     "title": "Sort the Words",
     "groups": [
       [
-        "oa",
+        "ee",
         [
-          "boat",
-          "coat",
-          "road",
-          "soap"
+          "tree",
+          "feet",
+          "seed",
+          "sheep"
         ]
       ],
       [
-        "ow",
+        "ea",
         [
-          "snow",
-          "slow",
-          "blow",
-          "crow"
+          "sea",
+          "leaf",
+          "team",
+          "beach"
         ]
       ]
     ],
     "directions": "Cut out the words. Read each one. Glue it under its spelling."
   },
   "sentences": [
-    "The snow is cold.",
-    "The snail is slow.",
-    "The wind will blow.",
-    "A crow is on the post.",
-    "We row the boat.",
-    "Mow the lawn.",
-    "Throw it to me.",
-    "The bowl is on the mat.",
-    "The bed has a pillow.",
-    "Look at the window."
+    "We swim in the sea.",
+    "The seal can swim.",
+    "I eat a peach.",
+    "The leaf fell.",
+    "We are a team.",
+    "I had a dream.",
+    "The beach is hot.",
+    "Mom has tea.",
+    "I like beans.",
+    "Speak up!"
   ],
   "passages": [
     {
-      "title": "Snow",
+      "title": "The Beach",
       "lines": [
-        "It is cold. It will snow.",
-        "The snow is soft.",
-        "We throw snow at Dad.",
-        "We make a snowman.",
-        "Then we go inside."
+        "We went to the beach.",
+        "The sea is blue.",
+        "We swim in the sea.",
+        "We each eat a peach on the sand.",
+        "It was a fun day."
       ]
     },
     {
-      "title": "The Crow",
+      "title": "The Seal",
       "lines": [
-        "A crow sat on a post.",
-        "The wind will blow.",
-        "The crow did not go.",
-        "It sat by the window.",
-        "Then it went away, slow and low."
+        "A seal is in the sea.",
+        "The seal can swim fast.",
+        "It eats fish.",
+        "Then it naps on a rock in the heat.",
+        "What a happy seal!"
       ]
     },
     {
-      "title": "Row, Row",
+      "title": "The Team",
       "lines": [
-        "We row the boat.",
-        "We row slow.",
-        "The sun is low.",
-        "It will glow on the lake.",
-        "Then we row home."
+        "We are a team.",
+        "We play a game.",
+        "We run and jump.",
+        "Our team wins!",
+        "Then we eat a treat."
       ]
     }
   ],
   "dictation": {
     "sounds": [
-      "/ō/",
-      "/sn/",
-      "/sl/",
-      "/bl/",
-      "/kr/"
+      "/ē/",
+      "/s/",
+      "/l/",
+      "/t/",
+      "/b/"
     ],
     "words": [
-      "snow",
-      "slow",
-      "blow",
-      "crow",
-      "bowl"
+      "sea",
+      "leaf",
+      "team",
+      "beach",
+      "peach"
     ],
     "phrases": [
-      "cold snow",
-      "a slow snail",
-      "the wind will blow",
-      "a crow on the post",
-      "a big bowl",
-      "row the boat"
+      "swim in the sea",
+      "a green leaf",
+      "our team",
+      "a hot beach",
+      "eat a peach",
+      "a bad dream"
     ],
     "sentences": [
-      "The snow is cold.",
-      "The snail is slow.",
-      "We row the boat.",
-      "Throw it to me."
+      "We swim in the sea.",
+      "I eat a peach.",
+      "We are a team.",
+      "The beach is hot."
     ]
   },
   "sound_cards": [
     {
-      "card": "ow",
-      "sound": "/ō/",
-      "key": "snow"
+      "card": "ea",
+      "sound": "/ē/",
+      "key": "eagle"
     }
   ]
 }

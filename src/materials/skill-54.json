@@ -1,38 +1,41 @@
 {
   "num": 54,
   "slug": "Skill 54",
-  "skillId": "sk-ir",
-  "label": "Skill 54 · ir",
+  "skillId": "sk-er",
+  "label": "Skill 54 · er",
   "words": [
-    "bird",
-    "dirt",
-    "shirt",
-    "stir",
-    "third",
-    "skirt",
-    "birth",
-    "swirl",
-    "twirl",
-    "chirp",
-    "firm",
-    "thirty",
-    "birthday",
-    "sir",
-    "fir",
-    "first",
-    "smirk",
-    "dirty",
-    "thirteen",
-    "confirm",
-    "squirm",
-    "squirt"
+    "fern",
+    "term",
+    "herd",
+    "jerk",
+    "perch",
+    "clerk",
+    "stern",
+    "verb",
+    "butter",
+    "sister",
+    "winter",
+    "letter",
+    "hammer",
+    "dinner",
+    "summer",
+    "river",
+    "her",
+    "perk",
+    "after",
+    "better",
+    "number",
+    "finger",
+    "under",
+    "paper",
+    "monster"
   ],
   "nonsense": [
-    "zirt",
-    "blirp",
-    "fird",
-    "stirm",
-    "glirk"
+    "zern",
+    "blerp",
+    "ferd",
+    "sterm",
+    "plerk"
   ],
   "red_words": [
     "I",
@@ -205,105 +208,111 @@
     "title": "Sort the Words",
     "groups": [
       [
+        "ar",
+        [
+          "car",
+          "star",
+          "farm"
+        ]
+      ],
+      [
+        "or",
+        [
+          "corn",
+          "fork",
+          "horn"
+        ]
+      ],
+      [
         "er",
         [
           "her",
           "fern",
-          "herd",
-          "term"
-        ]
-      ],
-      [
-        "ir",
-        [
-          "bird",
-          "dirt",
-          "shirt",
-          "stir"
+          "herd"
         ]
       ]
     ],
-    "directions": "Cut out the words. Read each one. Glue it under its spelling of /er/."
+    "directions": "Cut out the words. Read each one. Glue it under the vowel sound."
   },
   "sentences": [
-    "The bird can chirp.",
-    "My shirt is red.",
-    "Stir the pot.",
-    "The pig is in the dirt.",
-    "I am third.",
-    "Her skirt is pink.",
-    "It is my birthday.",
-    "Twirl and spin.",
-    "Thirty kids came.",
-    "The dirt is firm."
+    "My sister is ten.",
+    "The fern is green.",
+    "It is winter.",
+    "We had dinner.",
+    "The herd ran.",
+    "I sent a letter.",
+    "The river is deep.",
+    "Hand me the hammer.",
+    "Spread the butter.",
+    "It is hot in summer."
   ],
   "passages": [
     {
-      "title": "The Bird",
+      "title": "Winter",
       "lines": [
-        "A bird sat on a branch.",
-        "The bird can chirp.",
-        "It hops in the dirt.",
-        "It finds a bug.",
-        "Then it is up in the sky."
+        "It is winter.",
+        "It is cold.",
+        "My sister and I play in the snow.",
+        "Then we go in for dinner.",
+        "We are warm inside."
       ]
     },
     {
-      "title": "My Birthday",
+      "title": "The Letter",
       "lines": [
-        "It is my birthday.",
-        "I have a new shirt.",
-        "Mom made a cake.",
-        "I am six!",
-        "We twirl and spin."
+        "I sent a letter to my sister.",
+        "She is far away.",
+        "The letter is long.",
+        "She will be glad.",
+        "I miss my sister."
       ]
     },
     {
-      "title": "The Dirt",
+      "title": "The Herd",
       "lines": [
-        "Fern dug in the dirt.",
-        "Her shirt is a mess.",
-        "The dirt is on her skirt too.",
-        "She will have a bath.",
-        "Then she is clean."
+        "A herd of cows ran.",
+        "They ran to the river.",
+        "The river was deep.",
+        "The cows did not swim.",
+        "They had a drink and went back."
       ]
     }
   ],
   "dictation": {
     "sounds": [
       "/er/",
-      "/b/",
-      "/d/",
-      "/sh/",
-      "/st/"
+      "/ar/",
+      "/or/",
+      "/s/",
+      "/w/"
     ],
     "words": [
-      "bird",
-      "dirt",
-      "shirt",
-      "stir",
-      "third"
+      "fern",
+      "winter",
+      "sister",
+      "dinner",
+      "letter"
     ],
     "phrases": [
-      "a little bird",
-      "a red shirt",
-      "in the dirt",
-      "stir the pot",
-      "my birthday",
-      "third in line"
+      "my sister",
+      "a green fern",
+      "in the winter",
+      "a long letter",
+      "the deep river",
+      "hot summer"
     ],
     "sentences": [
-      "The bird can chirp.",
-      "My shirt is red.",
-      "Stir the pot.",
-      "It is my birthday."
+      "My sister is ten.",
+      "It is winter.",
+      "We had dinner.",
+      "The river is deep."
     ]
   },
   "sound_cards": [
     {
-      "card": "ir",
+      "card": "er",
       "sound": "/er/",
-      "key": "bird"
+      "key": "fern"
     }
   ]
 }

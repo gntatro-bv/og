@@ -1,41 +1,40 @@
 {
   "num": 35,
   "slug": "Skill 35",
-  "skillId": "sk-ee",
-  "label": "Skill 35 · ee",
+  "skillId": "sk-y-long-e",
+  "label": "Skill 35 · y /ē/",
   "words": [
-    "tree",
-    "bee",
-    "feet",
-    "seed",
-    "week",
-    "sheep",
-    "jeep",
-    "free",
-    "deep",
-    "need",
-    "feel",
-    "meet",
-    "teeth",
-    "sweet",
-    "street",
-    "see",
-    "three",
-    "green",
-    "queen",
-    "seen",
-    "sheet",
-    "keep",
-    "sleep",
-    "heel",
-    "feed"
+    "baby",
+    "happy",
+    "puppy",
+    "candy",
+    "sunny",
+    "lady",
+    "pony",
+    "windy",
+    "bunny",
+    "silly",
+    "muddy",
+    "jelly",
+    "penny",
+    "fifty",
+    "funny",
+    "belly",
+    "sandy",
+    "dusty",
+    "rusty",
+    "foggy",
+    "tiny",
+    "pity",
+    "study",
+    "twenty"
   ],
   "nonsense": [
-    "zeet",
-    "bleem",
-    "cheet",
-    "sheek",
-    "fleep"
+    "bompy",
+    "sniddy",
+    "lafy",
+    "tuppy",
+    "grenty"
   ],
   "red_words": [
     "I",
@@ -187,105 +186,105 @@
     "title": "Sort the Words",
     "groups": [
       [
-        "short e",
+        "y as in my",
         [
-          "bed",
-          "pet",
-          "step",
-          "red"
+          "my",
+          "by",
+          "fly",
+          "sky"
         ]
       ],
       [
-        "ee",
+        "y as in baby",
         [
-          "bee",
-          "feet",
-          "seed",
-          "sheep"
+          "baby",
+          "happy",
+          "puppy",
+          "candy"
         ]
       ]
     ],
-    "directions": "Cut out the words. Read each one. Glue it under the vowel sound."
+    "directions": "Cut out the words. Read each one. Glue it under the sound y makes."
   },
   "sentences": [
-    "The bee is on the tree.",
-    "I see three sheep.",
-    "Wipe the mud off my feet.",
-    "We need a seed.",
-    "The pond is deep.",
-    "Meet me by the tree.",
-    "I brush my teeth.",
-    "The candy is sweet.",
-    "We will go next week.",
-    "The jeep is on the street."
+    "The baby is happy.",
+    "The puppy is muddy.",
+    "It is sunny.",
+    "I have a penny.",
+    "The pony is silly.",
+    "We had candy.",
+    "It is windy.",
+    "The bunny can hop.",
+    "The lady has a puppy.",
+    "My jelly is red."
   ],
   "passages": [
     {
-      "title": "The Bee",
+      "title": "The Puppy",
       "lines": [
-        "A bee is in the tree.",
-        "The bee likes sweet things.",
-        "The bee will fly to me.",
-        "I feel the bee on my hand!",
-        "Then the bee went back to the tree."
+        "Sally has a puppy.",
+        "The puppy is silly.",
+        "It ran in the mud.",
+        "Now the puppy is muddy!",
+        "Sally will scrub the puppy."
       ]
     },
     {
-      "title": "The Sheep",
+      "title": "Sunny and Windy",
       "lines": [
-        "Three sheep are in the pen.",
-        "They need to eat.",
-        "We feed the sheep.",
-        "The sheep are happy.",
-        "See you next week, sheep!"
+        "It is sunny.",
+        "It is windy too.",
+        "We fly a kite.",
+        "The kite is up in the sky.",
+        "We are so happy."
       ]
     },
     {
-      "title": "The Seed",
+      "title": "The Pony",
       "lines": [
-        "I have a seed.",
-        "I dig a deep hole.",
-        "I put the seed in the hole.",
-        "The seed will need sun.",
-        "Soon it will be a tree!"
+        "A lady has a pony.",
+        "The pony is little.",
+        "The pony likes candy.",
+        "The lady has a bun for it.",
+        "The pony is happy."
       ]
     }
   ],
   "dictation": {
     "sounds": [
       "/ē/",
-      "/ĕ/",
-      "/f/",
-      "/sh/",
-      "/th/"
+      "/ī/",
+      "/p/",
+      "/n/",
+      "/h/"
     ],
     "words": [
-      "bee",
-      "tree",
-      "feet",
-      "seed",
-      "sheep"
+      "baby",
+      "happy",
+      "puppy",
+      "candy",
+      "sunny"
     ],
     "phrases": [
-      "three sheep",
-      "a sweet bee",
-      "wipe my feet",
-      "a deep hole",
-      "meet me",
-      "next week"
+      "a happy baby",
+      "a muddy puppy",
+      "so sunny",
+      "a silly pony",
+      "a penny",
+      "a windy hill"
     ],
     "sentences": [
-      "The bee is on the tree.",
-      "Wipe the mud off my feet.",
-      "We need a seed.",
-      "I brush my teeth."
+      "The baby is happy.",
+      "It is sunny.",
+      "I have a penny.",
+      "The bunny can hop."
     ]
   },
   "sound_cards": [
     {
-      "card": "ee",
+      "card": "y",
       "sound": "/ē/",
-      "key": "tree"
+      "key": "baby"
     }
   ]
 }

@@ -18,7 +18,7 @@ describe('opening saved data', () => {
     expect(d.misses).toEqual([]);
     expect(d.sentences.length).toBeGreaterThan(0);
     expect(d.prefs.handwriting.sequence).toHaveLength(26);
-    expect(migrate(null).skills.length).toBe(97);
+    expect(migrate(null).skills.length).toBe(98);
     expect(migrate([1, 2]).students).toEqual([]);
   });
 
@@ -54,5 +54,39 @@ describe('opening saved data', () => {
     expect(looksLikeAppData({ foo: 1 })).toBe(false);
     expect(looksLikeAppData([])).toBe(false);
     expect(looksLikeAppData(null)).toBe(false);
+  });
+});
+
+describe('adding wh as skill 10', () => {
+  it('keeps every pointer on its skill and lists who was already past th', async () => {
+    const { migrate, needsWh, addWhSkill } = await import('./store');
+    const { sampleData } = await import('./seed');
+    const base = sampleData();
+    // Saved data from before wh: the 97 skills without it, numbered 1 to 97.
+    const old = base.skills.filter((s) => s.id !== 'sk-wh').map((s, i) => ({ ...s, position: i + 1 }));
+    expect(old.find((s) => s.id === 'sk-all')!.position).toBe(30);
+    const settings = (pointerSkillId: string) => ({ pointerSkillId, mode: 'through-pointer' as const, tickedSkillIds: [] });
+    const saved = {
+      ...base,
+      skills: old,
+      groups: [
+        { id: 'g1', name: 'Test group A', studentIds: [], settings: settings('sk-all') },
+        { id: 'g2', name: 'Test group B', studentIds: [], settings: settings('sk-sh') },
+      ],
+      students: [{ id: 's1', name: 'Test student', useOwnSettings: true, settings: settings('sk-initial-s-blends') }],
+    };
+    expect(needsWh(saved)).toBe(true);
+    const data = migrate(saved);
+    expect(data.skills).toHaveLength(98);
+    const at = (id: string) => data.skills.find((s) => s.id === id)!.position;
+    expect(at('sk-wh')).toBe(10);
+    expect(at('sk-initial-s-blends')).toBe(11);
+    expect(at('sk-all')).toBe(31);
+    expect(at('sk-ch-k')).toBe(98);
+    expect(data.groups[0].settings.pointerSkillId).toBe('sk-all');
+    expect(data.prefs.whAddedNotice).toEqual(['Test group A', 'Test student']);
+    // Running it again changes nothing.
+    expect(needsWh(data)).toBe(false);
+    expect(addWhSkill(data).pastWh).toEqual([]);
   });
 });

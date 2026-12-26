@@ -1,39 +1,36 @@
 {
   "num": 52,
   "slug": "Skill 52",
-  "skillId": "sk-ow-ou",
-  "label": "Skill 52 · ow /ou/",
+  "skillId": "sk-ea-short-e",
+  "label": "Skill 52 · ea /ĕ/",
   "words": [
-    "cow",
-    "town",
-    "owl",
-    "clown",
-    "crown",
-    "frown",
-    "gown",
-    "howl",
-    "plow",
-    "wow",
-    "growl",
-    "towel",
-    "how",
-    "now",
-    "vow",
-    "brow",
-    "chow",
-    "brown",
-    "down",
-    "drown",
-    "prowl",
-    "vowel",
-    "crowd"
+    "head",
+    "bread",
+    "dead",
+    "breath",
+    "sweat",
+    "thread",
+    "spread",
+    "heavy",
+    "ready",
+    "instead",
+    "dread",
+    "tread",
+    "deaf",
+    "death",
+    "health",
+    "wealth",
+    "threat",
+    "heaven",
+    "steady",
+    "meadow"
   ],
   "nonsense": [
-    "zowl",
-    "frowm",
-    "snowt",
-    "glowp",
-    "drowm"
+    "bleab",
+    "threap",
+    "zead",
+    "sweap",
+    "pread"
   ],
   "red_words": [
     "I",
@@ -174,8 +171,6 @@
     "before",
     "always",
     "friend",
-    "does",
-    "goes",
     "use",
     "which",
     "six",
@@ -206,106 +201,105 @@
     "title": "Sort the Words",
     "groups": [
       [
-        "ow as in snow",
+        "ea as in leaf",
         [
-          "snow",
-          "slow",
-          "blow",
-          "crow"
+          "sea",
+          "leaf",
+          "team",
+          "beach"
         ]
       ],
       [
-        "ow as in cow",
+        "ea as in head",
         [
-          "cow",
-          "owl",
-          "clown",
-          "crown"
+          "head",
+          "bread",
+          "thread",
+          "spread"
         ]
       ]
     ],
-    "directions": "Cut out the words. Read each one. Glue it under the sound ow makes."
+    "directions": "Cut out the words. Read each one. Glue it under the sound ea makes."
   },
   "sentences": [
-    "The cow is brown.",
-    "An owl can see at night.",
-    "The clown is funny.",
-    "The king has a crown.",
-    "The dog will growl.",
-    "Wow!",
-    "We went to town.",
-    "Do not frown.",
-    "Dry off with a towel.",
-    "The wolf can howl."
+    "I have a hat on my head.",
+    "We eat bread.",
+    "Spread the jam.",
+    "The box is heavy.",
+    "Are you ready?",
+    "Take a deep breath.",
+    "I need a thread.",
+    "Sit by me instead.",
+    "The plant is dead.",
+    "I sweat in the heat."
   ],
   "passages": [
     {
-      "title": "The Owl",
+      "title": "The Bread",
       "lines": [
-        "An owl sat on a branch.",
-        "It is night.",
-        "The owl can see in the dark.",
-        "Now the owl will fly down.",
-        "It hunts for a snack.",
-        "Wow, what an owl!"
+        "Mom made bread.",
+        "I spread jam on the bread.",
+        "It is so good.",
+        "I eat it all.",
+        "Now I am full."
       ]
     },
     {
-      "title": "The Clown",
+      "title": "Ready",
       "lines": [
-        "A clown came to town.",
-        "The clown has a crown.",
-        "The clown fell down!",
-        "The kids did not frown.",
-        "They had fun with the clown."
+        "Are you ready?",
+        "Put the hat on my head.",
+        "Take a deep breath.",
+        "Ready, set, go!",
+        "We run fast."
       ]
     },
     {
-      "title": "The Cow",
+      "title": "The Heavy Box",
       "lines": [
-        "A brown cow is on the farm.",
-        "The cow eats hay.",
-        "How now, brown cow!",
-        "The cow naps in the hay.",
-        "It is a happy cow."
+        "The box is heavy.",
+        "I cannot lift it.",
+        "Dad will help.",
+        "We lift it with all our might.",
+        "Then we rest."
       ]
     }
   ],
   "dictation": {
     "sounds": [
-      "/ou/",
-      "/ō/",
-      "/k/",
-      "/kl/",
-      "/kr/"
+      "/ĕ/",
+      "/ē/",
+      "/h/",
+      "/br/",
+      "/thr/"
     ],
     "words": [
-      "cow",
-      "owl",
-      "clown",
-      "crown",
-      "town"
+      "head",
+      "bread",
+      "thread",
+      "heavy",
+      "ready"
     ],
     "phrases": [
-      "a brown cow",
-      "an owl at night",
-      "a funny clown",
-      "a gold crown",
-      "went to town",
-      "fell down"
+      "on my head",
+      "spread the jam",
+      "a heavy box",
+      "are you ready",
+      "a deep breath",
+      "a red thread"
     ],
     "sentences": [
-      "The cow is brown.",
-      "The clown is funny.",
-      "Do not frown.",
-      "We went to town."
+      "We eat bread.",
+      "Spread the jam.",
+      "The box is heavy.",
+      "Are you ready?"
     ]
   },
   "sound_cards": [
     {
-      "card": "ow",
-      "sound": "/ou/",
-      "key": "cow"
+      "card": "ea",
+      "sound": "/ĕ/",
+      "key": "bread"
     }
   ]
 }

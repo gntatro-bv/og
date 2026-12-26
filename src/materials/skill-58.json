@@ -1,41 +1,41 @@
 {
   "num": 58,
   "slug": "Skill 58",
-  "skillId": "sk-ed-t",
-  "label": "Skill 58 · -ed /t/",
+  "skillId": "sk-ed-d",
+  "label": "Skill 58 · -ed /d/",
   "words": [
-    "kicked",
-    "packed",
-    "fixed",
-    "mixed",
-    "missed",
-    "camped",
-    "dressed",
-    "locked",
-    "rushed",
-    "crashed",
-    "jumped",
-    "bumped",
-    "dumped",
-    "pumped",
-    "helped",
-    "gulped",
-    "asked",
-    "masked",
-    "picked",
-    "rocked",
-    "parked",
-    "marked",
-    "barked",
-    "kissed",
-    "passed"
+    "played",
+    "rained",
+    "filled",
+    "yelled",
+    "farmed",
+    "spilled",
+    "cleaned",
+    "turned",
+    "curled",
+    "stayed",
+    "snowed",
+    "sailed",
+    "buzzed",
+    "slowed",
+    "owned",
+    "gained",
+    "trained",
+    "dreamed",
+    "seemed",
+    "spelled",
+    "called",
+    "rolled",
+    "mailed",
+    "boiled",
+    "joined"
   ],
   "nonsense": [
-    "blicked",
-    "zasked",
-    "frosked",
-    "snimped",
-    "glushed"
+    "blained",
+    "zelled",
+    "zailed",
+    "snowled",
+    "glurned"
   ],
   "red_words": [
     "I",
@@ -214,111 +214,105 @@
     "title": "Sort the Words",
     "groups": [
       [
-        "/əd/",
+        "-ed says /əd/",
         [
           "planted",
           "landed",
-          "rested"
+          "rested",
+          "melted"
         ]
       ],
       [
-        "/d/",
+        "-ed says /d/",
         [
           "played",
+          "rained",
           "filled",
-          "rained"
-        ]
-      ],
-      [
-        "/t/",
-        [
-          "jumped",
-          "kicked",
-          "packed"
+          "yelled"
         ]
       ]
     ],
     "directions": "Cut out the words. Read each one. Glue it under the sound -ed makes."
   },
   "sentences": [
-    "We jumped on the bed.",
-    "He kicked the can.",
-    "We packed a lunch.",
-    "I fixed the bike.",
-    "She mixed the paint.",
-    "We camped by the lake.",
-    "The bus parked.",
-    "The frog jumped.",
-    "I locked the gate.",
-    "We rushed home."
+    "We played a game.",
+    "It rained all day.",
+    "I filled the cup.",
+    "She yelled, “Stop!”",
+    "Mom called.",
+    "He spilled the milk.",
+    "We stayed home.",
+    "It snowed.",
+    "The boat sailed.",
+    "I turned left."
   ],
   "passages": [
     {
-      "title": "Camping",
+      "title": "Rain",
       "lines": [
-        "We camped by the lake.",
-        "We packed a tent.",
-        "Dad fixed the tent.",
-        "We jumped in the lake.",
-        "Then we rested."
+        "It rained all day.",
+        "We stayed inside.",
+        "We played a game.",
+        "Then the sun came out.",
+        "We had to smile."
       ]
     },
     {
-      "title": "The Frog",
+      "title": "The Spill",
       "lines": [
-        "A frog jumped by.",
-        "It landed on a log.",
-        "Then it sat.",
-        "I asked, Where is it?",
-        "It jumped into the pond."
+        "I filled my cup.",
+        "Then I spilled it!",
+        "Mom cleaned it up.",
+        "I yelled, “Sorry!”",
+        "Mom gave me a hug."
       ]
     },
     {
-      "title": "The Bike",
+      "title": "Snow",
       "lines": [
-        "My bike was stuck.",
-        "Dad helped me.",
-        "He fixed the chain.",
-        "I thanked Dad.",
-        "Then I rushed to the park."
+        "It snowed.",
+        "We played in the snow.",
+        "Then Mom called us.",
+        "We stayed inside.",
+        "It was fun."
       ]
     }
   ],
   "dictation": {
     "sounds": [
-      "/t/",
       "/d/",
       "/əd/",
-      "/k/",
-      "/p/"
+      "/ā/",
+      "/l/",
+      "/m/"
     ],
     "words": [
-      "kicked",
-      "packed",
-      "fixed",
-      "camped",
-      "locked"
+      "played",
+      "rained",
+      "filled",
+      "yelled",
+      "spilled"
     ],
     "phrases": [
-      "we jumped",
-      "he kicked it",
-      "packed a lunch",
-      "Dad fixed it",
-      "we camped",
-      "the bus parked"
+      "we played",
+      "it rained",
+      "I filled it",
+      "she called",
+      "we stayed home",
+      "it snowed"
     ],
     "sentences": [
-      "We packed a lunch.",
-      "I fixed the bike.",
-      "The frog jumped.",
-      "We rushed home."
+      "We played a game.",
+      "It rained all day.",
+      "I filled the cup.",
+      "We stayed home."
     ]
   },
   "sound_cards": [
     {
       "card": "-ed",
-      "sound": "/t/",
-      "key": "jumped"
+      "sound": "/d/",
+      "key": "played"
     }
   ]
 }

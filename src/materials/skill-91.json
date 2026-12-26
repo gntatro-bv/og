@@ -1,33 +1,30 @@
 {
   "num": 91,
   "slug": "Skill 91",
-  "skillId": "sk-ei",
-  "label": "Skill 91 · ei /ē/",
+  "skillId": "sk-ea-long-a",
+  "label": "Skill 91 · ea /ā/",
   "words": [
-    "ceiling",
-    "receive",
-    "deceive",
-    "seize",
-    "either",
-    "neither",
-    "protein",
-    "receipt",
-    "receiver",
-    "deceiver",
-    "conceive",
-    "conceited",
-    "perceive",
-    "seizure",
-    "caffeine",
-    "deceit",
-    "conceit"
+    "great",
+    "break",
+    "steak",
+    "breakfast",
+    "daybreak",
+    "greatest",
+    "greater",
+    "greatly",
+    "breaking",
+    "breakable",
+    "outbreak",
+    "steakhouse",
+    "greatness",
+    "yea"
   ],
   "nonsense": [
-    "zeive",
-    "bleim",
-    "freize",
-    "pleish",
-    "geid"
+    "zeak",
+    "zreak",
+    "smeak",
+    "vreak",
+    "pleak"
   ],
   "red_words": [
     "I",
@@ -233,105 +230,111 @@
     "title": "Sort the Words",
     "groups": [
       [
-        "ie says /ē/",
+        "ea as in leaf",
         [
-          "field",
-          "chief",
-          "thief",
-          "shield"
+          "sea",
+          "leaf",
+          "team"
         ]
       ],
       [
-        "ei says /ē/",
+        "ea as in head",
         [
-          "ceiling",
-          "receive",
-          "seize",
-          "either"
+          "head",
+          "bread",
+          "spread"
+        ]
+      ],
+      [
+        "ea as in steak",
+        [
+          "great",
+          "break",
+          "steak"
         ]
       ]
     ],
-    "directions": "Cut out the words. Read each one. Glue it under its spelling of /ē/."
+    "directions": "Cut out the words. Read each one. Glue it under the sound ea makes."
   },
   "sentences": [
-    "Look at the ceiling.",
-    "I will receive a letter.",
-    "Seize the day!",
-    "I like either one.",
-    "Neither cat is mine.",
-    "Eat your protein.",
-    "Keep the receipt.",
-    "Do not deceive me.",
-    "The ceiling is high.",
-    "Did you receive my note?"
+    "That is great!",
+    "Do not break the cup.",
+    "We had steak.",
+    "Eat your breakfast.",
+    "We had a great time.",
+    "Take a break.",
+    "The sun came up at daybreak.",
+    "It is the greatest day.",
+    "I will not break it.",
+    "Steak is a great meal."
   ],
   "passages": [
     {
-      "title": "The Ceiling",
+      "title": "Breakfast",
       "lines": [
-        "A bug is on the ceiling.",
-        "It is up high.",
-        "Neither Mom nor Dad can reach it.",
-        "I use a broom.",
-        "The bug flew out the window."
+        "We had a great breakfast.",
+        "We had eggs and steak.",
+        "I ate it all.",
+        "Then we took a break.",
+        "It was great!"
       ]
     },
     {
-      "title": "The Letter",
+      "title": "The Cup",
       "lines": [
-        "I will receive a letter.",
-        "It came today!",
-        "It is from my grandma.",
-        "She sent a card.",
-        "I will write back."
+        "I have a red cup.",
+        "Do not break it!",
+        "Oops! I did break it.",
+        "Mom said, “It is okay.”",
+        "We will fix it."
       ]
     },
     {
-      "title": "Either One",
+      "title": "Daybreak",
       "lines": [
-        "Do you want the red cup or the blue cup?",
-        "Either one is fine.",
-        "Neither one is big.",
-        "I pick the red one.",
-        "Seize the cup!"
+        "We woke up at daybreak.",
+        "The sky was pink.",
+        "It was a great sight.",
+        "We had a big breakfast.",
+        "Then we went on a hike."
       ]
     }
   ],
   "dictation": {
     "sounds": [
+      "/ā/",
       "/ē/",
-      "/s/",
-      "/z/",
-      "/th/",
-      "/r/"
+      "/ĕ/",
+      "/br/",
+      "/st/"
     ],
     "words": [
-      "ceiling",
-      "receive",
-      "seize",
-      "either",
-      "neither"
+      "great",
+      "break",
+      "steak",
+      "breakfast",
+      "daybreak"
     ],
     "phrases": [
-      "on the ceiling",
-      "receive a letter",
-      "seize the day",
-      "either one",
-      "neither one",
-      "keep the receipt"
+      "a great day",
+      "take a break",
+      "a big steak",
+      "eat breakfast",
+      "at daybreak",
+      "the greatest"
     ],
     "sentences": [
-      "Look at the ceiling.",
-      "I will receive a letter.",
-      "Seize the day!",
-      "Keep the receipt."
+      "That is great!",
+      "Do not break the cup.",
+      "We had steak.",
+      "Eat your breakfast."
     ]
   },
   "sound_cards": [
     {
-      "card": "ei",
-      "sound": "/ē/",
-      "key": "ceiling"
+      "card": "ea",
+      "sound": "/ā/",
+      "key": "steak"
     }
   ]
 }

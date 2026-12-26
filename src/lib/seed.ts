@@ -9,9 +9,10 @@ type SeedSkill = [id: string, name: string, category: SkillCategory, graphemes: 
 
 // Garrett's scope and sequence: Colleen Zink's version of the 95% Phonics
 // sequence (digraphs before blends), revised Fall 2025, file dated 4-22-26.
-// Numbered to match his 97 skill folders in Drive (Dec 2026 choice): the first
+// Numbered to match his skill folders in Drive (Dec 2026 choice): the first
 // 26 letters come in his five bundles, the PDF's repeat qu (#39) and
 // "x in final position" (#40) are left out, and Wild Old Words is two skills.
+// Dec 26, 2026: he added wh /w/ as skill 10, after th, so there are 98 skills.
 // Names otherwise follow the PDF. A grapheme gets its card the first time it is taught;
 // later skills that add a sound to the same spelling (ea, ow, y, -ed, ch...)
 // have no card of their own, so the drill shows each spelling once.
@@ -27,10 +28,11 @@ const SAMPLE_SEQUENCE: SeedSkill[] = [
   ['ch', 'ch /ch/', 'digraph', ['ch']],
   ['sh', 'sh /sh/', 'digraph', ['sh']],
   ['th', 'th /th/ unvoiced & /th/ voiced', 'digraph', ['th']],
+  ['wh', 'wh /w/', 'digraph', ['wh']],
   ['initial-s-blends', 'initial s-blends', 'blend', []],
   ['final-s-blends', 'final s-blends', 'blend', []],
   ['initial-l-blends', 'initial l-blends', 'blend', []],
-  ['final-l-blends', 'final l-blends', 'blend', []],
+  ['final-l-blends', 'Final Blends', 'blend', []],
   ['initial-r-blends', 'initial r-blends', 'blend', []],
   ['initial-3-blends', 'initial 3-letter blends', 'blend', []],
   ['ck', 'ck /k/ (LSRASV generalization)', 'digraph', ['ck']],

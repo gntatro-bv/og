@@ -1,34 +1,35 @@
 {
   "num": 42,
   "slug": "Skill 42",
-  "skillId": "sk-au",
-  "label": "Skill 42 · au",
+  "skillId": "sk-oi",
+  "label": "Skill 42 · oi",
   "words": [
-    "haul",
-    "fault",
-    "launch",
-    "pause",
-    "cause",
-    "vault",
-    "haunt",
-    "maul",
-    "clause",
-    "laundry",
-    "auto",
-    "taunt",
-    "flaunt",
-    "gaudy",
-    "fraud",
-    "sauna",
-    "default",
-    "exhaust"
+    "oil",
+    "coin",
+    "boil",
+    "soil",
+    "foil",
+    "join",
+    "point",
+    "spoil",
+    "coil",
+    "moist",
+    "joint",
+    "toil",
+    "broil",
+    "loin",
+    "hoist",
+    "void",
+    "noise",
+    "toilet",
+    "oink"
   ],
   "nonsense": [
-    "glaut",
-    "zaun",
-    "fraum",
-    "blaup",
-    "snaul"
+    "zoin",
+    "ploit",
+    "voil",
+    "broist",
+    "moip"
   ],
   "red_words": [
     "I",
@@ -190,105 +191,105 @@
     "title": "Sort the Words",
     "groups": [
       [
-        "ai",
+        "oa",
         [
-          "rain",
-          "tail",
-          "mail",
-          "paint"
+          "boat",
+          "coat",
+          "road",
+          "soap"
         ]
       ],
       [
-        "au",
+        "oi",
         [
-          "haul",
-          "fault",
-          "pause",
-          "vault"
+          "coin",
+          "oil",
+          "soil",
+          "boil"
         ]
       ]
     ],
     "directions": "Cut out the words. Read each one. Glue it under the vowel sound."
   },
   "sentences": [
-    "Haul the box.",
-    "It is not my fault.",
-    "Paul has a dog.",
-    "Pause the song.",
-    "Launch the ship.",
-    "The vault is shut.",
-    "We will haul the junk.",
-    "It is hot in August.",
-    "What is the cause?",
-    "Paul and I launch a rocket."
+    "I have a coin.",
+    "Put the plant in the soil.",
+    "Put it in foil.",
+    "Join us!",
+    "Point to the coin.",
+    "The snake can coil.",
+    "Do not spoil it.",
+    "Oil the bike.",
+    "The soil is moist.",
+    "We will boil the eggs."
   ],
   "passages": [
     {
-      "title": "The Rocket",
+      "title": "The Coin",
       "lines": [
-        "Paul has a rocket.",
-        "We will launch it.",
-        "Pause! Wait for me.",
-        "Three, two, one!",
-        "The rocket went up high."
+        "Jake has a coin.",
+        "It is a shiny coin.",
+        "He will put the coin in the bank.",
+        "Then he will have a lot of coins.",
+        "Jake is glad."
       ]
     },
     {
-      "title": "The Haul",
+      "title": "The Plant",
       "lines": [
-        "We had to haul a big box.",
-        "The box had junk in it.",
-        "It was hot in August.",
-        "We had to pause and rest.",
-        "Then we went on."
+        "I have a seed.",
+        "I put it in the soil.",
+        "The soil is moist.",
+        "Soon it is a plant!",
+        "I point at the plant."
       ]
     },
     {
-      "title": "The Vault",
+      "title": "The Snake",
       "lines": [
-        "A vault is in the bank.",
-        "The vault is shut.",
-        "The gold is in the vault.",
-        "Paul can unlock the vault.",
-        "Then he can see the gold."
+        "A snake is on the rock.",
+        "It can coil up.",
+        "It is not a bad snake.",
+        "Do not poke it.",
+        "Let it rest."
       ]
     }
   ],
   "dictation": {
     "sounds": [
-      "/aw/",
-      "/h/",
+      "/oi/",
+      "/k/",
+      "/n/",
       "/l/",
-      "/p/",
-      "/z/"
+      "/s/"
     ],
     "words": [
-      "haul",
-      "fault",
-      "pause",
-      "launch",
-      "vault"
+      "coin",
+      "oil",
+      "soil",
+      "boil",
+      "point"
     ],
     "phrases": [
-      "haul the box",
-      "not my fault",
-      "pause and rest",
-      "launch a rocket",
-      "in August",
-      "the bank vault"
+      "a shiny coin",
+      "in the soil",
+      "in the foil",
+      "join us",
+      "point to it",
+      "boil the eggs"
     ],
     "sentences": [
-      "Haul the box.",
-      "It is not my fault.",
-      "Pause the song.",
-      "The vault is shut."
+      "I have a coin.",
+      "Put it in foil.",
+      "Join us!",
+      "The soil is moist."
     ]
   },
   "sound_cards": [
     {
-      "card": "au",
-      "sound": "/aw/",
-      "key": "haul"
+      "card": "oi",
+      "sound": "/oi/",
+      "key": "oil"
     }
   ]
 }

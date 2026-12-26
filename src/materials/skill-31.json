@@ -1,41 +1,32 @@
 {
   "num": 31,
   "slug": "Skill 31",
-  "skillId": "sk-open-syllable",
-  "label": "Skill 31 · Open Syllable",
+  "skillId": "sk-all",
+  "label": "Skill 31 · -all",
   "words": [
-    "music",
-    "item",
-    "unit",
-    "silent",
-    "moment",
-    "motel",
-    "total",
-    "solo",
-    "tuba",
-    "he",
-    "me",
-    "she",
-    "we",
-    "be",
-    "go",
-    "so",
-    "no",
-    "hi",
-    "robot",
-    "hotel",
-    "pilot",
-    "tulip",
-    "basic",
-    "even",
-    "open"
+    "all",
+    "ball",
+    "call",
+    "fall",
+    "hall",
+    "mall",
+    "tall",
+    "wall",
+    "gall",
+    "small",
+    "stall",
+    "squall",
+    "install",
+    "baseball",
+    "pitfall",
+    "windfall"
   ],
   "nonsense": [
-    "robid",
-    "tupin",
-    "sopet",
-    "nemid",
-    "lofun"
+    "zall",
+    "vall",
+    "frall",
+    "jall",
+    "plall"
   ],
   "red_words": [
     "I",
@@ -158,11 +149,6 @@
     "call",
     "cold",
     "sing",
-    "five",
-    "gave",
-    "made",
-    "write",
-    "why",
     "six",
     "seven",
     "eight",
@@ -175,120 +161,112 @@
     "full",
     "people",
     "cut",
-    "kind",
-    "try",
-    "today"
+    "kind"
   ],
   "sort": {
     "title": "Sort the Words",
     "groups": [
       [
-        "closed",
+        "all",
         [
-          "hot",
-          "met",
-          "hit",
-          "cut"
+          "ball",
+          "call",
+          "fall",
+          "tall"
         ]
       ],
       [
-        "open",
+        "short a",
         [
-          "go",
-          "me",
-          "hi",
-          "so"
+          "bat",
+          "cap",
+          "ham",
+          "tan"
         ]
       ]
     ],
-    "directions": "Cut out the words. Read each one. Glue it under closed or open."
+    "directions": "Cut out the words. Read each one. Glue it under the vowel sound."
   },
   "sentences": [
-    "The robot can go.",
-    "She is a pilot.",
-    "We met at the hotel.",
-    "Open the box.",
-    "The tulip is red.",
-    "He is a student.",
-    "Try the bacon.",
-    "Why is it so humid?",
-    "Today we can play music.",
-    "The pond is frozen."
+    "Call me at home.",
+    "The ball is small.",
+    "Do not fall!",
+    "The wall is tall.",
+    "We went to the mall.",
+    "All of us can play baseball.",
+    "Thank you for the ball.",
+    "Sing in the hall.",
+    "It is cold in the hall.",
+    "The colt is in the stall."
   ],
   "passages": [
     {
-      "title": "The Robot",
+      "title": "Baseball",
       "lines": [
-        "Max has a robot.",
-        "The robot can go and stop.",
-        "It can play music.",
-        "It can open a box.",
-        "Max likes his robot."
+        "We play baseball.",
+        "I hit the ball.",
+        "The ball went over the wall!",
+        "All the kids ran.",
+        "Then we had a small snack."
       ]
     },
     {
-      "title": "The Pilot",
+      "title": "The Tall Wall",
       "lines": [
-        "She is a pilot.",
-        "She can fly a jet.",
-        "She went to a hotel.",
-        "Then she went home.",
-        "Why is she a pilot?",
-        "She likes to fly!"
+        "The wall is tall.",
+        "A small cat is on the wall.",
+        "Will it fall?",
+        "Call the cat!",
+        "The cat jumps down.",
+        "It did not fall."
       ]
     },
     {
-      "title": "The Tulip",
+      "title": "The Mall",
       "lines": [
-        "I have a tulip.",
-        "It is red.",
-        "It is open.",
-        "It is in the sun.",
-        "The sun is hot and humid.",
-        "I give it a drink."
+        "We went to the mall.",
+        "The mall was big.",
+        "We went to all the shops.",
+        "I got a small ball.",
+        "Then we went home."
       ]
     }
   ],
   "dictation": {
     "sounds": [
-      "/ō/",
-      "/ē/",
-      "/ī/",
-      "/ū/",
-      "/ā/"
+      "/ŏl/",
+      "/ŏ/",
+      "/b/",
+      "/t/",
+      "/k/"
     ],
     "words": [
-      "robot",
-      "pilot",
-      "open",
-      "music",
-      "hotel"
+      "ball",
+      "call",
+      "tall",
+      "small",
+      "wall"
     ],
     "phrases": [
-      "a red tulip",
-      "open the box",
-      "the robot can go",
-      "she is a pilot",
-      "play music",
-      "a frozen pond"
+      "a small ball",
+      "call me",
+      "the tall wall",
+      "all of us",
+      "do not fall",
+      "in the hall"
     ],
     "sentences": [
-      "The robot can go.",
-      "She is a pilot.",
-      "Open the box.",
-      "Today we can play music."
+      "Call me at home.",
+      "The ball is small.",
+      "Do not fall!",
+      "The wall is tall."
     ]
   },
   "sound_cards": [
     {
-      "card": "open",
-      "sound": "ends with a vowel, long sound",
-      "key": "go"
-    },
-    {
-      "card": "V|CV",
-      "sound": "split after the vowel",
-      "key": "ro|bot"
+      "card": "all",
+      "sound": "/ŏl/",
+      "key": "ball"
     }
   ]
 }

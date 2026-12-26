@@ -4,7 +4,7 @@
 // comes through as tab-separated text), or picks a .csv file. The first row
 // names the columns:
 //   word      (required) the word itself
-//   skill     optional: the skill number (1-97) or name it practises
+//   skill     optional: the skill number (1-98) or name it practises
 //   tags      optional: characteristics, separated by commas
 //   anything else becomes a characteristic too:
 //     - an "x", "yes" or "true" in a column named "red word" adds the tag "red word"

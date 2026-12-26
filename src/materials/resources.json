@@ -345,8 +345,8 @@
     },
     {
       "num": 10,
-      "skillId": "sk-initial-s-blends",
-      "label": "Skill 10 \u00b7 Initial s-Blends",
+      "skillId": "sk-wh",
+      "label": "Skill 10 \u00b7 wh /w/",
       "files": {
         "sound-cards": "materials/skill-10/sound-cards.pdf",
         "word-cards": "materials/skill-10/word-cards.pdf",
@@ -371,8 +371,8 @@
     },
     {
       "num": 11,
-      "skillId": "sk-final-s-blends",
-      "label": "Skill 11 \u00b7 Final s-Blends",
+      "skillId": "sk-initial-s-blends",
+      "label": "Skill 11 \u00b7 Initial s-Blends",
       "files": {
         "sound-cards": "materials/skill-11/sound-cards.pdf",
         "word-cards": "materials/skill-11/word-cards.pdf",
@@ -397,8 +397,8 @@
     },
     {
       "num": 12,
-      "skillId": "sk-initial-l-blends",
-      "label": "Skill 12 \u00b7 Initial l-Blends",
+      "skillId": "sk-final-s-blends",
+      "label": "Skill 12 \u00b7 Final s-Blends",
       "files": {
         "sound-cards": "materials/skill-12/sound-cards.pdf",
         "word-cards": "materials/skill-12/word-cards.pdf",
@@ -423,8 +423,8 @@
     },
     {
       "num": 13,
-      "skillId": "sk-final-l-blends",
-      "label": "Skill 13 \u00b7 Final Blends",
+      "skillId": "sk-initial-l-blends",
+      "label": "Skill 13 \u00b7 Initial l-Blends",
       "files": {
         "sound-cards": "materials/skill-13/sound-cards.pdf",
         "word-cards": "materials/skill-13/word-cards.pdf",
@@ -449,8 +449,8 @@
     },
     {
       "num": 14,
-      "skillId": "sk-initial-r-blends",
-      "label": "Skill 14 \u00b7 Initial r-Blends",
+      "skillId": "sk-final-l-blends",
+      "label": "Skill 14 \u00b7 Final Blends",
       "files": {
         "sound-cards": "materials/skill-14/sound-cards.pdf",
         "word-cards": "materials/skill-14/word-cards.pdf",
@@ -475,8 +475,8 @@
     },
     {
       "num": 15,
-      "skillId": "sk-initial-3-blends",
-      "label": "Skill 15 \u00b7 Initial 3-Letter Blends",
+      "skillId": "sk-initial-r-blends",
+      "label": "Skill 15 \u00b7 Initial r-Blends",
       "files": {
         "sound-cards": "materials/skill-15/sound-cards.pdf",
         "word-cards": "materials/skill-15/word-cards.pdf",
@@ -501,8 +501,8 @@
     },
     {
       "num": 16,
-      "skillId": "sk-ck",
-      "label": "Skill 16 \u00b7 ck",
+      "skillId": "sk-initial-3-blends",
+      "label": "Skill 16 \u00b7 Initial 3-Letter Blends",
       "files": {
         "sound-cards": "materials/skill-16/sound-cards.pdf",
         "word-cards": "materials/skill-16/word-cards.pdf",
@@ -527,8 +527,8 @@
     },
     {
       "num": 17,
-      "skillId": "sk-floss",
-      "label": "Skill 17 \u00b7 FLOSS Rule",
+      "skillId": "sk-ck",
+      "label": "Skill 17 \u00b7 ck",
       "files": {
         "sound-cards": "materials/skill-17/sound-cards.pdf",
         "word-cards": "materials/skill-17/word-cards.pdf",
@@ -553,8 +553,8 @@
     },
     {
       "num": 18,
-      "skillId": "sk-vc-cv",
-      "label": "Skill 18 \u00b7 VC/CV Syllable Division",
+      "skillId": "sk-floss",
+      "label": "Skill 18 \u00b7 FLOSS Rule",
       "files": {
         "sound-cards": "materials/skill-18/sound-cards.pdf",
         "word-cards": "materials/skill-18/word-cards.pdf",
@@ -579,8 +579,8 @@
     },
     {
       "num": 19,
-      "skillId": "sk-vcccv",
-      "label": "Skill 19 \u00b7 VCCCV Syllable Division",
+      "skillId": "sk-vc-cv",
+      "label": "Skill 19 \u00b7 VC/CV Syllable Division",
       "files": {
         "sound-cards": "materials/skill-19/sound-cards.pdf",
         "word-cards": "materials/skill-19/word-cards.pdf",
@@ -605,8 +605,8 @@
     },
     {
       "num": 20,
-      "skillId": "sk-a_e",
-      "label": "Skill 20 \u00b7 a-e",
+      "skillId": "sk-vcccv",
+      "label": "Skill 20 \u00b7 VCCCV Syllable Division",
       "files": {
         "sound-cards": "materials/skill-20/sound-cards.pdf",
         "word-cards": "materials/skill-20/word-cards.pdf",
@@ -631,8 +631,8 @@
     },
     {
       "num": 21,
-      "skillId": "sk-i_e",
-      "label": "Skill 21 \u00b7 i-e",
+      "skillId": "sk-a_e",
+      "label": "Skill 21 \u00b7 a-e",
       "files": {
         "sound-cards": "materials/skill-21/sound-cards.pdf",
         "word-cards": "materials/skill-21/word-cards.pdf",
@@ -657,8 +657,8 @@
     },
     {
       "num": 22,
-      "skillId": "sk-e_e",
-      "label": "Skill 22 \u00b7 e-e",
+      "skillId": "sk-i_e",
+      "label": "Skill 22 \u00b7 i-e",
       "files": {
         "sound-cards": "materials/skill-22/sound-cards.pdf",
         "word-cards": "materials/skill-22/word-cards.pdf",
@@ -683,8 +683,8 @@
     },
     {
       "num": 23,
-      "skillId": "sk-o_e",
-      "label": "Skill 23 \u00b7 o-e",
+      "skillId": "sk-e_e",
+      "label": "Skill 23 \u00b7 e-e",
       "files": {
         "sound-cards": "materials/skill-23/sound-cards.pdf",
         "word-cards": "materials/skill-23/word-cards.pdf",
@@ -709,8 +709,8 @@
     },
     {
       "num": 24,
-      "skillId": "sk-u_e",
-      "label": "Skill 24 \u00b7 u-e",
+      "skillId": "sk-o_e",
+      "label": "Skill 24 \u00b7 o-e",
       "files": {
         "sound-cards": "materials/skill-24/sound-cards.pdf",
         "word-cards": "materials/skill-24/word-cards.pdf",
@@ -735,8 +735,8 @@
     },
     {
       "num": 25,
-      "skillId": "sk-vce-syllable",
-      "label": "Skill 25 \u00b7 Vowel-Consonant-e Syllable",
+      "skillId": "sk-u_e",
+      "label": "Skill 25 \u00b7 u-e",
       "files": {
         "sound-cards": "materials/skill-25/sound-cards.pdf",
         "word-cards": "materials/skill-25/word-cards.pdf",
@@ -761,8 +761,8 @@
     },
     {
       "num": 26,
-      "skillId": "sk-ng",
-      "label": "Skill 26 \u00b7 ing, ang, ong, ung",
+      "skillId": "sk-vce-syllable",
+      "label": "Skill 26 \u00b7 Vowel-Consonant-e Syllable",
       "files": {
         "sound-cards": "materials/skill-26/sound-cards.pdf",
         "word-cards": "materials/skill-26/word-cards.pdf",
@@ -787,8 +787,8 @@
     },
     {
       "num": 27,
-      "skillId": "sk-nk",
-      "label": "Skill 27 \u00b7 ink, ank, onk, unk",
+      "skillId": "sk-ng",
+      "label": "Skill 27 \u00b7 ing, ang, ong, ung",
       "files": {
         "sound-cards": "materials/skill-27/sound-cards.pdf",
         "word-cards": "materials/skill-27/word-cards.pdf",
@@ -813,8 +813,8 @@
     },
     {
       "num": 28,
-      "skillId": "sk-wild-old-1",
-      "label": "Skill 28 \u00b7 Wild Old Words: ild, ind, old",
+      "skillId": "sk-nk",
+      "label": "Skill 28 \u00b7 ink, ank, onk, unk",
       "files": {
         "sound-cards": "materials/skill-28/sound-cards.pdf",
         "word-cards": "materials/skill-28/word-cards.pdf",
@@ -839,8 +839,8 @@
     },
     {
       "num": 29,
-      "skillId": "sk-wild-old-2",
-      "label": "Skill 29 \u00b7 Wild Old Words: olt, ost, oll",
+      "skillId": "sk-wild-old-1",
+      "label": "Skill 29 \u00b7 Wild Old Words: ild, ind, old",
       "files": {
         "sound-cards": "materials/skill-29/sound-cards.pdf",
         "word-cards": "materials/skill-29/word-cards.pdf",
@@ -865,8 +865,8 @@
     },
     {
       "num": 30,
-      "skillId": "sk-all",
-      "label": "Skill 30 \u00b7 -all",
+      "skillId": "sk-wild-old-2",
+      "label": "Skill 30 \u00b7 Wild Old Words: olt, ost, oll",
       "files": {
         "sound-cards": "materials/skill-30/sound-cards.pdf",
         "word-cards": "materials/skill-30/word-cards.pdf",
@@ -891,8 +891,8 @@
     },
     {
       "num": 31,
-      "skillId": "sk-open-syllable",
-      "label": "Skill 31 \u00b7 Open Syllable",
+      "skillId": "sk-all",
+      "label": "Skill 31 \u00b7 -all",
       "files": {
         "sound-cards": "materials/skill-31/sound-cards.pdf",
         "word-cards": "materials/skill-31/word-cards.pdf",
@@ -917,8 +917,8 @@
     },
     {
       "num": 32,
-      "skillId": "sk-y-long-i",
-      "label": "Skill 32 \u00b7 y /\u012b/",
+      "skillId": "sk-open-syllable",
+      "label": "Skill 32 \u00b7 Open Syllable",
       "files": {
         "sound-cards": "materials/skill-32/sound-cards.pdf",
         "word-cards": "materials/skill-32/word-cards.pdf",
@@ -943,8 +943,8 @@
     },
     {
       "num": 33,
-      "skillId": "sk-v-cv",
-      "label": "Skill 33 \u00b7 V/CV and VC/V Syllable Division",
+      "skillId": "sk-y-long-i",
+      "label": "Skill 33 \u00b7 y /\u012b/",
       "files": {
         "sound-cards": "materials/skill-33/sound-cards.pdf",
         "word-cards": "materials/skill-33/word-cards.pdf",
@@ -969,8 +969,8 @@
     },
     {
       "num": 34,
-      "skillId": "sk-y-long-e",
-      "label": "Skill 34 \u00b7 y /\u0113/",
+      "skillId": "sk-v-cv",
+      "label": "Skill 34 \u00b7 V/CV and VC/V Syllable Division",
       "files": {
         "sound-cards": "materials/skill-34/sound-cards.pdf",
         "word-cards": "materials/skill-34/word-cards.pdf",
@@ -995,8 +995,8 @@
     },
     {
       "num": 35,
-      "skillId": "sk-ee",
-      "label": "Skill 35 \u00b7 ee",
+      "skillId": "sk-y-long-e",
+      "label": "Skill 35 \u00b7 y /\u0113/",
       "files": {
         "sound-cards": "materials/skill-35/sound-cards.pdf",
         "word-cards": "materials/skill-35/word-cards.pdf",
@@ -1021,8 +1021,8 @@
     },
     {
       "num": 36,
-      "skillId": "sk-vowel-team-syllable",
-      "label": "Skill 36 \u00b7 Vowel Team Syllable",
+      "skillId": "sk-ee",
+      "label": "Skill 36 \u00b7 ee",
       "files": {
         "sound-cards": "materials/skill-36/sound-cards.pdf",
         "word-cards": "materials/skill-36/word-cards.pdf",
@@ -1047,8 +1047,8 @@
     },
     {
       "num": 37,
-      "skillId": "sk-igh",
-      "label": "Skill 37 \u00b7 igh",
+      "skillId": "sk-vowel-team-syllable",
+      "label": "Skill 37 \u00b7 Vowel Team Syllable",
       "files": {
         "sound-cards": "materials/skill-37/sound-cards.pdf",
         "word-cards": "materials/skill-37/word-cards.pdf",
@@ -1073,8 +1073,8 @@
     },
     {
       "num": 38,
-      "skillId": "sk-oa",
-      "label": "Skill 38 \u00b7 oa",
+      "skillId": "sk-igh",
+      "label": "Skill 38 \u00b7 igh",
       "files": {
         "sound-cards": "materials/skill-38/sound-cards.pdf",
         "word-cards": "materials/skill-38/word-cards.pdf",
@@ -1099,8 +1099,8 @@
     },
     {
       "num": 39,
-      "skillId": "sk-oe",
-      "label": "Skill 39 \u00b7 oe",
+      "skillId": "sk-oa",
+      "label": "Skill 39 \u00b7 oa",
       "files": {
         "sound-cards": "materials/skill-39/sound-cards.pdf",
         "word-cards": "materials/skill-39/word-cards.pdf",
@@ -1125,8 +1125,8 @@
     },
     {
       "num": 40,
-      "skillId": "sk-ai",
-      "label": "Skill 40 \u00b7 ai",
+      "skillId": "sk-oe",
+      "label": "Skill 40 \u00b7 oe",
       "files": {
         "sound-cards": "materials/skill-40/sound-cards.pdf",
         "word-cards": "materials/skill-40/word-cards.pdf",
@@ -1151,8 +1151,8 @@
     },
     {
       "num": 41,
-      "skillId": "sk-oi",
-      "label": "Skill 41 \u00b7 oi",
+      "skillId": "sk-ai",
+      "label": "Skill 41 \u00b7 ai",
       "files": {
         "sound-cards": "materials/skill-41/sound-cards.pdf",
         "word-cards": "materials/skill-41/word-cards.pdf",
@@ -1177,8 +1177,8 @@
     },
     {
       "num": 42,
-      "skillId": "sk-au",
-      "label": "Skill 42 \u00b7 au",
+      "skillId": "sk-oi",
+      "label": "Skill 42 \u00b7 oi",
       "files": {
         "sound-cards": "materials/skill-42/sound-cards.pdf",
         "word-cards": "materials/skill-42/word-cards.pdf",
@@ -1203,8 +1203,8 @@
     },
     {
       "num": 43,
-      "skillId": "sk-ay",
-      "label": "Skill 43 \u00b7 ay",
+      "skillId": "sk-au",
+      "label": "Skill 43 \u00b7 au",
       "files": {
         "sound-cards": "materials/skill-43/sound-cards.pdf",
         "word-cards": "materials/skill-43/word-cards.pdf",
@@ -1229,8 +1229,8 @@
     },
     {
       "num": 44,
-      "skillId": "sk-oy",
-      "label": "Skill 44 \u00b7 oy",
+      "skillId": "sk-ay",
+      "label": "Skill 44 \u00b7 ay",
       "files": {
         "sound-cards": "materials/skill-44/sound-cards.pdf",
         "word-cards": "materials/skill-44/word-cards.pdf",
@@ -1255,8 +1255,8 @@
     },
     {
       "num": 45,
-      "skillId": "sk-aw",
-      "label": "Skill 45 \u00b7 aw",
+      "skillId": "sk-oy",
+      "label": "Skill 45 \u00b7 oy",
       "files": {
         "sound-cards": "materials/skill-45/sound-cards.pdf",
         "word-cards": "materials/skill-45/word-cards.pdf",
@@ -1281,8 +1281,8 @@
     },
     {
       "num": 46,
-      "skillId": "sk-ea-long-e",
-      "label": "Skill 46 \u00b7 ea /\u0113/",
+      "skillId": "sk-aw",
+      "label": "Skill 46 \u00b7 aw",
       "files": {
         "sound-cards": "materials/skill-46/sound-cards.pdf",
         "word-cards": "materials/skill-46/word-cards.pdf",
@@ -1307,8 +1307,8 @@
     },
     {
       "num": 47,
-      "skillId": "sk-ow-long-o",
-      "label": "Skill 47 \u00b7 ow /\u014d/",
+      "skillId": "sk-ea-long-e",
+      "label": "Skill 47 \u00b7 ea /\u0113/",
       "files": {
         "sound-cards": "materials/skill-47/sound-cards.pdf",
         "word-cards": "materials/skill-47/word-cards.pdf",
@@ -1333,8 +1333,8 @@
     },
     {
       "num": 48,
-      "skillId": "sk-ar",
-      "label": "Skill 48 \u00b7 ar",
+      "skillId": "sk-ow-long-o",
+      "label": "Skill 48 \u00b7 ow /\u014d/",
       "files": {
         "sound-cards": "materials/skill-48/sound-cards.pdf",
         "word-cards": "materials/skill-48/word-cards.pdf",
@@ -1359,8 +1359,8 @@
     },
     {
       "num": 49,
-      "skillId": "sk-or",
-      "label": "Skill 49 \u00b7 or",
+      "skillId": "sk-ar",
+      "label": "Skill 49 \u00b7 ar",
       "files": {
         "sound-cards": "materials/skill-49/sound-cards.pdf",
         "word-cards": "materials/skill-49/word-cards.pdf",
@@ -1385,8 +1385,8 @@
     },
     {
       "num": 50,
-      "skillId": "sk-vowel-r-syllable",
-      "label": "Skill 50 \u00b7 Vowel-R Syllable",
+      "skillId": "sk-or",
+      "label": "Skill 50 \u00b7 or",
       "files": {
         "sound-cards": "materials/skill-50/sound-cards.pdf",
         "word-cards": "materials/skill-50/word-cards.pdf",
@@ -1411,8 +1411,8 @@
     },
     {
       "num": 51,
-      "skillId": "sk-ea-short-e",
-      "label": "Skill 51 \u00b7 ea /\u0115/",
+      "skillId": "sk-vowel-r-syllable",
+      "label": "Skill 51 \u00b7 Vowel-R Syllable",
       "files": {
         "sound-cards": "materials/skill-51/sound-cards.pdf",
         "word-cards": "materials/skill-51/word-cards.pdf",
@@ -1437,8 +1437,8 @@
     },
     {
       "num": 52,
-      "skillId": "sk-ow-ou",
-      "label": "Skill 52 \u00b7 ow /ou/",
+      "skillId": "sk-ea-short-e",
+      "label": "Skill 52 \u00b7 ea /\u0115/",
       "files": {
         "sound-cards": "materials/skill-52/sound-cards.pdf",
         "word-cards": "materials/skill-52/word-cards.pdf",
@@ -1463,8 +1463,8 @@
     },
     {
       "num": 53,
-      "skillId": "sk-er",
-      "label": "Skill 53 \u00b7 er",
+      "skillId": "sk-ow-ou",
+      "label": "Skill 53 \u00b7 ow /ou/",
       "files": {
         "sound-cards": "materials/skill-53/sound-cards.pdf",
         "word-cards": "materials/skill-53/word-cards.pdf",
@@ -1489,8 +1489,8 @@
     },
     {
       "num": 54,
-      "skillId": "sk-ir",
-      "label": "Skill 54 \u00b7 ir",
+      "skillId": "sk-er",
+      "label": "Skill 54 \u00b7 er",
       "files": {
         "sound-cards": "materials/skill-54/sound-cards.pdf",
         "word-cards": "materials/skill-54/word-cards.pdf",
@@ -1515,8 +1515,8 @@
     },
     {
       "num": 55,
-      "skillId": "sk-ur",
-      "label": "Skill 55 \u00b7 ur",
+      "skillId": "sk-ir",
+      "label": "Skill 55 \u00b7 ir",
       "files": {
         "sound-cards": "materials/skill-55/sound-cards.pdf",
         "word-cards": "materials/skill-55/word-cards.pdf",
@@ -1541,8 +1541,8 @@
     },
     {
       "num": 56,
-      "skillId": "sk-ed-ed",
-      "label": "Skill 56 \u00b7 -ed /\u0259d/",
+      "skillId": "sk-ur",
+      "label": "Skill 56 \u00b7 ur",
       "files": {
         "sound-cards": "materials/skill-56/sound-cards.pdf",
         "word-cards": "materials/skill-56/word-cards.pdf",
@@ -1567,8 +1567,8 @@
     },
     {
       "num": 57,
-      "skillId": "sk-ed-d",
-      "label": "Skill 57 \u00b7 -ed /d/",
+      "skillId": "sk-ed-ed",
+      "label": "Skill 57 \u00b7 -ed /\u0259d/",
       "files": {
         "sound-cards": "materials/skill-57/sound-cards.pdf",
         "word-cards": "materials/skill-57/word-cards.pdf",
@@ -1593,8 +1593,8 @@
     },
     {
       "num": 58,
-      "skillId": "sk-ed-t",
-      "label": "Skill 58 \u00b7 -ed /t/",
+      "skillId": "sk-ed-d",
+      "label": "Skill 58 \u00b7 -ed /d/",
       "files": {
         "sound-cards": "materials/skill-58/sound-cards.pdf",
         "word-cards": "materials/skill-58/word-cards.pdf",
@@ -1619,8 +1619,8 @@
     },
     {
       "num": 59,
-      "skillId": "sk-ie-long-i",
-      "label": "Skill 59 \u00b7 ie /\u012b/",
+      "skillId": "sk-ed-t",
+      "label": "Skill 59 \u00b7 -ed /t/",
       "files": {
         "sound-cards": "materials/skill-59/sound-cards.pdf",
         "word-cards": "materials/skill-59/word-cards.pdf",
@@ -1645,8 +1645,8 @@
     },
     {
       "num": 60,
-      "skillId": "sk-oo-long",
-      "label": "Skill 60 \u00b7 oo /\u014d\u014d/",
+      "skillId": "sk-ie-long-i",
+      "label": "Skill 60 \u00b7 ie /\u012b/",
       "files": {
         "sound-cards": "materials/skill-60/sound-cards.pdf",
         "word-cards": "materials/skill-60/word-cards.pdf",
@@ -1671,8 +1671,8 @@
     },
     {
       "num": 61,
-      "skillId": "sk-ou",
-      "label": "Skill 61 \u00b7 ou /ou/",
+      "skillId": "sk-oo-long",
+      "label": "Skill 61 \u00b7 oo /\u014d\u014d/",
       "files": {
         "sound-cards": "materials/skill-61/sound-cards.pdf",
         "word-cards": "materials/skill-61/word-cards.pdf",
@@ -1697,8 +1697,8 @@
     },
     {
       "num": 62,
-      "skillId": "sk-ie-long-e",
-      "label": "Skill 62 \u00b7 ie /\u0113/",
+      "skillId": "sk-ou",
+      "label": "Skill 62 \u00b7 ou /ou/",
       "files": {
         "sound-cards": "materials/skill-62/sound-cards.pdf",
         "word-cards": "materials/skill-62/word-cards.pdf",
@@ -1723,8 +1723,8 @@
     },
     {
       "num": 63,
-      "skillId": "sk-oo-short",
-      "label": "Skill 63 \u00b7 oo /\u014f\u014f/",
+      "skillId": "sk-ie-long-e",
+      "label": "Skill 63 \u00b7 ie /\u0113/",
       "files": {
         "sound-cards": "materials/skill-63/sound-cards.pdf",
         "word-cards": "materials/skill-63/word-cards.pdf",
@@ -1749,8 +1749,8 @@
     },
     {
       "num": 64,
-      "skillId": "sk-ew",
-      "label": "Skill 64 \u00b7 ew /\u016b/",
+      "skillId": "sk-oo-short",
+      "label": "Skill 64 \u00b7 oo /\u014f\u014f/",
       "files": {
         "sound-cards": "materials/skill-64/sound-cards.pdf",
         "word-cards": "materials/skill-64/word-cards.pdf",
@@ -1775,8 +1775,8 @@
     },
     {
       "num": 65,
-      "skillId": "sk-wicked-w",
-      "label": "Skill 65 \u00b7 Wicked 'W': war, wor",
+      "skillId": "sk-ew",
+      "label": "Skill 65 \u00b7 ew /\u016b/",
       "files": {
         "sound-cards": "materials/skill-65/sound-cards.pdf",
         "word-cards": "materials/skill-65/word-cards.pdf",
@@ -1801,8 +1801,8 @@
     },
     {
       "num": 66,
-      "skillId": "sk-air",
-      "label": "Skill 66 \u00b7 -air",
+      "skillId": "sk-wicked-w",
+      "label": "Skill 66 \u00b7 Wicked 'W': war, wor",
       "files": {
         "sound-cards": "materials/skill-66/sound-cards.pdf",
         "word-cards": "materials/skill-66/word-cards.pdf",
@@ -1827,8 +1827,8 @@
     },
     {
       "num": 67,
-      "skillId": "sk-are",
-      "label": "Skill 67 \u00b7 -are",
+      "skillId": "sk-air",
+      "label": "Skill 67 \u00b7 -air",
       "files": {
         "sound-cards": "materials/skill-67/sound-cards.pdf",
         "word-cards": "materials/skill-67/word-cards.pdf",
@@ -1853,8 +1853,8 @@
     },
     {
       "num": 68,
-      "skillId": "sk-oar",
-      "label": "Skill 68 \u00b7 -oar",
+      "skillId": "sk-are",
+      "label": "Skill 68 \u00b7 -are",
       "files": {
         "sound-cards": "materials/skill-68/sound-cards.pdf",
         "word-cards": "materials/skill-68/word-cards.pdf",
@@ -1879,8 +1879,8 @@
     },
     {
       "num": 69,
-      "skillId": "sk-ore",
-      "label": "Skill 69 \u00b7 -ore",
+      "skillId": "sk-oar",
+      "label": "Skill 69 \u00b7 -oar",
       "files": {
         "sound-cards": "materials/skill-69/sound-cards.pdf",
         "word-cards": "materials/skill-69/word-cards.pdf",
@@ -1905,8 +1905,8 @@
     },
     {
       "num": 70,
-      "skillId": "sk-ear",
-      "label": "Skill 70 \u00b7 -ear",
+      "skillId": "sk-ore",
+      "label": "Skill 70 \u00b7 -ore",
       "files": {
         "sound-cards": "materials/skill-70/sound-cards.pdf",
         "word-cards": "materials/skill-70/word-cards.pdf",
@@ -1931,8 +1931,8 @@
     },
     {
       "num": 71,
-      "skillId": "sk-ere",
-      "label": "Skill 71 \u00b7 -ere",
+      "skillId": "sk-ear",
+      "label": "Skill 71 \u00b7 -ear",
       "files": {
         "sound-cards": "materials/skill-71/sound-cards.pdf",
         "word-cards": "materials/skill-71/word-cards.pdf",
@@ -1957,8 +1957,8 @@
     },
     {
       "num": 72,
-      "skillId": "sk-gn",
-      "label": "Skill 72 \u00b7 Silent Letters: gn",
+      "skillId": "sk-ere",
+      "label": "Skill 72 \u00b7 -ere",
       "files": {
         "sound-cards": "materials/skill-72/sound-cards.pdf",
         "word-cards": "materials/skill-72/word-cards.pdf",
@@ -1983,8 +1983,8 @@
     },
     {
       "num": 73,
-      "skillId": "sk-kn",
-      "label": "Skill 73 \u00b7 Silent Letters: kn",
+      "skillId": "sk-gn",
+      "label": "Skill 73 \u00b7 Silent Letters: gn",
       "files": {
         "sound-cards": "materials/skill-73/sound-cards.pdf",
         "word-cards": "materials/skill-73/word-cards.pdf",
@@ -2009,8 +2009,8 @@
     },
     {
       "num": 74,
-      "skillId": "sk-mb",
-      "label": "Skill 74 \u00b7 Silent Letters: mb",
+      "skillId": "sk-kn",
+      "label": "Skill 74 \u00b7 Silent Letters: kn",
       "files": {
         "sound-cards": "materials/skill-74/sound-cards.pdf",
         "word-cards": "materials/skill-74/word-cards.pdf",
@@ -2035,8 +2035,8 @@
     },
     {
       "num": 75,
-      "skillId": "sk-wr",
-      "label": "Skill 75 \u00b7 Silent Letters: wr",
+      "skillId": "sk-mb",
+      "label": "Skill 75 \u00b7 Silent Letters: mb",
       "files": {
         "sound-cards": "materials/skill-75/sound-cards.pdf",
         "word-cards": "materials/skill-75/word-cards.pdf",
@@ -2061,8 +2061,8 @@
     },
     {
       "num": 76,
-      "skillId": "sk-tch",
-      "label": "Skill 76 \u00b7 ch/tch",
+      "skillId": "sk-wr",
+      "label": "Skill 76 \u00b7 Silent Letters: wr",
       "files": {
         "sound-cards": "materials/skill-76/sound-cards.pdf",
         "word-cards": "materials/skill-76/word-cards.pdf",
@@ -2087,8 +2087,8 @@
     },
     {
       "num": 77,
-      "skillId": "sk-soft-c",
-      "label": "Skill 77 \u00b7 Soft c (ce, ci, cy = /s/)",
+      "skillId": "sk-tch",
+      "label": "Skill 77 \u00b7 ch/tch",
       "files": {
         "sound-cards": "materials/skill-77/sound-cards.pdf",
         "word-cards": "materials/skill-77/word-cards.pdf",
@@ -2113,8 +2113,8 @@
     },
     {
       "num": 78,
-      "skillId": "sk-soft-g",
-      "label": "Skill 78 \u00b7 Soft g (ge, gi, gy = /j/)",
+      "skillId": "sk-soft-c",
+      "label": "Skill 78 \u00b7 Soft c (ce, ci, cy = /s/)",
       "files": {
         "sound-cards": "materials/skill-78/sound-cards.pdf",
         "word-cards": "materials/skill-78/word-cards.pdf",
@@ -2139,8 +2139,8 @@
     },
     {
       "num": 79,
-      "skillId": "sk-dge",
-      "label": "Skill 79 \u00b7 ge/dge",
+      "skillId": "sk-soft-g",
+      "label": "Skill 79 \u00b7 Soft g (ge, gi, gy = /j/)",
       "files": {
         "sound-cards": "materials/skill-79/sound-cards.pdf",
         "word-cards": "materials/skill-79/word-cards.pdf",
@@ -2165,8 +2165,8 @@
     },
     {
       "num": 80,
-      "skillId": "sk-c-le",
-      "label": "Skill 80 \u00b7 Consonant + le Syllable & Division",
+      "skillId": "sk-dge",
+      "label": "Skill 80 \u00b7 ge/dge",
       "files": {
         "sound-cards": "materials/skill-80/sound-cards.pdf",
         "word-cards": "materials/skill-80/word-cards.pdf",
@@ -2191,8 +2191,8 @@
     },
     {
       "num": 81,
-      "skillId": "sk-tion",
-      "label": "Skill 81 \u00b7 Final Stable Syllable (tion)",
+      "skillId": "sk-c-le",
+      "label": "Skill 81 \u00b7 Consonant + le Syllable & Division",
       "files": {
         "sound-cards": "materials/skill-81/sound-cards.pdf",
         "word-cards": "materials/skill-81/word-cards.pdf",
@@ -2217,8 +2217,8 @@
     },
     {
       "num": 82,
-      "skillId": "sk-sion",
-      "label": "Skill 82 \u00b7 Final Stable Syllable (sion)",
+      "skillId": "sk-tion",
+      "label": "Skill 82 \u00b7 Final Stable Syllable (tion)",
       "files": {
         "sound-cards": "materials/skill-82/sound-cards.pdf",
         "word-cards": "materials/skill-82/word-cards.pdf",
@@ -2243,8 +2243,8 @@
     },
     {
       "num": 83,
-      "skillId": "sk-schwa-initial",
-      "label": "Skill 83 \u00b7 Schwa a: initial position",
+      "skillId": "sk-sion",
+      "label": "Skill 83 \u00b7 Final Stable Syllable (sion)",
       "files": {
         "sound-cards": "materials/skill-83/sound-cards.pdf",
         "word-cards": "materials/skill-83/word-cards.pdf",
@@ -2269,8 +2269,8 @@
     },
     {
       "num": 84,
-      "skillId": "sk-ey",
-      "label": "Skill 84 \u00b7 ey /\u0113/",
+      "skillId": "sk-schwa-initial",
+      "label": "Skill 84 \u00b7 Schwa a: initial position",
       "files": {
         "sound-cards": "materials/skill-84/sound-cards.pdf",
         "word-cards": "materials/skill-84/word-cards.pdf",
@@ -2295,8 +2295,8 @@
     },
     {
       "num": 85,
-      "skillId": "sk-schwa-final",
-      "label": "Skill 85 \u00b7 Schwa a: final position",
+      "skillId": "sk-ey",
+      "label": "Skill 85 \u00b7 ey /\u0113/",
       "files": {
         "sound-cards": "materials/skill-85/sound-cards.pdf",
         "word-cards": "materials/skill-85/word-cards.pdf",
@@ -2321,8 +2321,8 @@
     },
     {
       "num": 86,
-      "skillId": "sk-schwa-medial",
-      "label": "Skill 86 \u00b7 Schwa a: medial position",
+      "skillId": "sk-schwa-final",
+      "label": "Skill 86 \u00b7 Schwa a: final position",
       "files": {
         "sound-cards": "materials/skill-86/sound-cards.pdf",
         "word-cards": "materials/skill-86/word-cards.pdf",
@@ -2347,8 +2347,8 @@
     },
     {
       "num": 87,
-      "skillId": "sk-gsr-1",
-      "label": "Skill 87 \u00b7 Great Spelling Rule #1: Doubling",
+      "skillId": "sk-schwa-medial",
+      "label": "Skill 87 \u00b7 Schwa a: medial position",
       "files": {
         "sound-cards": "materials/skill-87/sound-cards.pdf",
         "word-cards": "materials/skill-87/word-cards.pdf",
@@ -2373,8 +2373,8 @@
     },
     {
       "num": 88,
-      "skillId": "sk-gsr-2",
-      "label": "Skill 88 \u00b7 Great Spelling Rule #2: Silent e",
+      "skillId": "sk-gsr-1",
+      "label": "Skill 88 \u00b7 Great Spelling Rule #1: Doubling",
       "files": {
         "sound-cards": "materials/skill-88/sound-cards.pdf",
         "word-cards": "materials/skill-88/word-cards.pdf",
@@ -2399,8 +2399,8 @@
     },
     {
       "num": 89,
-      "skillId": "sk-ue-long-u",
-      "label": "Skill 89 \u00b7 ue /\u016b/",
+      "skillId": "sk-gsr-2",
+      "label": "Skill 89 \u00b7 Great Spelling Rule #2: Silent e",
       "files": {
         "sound-cards": "materials/skill-89/sound-cards.pdf",
         "word-cards": "materials/skill-89/word-cards.pdf",
@@ -2425,8 +2425,8 @@
     },
     {
       "num": 90,
-      "skillId": "sk-ea-long-a",
-      "label": "Skill 90 \u00b7 ea /\u0101/",
+      "skillId": "sk-ue-long-u",
+      "label": "Skill 90 \u00b7 ue /\u016b/",
       "files": {
         "sound-cards": "materials/skill-90/sound-cards.pdf",
         "word-cards": "materials/skill-90/word-cards.pdf",
@@ -2451,8 +2451,8 @@
     },
     {
       "num": 91,
-      "skillId": "sk-ei",
-      "label": "Skill 91 \u00b7 ei /\u0113/",
+      "skillId": "sk-ea-long-a",
+      "label": "Skill 91 \u00b7 ea /\u0101/",
       "files": {
         "sound-cards": "materials/skill-91/sound-cards.pdf",
         "word-cards": "materials/skill-91/word-cards.pdf",
@@ -2477,8 +2477,8 @@
     },
     {
       "num": 92,
-      "skillId": "sk-ue-oo",
-      "label": "Skill 92 \u00b7 ue /\u014d\u014d/",
+      "skillId": "sk-ei",
+      "label": "Skill 92 \u00b7 ei /\u0113/",
       "files": {
         "sound-cards": "materials/skill-92/sound-cards.pdf",
         "word-cards": "materials/skill-92/word-cards.pdf",
@@ -2503,8 +2503,8 @@
     },
     {
       "num": 93,
-      "skillId": "sk-gsr-3",
-      "label": "Skill 93 \u00b7 Great Spelling Rule #3: Y Rule",
+      "skillId": "sk-ue-oo",
+      "label": "Skill 93 \u00b7 ue /\u014d\u014d/",
       "files": {
         "sound-cards": "materials/skill-93/sound-cards.pdf",
         "word-cards": "materials/skill-93/word-cards.pdf",
@@ -2529,8 +2529,8 @@
     },
     {
       "num": 94,
-      "skillId": "sk-v-v",
-      "label": "Skill 94 \u00b7 V/V Syllable Division",
+      "skillId": "sk-gsr-3",
+      "label": "Skill 94 \u00b7 Great Spelling Rule #3: Y Rule",
       "files": {
         "sound-cards": "materials/skill-94/sound-cards.pdf",
         "word-cards": "materials/skill-94/word-cards.pdf",
@@ -2555,8 +2555,8 @@
     },
     {
       "num": 95,
-      "skillId": "sk-ui",
-      "label": "Skill 95 \u00b7 ui /\u014d\u014d/",
+      "skillId": "sk-v-v",
+      "label": "Skill 95 \u00b7 V/V Syllable Division",
       "files": {
         "sound-cards": "materials/skill-95/sound-cards.pdf",
         "word-cards": "materials/skill-95/word-cards.pdf",
@@ -2581,8 +2581,8 @@
     },
     {
       "num": 96,
-      "skillId": "sk-ph",
-      "label": "Skill 96 \u00b7 ph /f/",
+      "skillId": "sk-ui",
+      "label": "Skill 96 \u00b7 ui /\u014d\u014d/",
       "files": {
         "sound-cards": "materials/skill-96/sound-cards.pdf",
         "word-cards": "materials/skill-96/word-cards.pdf",
@@ -2607,8 +2607,8 @@
     },
     {
       "num": 97,
-      "skillId": "sk-ch-k",
-      "label": "Skill 97 \u00b7 ch /k/",
+      "skillId": "sk-ph",
+      "label": "Skill 97 \u00b7 ph /f/",
       "files": {
         "sound-cards": "materials/skill-97/sound-cards.pdf",
         "word-cards": "materials/skill-97/word-cards.pdf",
@@ -2630,6 +2630,32 @@
         "review-mix": "materials/skill-97/review-mix.pdf"
       },
       "all": "materials/skill-97/all.pdf"
+    },
+    {
+      "num": 98,
+      "skillId": "sk-ch-k",
+      "label": "Skill 98 \u00b7 ch /k/",
+      "files": {
+        "sound-cards": "materials/skill-98/sound-cards.pdf",
+        "word-cards": "materials/skill-98/word-cards.pdf",
+        "word-lists": "materials/skill-98/word-lists.pdf",
+        "teacher-list": "materials/skill-98/teacher-list.pdf",
+        "word-sort": "materials/skill-98/word-sort.pdf",
+        "popcorn": "materials/skill-98/popcorn.pdf",
+        "bingo": "materials/skill-98/bingo.pdf",
+        "bump": "materials/skill-98/bump.pdf",
+        "four-in-a-row": "materials/skill-98/four-in-a-row.pdf",
+        "roll-and-read": "materials/skill-98/roll-and-read.pdf",
+        "fluency": "materials/skill-98/fluency.pdf",
+        "sentences": "materials/skill-98/sentences.pdf",
+        "sentence-strips": "materials/skill-98/sentence-strips.pdf",
+        "reading-record": "materials/skill-98/reading-record.pdf",
+        "passages": "materials/skill-98/passages.pdf",
+        "dictation": "materials/skill-98/dictation.pdf",
+        "field-of-4": "materials/skill-98/field-of-4.pdf",
+        "review-mix": "materials/skill-98/review-mix.pdf"
+      },
+      "all": "materials/skill-98/all.pdf"
     }
   ],
   "redWords": {

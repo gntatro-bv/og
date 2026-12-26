@@ -1,40 +1,41 @@
 {
   "num": 94,
   "slug": "Skill 94",
-  "skillId": "sk-v-v",
-  "label": "Skill 94 · V/V Syllable Division",
+  "skillId": "sk-gsr-3",
+  "label": "Skill 94 · Great Spelling Rule #3: Y Rule",
   "words": [
-    "lion",
-    "poem",
-    "idea",
-    "radio",
-    "video",
-    "piano",
-    "diet",
-    "quiet",
-    "create",
-    "react",
-    "duet",
-    "ruin",
-    "violin",
-    "poet",
-    "fluid",
-    "riot",
-    "trial",
-    "dial",
-    "giant",
-    "neon",
-    "duo",
-    "museum",
-    "stadium",
-    "medium"
+    "babies",
+    "puppies",
+    "ponies",
+    "cities",
+    "happier",
+    "happiest",
+    "funnier",
+    "tried",
+    "carried",
+    "played",
+    "toys",
+    "days",
+    "stayed",
+    "enjoyed",
+    "cries",
+    "tries",
+    "flies",
+    "dries",
+    "fries",
+    "spies",
+    "replies",
+    "ladies",
+    "bunnies",
+    "candies",
+    "pennies"
   ],
   "nonsense": [
-    "bioto",
-    "plaum",
-    "zeon",
-    "friat",
-    "snoed"
+    "blappies",
+    "zonnier",
+    "frimmies",
+    "glaried",
+    "snoyed"
   ],
   "red_words": [
     "I",
@@ -240,105 +241,105 @@
     "title": "Sort the Words",
     "groups": [
       [
-        "one vowel sound: vowel team",
+        "change y to i",
         [
-          "rain",
-          "boat",
-          "coin",
-          "feet"
+          "babies",
+          "puppies",
+          "happier",
+          "cried"
         ]
       ],
       [
-        "two vowel sounds: V/V",
+        "keep the y",
         [
-          "lion",
-          "poem",
-          "diet",
-          "duet"
+          "played",
+          "toys",
+          "days",
+          "enjoyed"
         ]
       ]
     ],
-    "directions": "Cut out the words. Read each one. Glue it under how many vowel sounds the two vowels make."
+    "directions": "Cut out the words. Read each one. Glue it under what happened to the y."
   },
   "sentences": [
-    "The lion can roar.",
-    "I wrote a poem.",
-    "I have an idea.",
-    "Turn on the radio.",
-    "We saw a video.",
-    "I play the piano.",
-    "Be quiet.",
-    "We can create a card.",
-    "The duet sang well.",
-    "The old fort is a ruin."
+    "The puppies are cute.",
+    "She is the happiest kid.",
+    "The babies are asleep.",
+    "We carried the bags.",
+    "He tried hard.",
+    "That joke is funnier.",
+    "We played all day.",
+    "I have two toys.",
+    "We stayed home.",
+    "The cities are big."
   ],
   "passages": [
     {
-      "title": "The Lion",
+      "title": "Puppies",
       "lines": [
-        "A lion is at the zoo.",
-        "It is quiet now.",
-        "Then it gives a roar!",
-        "The kids react with a yell.",
-        "Then they laugh."
+        "Our dog had puppies.",
+        "The puppies are tiny.",
+        "They are the happiest pups!",
+        "We carried them to a bed.",
+        "They played all day."
       ]
     },
     {
-      "title": "The Piano",
+      "title": "The Cities",
       "lines": [
-        "I play the piano.",
-        "My sister plays the violin.",
-        "We play a duet.",
-        "Mom turns the radio off to hear us.",
-        "Then we make a video."
+        "We went to two cities.",
+        "We stayed for five days.",
+        "I tried new food.",
+        "The food was the tastiest!",
+        "We enjoyed the trip."
       ]
     },
     {
-      "title": "My Idea",
+      "title": "Babies",
       "lines": [
-        "I have an idea.",
-        "Let us create a poem.",
-        "We write it on a card.",
-        "We read it in a quiet voice.",
-        "What a good idea!"
+        "There are two babies in the house.",
+        "The babies cried.",
+        "Mom carried a pie to them.",
+        "The babies are happier now.",
+        "They have new toys."
       ]
     }
   ],
   "dictation": {
     "sounds": [
-      "/ī/",
-      "/ō/",
       "/ē/",
-      "/ə/",
-      "/ū/"
+      "/ī/",
+      "/z/",
+      "/d/",
+      "/er/"
     ],
     "words": [
-      "lion",
-      "poem",
-      "idea",
-      "radio",
-      "piano"
+      "babies",
+      "puppies",
+      "happier",
+      "cried",
+      "played"
     ],
     "phrases": [
-      "a big lion",
-      "write a poem",
-      "a good idea",
-      "turn on the radio",
-      "play the piano",
-      "be quiet"
+      "two babies",
+      "cute puppies",
+      "the happiest kid",
+      "we carried it",
+      "he tried",
+      "new toys"
     ],
     "sentences": [
-      "The lion can roar.",
-      "I wrote a poem.",
-      "I have an idea.",
-      "Be quiet."
+      "The puppies are cute.",
+      "The babies are asleep.",
+      "We carried the bags.",
+      "We played all day."
     ]
   },
   "sound_cards": [
     {
-      "card": "V/V",
-      "sound": "two vowels, two sounds: split between them",
-      "key": "lion"
+      "card": "y to i",
+      "sound": "change y to i before an ending, not before -ing",
+      "key": "babies"
     }
   ]
 }

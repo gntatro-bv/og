@@ -1,39 +1,41 @@
 {
   "num": 15,
   "slug": "Skill 15",
-  "skillId": "sk-initial-3-blends",
-  "label": "Skill 15 · Initial 3-Letter Blends",
+  "skillId": "sk-initial-r-blends",
+  "label": "Skill 15 · Initial r-Blends",
   "words": [
-    "scrap",
-    "scram",
-    "scrub",
-    "splat",
-    "split",
-    "sprig",
-    "strap",
-    "strep",
-    "strip",
-    "strut",
-    "strum",
-    "shrug",
-    "shred",
-    "shrub",
-    "shrimp",
-    "thrash",
-    "thrust",
-    "throb",
-    "splash",
-    "splint",
-    "sprint",
-    "strand",
-    "strict"
+    "frog",
+    "crab",
+    "drum",
+    "grip",
+    "trip",
+    "brag",
+    "prop",
+    "grin",
+    "brat",
+    "bran",
+    "trap",
+    "grid",
+    "drug",
+    "crop",
+    "brim",
+    "fret",
+    "brig",
+    "drip",
+    "grim",
+    "grump",
+    "trot",
+    "cram",
+    "drab",
+    "drop",
+    "crib"
   ],
   "nonsense": [
-    "strim",
-    "splog",
-    "scrup",
-    "shrab",
-    "thrip"
+    "brin",
+    "trop",
+    "grut",
+    "fram",
+    "dreb"
   ],
   "red_words": [
     "I",
@@ -113,165 +115,166 @@
     "over",
     "just",
     "from",
-    "any",
-    "how",
-    "know",
-    "best",
-    "both",
-    "fast",
-    "wash",
-    "wish"
+    "any"
   ],
   "sort": {
     "title": "Sort the Words",
     "groups": [
       [
-        "str",
+        "br",
         [
-          "strap",
-          "strip",
-          "strum"
+          "brat",
+          "brim",
+          "brag"
         ]
       ],
       [
-        "scr",
+        "cr",
         [
-          "scrap",
-          "scrub",
-          "scram"
+          "crab",
+          "crop",
+          "crib"
         ]
       ],
       [
-        "spl",
+        "dr",
         [
-          "splat",
-          "split",
-          "splash"
+          "drip",
+          "drop",
+          "drum"
         ]
       ],
       [
-        "shr",
+        "gr",
         [
-          "shrug",
-          "shred",
-          "shrub"
+          "grip",
+          "grab",
+          "grin"
+        ]
+      ],
+      [
+        "tr",
+        [
+          "trip",
+          "trap",
+          "trim"
         ]
       ]
     ],
     "directions": "Cut out the words. Read each one. Glue it under the blend at the start."
   },
   "sentences": [
-    "Strap the bag on.",
-    "Scrub the pot.",
-    "The fish can splash.",
-    "Split the plum.",
-    "Shred the ham.",
-    "The cat can strut.",
-    "I know how to scrub the pan.",
-    "Both of us can sprint.",
-    "Wash the shrimp.",
-    "The shrub has a bug on it."
+    "The frog sat on a log.",
+    "Drop the crab in the tub.",
+    "Fred has a drum.",
+    "Trim the plant.",
+    "The crab is from the pond.",
+    "Is there any jam?",
+    "Brad can grab the cup.",
+    "I trip on the rug.",
+    "The crib has a red quilt.",
+    "Pam will drag the bag."
   ],
   "passages": [
     {
-      "title": "Splash!",
+      "title": "The Frog",
       "lines": [
-        "We went to the pond.",
-        "The pond was big.",
-        "Max did a big jump.",
-        "Splash!",
-        "Max had mud on his legs.",
-        "Mom said, Scrub it!",
-        "Then Max had to scrub and scrub."
+        "A frog sat on a log.",
+        "The frog was big and fat.",
+        "A bug went past.",
+        "The frog did a big jump.",
+        "The frog got the bug!",
+        "Then the frog sat on the log."
       ]
     },
     {
-      "title": "The Shrub",
+      "title": "The Drum",
       "lines": [
-        "We have a shrub.",
-        "A bug sat on the shrub.",
-        "The bug can strut on a stem.",
-        "Then the bug went up and up.",
-        "I know that bug!"
+        "Fred has a drum.",
+        "Fred can drum and drum.",
+        "Brad has a drum, too.",
+        "Then the two of them drum.",
+        "Mom said, “Stop!”",
+        "Fred and Brad grin."
       ]
     },
     {
-      "title": "Shrimp",
+      "title": "The Crab",
       "lines": [
-        "Dad got shrimp.",
-        "I had to wash the shrimp.",
-        "Dad had to split them.",
-        "Then Dad put the shrimp in a pan.",
-        "Both of us had shrimp for lunch.",
-        "How fun!"
+        "Brit got a crab from the pond.",
+        "The crab was red.",
+        "Brit put the crab in a tub.",
+        "The crab can grip and grab.",
+        "Then Brit let the crab go.",
+        "The crab swam in the pond."
       ]
     }
   ],
   "dictation": {
     "sounds": [
-      "/str/",
-      "/scr/",
-      "/spl/",
-      "/spr/",
-      "/shr/"
+      "/br/",
+      "/cr/",
+      "/dr/",
+      "/gr/",
+      "/tr/"
     ],
     "words": [
-      "strap",
-      "scrub",
-      "split",
-      "sprint",
-      "shrug"
+      "frog",
+      "crab",
+      "drum",
+      "grip",
+      "trip"
     ],
     "phrases": [
-      "scrub the pot",
-      "a big splash",
-      "strap it on",
-      "wash the shrimp",
-      "both of us",
-      "shred the ham"
+      "a big frog",
+      "grab the cup",
+      "from the pond",
+      "trim the plant",
+      "a red drum",
+      "any crab"
     ],
     "sentences": [
-      "Strap the bag on.",
-      "Scrub the pot.",
-      "The fish can splash.",
-      "Wash the shrimp."
+      "The frog sat on a log.",
+      "Fred has a drum.",
+      "Drop the crab in the tub.",
+      "Brad can grab the cup."
     ]
   },
   "sound_cards": [
     {
-      "card": "str",
-      "sound": "/str/",
-      "key": "strap"
+      "card": "br",
+      "sound": "/br/",
+      "key": "brag"
     },
     {
-      "card": "scr",
-      "sound": "/scr/",
-      "key": "scrub"
+      "card": "cr",
+      "sound": "/cr/",
+      "key": "crab"
     },
     {
-      "card": "spl",
-      "sound": "/spl/",
-      "key": "split"
+      "card": "dr",
+      "sound": "/dr/",
+      "key": "drum"
     },
     {
-      "card": "spr",
-      "sound": "/spr/",
-      "key": "sprint"
+      "card": "fr",
+      "sound": "/fr/",
+      "key": "frog"
     },
     {
-      "card": "squ",
-      "sound": "/skw/",
-      "key": "squid"
+      "card": "gr",
+      "sound": "/gr/",
+      "key": "grab"
     },
     {
-      "card": "thr",
-      "sound": "/thr/",
-      "key": "thrust"
+      "card": "pr",
+      "sound": "/pr/",
+      "key": "prop"
     },
     {
-      "card": "shr",
-      "sound": "/shr/",
-      "key": "shrub"
+      "card": "tr",
+      "sound": "/tr/",
+      "key": "trip"
     }
   ]
 }

@@ -1,41 +1,41 @@
 {
   "num": 81,
   "slug": "Skill 81",
-  "skillId": "sk-tion",
-  "label": "Skill 81 · Final Stable Syllable (tion)",
+  "skillId": "sk-c-le",
+  "label": "Skill 81 · Consonant + le Syllable & Division",
   "words": [
-    "action",
-    "lotion",
-    "nation",
-    "motion",
-    "station",
-    "vacation",
-    "fraction",
-    "section",
-    "mention",
-    "caution",
-    "addition",
-    "potion",
-    "portion",
-    "fiction",
-    "friction",
-    "notion",
-    "caption",
-    "option",
-    "condition",
-    "position",
-    "location",
-    "invention",
-    "collection",
-    "election",
-    "infection"
+    "table",
+    "apple",
+    "candle",
+    "puzzle",
+    "bubble",
+    "purple",
+    "turtle",
+    "simple",
+    "jungle",
+    "giggle",
+    "middle",
+    "handle",
+    "maple",
+    "title",
+    "cable",
+    "able",
+    "little",
+    "paddle",
+    "puddle",
+    "saddle",
+    "riddle",
+    "bundle",
+    "sample",
+    "cattle",
+    "bottle"
   ],
   "nonsense": [
-    "blation",
-    "zotion",
-    "fraption",
-    "smition",
-    "gantion"
+    "bimple",
+    "zuggle",
+    "tromble",
+    "plimble",
+    "sopple"
   ],
   "red_words": [
     "I",
@@ -239,105 +239,110 @@
     "title": "Sort the Words",
     "groups": [
       [
-        "2 syllables",
+        "closed syllable + le",
         [
-          "action",
-          "lotion",
-          "nation",
-          "motion"
+          "apple",
+          "candle",
+          "puzzle",
+          "bubble"
         ]
       ],
       [
-        "3 syllables",
+        "open syllable + le",
         [
-          "vacation",
-          "addition",
-          "location",
-          "condition"
+          "table",
+          "maple",
+          "title",
+          "cable"
         ]
       ]
     ],
-    "directions": "Cut out the words. Read each one. Glue it under how many syllables it has."
+    "directions": "Cut out the words. Read each one. Glue it under the first syllable type."
   },
   "sentences": [
-    "Put on lotion.",
-    "The train is at the station.",
-    "We went on vacation.",
-    "Use caution.",
-    "I can add fractions.",
-    "Read this section.",
-    "Do not mention it.",
-    "The car is in motion.",
-    "We need some action!",
-    "Addition is fun."
+    "Sit at the table.",
+    "I ate an apple.",
+    "Light the candle.",
+    "Do the puzzle.",
+    "Blow a bubble.",
+    "The turtle is slow.",
+    "I like purple.",
+    "We giggle and play.",
+    "The cup has a handle.",
+    "That is simple."
   ],
   "passages": [
     {
-      "title": "Vacation",
+      "title": "The Turtle",
       "lines": [
-        "We went on vacation.",
-        "We rode a train to the station.",
-        "Then we went to the beach.",
-        "I put on lotion.",
-        "It was a fun vacation."
+        "A turtle sat in the middle of the path.",
+        "It was slow.",
+        "A little kid saw the turtle.",
+        "She set it on the grass.",
+        "The turtle was safe."
       ]
     },
     {
-      "title": "Math",
+      "title": "The Puzzle",
       "lines": [
-        "We did addition.",
-        "Then we did fractions.",
-        "I had a question.",
-        "My teacher helped me.",
-        "Math is fun!"
+        "We have a puzzle.",
+        "It is on the table.",
+        "It has a purple apple on it.",
+        "The puzzle is not simple.",
+        "We giggle and keep going."
       ]
     },
     {
-      "title": "Caution",
+      "title": "Bubbles",
       "lines": [
-        "The sign said, Caution!",
-        "The road was wet.",
-        "Dad went slow.",
-        "He used caution.",
-        "We made it home safe."
+        "We blow bubbles.",
+        "The bubbles are big.",
+        "One bubble is purple!",
+        "It pops on my nose.",
+        "We giggle."
       ]
     }
   ],
   "dictation": {
     "sounds": [
-      "/shən/",
+      "/əl/",
       "/ā/",
-      "/ō/",
       "/ă/",
-      "/ĕ/"
+      "/ŭ/",
+      "/ĭ/"
     ],
     "words": [
-      "action",
-      "lotion",
-      "nation",
-      "station",
-      "vacation"
+      "table",
+      "apple",
+      "candle",
+      "puzzle",
+      "bubble"
     ],
     "phrases": [
-      "put on lotion",
-      "the train station",
-      "on vacation",
-      "use caution",
-      "a fun action",
-      "add fractions"
+      "at the table",
+      "a red apple",
+      "light a candle",
+      "a big puzzle",
+      "blow a bubble",
+      "a slow turtle"
     ],
     "sentences": [
-      "Put on lotion.",
-      "We went on vacation.",
-      "Use caution.",
-      "Addition is fun."
+      "Sit at the table.",
+      "I ate an apple.",
+      "Blow a bubble.",
+      "The turtle is slow."
     ]
   },
   "sound_cards": [
     {
-      "card": "tion",
-      "sound": "/shən/",
-      "key": "action"
+      "card": "C+le",
+      "sound": "/əl/ syllable at the end",
+      "key": "table"
+    },
+    {
+      "card": "ap|ple",
+      "sound": "split before the consonant + le",
+      "key": "apple"
     }
   ]
 }

@@ -1,31 +1,36 @@
 {
   "num": 29,
   "slug": "Skill 29",
-  "skillId": "sk-wild-old-2",
-  "label": "Skill 29 · Wild Old Words: olt, ost, oll",
+  "skillId": "sk-wild-old-1",
+  "label": "Skill 29 · Wild Old Words: ild, ind, old",
   "words": [
-    "bolt",
-    "colt",
-    "jolt",
-    "volt",
-    "molt",
-    "most",
-    "host",
-    "post",
-    "roll",
-    "toll",
-    "poll",
-    "troll",
-    "stroll",
-    "scroll",
-    "droll"
+    "wild",
+    "mild",
+    "child",
+    "find",
+    "mind",
+    "kind",
+    "bind",
+    "blind",
+    "grind",
+    "rind",
+    "old",
+    "bold",
+    "cold",
+    "fold",
+    "gold",
+    "hold",
+    "told",
+    "scold",
+    "sold",
+    "mold"
   ],
   "nonsense": [
-    "zolt",
-    "drolt",
-    "nost",
-    "voll",
-    "spolt"
+    "bild",
+    "pind",
+    "zold",
+    "strold",
+    "vind"
   ],
   "red_words": [
     "I",
@@ -134,8 +139,6 @@
     "give",
     "once",
     "open",
-    "has",
-    "live",
     "pull",
     "sit",
     "tell",
@@ -162,122 +165,124 @@
     "title": "Sort the Words",
     "groups": [
       [
-        "olt",
+        "ild",
         [
-          "bolt",
-          "colt",
-          "jolt",
-          "volt"
+          "wild",
+          "mild",
+          "child"
         ]
       ],
       [
-        "ost",
+        "ind",
         [
-          "most",
-          "host",
-          "post"
+          "find",
+          "mind",
+          "kind",
+          "blind"
         ]
       ],
       [
-        "oll",
+        "old",
         [
-          "roll",
-          "toll",
-          "troll",
-          "stroll"
+          "old",
+          "cold",
+          "gold",
+          "hold"
         ]
       ]
     ],
     "directions": "Cut out the words. Read each one. Glue it under its ending."
   },
   "sentences": [
-    "The colt can run.",
-    "Roll the log.",
-    "Most kids like to play.",
-    "The post is old.",
-    "The troll is big.",
-    "We had a jolt.",
-    "Stroll to the pond.",
-    "Bolt the gate.",
-    "The host has a scroll.",
-    "Where do you live?"
+    "The child is kind.",
+    "I can find my gold ring.",
+    "It is cold.",
+    "Hold my hand.",
+    "The wild cat ran.",
+    "Mind the step.",
+    "He told me a joke.",
+    "Fold the cape.",
+    "The old man is kind.",
+    "Go find the old man."
   ],
   "passages": [
     {
-      "title": "The Colt",
+      "title": "The Gold",
       "lines": [
-        "A colt was in the pen.",
-        "The colt was most fun.",
-        "It can roll in the grass.",
-        "It can jolt and run.",
-        "Then it naps by the post."
+        "An old man had gold.",
+        "He hid the gold under a stone.",
+        "A child came by.",
+        "The child did not find the gold.",
+        "The man told the child where it was.",
+        "The child was glad."
       ]
     },
     {
-      "title": "The Troll",
+      "title": "Cold",
       "lines": [
-        "A troll lives under a rock.",
-        "The troll has a scroll.",
-        "The scroll is old.",
-        "Most kids think the troll is bad.",
-        "But the troll is kind!"
+        "It is cold.",
+        "The child is so cold.",
+        "Hold my hand.",
+        "We will go inside.",
+        "It is not cold inside."
       ]
     },
     {
-      "title": "The Stroll",
+      "title": "The Kind Child",
       "lines": [
-        "We went on a stroll.",
-        "We went past the post.",
-        "We saw a colt.",
-        "Then it was cold, so we went home."
+        "A child saw a blind pup.",
+        "The child was kind.",
+        "She held the pup.",
+        "She told her mom.",
+        "Now the pup is home."
       ]
     }
   ],
   "dictation": {
     "sounds": [
-      "/ōlt/",
-      "/ōst/",
-      "/ōl/",
-      "/ō/",
-      "/l/"
+      "/īld/",
+      "/īnd/",
+      "/ōld/",
+      "/ī/",
+      "/ō/"
     ],
     "words": [
-      "colt",
-      "most",
-      "roll",
-      "bolt",
-      "post"
+      "wild",
+      "find",
+      "cold",
+      "kind",
+      "gold"
     ],
     "phrases": [
-      "a fast colt",
-      "roll the log",
-      "most of the kids",
-      "an old post",
-      "bolt the gate",
-      "the troll"
+      "a wild child",
+      "find the gold",
+      "so cold",
+      "hold my hand",
+      "an old man",
+      "go find it"
     ],
     "sentences": [
-      "The colt can run.",
-      "Roll the log.",
-      "Bolt the gate.",
-      "The post is old."
+      "The child is kind.",
+      "It is cold.",
+      "Hold my hand.",
+      "Go find the old man."
     ]
   },
   "sound_cards": [
     {
-      "card": "olt",
-      "sound": "/ōlt/",
-      "key": "colt"
+      "card": "ild",
+      "sound": "/īld/",
+      "key": "child"
     },
     {
-      "card": "ost",
-      "sound": "/ōst/",
-      "key": "most"
+      "card": "ind",
+      "sound": "/īnd/",
+      "key": "rind"
     },
     {
-      "card": "oll",
-      "sound": "/ōl/",
-      "key": "roll"
+      "card": "old",
+      "sound": "/ōld/",
+      "key": "gold"
     }
   ]
 }

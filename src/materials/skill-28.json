@@ -1,36 +1,41 @@
 {
   "num": 28,
   "slug": "Skill 28",
-  "skillId": "sk-wild-old-1",
-  "label": "Skill 28 · Wild Old Words: ild, ind, old",
+  "skillId": "sk-nk",
+  "label": "Skill 28 · ink, ank, onk, unk",
   "words": [
-    "wild",
-    "mild",
-    "child",
-    "find",
-    "mind",
-    "kind",
-    "bind",
-    "blind",
-    "grind",
-    "behind",
-    "old",
-    "bold",
-    "cold",
-    "fold",
-    "gold",
-    "hold",
-    "told",
-    "scold",
-    "sold",
-    "mold"
+    "pink",
+    "link",
+    "sink",
+    "wink",
+    "think",
+    "drink",
+    "blink",
+    "clink",
+    "stink",
+    "brink",
+    "bank",
+    "rank",
+    "tank",
+    "blank",
+    "crank",
+    "drank",
+    "plank",
+    "prank",
+    "chunk",
+    "thank",
+    "honk",
+    "junk",
+    "dunk",
+    "hunk",
+    "sunk"
   ],
   "nonsense": [
-    "bild",
-    "pind",
-    "zold",
-    "strold",
-    "vind"
+    "zank",
+    "glink",
+    "vunk",
+    "shonk",
+    "prink"
   ],
   "red_words": [
     "I",
@@ -165,124 +170,138 @@
     "title": "Sort the Words",
     "groups": [
       [
-        "ild",
+        "ink",
         [
-          "wild",
-          "mild",
-          "child"
+          "pink",
+          "sink",
+          "wink",
+          "link"
         ]
       ],
       [
-        "ind",
+        "ank",
         [
-          "find",
-          "mind",
-          "kind",
-          "blind"
+          "bank",
+          "tank",
+          "thank",
+          "drank"
         ]
       ],
       [
-        "old",
+        "onk",
         [
-          "old",
-          "cold",
-          "gold",
-          "hold"
+          "honk",
+          "bonk",
+          "conk"
+        ]
+      ],
+      [
+        "unk",
+        [
+          "junk",
+          "dunk",
+          "sunk",
+          "trunk"
         ]
       ]
     ],
     "directions": "Cut out the words. Read each one. Glue it under its ending."
   },
   "sentences": [
-    "The child is kind.",
-    "I can find my gold ring.",
-    "It is cold.",
-    "Hold my hand.",
-    "The wild cat ran.",
-    "Mind the step.",
-    "He told me a joke.",
-    "Fold the cape.",
-    "The old man is kind.",
-    "Go behind the shed."
+    "The sink is pink.",
+    "Stop and think.",
+    "I drank a drink.",
+    "Thank you!",
+    "The skunk is black.",
+    "Put the junk in the trunk.",
+    "The ship sank.",
+    "Wink at me.",
+    "Honk, honk!",
+    "The bank is shut."
   ],
   "passages": [
     {
-      "title": "The Gold",
+      "title": "The Skunk",
       "lines": [
-        "An old man had gold.",
-        "He hid the gold behind a stone.",
-        "A child came by.",
-        "The child did not find the gold.",
-        "The man told the child where it was.",
-        "The child was glad."
+        "A skunk went by.",
+        "The skunk was black.",
+        "It had a pink nose.",
+        "The skunk did not stink.",
+        "Then it went under a plank.",
+        "So long, skunk!"
       ]
     },
     {
-      "title": "Cold",
+      "title": "The Junk",
       "lines": [
-        "It is cold.",
-        "The wind is wild.",
-        "Hold my hand.",
-        "We will go inside.",
-        "It is not cold inside."
+        "Hank had a lot of junk.",
+        "He put the junk in a trunk.",
+        "The trunk was so big.",
+        "Then the trunk sank in the pond!",
+        "Plunk!"
       ]
     },
     {
-      "title": "The Kind Child",
+      "title": "Thank You",
       "lines": [
-        "A child saw a blind pup.",
-        "The child was kind.",
-        "She held the pup.",
-        "She told her mom.",
-        "Now the pup is home."
+        "Frank gave me a drink.",
+        "It was pink.",
+        "I drank it.",
+        "I said, “Thank you, Frank!”",
+        "Frank gave me a wink."
       ]
     }
   ],
   "dictation": {
     "sounds": [
-      "/īld/",
-      "/īnd/",
-      "/ōld/",
-      "/ī/",
-      "/ō/"
+      "/ink/",
+      "/ank/",
+      "/onk/",
+      "/unk/",
+      "/ngk/"
     ],
     "words": [
-      "wild",
-      "find",
-      "cold",
-      "kind",
-      "gold"
+      "pink",
+      "bank",
+      "honk",
+      "junk",
+      "think"
     ],
     "phrases": [
-      "a wild child",
-      "find the gold",
-      "so cold",
-      "hold my hand",
-      "an old man",
-      "behind the shed"
+      "a pink sink",
+      "thank you",
+      "junk in the trunk",
+      "stop and think",
+      "the skunk",
+      "a big drink"
     ],
     "sentences": [
-      "The child is kind.",
-      "It is cold.",
-      "Hold my hand.",
-      "Go behind the shed."
+      "The sink is pink.",
+      "Thank you!",
+      "The skunk is black.",
+      "Put the junk in the trunk."
     ]
   },
   "sound_cards": [
     {
-      "card": "ild",
-      "sound": "/īld/",
-      "key": "wild"
+      "card": "ink",
+      "sound": "/ink/",
+      "key": "wink"
     },
     {
-      "card": "ind",
-      "sound": "/īnd/",
-      "key": "find"
+      "card": "ank",
+      "sound": "/ank/",
+      "key": "bank"
     },
     {
-      "card": "old",
-      "sound": "/ōld/",
-      "key": "cold"
+      "card": "onk",
+      "sound": "/onk/",
+      "key": "honk"
+    },
+    {
+      "card": "unk",
+      "sound": "/unk/",
+      "key": "junk"
     }
   ]
 }

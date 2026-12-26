@@ -36,7 +36,7 @@
     "top"
   ],
   "nonsense": [
-    "bom",
+    "lom",
     "lod",
     "rop",
     "cag"
@@ -193,12 +193,12 @@
     {
       "card": "b",
       "sound": "/b/",
-      "key": "bat"
+      "key": "ball"
     },
     {
       "card": "l",
       "sound": "/l/",
-      "key": "lamp"
+      "key": "leaf"
     },
     {
       "card": "r",

@@ -1,38 +1,41 @@
 {
   "num": 82,
   "slug": "Skill 82",
-  "skillId": "sk-sion",
-  "label": "Skill 82 · Final Stable Syllable (sion)",
+  "skillId": "sk-tion",
+  "label": "Skill 82 · Final Stable Syllable (tion)",
   "words": [
-    "mansion",
-    "tension",
-    "vision",
-    "television",
-    "division",
-    "explosion",
-    "confusion",
-    "decision",
-    "pension",
-    "extension",
-    "version",
-    "occasion",
-    "mission",
-    "passion",
-    "session",
-    "permission",
-    "discussion",
-    "expression",
-    "depression",
-    "impression",
-    "conclusion",
-    "invasion"
+    "action",
+    "lotion",
+    "nation",
+    "motion",
+    "station",
+    "vacation",
+    "fraction",
+    "section",
+    "mention",
+    "caution",
+    "protection",
+    "potion",
+    "portion",
+    "fiction",
+    "friction",
+    "notion",
+    "caption",
+    "option",
+    "condition",
+    "position",
+    "location",
+    "invention",
+    "collection",
+    "election",
+    "infection"
   ],
   "nonsense": [
-    "blansion",
-    "frension",
-    "smusion",
-    "plosion",
-    "tavision"
+    "blation",
+    "zotion",
+    "fraption",
+    "smition",
+    "gantion"
   ],
   "red_words": [
     "I",
@@ -236,110 +239,105 @@
     "title": "Sort the Words",
     "groups": [
       [
-        "sion says /shən/",
+        "2 syllables",
         [
-          "mansion",
-          "tension",
-          "pension",
-          "extension"
+          "action",
+          "lotion",
+          "nation",
+          "motion"
         ]
       ],
       [
-        "sion says /zhən/",
+        "3 syllables",
         [
-          "vision",
-          "television",
-          "division",
-          "decision"
+          "vacation",
+          "invention",
+          "location",
+          "condition"
         ]
       ]
     ],
-    "directions": "Cut out the words. Read each one. Glue it under the sound sion makes."
+    "directions": "Cut out the words. Read each one. Glue it under how many syllables it has."
   },
   "sentences": [
-    "The mansion is big.",
-    "We watch television.",
-    "I can do division.",
-    "Make a decision.",
-    "My vision is good.",
-    "The toy is a new version.",
-    "There was confusion.",
-    "Feel the tension.",
-    "The rocket had an explosion.",
-    "It is a big occasion."
+    "Put on lotion.",
+    "The train is at the station.",
+    "We went on vacation.",
+    "Use caution.",
+    "I can add fractions.",
+    "Read this section.",
+    "Do not mention it.",
+    "The car is in motion.",
+    "We need some action!",
+    "Vacation is fun!"
   ],
   "passages": [
     {
-      "title": "The Mansion",
+      "title": "Vacation",
       "lines": [
-        "A man lives in a mansion.",
-        "It has ten rooms.",
-        "He has a big television.",
-        "He likes to watch it.",
-        "It is a fun mansion."
+        "We went on vacation.",
+        "We rode a train to the station.",
+        "Then we went to the beach.",
+        "I put on lotion.",
+        "It was a fun vacation."
       ]
     },
     {
-      "title": "Division",
+      "title": "Math",
       "lines": [
-        "We did division in math.",
-        "It was hard at first.",
-        "There was confusion.",
-        "Then my teacher helped.",
-        "Now I can do division!"
+        "We did subtraction.",
+        "Then we did fractions.",
+        "One fraction was hard.",
+        "My teacher helped me.",
+        "Math is fun!"
       ]
     },
     {
-      "title": "The Decision",
+      "title": "Caution",
       "lines": [
-        "We had to make a decision.",
-        "Pizza or tacos?",
-        "There was tension!",
-        "We picked pizza.",
-        "It was a good decision."
+        "The sign said, “Caution!”",
+        "The road was wet.",
+        "Dad went slow.",
+        "He had to use caution.",
+        "We made it home safe."
       ]
     }
   ],
   "dictation": {
     "sounds": [
       "/shən/",
-      "/zhən/",
+      "/ā/",
+      "/ō/",
       "/ă/",
-      "/ĭ/",
       "/ĕ/"
     ],
     "words": [
-      "mansion",
-      "vision",
-      "division",
-      "decision",
-      "tension"
+      "action",
+      "lotion",
+      "nation",
+      "station",
+      "vacation"
     ],
     "phrases": [
-      "a big mansion",
-      "watch television",
-      "do division",
-      "make a decision",
-      "good vision",
-      "a new version"
+      "put on lotion",
+      "the train station",
+      "on vacation",
+      "use caution",
+      "a fun action",
+      "add fractions"
     ],
     "sentences": [
-      "The mansion is big.",
-      "We watch television.",
-      "Make a decision.",
-      "My vision is good."
+      "Put on lotion.",
+      "We went on vacation.",
+      "Use caution.",
+      "Vacation is fun!"
     ]
   },
   "sound_cards": [
     {
-      "card": "sion",
+      "card": "tion",
       "sound": "/shən/",
-      "key": "mansion"
-    },
-    {
-      "card": "sion",
-      "sound": "/zhən/",
-      "key": "vision"
+      "key": "action"
     }
   ]
 }

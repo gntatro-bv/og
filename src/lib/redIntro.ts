@@ -1,4 +1,4 @@
-// When each red word is taught, as a skill in Garrett's 97-skill sequence.
+// When each red word is taught, as a skill in Garrett's 98-skill sequence.
 // Lined up with his grade K to 3 scope and sequences (Dec 2026): a word taught
 // with a set of letters or a pattern belongs to the first of his skills that
 // covers all of it. Phrases, sentences, passages and dictation at a skill use

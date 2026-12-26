@@ -1,41 +1,39 @@
 {
   "num": 16,
   "slug": "Skill 16",
-  "skillId": "sk-ck",
-  "label": "Skill 16 · ck",
+  "skillId": "sk-initial-3-blends",
+  "label": "Skill 16 · Initial 3-Letter Blends",
   "words": [
-    "back",
-    "buck",
-    "hack",
-    "jock",
-    "lack",
-    "luck",
-    "muck",
-    "pick",
-    "rack",
-    "rock",
-    "sick",
-    "tack",
-    "tuck",
-    "dock",
-    "lick",
-    "neck",
-    "pack",
-    "sock",
-    "tick",
-    "nick",
-    "deck",
-    "duck",
-    "kick",
-    "lock",
-    "mock"
+    "scrap",
+    "scram",
+    "scrub",
+    "splat",
+    "split",
+    "sprig",
+    "strap",
+    "strep",
+    "strip",
+    "strut",
+    "strum",
+    "shrug",
+    "shred",
+    "shrub",
+    "shrimp",
+    "thrash",
+    "thrust",
+    "throb",
+    "splash",
+    "splint",
+    "sprint",
+    "strand",
+    "strict"
   ],
   "nonsense": [
-    "dack",
-    "mick",
-    "jeck",
-    "fock",
-    "zuck"
+    "strim",
+    "splog",
+    "scrup",
+    "shrab",
+    "thrip"
   ],
   "red_words": [
     "I",
@@ -118,8 +116,6 @@
     "any",
     "how",
     "know",
-    "every",
-    "old",
     "best",
     "both",
     "fast",
@@ -130,108 +126,152 @@
     "title": "Sort the Words",
     "groups": [
       [
-        "ck",
+        "str",
         [
-          "back",
-          "sock",
-          "duck",
-          "neck"
+          "strap",
+          "strip",
+          "strum"
         ]
       ],
       [
-        "k",
+        "scr",
         [
-          "milk",
-          "desk",
-          "tusk",
-          "silk"
+          "scrap",
+          "scrub",
+          "scram"
+        ]
+      ],
+      [
+        "spl",
+        [
+          "splat",
+          "split",
+          "splash"
+        ]
+      ],
+      [
+        "shr",
+        [
+          "shrug",
+          "shred",
+          "shrub"
         ]
       ]
     ],
-    "directions": "Cut out the words. Read each one. Glue it under ck or k."
+    "directions": "Cut out the words. Read each one. Glue it under the blend at the start."
   },
   "sentences": [
-    "The duck is in the pond.",
-    "Pack a snack for lunch.",
-    "My sock is black.",
-    "Jack can kick the rock.",
-    "Lock the shed.",
-    "The chick is so little.",
-    "Every duck can swim.",
-    "Pick up the stick.",
-    "Dad has a truck.",
-    "Tick, tock, tick, tock."
+    "Strap the bag on.",
+    "Scrub the pot.",
+    "The fish can splash.",
+    "Split the plum.",
+    "Shred the ham.",
+    "The cat can strut.",
+    "I know how to scrub the pan.",
+    "Both of us can sprint.",
+    "Wash the shrimp.",
+    "The shrub has a bug on it."
   ],
   "passages": [
     {
-      "title": "The Duck",
+      "title": "Splash!",
       "lines": [
-        "A duck is in the pond.",
-        "The duck has a black neck.",
-        "The duck can quack.",
-        "Quack, quack, quack!",
-        "The duck swims back to the dock.",
-        "Every duck has a nest."
+        "We went to the pond.",
+        "The pond was big.",
+        "Max did a big jump.",
+        "Splash!",
+        "Max had mud on his legs.",
+        "Mom said, “Scrub it!”",
+        "Then Max had to scrub and scrub."
       ]
     },
     {
-      "title": "The Snack",
+      "title": "The Shrub",
       "lines": [
-        "Nick and Jack want a snack.",
-        "Nick packs a bag.",
-        "Jack has a stack of chips.",
-        "They sit on a big rock.",
-        "Crack! The chips snap.",
-        "That was a good snack!"
+        "We have a shrub.",
+        "A bug sat on the shrub.",
+        "The bug can strut on a stem.",
+        "Then the bug went up and up.",
+        "I know that bug!"
       ]
     },
     {
-      "title": "The Truck",
+      "title": "Shrimp",
       "lines": [
-        "Dad has an old truck.",
-        "The truck is black.",
-        "The truck got stuck in the mud.",
-        "Dad and I had to dig.",
-        "Then the truck went back on the track.",
-        "Dad was glad."
+        "Dad got shrimp.",
+        "I had to wash the shrimp.",
+        "Dad had to split them.",
+        "Then Dad put the shrimp in a pan.",
+        "Both of us had shrimp for lunch.",
+        "How fun!"
       ]
     }
   ],
   "dictation": {
     "sounds": [
-      "/k/ ck",
-      "/k/ k",
-      "/ă/",
-      "/ĭ/",
-      "/ŏ/"
+      "/str/",
+      "/scr/",
+      "/spl/",
+      "/spr/",
+      "/shr/"
     ],
     "words": [
-      "duck",
-      "sock",
-      "pack",
-      "kick",
-      "neck"
+      "strap",
+      "scrub",
+      "split",
+      "sprint",
+      "shrug"
     ],
     "phrases": [
-      "a black duck",
-      "pack a snack",
-      "lock the shed",
-      "kick the rock",
-      "every chick",
-      "an old truck"
+      "scrub the pot",
+      "a big splash",
+      "strap it on",
+      "wash the shrimp",
+      "both of us",
+      "shred the ham"
     ],
     "sentences": [
-      "The duck is in the pond.",
-      "Lock the shed.",
-      "Dad has a truck.",
-      "Pack a snack for lunch."
+      "Strap the bag on.",
+      "Scrub the pot.",
+      "The fish can splash.",
+      "Wash the shrimp."
     ]
   },
   "sound_cards": [
     {
-      "card": "ck",
-      "sound": "/k/",
-      "key": "duck"
+      "card": "str",
+      "sound": "/str/",
+      "key": "strap"
+    },
+    {
+      "card": "scr",
+      "sound": "/scr/",
+      "key": "scrub"
+    },
+    {
+      "card": "spl",
+      "sound": "/spl/",
+      "key": "split"
+    },
+    {
+      "card": "spr",
+      "sound": "/spr/",
+      "key": "sprint"
+    },
+    {
+      "card": "squ",
+      "sound": "/skw/",
+      "key": "squid"
+    },
+    {
+      "card": "thr",
+      "sound": "/thr/",
+      "key": "thrust"
+    },
+    {
+      "card": "shr",
+      "sound": "/shr/",
+      "key": "shrub"
     }
   ]
 }

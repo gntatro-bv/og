@@ -34,7 +34,7 @@
     "shib",
     "shom",
     "fesh",
-    "dush",
+    "lish",
     "shap"
   ],
   "red_words": [
@@ -175,8 +175,8 @@
       "lines": [
         "I wish I had a pup.",
         "I wish I had a fish.",
-        "Dad said, you can have a fish.",
-        "Take this cash to the shop.",
+        "Dad said, “You can have a fish.",
+        "Take this cash to the shop.”",
         "I got a red fish.",
         "I put my fish in a dish."
       ]
@@ -216,12 +216,12 @@
     {
       "card": "sh",
       "sound": "/sh/",
-      "key": "ship"
+      "key": "shoe"
     },
     {
       "card": "ch",
       "sound": "/ch/",
-      "key": "chin"
+      "key": "chair"
     }
   ]
 }

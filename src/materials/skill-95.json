@@ -1,32 +1,40 @@
 {
   "num": 95,
   "slug": "Skill 95",
-  "skillId": "sk-ui",
-  "label": "Skill 95 · ui /ōō/",
+  "skillId": "sk-v-v",
+  "label": "Skill 95 · V/V Syllable Division",
   "words": [
-    "fruit",
-    "juice",
-    "suit",
-    "cruise",
-    "bruise",
-    "recruit",
-    "nuisance",
-    "pursuit",
-    "suitcase",
-    "grapefruit",
-    "swimsuit",
-    "fruitful",
-    "fruity",
-    "suitor",
-    "bruising",
-    "cruising"
+    "lion",
+    "poem",
+    "idea",
+    "radio",
+    "video",
+    "piano",
+    "diet",
+    "quiet",
+    "create",
+    "react",
+    "duet",
+    "ruin",
+    "violin",
+    "poet",
+    "fluid",
+    "riot",
+    "trial",
+    "dial",
+    "giant",
+    "neon",
+    "duo",
+    "museum",
+    "stadium",
+    "medium"
   ],
   "nonsense": [
-    "zuit",
-    "bluit",
-    "fruim",
-    "snuice",
-    "pluist"
+    "bioto",
+    "vion",
+    "zeon",
+    "friat",
+    "druet"
   ],
   "red_words": [
     "I",
@@ -232,111 +240,105 @@
     "title": "Sort the Words",
     "groups": [
       [
-        "oo",
+        "one vowel sound: vowel team",
         [
-          "moon",
-          "food",
-          "pool"
+          "rain",
+          "boat",
+          "coin",
+          "feet"
         ]
       ],
       [
-        "ue",
+        "two vowel sounds: V/V",
         [
-          "blue",
-          "glue",
-          "true"
-        ]
-      ],
-      [
-        "ui",
-        [
-          "fruit",
-          "juice",
-          "suit"
+          "lion",
+          "poem",
+          "diet",
+          "duet"
         ]
       ]
     ],
-    "directions": "Cut out the words. Read each one. Glue it under its spelling of /ōō/."
+    "directions": "Cut out the words. Read each one. Glue it under how many vowel sounds the two vowels make."
   },
   "sentences": [
-    "I like fruit.",
-    "Drink your juice.",
-    "Dad has a suit.",
-    "We went on a cruise.",
-    "I have a bruise.",
-    "The fruit is sweet.",
-    "Pour the juice.",
-    "The suit is blue.",
-    "The bruise is on my knee.",
-    "The fly is a nuisance."
+    "The lion can roar.",
+    "I wrote a poem.",
+    "I have an idea.",
+    "Turn on the radio.",
+    "We saw a video.",
+    "I play the piano.",
+    "Be quiet.",
+    "We can create a card.",
+    "We sang a duet.",
+    "The old fort is a ruin."
   ],
   "passages": [
     {
-      "title": "Fruit",
+      "title": "The Lion",
       "lines": [
-        "I like fruit.",
-        "I like apples and grapes.",
-        "Mom makes fruit juice.",
-        "I drink it all.",
-        "Yum, fruit!"
+        "A lion is at the zoo.",
+        "It is quiet now.",
+        "Then it gives a roar!",
+        "The kids react with a yell.",
+        "Then they laugh."
       ]
     },
     {
-      "title": "The Cruise",
+      "title": "The Piano",
       "lines": [
-        "We went on a cruise.",
-        "Dad wore a suit.",
-        "We swam in the pool on the ship.",
-        "I fell and had a bruise.",
-        "It was still fun."
+        "I play the piano.",
+        "My sister plays the violin.",
+        "We play a duet.",
+        "Mom turns the radio off to hear us.",
+        "Then we make a video."
       ]
     },
     {
-      "title": "The Suit",
+      "title": "My Idea",
       "lines": [
-        "Dad has a new suit.",
-        "It is gray.",
-        "He spilled juice on it!",
-        "Now it has a spot.",
-        "Dad will clean the suit."
+        "I have an idea.",
+        "Let us create a poem.",
+        "We write it on a card.",
+        "We read it in a quiet voice.",
+        "What a good idea!"
       ]
     }
   ],
   "dictation": {
     "sounds": [
-      "/ōō/",
-      "/fr/",
-      "/j/",
-      "/s/",
-      "/br/"
+      "/ī/",
+      "/ō/",
+      "/ē/",
+      "/ə/",
+      "/ū/"
     ],
     "words": [
-      "fruit",
-      "juice",
-      "suit",
-      "cruise",
-      "bruise"
+      "lion",
+      "poem",
+      "idea",
+      "radio",
+      "piano"
     ],
     "phrases": [
-      "sweet fruit",
-      "a cup of juice",
-      "a new suit",
-      "on a cruise",
-      "a bruise on my knee",
-      "a big nuisance"
+      "a big lion",
+      "write a poem",
+      "a good idea",
+      "turn on the radio",
+      "play the piano",
+      "be quiet"
     ],
     "sentences": [
-      "I like fruit.",
-      "Drink your juice.",
-      "Dad has a suit.",
-      "I have a bruise."
+      "The lion can roar.",
+      "I wrote a poem.",
+      "I have an idea.",
+      "Be quiet."
     ]
   },
   "sound_cards": [
     {
-      "card": "ui",
-      "sound": "/ōō/",
-      "key": "fruit"
+      "card": "V/V",
+      "sound": "two vowels, two sounds: split between them",
+      "key": "lion"
     }
   ]
 }

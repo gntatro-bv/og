@@ -1,41 +1,31 @@
 {
   "num": 33,
   "slug": "Skill 33",
-  "skillId": "sk-v-cv",
-  "label": "Skill 33 · V/CV and VC/V Syllable Division",
+  "skillId": "sk-y-long-i",
+  "label": "Skill 33 · y /ī/",
   "words": [
-    "robot",
-    "music",
-    "pilot",
-    "hotel",
-    "lemon",
-    "cabin",
-    "wagon",
-    "camel",
-    "salad",
-    "planet",
-    "comet",
-    "tulip",
-    "silent",
-    "basic",
-    "even",
-    "final",
-    "robin",
-    "melon",
-    "seven",
-    "rapid",
-    "vivid",
-    "limit",
-    "habit",
-    "visit",
-    "panic"
+    "by",
+    "my",
+    "cry",
+    "dry",
+    "fly",
+    "fry",
+    "ply",
+    "pry",
+    "shy",
+    "sky",
+    "sly",
+    "spy",
+    "sty",
+    "try",
+    "why"
   ],
   "nonsense": [
-    "lopet",
-    "sibun",
-    "tamol",
-    "nofit",
-    "rulap"
+    "gly",
+    "vry",
+    "zy",
+    "smy",
+    "bly"
   ],
   "red_words": [
     "I",
@@ -177,120 +167,112 @@
     "cut",
     "kind",
     "try",
-    "today",
-    "myself",
-    "only",
-    "better",
-    "warm"
+    "today"
   ],
   "sort": {
     "title": "Sort the Words",
     "groups": [
       [
-        "V/CV: long first vowel",
+        "y as in yes",
         [
-          "robot",
-          "music",
-          "pilot",
-          "hotel"
+          "yes",
+          "yell",
+          "yak",
+          "yum"
         ]
       ],
       [
-        "VC/V: short first vowel",
+        "y as in my",
         [
-          "lemon",
-          "cabin",
-          "wagon",
-          "camel"
+          "my",
+          "by",
+          "cry",
+          "fly"
         ]
       ]
     ],
-    "directions": "Cut out the words. Read each one. Glue it under how it splits."
+    "directions": "Cut out the words. Read each one. Glue it under the sound y makes."
   },
   "sentences": [
-    "The robot can hop.",
-    "I like music.",
-    "The pilot can fly.",
-    "We went to the hotel.",
-    "The lemon is yellow.",
-    "The camel is big.",
-    "The wagon is red.",
-    "The tulip is pretty.",
-    "Seven kids sat in the cabin.",
-    "I can see a comet."
+    "The sky is blue.",
+    "Why did you cry?",
+    "I can fly a kite.",
+    "Try to dry the dog.",
+    "The fly is on the cake.",
+    "My cat is shy.",
+    "We will fry the fish.",
+    "I spy a bug.",
+    "Who can fly?",
+    "Do not be sly."
   ],
   "passages": [
     {
-      "title": "The Robot",
+      "title": "The Kite",
       "lines": [
-        "Tim has a robot.",
-        "The robot is silent.",
-        "The robot can hop and spin.",
-        "It can play music.",
-        "Tim and the robot are pals."
+        "I fly my kite.",
+        "It went up in the sky.",
+        "Up, up, up!",
+        "It is a small kite.",
+        "I try to hold on."
       ]
     },
     {
-      "title": "The Camel",
+      "title": "The Shy Cat",
       "lines": [
-        "A camel is in the sand.",
-        "The camel has a big hump.",
-        "It is hot, but the camel is fine.",
-        "A man rides the camel.",
-        "They go to a cabin."
+        "My cat is shy.",
+        "She hides by the bed.",
+        "Why is she shy?",
+        "A fly went by.",
+        "The cat hid.",
+        "Shy cat!"
       ]
     },
     {
-      "title": "The Pilot",
+      "title": "I Spy",
       "lines": [
-        "The pilot can fly the jet.",
-        "The jet is in the sky.",
-        "The pilot can see a planet!",
-        "It is a big planet.",
-        "Then the jet lands."
+        "We play I Spy.",
+        "I spy the sky.",
+        "I spy a fly.",
+        "I spy a dry log.",
+        "What can you spy?"
       ]
     }
   ],
   "dictation": {
     "sounds": [
-      "/ō/",
-      "/ŭ/",
       "/ī/",
-      "/ĕ/",
-      "/ă/"
+      "/y/",
+      "/f/",
+      "/k/",
+      "/sh/"
     ],
     "words": [
-      "robot",
-      "music",
-      "lemon",
-      "cabin",
-      "pilot"
+      "sky",
+      "fly",
+      "cry",
+      "try",
+      "why"
     ],
     "phrases": [
-      "a silent robot",
-      "the pilot can fly",
-      "a yellow lemon",
-      "the big camel",
-      "in the cabin",
-      "a red wagon"
+      "the blue sky",
+      "why cry",
+      "fly a kite",
+      "try it",
+      "a shy cat",
+      "fry the fish"
     ],
     "sentences": [
-      "The robot can hop.",
-      "I like music.",
-      "The camel is big.",
-      "The wagon is red."
+      "The sky is blue.",
+      "Why did you cry?",
+      "My cat is shy.",
+      "I spy a bug."
     ]
   },
   "sound_cards": [
     {
-      "card": "V/CV",
-      "sound": "open first part, long vowel",
-      "key": "robot"
-    },
-    {
-      "card": "VC/V",
-      "sound": "closed first part, short vowel",
-      "key": "lemon"
+      "card": "y",
+      "sound": "/ī/",
+      "key": "fly"
     }
   ]
 }

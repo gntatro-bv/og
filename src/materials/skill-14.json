@@ -1,41 +1,41 @@
 {
   "num": 14,
   "slug": "Skill 14",
-  "skillId": "sk-initial-r-blends",
-  "label": "Skill 14 · Initial r-Blends",
+  "skillId": "sk-final-l-blends",
+  "label": "Skill 14 · Final Blends",
   "words": [
-    "frog",
-    "crab",
-    "drum",
-    "grip",
-    "trip",
-    "brag",
-    "prop",
-    "grin",
-    "brat",
-    "bran",
-    "trap",
-    "grid",
-    "drug",
-    "crop",
-    "brim",
-    "fret",
-    "brig",
-    "drip",
-    "grim",
-    "grump",
-    "trot",
-    "cram",
-    "drab",
-    "drop",
-    "crib"
+    "jump",
+    "hand",
+    "tent",
+    "raft",
+    "lamp",
+    "sand",
+    "soft",
+    "camp",
+    "mint",
+    "bend",
+    "help",
+    "milk",
+    "belt",
+    "weld",
+    "held",
+    "silt",
+    "felt",
+    "melt",
+    "pelt",
+    "tilt",
+    "elf",
+    "self",
+    "gulp",
+    "kelp",
+    "pulp"
   ],
   "nonsense": [
-    "brin",
-    "trop",
-    "grut",
-    "fram",
-    "drek"
+    "lomp",
+    "fint",
+    "gulk",
+    "pand",
+    "rilt"
   ],
   "red_words": [
     "I",
@@ -113,168 +113,178 @@
     "ask",
     "an",
     "over",
-    "just",
-    "from",
-    "any"
+    "just"
   ],
   "sort": {
     "title": "Sort the Words",
     "groups": [
       [
-        "br",
+        "-lt",
         [
-          "brat",
-          "brim",
-          "brag"
+          "belt",
+          "melt",
+          "felt",
+          "tilt"
         ]
       ],
       [
-        "cr",
+        "-mp",
         [
-          "crab",
-          "crop",
-          "crib"
+          "jump",
+          "lamp",
+          "camp",
+          "stomp"
         ]
       ],
       [
-        "dr",
+        "-nd",
         [
-          "drip",
-          "drop",
-          "drum"
+          "hand",
+          "sand",
+          "pond",
+          "bend"
         ]
       ],
       [
-        "gr",
+        "-nt",
         [
-          "grip",
-          "grab",
-          "grin"
-        ]
-      ],
-      [
-        "tr",
-        [
-          "trip",
-          "trap",
-          "trim"
+          "tent",
+          "went",
+          "mint",
+          "hunt"
         ]
       ]
     ],
-    "directions": "Cut out the words. Read each one. Glue it under the blend at the start."
+    "directions": "Cut out the words. Read each one. Glue it under the blend at the end."
   },
   "sentences": [
-    "The frog sat on a log.",
-    "Drop the crab in the tub.",
-    "Fred has a drum.",
-    "Trim the plant.",
-    "The crab is from the pond.",
-    "Is there any jam?",
-    "Brad can grab the cup.",
-    "I trip on the rug.",
-    "The crib has a red quilt.",
-    "Pam will drag the bag."
+    "Help me lift the box.",
+    "The milk is in the cup.",
+    "We had lunch on the bench.",
+    "Jump in the pond!",
+    "The elf has a belt.",
+    "The tent is wet and soft.",
+    "Stomp on the mat.",
+    "Six ants went up the plant.",
+    "Send the raft to Mom.",
+    "The pup can yelp and jump."
   ],
   "passages": [
     {
-      "title": "The Frog",
+      "title": "The Camp",
       "lines": [
-        "A frog sat on a log.",
-        "The frog was big and fat.",
-        "A bug went past.",
-        "The frog did a big jump.",
-        "The frog got the bug!",
-        "Then the frog sat on the log."
+        "We went to camp.",
+        "Dad set up the tent.",
+        "Mom lit a lamp.",
+        "We had hot ham and milk.",
+        "Then we slept in the tent.",
+        "It was the best camp!"
       ]
     },
     {
-      "title": "The Drum",
+      "title": "The Elf",
       "lines": [
-        "Fred has a drum.",
-        "Fred can drum and drum.",
-        "Brad has a drum, too.",
-        "Then the two of them drum.",
-        "Mom said, Stop!",
-        "Fred and Brad grin."
+        "An elf sat on a shelf.",
+        "The elf had a red belt.",
+        "The elf felt sad.",
+        "“Help!” said the elf.",
+        "“I want to jump down.”",
+        "Kim held up a hand.",
+        "The elf did a big jump!"
       ]
     },
     {
-      "title": "The Crab",
+      "title": "Lunch",
       "lines": [
-        "Brit got a crab from the pond.",
-        "The crab was red.",
-        "Brit put the crab in a tub.",
-        "The crab can grip and grab.",
-        "Then Brit let the crab go.",
-        "The crab swam in the pond."
+        "We sit on the bench for lunch.",
+        "Max has ham and milk.",
+        "Jen has a plum and a mint.",
+        "Gus bumps his milk!",
+        "Jen and Max help him.",
+        "Then we munch and munch."
       ]
     }
   ],
   "dictation": {
     "sounds": [
-      "/br/",
-      "/cr/",
-      "/dr/",
-      "/gr/",
-      "/tr/"
+      "/lt/",
+      "/mp/",
+      "/nd/",
+      "/nt/",
+      "/ft/"
     ],
     "words": [
-      "frog",
-      "crab",
-      "drum",
-      "grip",
-      "trip"
+      "belt",
+      "jump",
+      "hand",
+      "tent",
+      "raft"
     ],
     "phrases": [
-      "a big frog",
-      "grab the cup",
-      "from the pond",
-      "trim the plant",
-      "a red drum",
-      "any crab"
+      "a soft raft",
+      "help the elf",
+      "jump and stomp",
+      "lunch on the bench",
+      "a red belt",
+      "the milk and the ham"
     ],
     "sentences": [
-      "The frog sat on a log.",
-      "Fred has a drum.",
-      "Drop the crab in the tub.",
-      "Brad can grab the cup."
+      "Help me lift the box.",
+      "We had lunch on the bench.",
+      "The tent is wet and soft.",
+      "Send the raft to Mom."
     ]
   },
   "sound_cards": [
     {
-      "card": "br",
-      "sound": "/br/",
-      "key": "brag"
+      "card": "ld",
+      "sound": "/ld/",
+      "key": "held"
     },
     {
-      "card": "cr",
-      "sound": "/cr/",
-      "key": "crab"
+      "card": "lt",
+      "sound": "/lt/",
+      "key": "belt"
     },
     {
-      "card": "dr",
-      "sound": "/dr/",
-      "key": "drum"
+      "card": "lp",
+      "sound": "/lp/",
+      "key": "help"
     },
     {
-      "card": "fr",
-      "sound": "/fr/",
-      "key": "frog"
+      "card": "lk",
+      "sound": "/lk/",
+      "key": "milk"
     },
     {
-      "card": "gr",
-      "sound": "/gr/",
-      "key": "grab"
+      "card": "lf",
+      "sound": "/lf/",
+      "key": "elf"
     },
     {
-      "card": "pr",
-      "sound": "/pr/",
-      "key": "prop"
+      "card": "mp",
+      "sound": "/mp/",
+      "key": "jump"
     },
     {
-      "card": "tr",
-      "sound": "/tr/",
-      "key": "trip"
+      "card": "nd",
+      "sound": "/nd/",
+      "key": "hand"
+    },
+    {
+      "card": "nt",
+      "sound": "/nt/",
+      "key": "tent"
+    },
+    {
+      "card": "ft",
+      "sound": "/ft/",
+      "key": "raft"
+    },
+    {
+      "card": "pt",
+      "sound": "/pt/",
+      "key": "kept"
     }
   ]
 }

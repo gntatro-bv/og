@@ -1,39 +1,33 @@
 {
   "num": 85,
   "slug": "Skill 85",
-  "skillId": "sk-schwa-final",
-  "label": "Skill 85 · Schwa a: final position",
+  "skillId": "sk-ey",
+  "label": "Skill 85 · ey /ē/",
   "words": [
-    "sofa",
-    "panda",
-    "pizza",
-    "banana",
-    "zebra",
-    "comma",
-    "extra",
-    "drama",
-    "llama",
-    "tuna",
-    "soda",
-    "tuba",
-    "cobra",
-    "plaza",
-    "data",
-    "china",
-    "umbrella",
-    "gorilla",
-    "vanilla",
-    "agenda",
-    "arena",
-    "alpaca",
-    "antenna"
+    "key",
+    "volley",
+    "donkey",
+    "abbey",
+    "turkey",
+    "valley",
+    "chimney",
+    "hockey",
+    "jockey",
+    "alley",
+    "trolley",
+    "kidney",
+    "parsley",
+    "barley",
+    "jersey",
+    "galley",
+    "medley"
   ],
   "nonsense": [
-    "lomba",
-    "firta",
-    "zanda",
-    "plotta",
-    "smegga"
+    "blokey",
+    "zandey",
+    "frinkey",
+    "plonney",
+    "gratey"
   ],
   "red_words": [
     "I",
@@ -239,105 +233,105 @@
     "title": "Sort the Words",
     "groups": [
       [
-        "/ə/ at the start",
+        "y says /ē/",
         [
-          "alone",
-          "ago",
-          "awake",
-          "along"
+          "baby",
+          "happy",
+          "puppy",
+          "candy"
         ]
       ],
       [
-        "/ə/ at the end",
+        "ey says /ē/",
         [
-          "sofa",
-          "panda",
-          "pizza",
-          "zebra"
+          "key",
+          "donkey",
+          "turkey",
+          "valley"
         ]
       ]
     ],
-    "directions": "Cut out the words. Read each one. Glue it under where the /ə/ is."
+    "directions": "Cut out the words. Read each one. Glue it under its spelling of /ē/."
   },
   "sentences": [
-    "Sit on the sofa.",
-    "The panda eats bamboo.",
-    "We had pizza.",
-    "I like bananas.",
-    "The zebra has stripes.",
-    "Put a comma here.",
-    "Can I have extra?",
-    "The llama is soft.",
-    "I had a tuna sandwich.",
-    "Do not drink soda."
+    "I have a key.",
+    "The turkey can run.",
+    "The donkey is gray.",
+    "The trolley is late.",
+    "I like parsley.",
+    "We had turkey.",
+    "The valley is green.",
+    "Smoke went up the chimney.",
+    "We play hockey.",
+    "The cat is in the alley."
   ],
   "passages": [
     {
-      "title": "The Zoo",
+      "title": "The Turkey",
       "lines": [
-        "We went to the zoo.",
-        "We saw a panda.",
-        "We saw a zebra with stripes.",
-        "We saw a llama too.",
-        "Then we had pizza."
+        "A turkey is at the farm.",
+        "It can run fast.",
+        "It likes corn.",
+        "It has a funny neck.",
+        "The kids like the turkey."
       ]
     },
     {
-      "title": "The Sofa",
+      "title": "The Key",
       "lines": [
-        "Our sofa is big.",
-        "The cat naps on the sofa.",
-        "I eat a banana on the sofa.",
-        "Mom said, No food on the sofa!",
-        "Oops."
+        "I lost my key.",
+        "I need it for the gate.",
+        "Dad found the key in the alley.",
+        "Now I can go in.",
+        "Thank you, Dad!"
       ]
     },
     {
-      "title": "Pizza",
+      "title": "The Donkey",
       "lines": [
-        "We made a pizza.",
-        "We put on extra cheese.",
-        "We put on tuna. Yuck!",
-        "That was a joke.",
-        "The pizza was good."
+        "A donkey lives in the valley.",
+        "It is gray.",
+        "It likes to eat hay.",
+        "A farmer takes care of it.",
+        "The donkey is happy."
       ]
     }
   ],
   "dictation": {
     "sounds": [
-      "/ə/",
-      "/ă/",
-      "/z/",
-      "/p/",
-      "/s/"
+      "/ē/",
+      "/k/",
+      "/m/",
+      "/h/",
+      "/d/"
     ],
     "words": [
-      "sofa",
-      "panda",
-      "pizza",
-      "banana",
-      "zebra"
+      "key",
+      "turkey",
+      "valley",
+      "chimney",
+      "donkey"
     ],
     "phrases": [
-      "on the sofa",
-      "a big panda",
-      "hot pizza",
-      "a yellow banana",
-      "a zebra with stripes",
-      "extra cheese"
+      "a gold key",
+      "a funny turkey",
+      "up the chimney",
+      "the red trolley",
+      "a gray donkey",
+      "the green valley"
     ],
     "sentences": [
-      "Sit on the sofa.",
-      "We had pizza.",
-      "I like bananas.",
-      "The zebra has stripes."
+      "I have a key.",
+      "The turkey can run.",
+      "I like parsley.",
+      "The donkey is gray."
     ]
   },
   "sound_cards": [
     {
-      "card": "a",
-      "sound": "/ə/ at the end",
-      "key": "sofa"
+      "card": "ey",
+      "sound": "/ē/",
+      "key": "key"
     }
   ]
 }

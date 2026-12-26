@@ -28,6 +28,11 @@ def text_w(s, font, size):
     return pdfmetrics.stringWidth(s, font, size)
 
 
+def uniform(words, font, size, width):
+    """One size for every word on a page, set by the longest (Garrett, Dec 2026)."""
+    return min([fit(w, font, size, width) for w in words] or [size])
+
+
 def fit(s, font, size, width):
     """Largest size up to `size` that fits `width`."""
     while size > 12 and text_w(s, font, size) > width:
@@ -105,12 +110,16 @@ def box(c, x, y, w, h, lw=1.25):
     c.rect(x, y, w, h)
 
 
-def cell_word(d, x, y, w, h, word, label, size=54, bold=True, lines=True):
+def cell_room(w, lines):
+    # Cards with no lines run to the paper's edge, so keep the word clear of the cut and the printer's edge.
+    return w - (20 if lines else 0.8 * IN)
+
+
+def cell_word(d, x, y, w, h, word, label, size=54, bold=True, lines=True, exact=None):
     """A cut-apart card: word centered, small skill label in the corner (like the folder's cards)."""
     if lines:
         box(d.c, x, y, w, h, 1)
-    # Cards with no lines run to the paper's edge, so keep the word clear of the cut and the printer's edge.
-    s = fit(word, 'TatroB' if bold else 'Tatro', size, w - (20 if lines else 0.8 * IN))
+    s = exact or fit(word, 'TatroB' if bold else 'Tatro', size, cell_room(w, lines))
     d.text(x + w / 2, y + h / 2 - s * 0.3, word, s, bold=bold, align='center')
     if label:
         inset = 6 if lines else 0.35 * IN
@@ -128,9 +137,11 @@ def grid_cards(d, words, cols, rows, label, size=54, top=None, bottom=None, line
     h = (top - bottom) / rows
     per = cols * rows
     for start in range(0, len(words), per):
-        for i, word in enumerate(words[start:start + per]):
+        page = words[start:start + per]
+        exact = uniform(page, 'TatroB', size, cell_room(w, lines))
+        for i, word in enumerate(page):
             r, col = divmod(i, cols)
-            cell_word(d, edge + col * w, top - (r + 1) * h, w, h, word, label, size, lines=lines)
+            cell_word(d, edge + col * w, top - (r + 1) * h, w, h, word, label, size, lines=lines, exact=exact)
         d.page()
 
 
@@ -155,6 +166,21 @@ def word_lists(cfg, out, rnd):
     W, H = d.W, d.H
     col_w = (W - 2 * M) / 2
     words = cfg['words']
+    size = uniform(words, 'Tatro', 24, col_w - 40)
+    # Deal from shuffled decks, so every word lands on at least one of the eight lists.
+    deck = []
+
+    def deal():
+        pick = []
+        while len(pick) < min(10, len(words)):
+            if not deck:
+                deck.extend(rnd.sample(words, len(words)))
+            w = next((x for x in deck if x not in pick), None)
+            if w is None:
+                break
+            deck.remove(w)
+            pick.append(w)
+        return pick
     for page in range(2):
         for k in range(4):
             col, row = k % 2, k // 2
@@ -166,11 +192,11 @@ def word_lists(cfg, out, rnd):
             d.text(x, y - 18, cfg['label'], 12)
             d.c.setLineWidth(0.75)
             d.c.line(x, y - 26, x + col_w - 30, y - 26)
-            pick = rnd.sample(words, min(10, len(words)))
+            pick = deal()
             while len(pick) < 10:
                 pick.append(rnd.choice([w for w in words if w != pick[-1]]))
             for i, w in enumerate(pick):
-                d.text(x + 6, y - 54 - i * 26, w, fit(w, 'Tatro', 24, col_w - 40))
+                d.text(x + 6, y - 54 - i * 26, w, size)
         d.c.setLineWidth(0.75)
         d.c.line(W / 2, M, W / 2, H - M)
         d.c.line(M, H / 2, W - M, H / 2)
@@ -211,11 +237,12 @@ def word_sort(cfg, out, rnd):
     d2.text(W / 2, H - M - 14, 'Cut on the lines.', 18, align='center')
     cols = int((W - 2 * M) // card_w)
     gx = (W - cols * card_w) / 2
+    exact = uniform(cards, 'TatroB', word_size, cell_room(card_w, True))
     for i, w in enumerate(cards):
         r, c = divmod(i, cols)
         x = gx + c * card_w
         yy = H - M - 0.45 * IN - (r + 1) * card_h
-        cell_word(d2, x, yy, card_w, card_h, w, '', word_size)
+        cell_word(d2, x, yy, card_w, card_h, w, '', word_size, exact=exact)
     d2.page()
     d.save()
 
@@ -269,13 +296,14 @@ def bingo(cfg, out, rnd):
         # Board number small, at the right edge on the title line, clear of the title.
         d.text(x0 + 3 * cell_w, title_y, f'Board {n + 1}', 12, align='right')
         cells = b[:4] + ['FREE'] + b[4:]
+        size = uniform(b, 'Tatro', 44, cell_w - 16)
         grid_top = title_y - 16
         for i, w in enumerate(cells):
             r, col = divmod(i, 3)
             x = x0 + col * cell_w
             y = grid_top - (r + 1) * cell_h
             box(d.c, x, y, cell_w, cell_h)
-            s = fit(w, 'TatroB' if w == 'FREE' else 'Tatro', 44, cell_w - 16)
+            s = fit(w, 'TatroB', 44, cell_w - 16) if w == 'FREE' else size
             d.text(x + cell_w / 2, y + cell_h / 2 - s * 0.3, w, s, bold=(w == 'FREE'), align='center')
         assert grid_top - 3 * cell_h > top - half, 'board would run into the next one'
         if n % 2 == 1:
@@ -304,6 +332,7 @@ def bump(cfg, out, rnd):
         top = d.name_date('Bump!', 40) - 0.1 * IN
         rows = [3, 2, 3, 2, 3, 2]
         r_in = 0.62 * IN
+        size = uniform(cells[:15], 'TatroB', 34, 2 * r_in - 12)
         gap_y = (top - M - 0.3 * IN) / len(rows)
         k = 0
         for r, count in enumerate(rows):
@@ -314,8 +343,7 @@ def bump(cfg, out, rnd):
                 d.c.circle(x, y, r_in)
                 w = cells[k]
                 k += 1
-                s = fit(w, 'TatroB', 34, 2 * r_in - 12)
-                d.text(x, y - s * 0.3, w, s, bold=True, align='center')
+                d.text(x, y - size * 0.3, w, size, bold=True, align='center')
         d.text(W - M, M - 0.35 * IN, f"Board {n + 1}   {cfg['label']}", 12, align='right')
         d.page()
     d.save()
@@ -332,13 +360,14 @@ def fluency(cfg, out, rnd):
         grid_bottom = M + 0.75 * IN
         row_h = (grid_top - grid_bottom) / rows
         col_w = (W - 2 * M - 0.6 * IN) / cols
+        size = uniform(pool, 'Tatro', 28, col_w - 16)
         last = None
         for r in range(rows):
             yy = grid_top - (r + 1) * row_h + row_h * 0.35
             for col in range(cols):
                 w = rnd.choice([p for p in pool if p != last])
                 last = w
-                d.text(M + col * col_w + 8, yy, w, fit(w, 'Tatro', 28, col_w - 16))
+                d.text(M + col * col_w + 8, yy, w, size)
             d.text(W - M, yy + 4, str((r + 1) * cols), 14, align='right')
             d.c.setLineWidth(0.5)
             d.c.line(M, grid_top - (r + 1) * row_h, W - M, grid_top - (r + 1) * row_h)
@@ -355,9 +384,10 @@ def sentences(cfg, out):
     d.text(M, y, 'Read each sentence. Tap a finger under each word.', 18)
     y -= 0.7 * IN
     gap = (y - M - 0.2 * IN) / len(cfg['sentences'])
+    size = uniform(cfg['sentences'], 'Tatro', 30, W - 2 * M - 0.6 * IN)
     for i, s in enumerate(cfg['sentences']):
         d.text(M, y - i * gap, f'{i + 1}.', 28)
-        d.text(M + 0.6 * IN, y - i * gap, s, fit(s, 'Tatro', 30, W - 2 * M - 0.6 * IN))
+        d.text(M + 0.6 * IN, y - i * gap, s, size)
     d.footer_label(cfg['label'])
     d.page()
     d.save()
@@ -367,14 +397,15 @@ def sentences(cfg, out):
     per = 4
     h = (H - 2 * M) / per
     for start in range(0, len(cfg['sentences']), per):
-        for i, s in enumerate(cfg['sentences'][start:start + per]):
+        page = cfg['sentences'][start:start + per]
+        size = uniform(page, 'Tatro', 54, W - 2 * M - 0.6 * IN)
+        for i, s in enumerate(page):
             y = H - M - (i + 1) * h
-            size = fit(s, 'Tatro', 54, W - 2 * M - 0.6 * IN)
             d.text(M + 0.1 * IN, y + h / 2 - size * 0.3, s, size)
             d.c.saveState()
             d.c.translate(W - M + 0.05 * IN, y + h / 2)
             d.c.rotate(90)
-            d.text(0, 0, cfg['label'], 12, align='center')
+            d.text(0, 0, cfg['slug'], 12, align='center')  # just "Skill N", so labels never run into each other
             d.c.restoreState()
         d.page()
     d.save()
@@ -387,8 +418,9 @@ def passage(cfg, out):
     for k, p in enumerate(cfg['passages']):
         y = d.name_date(p['title'], 34)
         y -= 0.2 * IN
+        size = uniform(p['lines'], 'Tatro', 34, W - 2 * M)
         for line in p['lines']:
-            d.text(M, y, line, fit(line, 'Tatro', 34, W - 2 * M))
+            d.text(M, y, line, size)
             y -= 0.8 * IN
         assert y > M, 'passage runs off the page'
         d.text(W - M, M - 0.35 * IN, f"Passage {k + 1} of {len(cfg['passages'])}   {cfg['label']}", 12, align='right')
@@ -470,11 +502,11 @@ def four_in_a_row(cfg, out, rnd):
         while len(cells) < cols * rows:
             rnd.shuffle(pool)
             cells += pool
+        s = uniform(cells[: cols * rows], 'Tatro', 40, cw - 14)
         for i, w in enumerate(cells[: cols * rows]):
             r, c = divmod(i, cols)
             x, yy = M + c * cw, top - (r + 1) * ch
             box(d.c, x, yy, cw, ch)
-            s = fit(w, 'Tatro', 40, cw - 14)
             d.text(x + cw / 2, yy + ch / 2 - s * 0.3, w, s, align='center')
         d.text(W - M, M - 0.35 * IN, f"Board {n + 1}   {cfg['label']}", 12, align='right')
         d.page()
@@ -515,11 +547,11 @@ def roll_and_read(cfg, out, rnd):
         while len(cells) < cols * rows:
             rnd.shuffle(pool)
             cells += pool
+        s = uniform(cells[: cols * rows], 'Tatro', 32, cw - 12)
         for i, w in enumerate(cells[: cols * rows]):
             r, c = divmod(i, cols)
             x, yy = M + c * cw, top - head - (r + 1) * ch
             box(d.c, x, yy, cw, ch)
-            s = fit(w, 'Tatro', 32, cw - 12)
             d.text(x + cw / 2, yy + ch / 2 - s * 0.3, w, s, align='center')
         d.text(W - M, M - 0.35 * IN, f"Board {n + 1}   {cfg['label']}", 12, align='right')
         d.page()
@@ -537,12 +569,13 @@ def reading_record(cfg, out):
         y = d.folder_header(f"Reading Record · {cfg['label']}", f'Page {pg + 1} of {pages}',
                             (('Name', 0.4), ('Reading date', 0.3), ('Spelling date', 0.3)))
         gap = (y - M) / per
+        size = uniform(items[pg * per:(pg + 1) * per], 'Tatro', 24, W - 2 * M - 0.6 * IN)
         for i, s in enumerate(items[pg * per:(pg + 1) * per]):
             top = y - i * gap
             bh = gap - 0.12 * IN
             box(d.c, M, top - bh, W - 2 * M, bh, 1)
             d.text(M + 0.12 * IN, top - 0.4 * IN, f'{pg * per + i + 1}', 12)
-            d.text(M + 0.45 * IN, top - 0.42 * IN, s, fit(s, 'Tatro', 24, W - 2 * M - 0.6 * IN))
+            d.text(M + 0.45 * IN, top - 0.42 * IN, s, size)
             # A line to write it on, well below the sentence.
             line_y = top - bh + 0.16 * IN
             assert line_y < top - 0.42 * IN - 0.3 * IN, 'no room to write'
@@ -616,10 +649,12 @@ def field_of_4(cfg, out, rnd):
     d.page()
     for k, (target, four) in enumerate(items):
         cw, ch = (W - 2 * M) / 2, (H - 2 * M) / 2
+        pad = 0.12 * IN  # a box round each word, with a gap, so two long words don't read as a phrase
+        s = uniform(four, 'Tatro', 110, cw - 2 * pad - 30)
         for i, w in enumerate(four):
             r, c = divmod(i, 2)
             x, yy = M + c * cw, H - M - (r + 1) * ch
-            s = fit(w, 'Tatro', 110, cw - 30)
+            box(d.c, x + pad, yy + pad, cw - 2 * pad, ch - 2 * pad, 1.25)
             d.text(x + cw / 2, yy + ch / 2 - s * 0.3, w, s, align='center')
         d.text(W - M, M - 0.35 * IN, f"Page {k + 1}   {cfg['label']}", 12, align='right')
         d.page()
@@ -766,13 +801,18 @@ def review_mix(cfg, out, rnd):
     row_h = (grid_top - grid_bottom) / rows
     col_w = (W - 2 * M) / cols
     last = None
+    grid = []
     for r in range(rows):
-        yy = grid_top - (r + 1) * row_h + row_h * 0.35
         for col in range(cols):
             pool = cfg['words'] if (r * cols + col) % 2 == 0 else old_words
             w = rnd.choice([p for p in pool if p != last])
             last = w
-            d.text(M + col * col_w + 8, yy, w, fit(w, 'Tatro', 28, col_w - 16))
+            grid.append(w)
+    size = uniform(grid, 'Tatro', 28, col_w - 16)
+    for r in range(rows):
+        yy = grid_top - (r + 1) * row_h + row_h * 0.35
+        for col in range(cols):
+            d.text(M + col * col_w + 8, yy, grid[r * cols + col], size)
         d.c.setLineWidth(0.5)
         d.c.line(M, grid_top - (r + 1) * row_h, W - M, grid_top - (r + 1) * row_h)
     d.footer_label(cfg['label'])
@@ -783,9 +823,10 @@ def review_mix(cfg, out, rnd):
     d.text(M, y, 'Read each sentence. Tap a finger under each word.', 18)
     y -= 0.7 * IN
     gap = (y - M - 0.2 * IN) / len(mixed)
+    size = uniform(mixed, 'Tatro', 30, W - 2 * M - 0.6 * IN)
     for i, s in enumerate(mixed):
         d.text(M, y - i * gap, f'{i + 1}.', 28)
-        d.text(M + 0.6 * IN, y - i * gap, s, fit(s, 'Tatro', 30, W - 2 * M - 0.6 * IN))
+        d.text(M + 0.6 * IN, y - i * gap, s, size)
     d.footer_label(cfg['label'])
     d.page()
     d.save()

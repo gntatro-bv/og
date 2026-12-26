@@ -1,36 +1,41 @@
 {
   "num": 50,
   "slug": "Skill 50",
-  "skillId": "sk-vowel-r-syllable",
-  "label": "Skill 50 · Vowel-R Syllable",
+  "skillId": "sk-or",
+  "label": "Skill 50 · or",
   "words": [
-    "market",
-    "garden",
-    "carpet",
-    "harvest",
-    "artist",
-    "popcorn",
-    "morning",
-    "starfish",
-    "barnyard",
-    "depart",
-    "forgot",
-    "normal",
-    "story",
-    "forty",
-    "important",
-    "sharpen",
-    "carbon",
-    "pardon",
-    "orbit",
-    "organ"
+    "horn",
+    "corn",
+    "fork",
+    "storm",
+    "sport",
+    "horse",
+    "north",
+    "short",
+    "port",
+    "born",
+    "torn",
+    "torch",
+    "or",
+    "for",
+    "nor",
+    "thorn",
+    "cord",
+    "lord",
+    "cork",
+    "pork",
+    "stork",
+    "fort",
+    "sort",
+    "snort",
+    "form"
   ],
   "nonsense": [
-    "marpin",
-    "forbat",
-    "tarnip",
-    "zorbit",
-    "carfen"
+    "zorn",
+    "blork",
+    "snorp",
+    "gorm",
+    "vorst"
   ],
   "red_words": [
     "I",
@@ -199,110 +204,105 @@
     "title": "Sort the Words",
     "groups": [
       [
-        "closed syllable",
+        "ar",
         [
-          "sun",
-          "hat",
-          "pin",
-          "dog"
+          "car",
+          "star",
+          "farm",
+          "park"
         ]
       ],
       [
-        "vowel-r syllable",
+        "or",
         [
-          "car",
           "corn",
-          "star",
-          "fork"
+          "fork",
+          "horn",
+          "storm"
         ]
       ]
     ],
-    "directions": "Cut out the words. Read each one. Glue it under its syllable type."
+    "directions": "Cut out the words. Read each one. Glue it under the vowel sound."
   },
   "sentences": [
-    "We went to the market.",
-    "The garden is green.",
-    "The carpet is soft.",
-    "It is harvest time.",
-    "The artist can draw.",
-    "We had popcorn.",
-    "I like the morning.",
-    "A starfish is on the sand.",
-    "The pig is in the barnyard.",
-    "Sit on the carpet."
+    "The corn is sweet.",
+    "Use a fork.",
+    "The storm is bad.",
+    "Honk the horn.",
+    "The horse can run.",
+    "I was born in March.",
+    "My pants are torn.",
+    "It is morning.",
+    "He is short.",
+    "We go north."
   ],
   "passages": [
     {
-      "title": "The Garden",
+      "title": "The Storm",
       "lines": [
-        "We have a garden.",
-        "In the morning, we go to the garden.",
-        "We dig and plant.",
-        "Soon it is harvest time.",
-        "We take corn to the market."
+        "A storm came.",
+        "The wind was strong.",
+        "It was dark in the morning.",
+        "We stay inside.",
+        "Then the storm went away."
       ]
     },
     {
-      "title": "The Artist",
+      "title": "The Horse",
       "lines": [
-        "Carmen is an artist.",
-        "She can draw a starfish.",
-        "She draws on a big card.",
-        "She sits on the carpet.",
-        "Her art is pretty."
+        "A horse is on the farm.",
+        "The horse eats corn.",
+        "It can run far.",
+        "I sit on the horse.",
+        "The horse is my pal."
       ]
     },
     {
-      "title": "Popcorn",
+      "title": "The Fork",
       "lines": [
-        "We had popcorn.",
-        "We sat on the carpet.",
-        "We had a fun film.",
-        "The popcorn was hot.",
-        "Yum!"
+        "I have a fork.",
+        "I eat corn with my fork.",
+        "My fork fell.",
+        "The dog ran with my fork!",
+        "Silly dog!"
       ]
     }
   ],
   "dictation": {
     "sounds": [
-      "/ar/",
       "/or/",
-      "/ĭ/",
-      "/ă/",
-      "/ŏ/"
+      "/k/",
+      "/f/",
+      "/h/",
+      "/st/"
     ],
     "words": [
-      "market",
-      "garden",
-      "carpet",
-      "popcorn",
-      "starfish"
+      "corn",
+      "fork",
+      "horn",
+      "storm",
+      "short"
     ],
     "phrases": [
-      "the big market",
-      "a green garden",
-      "a soft carpet",
-      "hot popcorn",
+      "sweet corn",
+      "a big fork",
+      "honk the horn",
+      "a bad storm",
       "in the morning",
-      "harvest time"
+      "a fast horse"
     ],
     "sentences": [
-      "We went to the market.",
-      "The carpet is soft.",
-      "We had popcorn.",
-      "The artist can draw."
+      "The corn is sweet.",
+      "Use a fork.",
+      "Honk the horn.",
+      "It is morning."
     ]
   },
   "sound_cards": [
     {
-      "card": "V-r",
-      "sound": "vowel + r: a new sound",
-      "key": "car"
-    },
-    {
-      "card": "gar|den",
-      "sound": "split, then read each part",
-      "key": "garden"
+      "card": "or",
+      "sound": "/or/",
+      "key": "corn"
     }
   ]
 }

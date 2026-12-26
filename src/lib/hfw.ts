@@ -13,7 +13,7 @@ export type HfwGrade = 'K' | '1' | '2' | '3';
  * always a red word). A word is a red word for a group only until that skill
  * is in play for them (Garrett, Dec 2026: "If they appear before the skill is
  * introduced, it is a red word"). Skills are Claude's best reading of each
- * word against the 97-skill sequence, and can be changed in Settings → Red words.
+ * word against the 98-skill sequence, and can be changed in Settings → Red words.
  */
 export const HFW_LIST: [word: string, grade: HfwGrade, skillId: string | null][] = [
   ['I', 'K', null],
@@ -100,7 +100,7 @@ export const HFW_LIST: [word: string, grade: HfwGrade, skillId: string | null][]
   ['as', '1', 'sk-dgsih'],
   ['then', '1', 'sk-th'],
   ['could', '1', null],
-  ['when', '1', 'sk-closed-syllable'],
+  ['when', '1', 'sk-wh'],
   ['were', '1', null],
   ['them', '1', 'sk-th'],
   ['ask', '1', 'sk-final-s-blends'],
@@ -129,7 +129,7 @@ export const HFW_LIST: [word: string, grade: HfwGrade, skillId: string | null][]
   ['round', '1', 'sk-ou'],
   ['give', '1', null],
   ['once', '1', null],
-  ['open', '1', 'sk-v-cv'],
+  ['open', '1', 'sk-open-syllable'],
   ['has', '1', 'sk-dgsih'],
   ['live', '1', null],
   ['thank', '1', 'sk-nk'],
@@ -170,7 +170,7 @@ export const HFW_LIST: [word: string, grade: HfwGrade, skillId: string | null][]
   ['their', '2', null],
   ['us', '2', 'sk-yvqux'],
   ['or', '2', 'sk-or'],
-  ['which', '2', 'sk-ch'],
+  ['which', '2', 'sk-wh'],
   ['many', '2', null],
   ['found', '2', 'sk-ou'],
   ['because', '2', null],
@@ -209,7 +209,7 @@ export const HFW_LIST: [word: string, grade: HfwGrade, skillId: string | null][]
   ['cut', '3', 'sk-yvqux'],
   ['kind', '3', 'sk-wild-old-1'],
   ['try', '3', 'sk-y-long-i'],
-  ['today', '3', null],
+  ['today', '3', 'sk-ay'],
   ['myself', '3', 'sk-y-long-i'],
   ['only', '3', 'sk-y-long-e'],
   ['better', '3', 'sk-er'],

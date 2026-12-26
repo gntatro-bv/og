@@ -1,35 +1,29 @@
 {
   "num": 75,
   "slug": "Skill 75",
-  "skillId": "sk-wr",
-  "label": "Skill 75 · Silent Letters: wr",
+  "skillId": "sk-mb",
+  "label": "Skill 75 · Silent Letters: mb",
   "words": [
-    "wrap",
-    "wrist",
-    "wrong",
-    "wreck",
-    "wren",
-    "wrench",
-    "wreath",
-    "wrote",
-    "written",
-    "wring",
-    "write",
-    "wrung",
-    "wry",
-    "wrack",
-    "wrest",
-    "wrapper",
-    "wristband",
-    "writer",
-    "wrongful"
+    "lamb",
+    "thumb",
+    "climb",
+    "comb",
+    "crumb",
+    "limb",
+    "numb",
+    "plumber",
+    "plumb",
+    "jamb",
+    "succumb",
+    "climber",
+    "thumbnail"
   ],
   "nonsense": [
-    "wrop",
-    "wrib",
-    "wrud",
-    "wresh",
-    "wrant"
+    "zamb",
+    "plomb",
+    "fumb",
+    "glimb",
+    "trumb"
   ],
   "red_words": [
     "I",
@@ -228,105 +222,105 @@
     "title": "Sort the Words",
     "groups": [
       [
-        "wr",
+        "mb",
         [
-          "wrap",
-          "wrist",
-          "wren",
-          "wreck"
+          "lamb",
+          "thumb",
+          "comb",
+          "crumb"
         ]
       ],
       [
-        "r",
+        "m",
         [
-          "rap",
-          "rest",
-          "red",
-          "rock"
+          "ham",
+          "hum",
+          "drum",
+          "swim"
         ]
       ]
     ],
-    "directions": "Cut out the words. Read each one. Glue it under its spelling of /r/."
+    "directions": "Cut out the words. Read each one. Glue it under its spelling of /m/."
   },
   "sentences": [
-    "Wrap the box.",
-    "I hurt my wrist.",
-    "That is wrong.",
-    "Write your name.",
-    "The ship is a wreck.",
-    "A wren is a bird.",
-    "Hand me the wrench.",
-    "We hang a wreath.",
-    "I wrote a note.",
-    "Wring out the rag."
+    "The lamb is soft.",
+    "I hurt my thumb.",
+    "Climb up the tree.",
+    "Comb your hair.",
+    "A crumb fell.",
+    "The tree has a big limb.",
+    "My hands are numb.",
+    "The plumber fixed the sink.",
+    "Thumbs up!",
+    "The lamb can climb the hill."
   ],
   "passages": [
     {
-      "title": "The Wren",
+      "title": "The Lamb",
       "lines": [
-        "A wren sat on a limb.",
-        "It is a small bird.",
-        "I wrote a note on the wren.",
-        "I drew it too.",
-        "Then the wren flew off."
+        "A lamb is on the farm.",
+        "It is soft.",
+        "It likes to climb on hay.",
+        "It ate a crumb from my hand.",
+        "Good lamb!"
       ]
     },
     {
-      "title": "Wrap It",
+      "title": "Climb",
       "lines": [
-        "I have a box for Mom.",
-        "I wrap it in red.",
-        "I write her name on it.",
-        "Oops, I spelled it wrong!",
-        "I fix it."
+        "We climb the tree.",
+        "I hold on to a limb.",
+        "My hands are numb.",
+        "I climb down.",
+        "Thumbs up!"
       ]
     },
     {
-      "title": "The Wreck",
+      "title": "The Comb",
       "lines": [
-        "A ship hit a rock.",
-        "Now it is a wreck.",
-        "Dad has a wrench.",
-        "He fixed the boat.",
-        "It is not a wreck now."
+        "I lost my comb.",
+        "I see a crumb, but no comb.",
+        "I look under the bed.",
+        "There is the comb!",
+        "I comb my hair."
       ]
     }
   ],
   "dictation": {
     "sounds": [
-      "/r/",
+      "/m/",
       "/ă/",
-      "/ĭ/",
-      "/ŏ/",
-      "/ĕ/"
+      "/ŭ/",
+      "/ī/",
+      "/ō/"
     ],
     "words": [
-      "wrap",
-      "wrist",
-      "wrong",
-      "wreck",
-      "wren"
+      "lamb",
+      "thumb",
+      "climb",
+      "comb",
+      "crumb"
     ],
     "phrases": [
-      "wrap the box",
-      "my wrist",
-      "the wrong way",
-      "a ship wreck",
-      "write a note",
-      "a little wren"
+      "a soft lamb",
+      "my thumb",
+      "climb up",
+      "comb your hair",
+      "a crumb",
+      "thumbs up"
     ],
     "sentences": [
-      "Wrap the box.",
-      "I hurt my wrist.",
-      "That is wrong.",
-      "I wrote a note."
+      "The lamb is soft.",
+      "I hurt my thumb.",
+      "Climb up the tree.",
+      "Comb your hair."
     ]
   },
   "sound_cards": [
     {
-      "card": "wr",
-      "sound": "/r/",
-      "key": "wrap"
+      "card": "mb",
+      "sound": "/m/",
+      "key": "comb"
     }
   ]
 }

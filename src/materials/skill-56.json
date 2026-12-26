@@ -1,41 +1,41 @@
 {
   "num": 56,
   "slug": "Skill 56",
-  "skillId": "sk-ed-ed",
-  "label": "Skill 56 · -ed /əd/",
+  "skillId": "sk-ur",
+  "label": "Skill 56 · ur",
   "words": [
-    "planted",
-    "landed",
-    "rested",
-    "melted",
-    "painted",
-    "handed",
-    "hunted",
-    "needed",
-    "waited",
-    "added",
-    "ended",
-    "lifted",
-    "printed",
-    "tested",
-    "drifted",
-    "started",
-    "sorted",
-    "mended",
-    "blended",
-    "folded",
-    "faded",
-    "traded",
-    "loaded",
-    "floated",
-    "treated"
+    "fur",
+    "burn",
+    "turn",
+    "curl",
+    "surf",
+    "nurse",
+    "purse",
+    "church",
+    "burst",
+    "curb",
+    "cur",
+    "blur",
+    "slur",
+    "spur",
+    "churn",
+    "urn",
+    "hurl",
+    "turf",
+    "hurt",
+    "curt",
+    "blurt",
+    "curve",
+    "hurry",
+    "return",
+    "disturb"
   ],
   "nonsense": [
-    "glinted",
-    "bramded",
-    "plosted",
-    "vunded",
-    "trested"
+    "zurt",
+    "blurn",
+    "furp",
+    "sturm",
+    "glurk"
   ],
   "red_words": [
     "I",
@@ -163,9 +163,6 @@
     "made",
     "write",
     "why",
-    "would",
-    "very",
-    "your",
     "its",
     "right",
     "around",
@@ -214,105 +211,111 @@
     "title": "Sort the Words",
     "groups": [
       [
-        "base word",
+        "er",
         [
-          "plant",
-          "rest",
-          "paint",
-          "hunt"
+          "her",
+          "fern",
+          "herd"
         ]
       ],
       [
-        "word with -ed",
+        "ir",
         [
-          "landed",
-          "melted",
-          "needed",
-          "waited"
+          "bird",
+          "dirt",
+          "shirt"
+        ]
+      ],
+      [
+        "ur",
+        [
+          "fur",
+          "burn",
+          "turn"
         ]
       ]
     ],
-    "directions": "Cut out the words. Read each one. Glue it under base word or word with -ed."
+    "directions": "Cut out the words. Read each one. Glue it under its spelling of /er/."
   },
   "sentences": [
-    "We planted a seed.",
-    "The jet landed.",
-    "I rested on the bed.",
-    "The snow melted.",
-    "She painted a ship.",
-    "Mom handed me a cup.",
-    "We waited for the bus.",
-    "The game ended.",
-    "Dad lifted the box.",
-    "We needed rain."
+    "The cat has soft fur.",
+    "It is my turn.",
+    "Do not burn the toast.",
+    "The nurse is kind.",
+    "My purse is red.",
+    "We go to church.",
+    "Curl up in bed.",
+    "I can surf.",
+    "Turn left.",
+    "It is Thursday."
   ],
   "passages": [
     {
-      "title": "The Seed",
+      "title": "The Nurse",
       "lines": [
-        "We planted a seed.",
-        "We waited and waited.",
-        "We needed rain.",
-        "Then the seed was a plant!",
-        "We painted a pot for it."
+        "The nurse is kind.",
+        "She helps kids.",
+        "I had a burn on my arm.",
+        "The nurse put a pad on it.",
+        "Now it is better."
       ]
     },
     {
-      "title": "The Snowman",
+      "title": "Turn Left",
       "lines": [
-        "We made a snowman.",
-        "Then the sun came out.",
-        "The snowman melted.",
-        "We waited for snow.",
-        "It did not snow. The fun ended."
+        "We are in the car.",
+        "Turn left at the church.",
+        "Then stop at the curb.",
+        "We are at the park!",
+        "My turn to swing."
       ]
     },
     {
-      "title": "The Jet",
+      "title": "The Cat",
       "lines": [
-        "The jet landed.",
-        "We rested a bit.",
-        "Dad lifted the bags.",
-        "We needed a cab.",
-        "Then we went home."
+        "My cat has soft fur.",
+        "She likes to curl up.",
+        "She naps in my purse!",
+        "It is her spot.",
+        "Purr, purr!"
       ]
     }
   ],
   "dictation": {
     "sounds": [
-      "/əd/",
+      "/er/",
+      "/f/",
       "/t/",
-      "/d/",
-      "/ĕ/",
-      "/ă/"
+      "/n/",
+      "/k/"
     ],
     "words": [
-      "planted",
-      "landed",
-      "rested",
-      "melted",
-      "painted"
+      "fur",
+      "burn",
+      "turn",
+      "nurse",
+      "church"
     ],
     "phrases": [
-      "we planted",
-      "the jet landed",
-      "the snow melted",
-      "she painted",
-      "we waited",
-      "the game ended"
+      "soft fur",
+      "my turn",
+      "a kind nurse",
+      "turn left",
+      "a red purse",
+      "curl up"
     ],
     "sentences": [
-      "We planted a seed.",
-      "The jet landed.",
-      "The snow melted.",
-      "We waited for the bus."
+      "The cat has soft fur.",
+      "It is my turn.",
+      "The nurse is kind.",
+      "Turn left."
     ]
   },
   "sound_cards": [
     {
-      "card": "-ed",
-      "sound": "/əd/ after t or d",
-      "key": "planted"
+      "card": "ur",
+      "sound": "/er/",
+      "key": "surf"
     }
   ]
 }

@@ -1,41 +1,39 @@
 {
   "num": 53,
   "slug": "Skill 53",
-  "skillId": "sk-er",
-  "label": "Skill 53 · er",
+  "skillId": "sk-ow-ou",
+  "label": "Skill 53 · ow /ou/",
   "words": [
-    "fern",
-    "term",
-    "herd",
-    "jerk",
-    "perch",
-    "clerk",
-    "stern",
-    "verb",
-    "butter",
-    "sister",
-    "winter",
-    "letter",
-    "hammer",
-    "dinner",
-    "summer",
-    "river",
-    "her",
-    "perk",
-    "after",
-    "better",
-    "number",
-    "finger",
-    "mother",
-    "father",
-    "brother"
+    "cow",
+    "town",
+    "owl",
+    "clown",
+    "crown",
+    "frown",
+    "gown",
+    "howl",
+    "plow",
+    "wow",
+    "growl",
+    "towel",
+    "how",
+    "now",
+    "vow",
+    "brow",
+    "chow",
+    "brown",
+    "down",
+    "drown",
+    "prowl",
+    "vowel",
+    "crowd"
   ],
   "nonsense": [
-    "zern",
-    "blerp",
-    "ferd",
-    "sterm",
-    "plerk"
+    "zowl",
+    "frowm",
+    "snowt",
+    "glowp",
+    "drowm"
   ],
   "red_words": [
     "I",
@@ -208,111 +206,106 @@
     "title": "Sort the Words",
     "groups": [
       [
-        "ar",
+        "ow as in snow",
         [
-          "car",
-          "star",
-          "farm"
+          "snow",
+          "slow",
+          "blow",
+          "crow"
         ]
       ],
       [
-        "or",
+        "ow as in cow",
         [
-          "corn",
-          "fork",
-          "horn"
-        ]
-      ],
-      [
-        "er",
-        [
-          "her",
-          "fern",
-          "herd"
+          "cow",
+          "owl",
+          "clown",
+          "crown"
         ]
       ]
     ],
-    "directions": "Cut out the words. Read each one. Glue it under the vowel sound."
+    "directions": "Cut out the words. Read each one. Glue it under the sound ow makes."
   },
   "sentences": [
-    "My sister is ten.",
-    "The fern is green.",
-    "It is winter.",
-    "We had dinner.",
-    "The herd ran.",
-    "I sent a letter.",
-    "The river is deep.",
-    "Hand me the hammer.",
-    "Spread the butter.",
-    "It is hot in summer."
+    "The cow is brown.",
+    "An owl can see at night.",
+    "The clown is funny.",
+    "The king has a crown.",
+    "The dog will growl.",
+    "Wow!",
+    "We went to town.",
+    "Do not frown.",
+    "Dry off with a towel.",
+    "The dog can howl."
   ],
   "passages": [
     {
-      "title": "Winter",
+      "title": "The Owl",
       "lines": [
-        "It is winter.",
-        "It is cold.",
-        "My sister and I play in the snow.",
-        "Then we go in for dinner.",
-        "We are warm inside."
+        "An owl sat on a branch.",
+        "It is night.",
+        "The owl can see in the dark.",
+        "Now the owl will fly down.",
+        "It hunts for a snack.",
+        "Wow, what an owl!"
       ]
     },
     {
-      "title": "The Letter",
+      "title": "The Clown",
       "lines": [
-        "I sent a letter to my sister.",
-        "She is far away.",
-        "The letter is long.",
-        "She will be glad.",
-        "I miss my sister."
+        "A clown came to town.",
+        "The clown has a crown.",
+        "The clown fell down!",
+        "The kids did not frown.",
+        "They had fun with the clown."
       ]
     },
     {
-      "title": "The Herd",
+      "title": "The Cow",
       "lines": [
-        "A herd of cows ran.",
-        "They ran to the river.",
-        "The river was deep.",
-        "The cows did not swim.",
-        "They had a drink and went back."
+        "A brown cow is on the farm.",
+        "The cow eats hay.",
+        "How now, brown cow!",
+        "The cow naps in the hay.",
+        "It is a happy cow."
       ]
     }
   ],
   "dictation": {
     "sounds": [
-      "/er/",
-      "/ar/",
-      "/or/",
-      "/s/",
-      "/w/"
+      "/ou/",
+      "/ō/",
+      "/k/",
+      "/kl/",
+      "/kr/"
     ],
     "words": [
-      "fern",
-      "winter",
-      "sister",
-      "dinner",
-      "letter"
+      "cow",
+      "owl",
+      "clown",
+      "crown",
+      "town"
     ],
     "phrases": [
-      "my sister",
-      "a green fern",
-      "in the winter",
-      "a long letter",
-      "the deep river",
-      "hot summer"
+      "a brown cow",
+      "an owl at night",
+      "a funny clown",
+      "a gold crown",
+      "went to town",
+      "fell down"
     ],
     "sentences": [
-      "My sister is ten.",
-      "It is winter.",
-      "We had dinner.",
-      "The river is deep."
+      "The cow is brown.",
+      "The clown is funny.",
+      "Do not frown.",
+      "We went to town."
     ]
   },
   "sound_cards": [
     {
-      "card": "er",
-      "sound": "/er/",
-      "key": "fern"
+      "card": "ow",
+      "sound": "/ou/",
+      "key": "owl"
     }
   ]
 }

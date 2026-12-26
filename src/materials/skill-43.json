@@ -1,40 +1,34 @@
 {
   "num": 43,
   "slug": "Skill 43",
-  "skillId": "sk-ay",
-  "label": "Skill 43 · ay",
+  "skillId": "sk-au",
+  "label": "Skill 43 · au",
   "words": [
-    "day",
-    "way",
-    "stay",
-    "gray",
-    "tray",
-    "clay",
-    "spray",
-    "pay",
-    "hay",
-    "ray",
-    "sway",
-    "bay",
-    "lay",
-    "may",
-    "say",
-    "play",
-    "pray",
-    "stray",
-    "today",
-    "delay",
-    "display",
-    "highway",
-    "runway",
-    "subway"
+    "haul",
+    "fault",
+    "launch",
+    "pause",
+    "cause",
+    "vault",
+    "haunt",
+    "maul",
+    "clause",
+    "laundry",
+    "auto",
+    "taunt",
+    "flaunt",
+    "gaudy",
+    "fraud",
+    "August",
+    "default",
+    "exhaust"
   ],
   "nonsense": [
-    "blay",
-    "zay",
-    "fray",
-    "snay",
-    "glay"
+    "glaut",
+    "zaun",
+    "fraum",
+    "blaup",
+    "snaul"
   ],
   "red_words": [
     "I",
@@ -199,102 +193,102 @@
         "ai",
         [
           "rain",
-          "mail",
           "tail",
+          "mail",
           "paint"
         ]
       ],
       [
-        "ay",
+        "au",
         [
-          "day",
-          "stay",
-          "tray",
-          "clay"
+          "haul",
+          "fault",
+          "pause",
+          "vault"
         ]
       ]
     ],
-    "directions": "Cut out the words. Read each one. Glue it under its spelling."
+    "directions": "Cut out the words. Read each one. Glue it under the vowel sound."
   },
   "sentences": [
-    "We will stay all day.",
-    "The tray is gray.",
-    "I can play with clay.",
-    "Pay the man.",
-    "The hay is in the shed.",
-    "Spray the plants.",
-    "Is this the way home?",
-    "Stay with me.",
-    "The sun has a bright ray.",
-    "May I play?"
+    "Haul the box.",
+    "It is not my fault.",
+    "Paul has a dog.",
+    "Pause the song.",
+    "Launch the ship.",
+    "The vault is shut.",
+    "We will haul the junk.",
+    "It is hot in August.",
+    "What is the cause?",
+    "Paul and I launch a rocket."
   ],
   "passages": [
     {
-      "title": "Clay",
+      "title": "The Rocket",
       "lines": [
-        "We have clay.",
-        "It is gray clay.",
-        "I make a snail.",
-        "Jay makes a tray.",
-        "We play with clay all day."
+        "Paul has a rocket.",
+        "We will launch it.",
+        "Pause! Wait for me.",
+        "Three, two, one!",
+        "The rocket went up high."
       ]
     },
     {
-      "title": "The Hay",
+      "title": "The Haul",
       "lines": [
-        "Ray has a lot of hay.",
-        "The hay is for the goat.",
-        "The goat has hay all day.",
-        "Then it naps in the hay.",
-        "Stay, goat, stay!"
+        "We had to haul a big box.",
+        "The box had junk in it.",
+        "It was hot in August.",
+        "We had to pause and rest.",
+        "Then we went on."
       ]
     },
     {
-      "title": "Rainy Day",
+      "title": "The Vault",
       "lines": [
-        "It is a rainy day.",
-        "We stay inside.",
-        "We play a game.",
-        "Then the rain stops.",
-        "Yay! We can go play."
+        "A vault is in the bank.",
+        "The vault is shut.",
+        "The gold is in the vault.",
+        "Paul can unlock the vault.",
+        "Then he can see the gold."
       ]
     }
   ],
   "dictation": {
     "sounds": [
-      "/ā/",
-      "/d/",
-      "/st/",
-      "/gr/",
-      "/tr/"
+      "/aw/",
+      "/h/",
+      "/l/",
+      "/p/",
+      "/z/"
     ],
     "words": [
-      "day",
-      "stay",
-      "gray",
-      "tray",
-      "clay"
+      "haul",
+      "fault",
+      "pause",
+      "launch",
+      "vault"
     ],
     "phrases": [
-      "all day",
-      "a gray tray",
-      "play with clay",
-      "stay with me",
-      "pay the man",
-      "a rainy day"
+      "haul the box",
+      "not my fault",
+      "pause and rest",
+      "launch a rocket",
+      "in August",
+      "the bank vault"
     ],
     "sentences": [
-      "We will stay all day.",
-      "The tray is gray.",
-      "Pay the man.",
-      "Stay with me."
+      "Haul the box.",
+      "It is not my fault.",
+      "Pause the song.",
+      "The vault is shut."
     ]
   },
   "sound_cards": [
     {
-      "card": "ay",
-      "sound": "/ā/",
-      "key": "day"
+      "card": "au",
+      "sound": "/aw/",
+      "key": "sauce"
     }
   ]
 }

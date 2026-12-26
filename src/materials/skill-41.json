@@ -1,35 +1,41 @@
 {
   "num": 41,
   "slug": "Skill 41",
-  "skillId": "sk-oi",
-  "label": "Skill 41 · oi",
+  "skillId": "sk-ai",
+  "label": "Skill 41 · ai",
   "words": [
-    "oil",
-    "coin",
-    "boil",
-    "soil",
-    "foil",
-    "join",
-    "point",
-    "spoil",
-    "coil",
-    "moist",
-    "joint",
-    "toil",
-    "broil",
-    "loin",
-    "hoist",
-    "void",
-    "noise",
-    "toilet",
-    "oink"
+    "rain",
+    "mail",
+    "tail",
+    "sail",
+    "pail",
+    "paint",
+    "train",
+    "snail",
+    "wait",
+    "nail",
+    "chain",
+    "brain",
+    "main",
+    "trail",
+    "aim",
+    "aid",
+    "maid",
+    "paid",
+    "raid",
+    "braid",
+    "pain",
+    "plain",
+    "stain",
+    "saint",
+    "claim"
   ],
   "nonsense": [
-    "zoin",
-    "ploit",
-    "voil",
-    "broist",
-    "moip"
+    "blain",
+    "zaim",
+    "fraip",
+    "naig",
+    "glait"
   ],
   "red_words": [
     "I",
@@ -191,105 +197,105 @@
     "title": "Sort the Words",
     "groups": [
       [
-        "oa",
+        "a-e",
         [
-          "boat",
-          "coat",
-          "road",
-          "soap"
+          "cake",
+          "made",
+          "gate",
+          "tape"
         ]
       ],
       [
-        "oi",
+        "ai",
         [
-          "coin",
-          "oil",
-          "soil",
-          "boil"
+          "rain",
+          "tail",
+          "mail",
+          "paint"
         ]
       ]
     ],
-    "directions": "Cut out the words. Read each one. Glue it under the vowel sound."
+    "directions": "Cut out the words. Read each one. Glue it under its spelling."
   },
   "sentences": [
-    "I have a coin.",
-    "Put the plant in the soil.",
-    "Put it in foil.",
-    "Join us!",
-    "Point to the coin.",
-    "The snake can coil.",
-    "Do not spoil it.",
-    "Oil the bike.",
-    "The soil is moist.",
-    "We will boil the eggs."
+    "The snail is on the trail.",
+    "It will rain.",
+    "Wait for me.",
+    "The dog wags its tail.",
+    "We can paint.",
+    "The train is fast.",
+    "Fill the pail.",
+    "The mail came.",
+    "Hit the nail.",
+    "The ship can sail."
   ],
   "passages": [
     {
-      "title": "The Coin",
+      "title": "The Snail",
       "lines": [
-        "Jake has a coin.",
-        "It is a shiny coin.",
-        "He will put the coin in the bank.",
-        "Then he will have a lot of coins.",
-        "Jake is glad."
+        "A snail is on the trail.",
+        "The snail is not fast.",
+        "It has to wait in the rain.",
+        "Then the sun came out.",
+        "The snail is glad."
       ]
     },
     {
-      "title": "The Plant",
+      "title": "The Train",
       "lines": [
-        "I have a seed.",
-        "I put it in the soil.",
-        "The soil is moist.",
-        "Soon it is a plant!",
-        "I point at the plant."
+        "We went on a train.",
+        "The train is long and fast.",
+        "It went in the rain.",
+        "We had to wait.",
+        "Then we went home."
       ]
     },
     {
-      "title": "The Snake",
+      "title": "Paint",
       "lines": [
-        "A snake is on the rock.",
-        "It can coil up.",
-        "It is not a bad snake.",
-        "Do not poke it.",
-        "Let it rest."
+        "Gail has paint.",
+        "She paints a sail.",
+        "The sail is red and blue.",
+        "She paints a snail too.",
+        "Gail is happy."
       ]
     }
   ],
   "dictation": {
     "sounds": [
-      "/oi/",
-      "/k/",
-      "/n/",
-      "/l/",
+      "/ā/",
+      "/r/",
+      "/m/",
+      "/t/",
       "/s/"
     ],
     "words": [
-      "coin",
-      "oil",
-      "soil",
-      "boil",
-      "point"
+      "rain",
+      "mail",
+      "tail",
+      "paint",
+      "train"
     ],
     "phrases": [
-      "a shiny coin",
-      "in the soil",
-      "in the foil",
-      "join us",
-      "point to it",
-      "boil the eggs"
+      "in the rain",
+      "wait for me",
+      "paint the sail",
+      "a long tail",
+      "the fast train",
+      "a snail on the trail"
     ],
     "sentences": [
-      "I have a coin.",
-      "Put it in foil.",
-      "Join us!",
-      "The soil is moist."
+      "It will rain.",
+      "Wait for me.",
+      "The train is fast.",
+      "Fill the pail."
     ]
   },
   "sound_cards": [
     {
-      "card": "oi",
-      "sound": "/oi/",
-      "key": "coin"
+      "card": "ai",
+      "sound": "/ā/",
+      "key": "mail"
     }
   ]
 }

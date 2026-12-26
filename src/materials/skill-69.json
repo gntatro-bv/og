@@ -1,38 +1,33 @@
 {
   "num": 69,
   "slug": "Skill 69",
-  "skillId": "sk-ore",
-  "label": "Skill 69 · -ore",
+  "skillId": "sk-oar",
+  "label": "Skill 69 · -oar",
   "words": [
-    "more",
-    "store",
-    "shore",
-    "core",
-    "bore",
-    "chore",
-    "score",
-    "snore",
-    "sore",
-    "wore",
-    "tore",
-    "adore",
-    "ignore",
-    "ore",
-    "pore",
-    "spore",
-    "swore",
-    "before",
-    "explore",
-    "restore",
-    "seashore",
-    "bookstore"
+    "oar",
+    "roar",
+    "soar",
+    "boar",
+    "board",
+    "hoard",
+    "blackboard",
+    "uproar",
+    "cardboard",
+    "surfboard",
+    "hoarse",
+    "coarse",
+    "billboard",
+    "dartboard",
+    "seaboard",
+    "washboard",
+    "clipboard"
   ],
   "nonsense": [
-    "zore",
-    "blore",
-    "frore",
-    "plore",
-    "vore"
+    "zoar",
+    "bloar",
+    "froard",
+    "snoar",
+    "ploar"
   ],
   "red_words": [
     "I",
@@ -230,105 +225,105 @@
     "title": "Sort the Words",
     "groups": [
       [
-        "or",
+        "oa",
         [
-          "corn",
-          "fork",
-          "horn",
-          "storm"
+          "boat",
+          "coat",
+          "road",
+          "soap"
         ]
       ],
       [
-        "ore",
+        "oar",
         [
-          "more",
-          "store",
-          "shore",
-          "chore"
+          "roar",
+          "board",
+          "soar",
+          "oar"
         ]
       ]
     ],
-    "directions": "Cut out the words. Read each one. Glue it under its spelling of /or/."
+    "directions": "Cut out the words. Read each one. Glue it under the sound."
   },
   "sentences": [
-    "Can I have more?",
-    "We went to the store.",
-    "The shore is sandy.",
-    "Dad will snore.",
-    "My arm is sore.",
-    "Do your chores.",
-    "What is the score?",
-    "I wore a hat.",
-    "Toss the apple core.",
-    "I tore my pants."
+    "Row with the oar.",
+    "The boar can roar.",
+    "The bird can soar.",
+    "Write on the board.",
+    "All on board!",
+    "The boar is in the woods.",
+    "I made a cardboard box.",
+    "The surfboard is long.",
+    "There was an uproar.",
+    "There was a loud roar."
   ],
   "passages": [
     {
-      "title": "The Store",
+      "title": "The Boat",
       "lines": [
-        "We went to the store.",
-        "We had a list.",
-        "Mom said, Do we need more milk?",
-        "Yes, we need more.",
-        "We went home with lots of bags."
+        "We got on board a boat.",
+        "Dad has an oar.",
+        "We row and row.",
+        "A bird can soar up high.",
+        "What a fun day!"
       ]
     },
     {
-      "title": "The Shore",
+      "title": "The Boar",
       "lines": [
-        "We went to the shore.",
-        "I wore my hat.",
-        "We swam by the shore.",
-        "My legs were sore.",
-        "We will go back for more fun."
+        "A boar is in the woods.",
+        "It can roar!",
+        "The roar is loud.",
+        "Kids jump back.",
+        "Then the boar naps."
       ]
     },
     {
-      "title": "Chores",
+      "title": "Cardboard",
       "lines": [
-        "I have chores.",
-        "I sweep the porch.",
-        "I feed the dog.",
-        "Then I rest on the couch.",
-        "Dad is there. Dad can snore!"
+        "I have a big cardboard box.",
+        "I made a boat.",
+        "I made an oar.",
+        "I sit on board.",
+        "Row, row!"
       ]
     }
   ],
   "dictation": {
     "sounds": [
       "/or/",
-      "/m/",
-      "/st/",
-      "/sh/",
-      "/ch/"
+      "/r/",
+      "/s/",
+      "/b/",
+      "/d/"
     ],
     "words": [
-      "more",
-      "store",
-      "shore",
-      "chore",
-      "score"
+      "oar",
+      "roar",
+      "soar",
+      "board",
+      "boar"
     ],
     "phrases": [
-      "some more",
-      "go to the store",
-      "by the shore",
-      "do the chores",
-      "the score",
-      "a sore arm"
+      "row with an oar",
+      "a loud roar",
+      "the birds soar",
+      "on the board",
+      "all on board",
+      "a cardboard box"
     ],
     "sentences": [
-      "Can I have more?",
-      "We went to the store.",
-      "My arm is sore.",
-      "What is the score?"
+      "Row with the oar.",
+      "The boar can roar.",
+      "All on board!",
+      "The bird can soar."
     ]
   },
   "sound_cards": [
     {
-      "card": "ore",
+      "card": "oar",
       "sound": "/or/",
-      "key": "store"
+      "key": "oar"
     }
   ]
 }

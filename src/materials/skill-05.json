@@ -41,7 +41,7 @@
     "yub",
     "vog",
     "quam",
-    "lux",
+    "vux",
     "mup"
   ],
   "red_words": [
@@ -225,7 +225,7 @@
     {
       "card": "y",
       "sound": "/y/",
-      "key": "yes"
+      "key": "yo-yo"
     },
     {
       "card": "v",
@@ -235,12 +235,12 @@
     {
       "card": "qu",
       "sound": "/kw/",
-      "key": "quilt"
+      "key": "queen"
     },
     {
       "card": "x",
       "sound": "/ks/",
-      "key": "fox"
+      "key": "box"
     },
     {
       "card": "u",

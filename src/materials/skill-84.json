@@ -1,34 +1,41 @@
 {
   "num": 84,
   "slug": "Skill 84",
-  "skillId": "sk-ey",
-  "label": "Skill 84 · ey /ē/",
+  "skillId": "sk-schwa-initial",
+  "label": "Skill 84 · Schwa a: initial position",
   "words": [
-    "key",
-    "monkey",
-    "donkey",
-    "money",
-    "honey",
-    "turkey",
-    "valley",
-    "chimney",
-    "hockey",
-    "jockey",
-    "alley",
-    "trolley",
-    "kidney",
-    "parsley",
-    "barley",
-    "jersey",
-    "galley",
-    "medley"
+    "ago",
+    "alone",
+    "awake",
+    "along",
+    "afraid",
+    "alive",
+    "amaze",
+    "ahead",
+    "asleep",
+    "across",
+    "about",
+    "adopt",
+    "around",
+    "aware",
+    "away",
+    "alike",
+    "aside",
+    "agree",
+    "apart",
+    "attend",
+    "attack",
+    "allow",
+    "amount",
+    "aloud",
+    "ajar"
   ],
   "nonsense": [
-    "blokey",
-    "zandey",
-    "frinkey",
-    "plonney",
-    "gratey"
+    "abop",
+    "afim",
+    "azest",
+    "aplun",
+    "avost"
   ],
   "red_words": [
     "I",
@@ -234,105 +241,105 @@
     "title": "Sort the Words",
     "groups": [
       [
-        "y says /ē/",
+        "a says /ă/",
         [
-          "baby",
-          "happy",
-          "puppy",
-          "candy"
+          "apple",
+          "ant",
+          "add",
+          "ask"
         ]
       ],
       [
-        "ey says /ē/",
+        "a says /ə/",
         [
-          "key",
-          "monkey",
-          "money",
-          "honey"
+          "ago",
+          "alone",
+          "awake",
+          "along"
         ]
       ]
     ],
-    "directions": "Cut out the words. Read each one. Glue it under its spelling of /ē/."
+    "directions": "Cut out the words. Read each one. Glue it under the sound the first a makes."
   },
   "sentences": [
-    "I have a key.",
-    "The monkey can climb.",
-    "The donkey is gray.",
-    "Put money in the bank.",
-    "Bees make honey.",
-    "We had turkey.",
-    "The valley is green.",
-    "Smoke went up the chimney.",
-    "We play hockey.",
-    "The cat is in the alley."
+    "I was alone.",
+    "Are you awake?",
+    "Come along with me.",
+    "Do not be afraid.",
+    "The fish is alive.",
+    "That was long ago.",
+    "Run ahead.",
+    "Swim across the pond.",
+    "The cat is asleep.",
+    "You amaze me!"
   ],
   "passages": [
     {
-      "title": "The Monkey",
+      "title": "Alone",
       "lines": [
-        "A monkey is at the zoo.",
-        "It can climb a tree.",
-        "It likes honey.",
-        "It has a funny face.",
-        "The kids like the monkey."
+        "I was alone at home.",
+        "I was not afraid.",
+        "My dog came along.",
+        "We sat on the couch.",
+        "Soon Mom came home."
       ]
     },
     {
-      "title": "The Key",
+      "title": "Awake",
       "lines": [
-        "I lost my key.",
-        "I need it for the gate.",
-        "Dad found the key in the alley.",
-        "Now I can go in.",
-        "Thank you, Dad!"
+        "Are you awake?",
+        "The sun is up.",
+        "The birds are awake.",
+        "We walk along the road.",
+        "We run ahead to the park."
       ]
     },
     {
-      "title": "The Donkey",
+      "title": "The Pond",
       "lines": [
-        "A donkey lives in the valley.",
-        "It is gray.",
-        "It likes to eat hay.",
-        "A farmer takes care of it.",
-        "The donkey is happy."
+        "We swam across the pond.",
+        "A frog was alive in the reeds.",
+        "It jumped ahead of us.",
+        "We were not afraid.",
+        "What a fun day!"
       ]
     }
   ],
   "dictation": {
     "sounds": [
-      "/ē/",
-      "/k/",
-      "/m/",
-      "/h/",
-      "/d/"
+      "/ə/",
+      "/ă/",
+      "/l/",
+      "/w/",
+      "/f/"
     ],
     "words": [
-      "key",
-      "monkey",
-      "money",
-      "honey",
-      "donkey"
+      "ago",
+      "alone",
+      "awake",
+      "along",
+      "afraid"
     ],
     "phrases": [
-      "a gold key",
-      "a funny monkey",
-      "some money",
-      "sweet honey",
-      "a gray donkey",
-      "the green valley"
+      "long ago",
+      "all alone",
+      "wide awake",
+      "come along",
+      "not afraid",
+      "swim across"
     ],
     "sentences": [
-      "I have a key.",
-      "The monkey can climb.",
-      "Bees make honey.",
-      "The donkey is gray."
+      "I was alone.",
+      "Are you awake?",
+      "Come along with me.",
+      "Do not be afraid."
     ]
   },
   "sound_cards": [
     {
-      "card": "ey",
-      "sound": "/ē/",
-      "key": "key"
+      "card": "a",
+      "sound": "/ə/ at the start",
+      "key": "alone"
     }
   ]
 }

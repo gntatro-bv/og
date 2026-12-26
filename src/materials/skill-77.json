@@ -1,41 +1,40 @@
 {
   "num": 77,
   "slug": "Skill 77",
-  "skillId": "sk-soft-c",
-  "label": "Skill 77 · Soft c (ce, ci, cy = /s/)",
+  "skillId": "sk-tch",
+  "label": "Skill 77 · ch/tch",
   "words": [
-    "cent",
-    "city",
-    "ice",
-    "rice",
-    "mice",
-    "face",
-    "race",
-    "place",
-    "space",
-    "dance",
-    "fence",
-    "cell",
-    "pencil",
-    "fancy",
-    "nice",
-    "slice",
-    "price",
-    "spice",
-    "center",
-    "ace",
-    "lace",
-    "trace",
-    "grace",
-    "brace",
-    "dice"
+    "catch",
+    "match",
+    "patch",
+    "pitch",
+    "itch",
+    "ditch",
+    "fetch",
+    "sketch",
+    "stretch",
+    "hutch",
+    "kitchen",
+    "batch",
+    "hatch",
+    "latch",
+    "snatch",
+    "scratch",
+    "witch",
+    "hitch",
+    "stitch",
+    "switch",
+    "notch",
+    "botch",
+    "crutch",
+    "clutch"
   ],
   "nonsense": [
-    "cim",
-    "cep",
-    "zace",
-    "blice",
-    "cyb"
+    "zatch",
+    "plitch",
+    "glotch",
+    "snetch",
+    "plutch"
   ],
   "red_words": [
     "I",
@@ -234,115 +233,110 @@
     "title": "Sort the Words",
     "groups": [
       [
-        "hard c",
+        "ch",
         [
-          "cat",
-          "cot",
-          "cup",
-          "cut"
+          "chin",
+          "chop",
+          "rich",
+          "such"
         ]
       ],
       [
-        "soft c",
+        "tch",
         [
-          "cent",
-          "city",
-          "ice",
-          "face"
+          "catch",
+          "match",
+          "itch",
+          "fetch"
         ]
       ]
     ],
-    "directions": "Cut out the words. Read each one. Glue it under the sound c makes."
+    "directions": "Cut out the words. Read each one. Glue it under its spelling of /ch/."
   },
   "sentences": [
-    "The mice ran.",
-    "I like rice.",
-    "Wash your face.",
-    "We had a race.",
-    "We can dance.",
-    "Sit on the fence.",
-    "The city is big.",
-    "Cut a slice of cake.",
-    "Use a pencil.",
-    "Put ice in the cup."
+    "Catch it!",
+    "Match the socks.",
+    "I have an itch.",
+    "The dog can fetch.",
+    "Sketch a cat.",
+    "Stretch your arms.",
+    "The bunny is in the hutch.",
+    "We cook in the kitchen.",
+    "Patch the hole.",
+    "The ball fell in a ditch."
   ],
   "passages": [
     {
-      "title": "The Mice",
+      "title": "Fetch",
       "lines": [
-        "Three mice ran in the house.",
-        "They ate some rice.",
-        "Mom saw a mouse face!",
-        "The mice ran to a small space.",
-        "Nice try, mice!"
+        "My dog likes to fetch.",
+        "I toss a stick.",
+        "He runs to catch it.",
+        "He drops it at my feet.",
+        "Fetch again!"
       ]
     },
     {
-      "title": "The Race",
+      "title": "The Kitchen",
       "lines": [
-        "We ran a race.",
-        "I ran to the fence.",
-        "I won first place!",
-        "My face was red.",
-        "We had ice pops."
+        "We cook in the kitchen.",
+        "Mom has a patch on her apron.",
+        "I stretch up for a cup.",
+        "We make lunch.",
+        "Yum, lunch!"
       ]
     },
     {
-      "title": "The City",
+      "title": "The Itch",
       "lines": [
-        "We went to the city.",
-        "We saw a dance.",
-        "We had a slice of pizza.",
-        "It was a nice day.",
-        "We will go back."
+        "I have an itch.",
+        "It is on my leg.",
+        "Do not scratch it!",
+        "Mom put a patch on it.",
+        "Now it does not itch."
       ]
     }
   ],
   "dictation": {
     "sounds": [
-      "/s/",
-      "/k/",
-      "/ī/",
-      "/ā/",
-      "/ĕ/"
+      "/ch/",
+      "/ă/",
+      "/ĭ/",
+      "/ĕ/",
+      "/ŭ/"
     ],
     "words": [
-      "ice",
-      "face",
-      "race",
-      "city",
-      "fence"
+      "catch",
+      "match",
+      "itch",
+      "fetch",
+      "kitchen"
     ],
     "phrases": [
-      "a nice face",
-      "first place",
-      "the big city",
-      "a slice of cake",
-      "three mice",
-      "ice in the cup"
+      "catch it",
+      "match the socks",
+      "an itch",
+      "the dog can fetch",
+      "in the kitchen",
+      "stretch up"
     ],
     "sentences": [
-      "I like rice.",
-      "Wash your face.",
-      "We had a race.",
-      "The city is big."
+      "Catch it!",
+      "I have an itch.",
+      "The dog can fetch.",
+      "Patch the hole."
     ]
   },
   "sound_cards": [
     {
-      "card": "ce",
-      "sound": "/s/",
-      "key": "face"
+      "card": "tch",
+      "sound": "/ch/ after a short vowel",
+      "key": "stitch"
     },
     {
-      "card": "ci",
-      "sound": "/s/",
-      "key": "city"
-    },
-    {
-      "card": "cy",
-      "sound": "/s/",
-      "key": "fancy"
+      "card": "ch",
+      "sound": "/ch/",
+      "key": "chair"
     }
   ]
 }

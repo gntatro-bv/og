@@ -1,40 +1,41 @@
 {
   "num": 34,
   "slug": "Skill 34",
-  "skillId": "sk-y-long-e",
-  "label": "Skill 34 · y /ē/",
+  "skillId": "sk-v-cv",
+  "label": "Skill 34 · V/CV and VC/V Syllable Division",
   "words": [
-    "baby",
-    "happy",
-    "puppy",
-    "candy",
-    "sunny",
-    "lady",
-    "pony",
-    "windy",
-    "bunny",
-    "silly",
-    "muddy",
-    "jelly",
-    "penny",
-    "fifty",
-    "funny",
-    "belly",
-    "sandy",
-    "dusty",
-    "rusty",
-    "foggy",
-    "tiny",
-    "pity",
-    "study",
-    "twenty"
+    "bonus",
+    "focus",
+    "minus",
+    "pupil",
+    "lemon",
+    "cabin",
+    "wagon",
+    "camel",
+    "solid",
+    "planet",
+    "comet",
+    "donate",
+    "locate",
+    "virus",
+    "donut",
+    "crisis",
+    "robin",
+    "melon",
+    "seven",
+    "rapid",
+    "vivid",
+    "limit",
+    "habit",
+    "visit",
+    "panic"
   ],
   "nonsense": [
-    "bompy",
-    "sniddy",
-    "lafy",
-    "tuppy",
-    "grenty"
+    "lopet",
+    "sibun",
+    "tamol",
+    "nofit",
+    "rulap"
   ],
   "red_words": [
     "I",
@@ -186,105 +187,110 @@
     "title": "Sort the Words",
     "groups": [
       [
-        "y as in my",
+        "V/CV: long first vowel",
         [
-          "my",
-          "by",
-          "fly",
-          "sky"
+          "robot",
+          "music",
+          "pilot",
+          "hotel"
         ]
       ],
       [
-        "y as in baby",
+        "VC/V: short first vowel",
         [
-          "baby",
-          "happy",
-          "puppy",
-          "candy"
+          "lemon",
+          "cabin",
+          "wagon",
+          "camel"
         ]
       ]
     ],
-    "directions": "Cut out the words. Read each one. Glue it under the sound y makes."
+    "directions": "Cut out the words. Read each one. Glue it under how it splits."
   },
   "sentences": [
-    "The baby is happy.",
-    "The puppy is muddy.",
-    "It is sunny.",
-    "I have a penny.",
-    "The pony is silly.",
-    "We had candy.",
-    "It is windy.",
-    "The bunny can hop.",
-    "The lady has a puppy.",
-    "My jelly is red."
+    "The robot can hop.",
+    "I like music.",
+    "The pilot can fly.",
+    "We went to the hotel.",
+    "The lemon is yellow.",
+    "The camel is big.",
+    "The wagon is red.",
+    "The tulip is pretty.",
+    "Seven kids sat in the cabin.",
+    "I can see a comet."
   ],
   "passages": [
     {
-      "title": "The Puppy",
+      "title": "The Robot",
       "lines": [
-        "Sally has a puppy.",
-        "The puppy is silly.",
-        "It ran in the mud.",
-        "Now the puppy is muddy!",
-        "Sally will scrub the puppy."
+        "Tim has a robot.",
+        "The robot is silent.",
+        "The robot can hop and spin.",
+        "It can play music.",
+        "Tim and the robot are pals."
       ]
     },
     {
-      "title": "Sunny and Windy",
+      "title": "The Camel",
       "lines": [
-        "It is sunny.",
-        "It is windy too.",
-        "We fly a kite.",
-        "The kite is up in the sky.",
-        "We are so happy."
+        "A camel is in the sand.",
+        "The camel has a big hump.",
+        "It is hot, but the camel is fine.",
+        "A man rides the camel.",
+        "They go to a cabin."
       ]
     },
     {
-      "title": "The Pony",
+      "title": "The Pilot",
       "lines": [
-        "A lady has a pony.",
-        "The pony is little.",
-        "The pony likes candy.",
-        "The lady has an apple for it.",
-        "The pony is happy."
+        "The pilot can fly the jet.",
+        "The jet is in the sky.",
+        "The pilot can see a planet!",
+        "It is a big planet.",
+        "Then the jet lands."
       ]
     }
   ],
   "dictation": {
     "sounds": [
-      "/ē/",
+      "/ō/",
+      "/ŭ/",
       "/ī/",
-      "/p/",
-      "/n/",
-      "/h/"
+      "/ĕ/",
+      "/ă/"
     ],
     "words": [
-      "baby",
-      "happy",
-      "puppy",
-      "candy",
-      "sunny"
+      "robot",
+      "music",
+      "lemon",
+      "cabin",
+      "pilot"
     ],
     "phrases": [
-      "a happy baby",
-      "a muddy puppy",
-      "so sunny",
-      "a silly pony",
-      "a penny",
-      "a windy hill"
+      "a silent robot",
+      "the pilot can fly",
+      "a yellow lemon",
+      "the big camel",
+      "in the cabin",
+      "a red wagon"
     ],
     "sentences": [
-      "The baby is happy.",
-      "It is sunny.",
-      "I have a penny.",
-      "The bunny can hop."
+      "The robot can hop.",
+      "I like music.",
+      "The camel is big.",
+      "The wagon is red."
     ]
   },
   "sound_cards": [
     {
-      "card": "y",
-      "sound": "/ē/",
-      "key": "baby"
+      "card": "V/CV",
+      "sound": "open first part, long vowel",
+      "key": "robot"
+    },
+    {
+      "card": "VC/V",
+      "sound": "closed first part, short vowel",
+      "key": "lemon"
     }
   ]
 }

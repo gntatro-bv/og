@@ -1,33 +1,41 @@
 {
   "num": 59,
   "slug": "Skill 59",
-  "skillId": "sk-ie-long-i",
-  "label": "Skill 59 · ie /ī/",
+  "skillId": "sk-ed-t",
+  "label": "Skill 59 · -ed /t/",
   "words": [
-    "pie",
-    "tie",
-    "lie",
-    "cried",
-    "tried",
-    "fried",
-    "dried",
-    "spied",
-    "untie",
-    "die",
-    "vie",
-    "tied",
-    "died",
-    "lied",
-    "pried",
-    "necktie",
-    "magpie"
+    "kicked",
+    "packed",
+    "fixed",
+    "mixed",
+    "missed",
+    "camped",
+    "dressed",
+    "locked",
+    "rushed",
+    "crashed",
+    "jumped",
+    "bumped",
+    "dumped",
+    "pumped",
+    "helped",
+    "gulped",
+    "asked",
+    "masked",
+    "picked",
+    "rocked",
+    "parked",
+    "marked",
+    "barked",
+    "kissed",
+    "passed"
   ],
   "nonsense": [
-    "blie",
-    "zie",
-    "snied",
-    "plie",
-    "vrie"
+    "blicked",
+    "zasked",
+    "frosked",
+    "snimped",
+    "glushed"
   ],
   "red_words": [
     "I",
@@ -206,111 +214,111 @@
     "title": "Sort the Words",
     "groups": [
       [
-        "igh",
+        "/əd/",
         [
-          "night",
-          "high",
-          "sigh"
+          "planted",
+          "landed",
+          "rested"
         ]
       ],
       [
-        "y",
+        "/d/",
         [
-          "my",
-          "sky",
-          "fly"
+          "played",
+          "filled",
+          "rained"
         ]
       ],
       [
-        "ie",
+        "/t/",
         [
-          "pie",
-          "tie",
-          "lie"
+          "jumped",
+          "kicked",
+          "packed"
         ]
       ]
     ],
-    "directions": "Cut out the words. Read each one. Glue it under its spelling of /ī/."
+    "directions": "Cut out the words. Read each one. Glue it under the sound -ed makes."
   },
   "sentences": [
-    "I like pie.",
-    "Dad has a tie.",
-    "Do not lie.",
-    "The baby cried.",
-    "We tried and tried.",
-    "Mom fried an egg.",
-    "The flies buzz.",
-    "Untie the rope.",
-    "The sun dried the mud.",
-    "I spied a bird."
+    "We jumped on the bed.",
+    "He kicked the can.",
+    "We packed a lunch.",
+    "I fixed the bike.",
+    "She mixed the paint.",
+    "We camped by the lake.",
+    "The bus parked.",
+    "The frog jumped.",
+    "I locked the gate.",
+    "We rushed home."
   ],
   "passages": [
     {
-      "title": "The Pie",
+      "title": "Camping",
       "lines": [
-        "Mom made a pie.",
-        "It is a plum pie.",
-        "I tried a bit.",
-        "Yum!",
-        "The flies came, so we put a lid on it."
+        "We camped by the lake.",
+        "We packed a tent.",
+        "Dad fixed the tent.",
+        "We jumped in the lake.",
+        "Then we rested."
       ]
     },
     {
-      "title": "The Tie",
+      "title": "The Frog",
       "lines": [
-        "Dad has a red tie.",
-        "He cannot tie it.",
-        "He tried and tried.",
-        "I helped Dad.",
-        "Now the tie is fine."
+        "A frog jumped by.",
+        "It landed on a log.",
+        "Then it sat.",
+        "I asked, “Where is it?”",
+        "It jumped into the pond."
       ]
     },
     {
-      "title": "The Baby",
+      "title": "The Bike",
       "lines": [
-        "The baby cried.",
-        "Mom tried a song.",
-        "Dad tried a toy.",
-        "Then the baby smiled.",
-        "Then the baby fell asleep."
+        "My bike was stuck.",
+        "Dad helped me.",
+        "He fixed the chain.",
+        "I thanked Dad.",
+        "Then I rushed to the park."
       ]
     }
   ],
   "dictation": {
     "sounds": [
-      "/ī/",
-      "/p/",
       "/t/",
-      "/kr/",
-      "/fr/"
+      "/d/",
+      "/əd/",
+      "/k/",
+      "/p/"
     ],
     "words": [
-      "pie",
-      "tie",
-      "cried",
-      "tried",
-      "fried"
+      "kicked",
+      "packed",
+      "fixed",
+      "camped",
+      "locked"
     ],
     "phrases": [
-      "a plum pie",
-      "a red tie",
-      "the baby cried",
-      "we tried",
-      "fried eggs",
-      "untie it"
+      "we jumped",
+      "he kicked it",
+      "packed a lunch",
+      "Dad fixed it",
+      "we camped",
+      "the bus parked"
     ],
     "sentences": [
-      "I like pie.",
-      "Dad has a tie.",
-      "The baby cried.",
-      "Untie the rope."
+      "We packed a lunch.",
+      "I fixed the bike.",
+      "The frog jumped.",
+      "We rushed home."
     ]
   },
   "sound_cards": [
     {
-      "card": "ie",
-      "sound": "/ī/",
-      "key": "pie"
+      "card": "-ed",
+      "sound": "/t/",
+      "key": "jumped"
     }
   ]
 }

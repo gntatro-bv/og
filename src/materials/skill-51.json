@@ -1,36 +1,36 @@
 {
   "num": 51,
   "slug": "Skill 51",
-  "skillId": "sk-ea-short-e",
-  "label": "Skill 51 · ea /ĕ/",
+  "skillId": "sk-vowel-r-syllable",
+  "label": "Skill 51 · Vowel-R Syllable",
   "words": [
-    "head",
-    "bread",
-    "dead",
-    "breath",
-    "sweat",
-    "thread",
-    "spread",
-    "heavy",
-    "ready",
-    "instead",
-    "dread",
-    "tread",
-    "deaf",
-    "death",
-    "health",
-    "wealth",
-    "threat",
-    "heaven",
-    "steady",
-    "meadow"
+    "market",
+    "garden",
+    "carpet",
+    "harvest",
+    "artist",
+    "popcorn",
+    "morning",
+    "starfish",
+    "barnyard",
+    "depart",
+    "forgot",
+    "target",
+    "story",
+    "forty",
+    "hornet",
+    "sharpen",
+    "carbon",
+    "pardon",
+    "orbit",
+    "forget"
   ],
   "nonsense": [
-    "bleab",
-    "threap",
-    "zead",
-    "sweap",
-    "pread"
+    "marpin",
+    "forbat",
+    "tarnip",
+    "zorbit",
+    "carfen"
   ],
   "red_words": [
     "I",
@@ -171,8 +171,6 @@
     "before",
     "always",
     "friend",
-    "use",
-    "which",
     "six",
     "seven",
     "eight",
@@ -201,105 +199,110 @@
     "title": "Sort the Words",
     "groups": [
       [
-        "ea as in leaf",
+        "closed syllable",
         [
-          "sea",
-          "leaf",
-          "team",
-          "beach"
+          "sun",
+          "hat",
+          "pin",
+          "dog"
         ]
       ],
       [
-        "ea as in head",
+        "vowel-r syllable",
         [
-          "head",
-          "bread",
-          "thread",
-          "spread"
+          "car",
+          "corn",
+          "star",
+          "fork"
         ]
       ]
     ],
-    "directions": "Cut out the words. Read each one. Glue it under the sound ea makes."
+    "directions": "Cut out the words. Read each one. Glue it under its syllable type."
   },
   "sentences": [
-    "I have a hat on my head.",
-    "We eat bread.",
-    "Spread the jam.",
-    "The box is heavy.",
-    "Are you ready?",
-    "Take a deep breath.",
-    "I need a thread.",
-    "Sit by me instead.",
-    "The plant is dead.",
-    "I sweat in the heat."
+    "We went to the market.",
+    "The garden is green.",
+    "The carpet is soft.",
+    "It is harvest time.",
+    "The artist can draw.",
+    "We had popcorn.",
+    "I like the morning.",
+    "A starfish is on the sand.",
+    "The pig is in the barnyard.",
+    "Sit on the carpet."
   ],
   "passages": [
     {
-      "title": "The Bread",
+      "title": "The Garden",
       "lines": [
-        "Mom made bread.",
-        "I spread jam on the bread.",
-        "It is so good.",
-        "I eat it all.",
-        "Now I am full."
+        "We have a garden.",
+        "In the morning, we go to the garden.",
+        "We dig and plant.",
+        "Soon it is harvest time.",
+        "We take corn to the market."
       ]
     },
     {
-      "title": "Ready",
+      "title": "The Artist",
       "lines": [
-        "Are you ready?",
-        "Put the hat on my head.",
-        "Take a deep breath.",
-        "Ready, set, go!",
-        "We run fast."
+        "Carmen is an artist.",
+        "She can draw a starfish.",
+        "She draws on a big card.",
+        "She sits on the carpet.",
+        "Her art is pretty."
       ]
     },
     {
-      "title": "The Heavy Box",
+      "title": "Popcorn",
       "lines": [
-        "The box is heavy.",
-        "I cannot lift it.",
-        "Dad will help.",
-        "We lift it with all our might.",
-        "Then we rest."
+        "We had popcorn.",
+        "We sat on the carpet.",
+        "We had a fun film.",
+        "The popcorn was hot.",
+        "Yum!"
       ]
     }
   ],
   "dictation": {
     "sounds": [
-      "/ĕ/",
-      "/ē/",
-      "/h/",
-      "/br/",
-      "/thr/"
+      "/ar/",
+      "/or/",
+      "/ĭ/",
+      "/ă/",
+      "/ŏ/"
     ],
     "words": [
-      "head",
-      "bread",
-      "thread",
-      "heavy",
-      "ready"
+      "market",
+      "garden",
+      "carpet",
+      "popcorn",
+      "starfish"
     ],
     "phrases": [
-      "on my head",
-      "spread the jam",
-      "a heavy box",
-      "are you ready",
-      "a deep breath",
-      "a red thread"
+      "the big market",
+      "a green garden",
+      "a soft carpet",
+      "hot popcorn",
+      "in the morning",
+      "harvest time"
     ],
     "sentences": [
-      "We eat bread.",
-      "Spread the jam.",
-      "The box is heavy.",
-      "Are you ready?"
+      "We went to the market.",
+      "The carpet is soft.",
+      "We had popcorn.",
+      "The artist can draw."
     ]
   },
   "sound_cards": [
     {
-      "card": "ea",
-      "sound": "/ĕ/",
-      "key": "head"
+      "card": "V-r",
+      "sound": "vowel + r: a new sound",
+      "key": "car"
+    },
+    {
+      "card": "gar|den",
+      "sound": "split, then read each part",
+      "key": "garden"
     }
   ]
 }

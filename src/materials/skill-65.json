@@ -1,38 +1,39 @@
 {
   "num": 65,
   "slug": "Skill 65",
-  "skillId": "sk-wicked-w",
-  "label": "Skill 65 · Wicked 'W': war, wor",
+  "skillId": "sk-ew",
+  "label": "Skill 65 · ew /ū/",
   "words": [
-    "war",
-    "warm",
-    "ward",
-    "warn",
-    "swarm",
-    "wart",
-    "dwarf",
-    "word",
-    "world",
-    "worm",
-    "worth",
-    "worse",
-    "worst",
-    "reward",
-    "toward",
-    "warmth",
-    "work",
-    "worn",
-    "worship",
-    "network",
-    "homework",
-    "forward"
+    "few",
+    "stew",
+    "chew",
+    "grew",
+    "flew",
+    "drew",
+    "blew",
+    "crew",
+    "dew",
+    "screw",
+    "threw",
+    "new",
+    "hew",
+    "pew",
+    "brew",
+    "slew",
+    "view",
+    "news",
+    "newt",
+    "jewel",
+    "curfew",
+    "renew",
+    "review"
   ],
   "nonsense": [
-    "warb",
-    "zwor",
-    "worp",
-    "swarn",
-    "worsk"
+    "zew",
+    "frew",
+    "snew",
+    "plewt",
+    "glew"
   ],
   "red_words": [
     "I",
@@ -188,14 +189,11 @@
     "because",
     "upon",
     "read",
-    "work",
     "first",
     "light",
     "keep",
     "start",
     "show",
-    "hurt",
-    "far",
     "six",
     "seven",
     "eight",
@@ -230,110 +228,110 @@
     "title": "Sort the Words",
     "groups": [
       [
-        "war says /wor/",
+        "oo",
         [
-          "war",
-          "warm",
-          "warn",
-          "swarm"
+          "moon",
+          "food",
+          "pool",
+          "spoon"
         ]
       ],
       [
-        "wor says /wer/",
+        "ew",
         [
-          "word",
-          "worm",
-          "world",
-          "worth"
+          "new",
+          "few",
+          "stew",
+          "chew"
         ]
       ]
     ],
-    "directions": "Cut out the words. Read each one. Glue it under the sound."
+    "directions": "Cut out the words. Read each one. Glue it under its spelling."
   },
   "sentences": [
-    "The worm is in the dirt.",
-    "Warm up inside.",
-    "What is that word?",
-    "The bees swarm.",
-    "Do not go to war.",
-    "Warn the kids.",
-    "This is the best in the world.",
-    "It is worth a lot.",
-    "The worm is wet.",
-    "Work hard."
+    "We had stew.",
+    "Chew your food.",
+    "The bird flew away.",
+    "I drew a cat.",
+    "The wind blew.",
+    "The plant grew.",
+    "I have a new hat.",
+    "A few kids came.",
+    "The crew is on the ship.",
+    "He threw the stick."
   ],
   "passages": [
     {
-      "title": "The Worm",
+      "title": "The Stew",
       "lines": [
-        "A worm is in the dirt.",
-        "It likes the warm sun.",
-        "The worm can work in the dirt.",
-        "It makes the dirt good.",
-        "A worm is worth a lot!"
+        "Mom made stew.",
+        "It is a new stew.",
+        "I chew and chew.",
+        "I had a few bites.",
+        "Yum!"
       ]
     },
     {
-      "title": "The Word",
+      "title": "The Wind",
       "lines": [
-        "I can spell a word.",
-        "The word is warm.",
-        "I can read the word.",
-        "Then I spell worm.",
-        "I am a word star!"
+        "The wind blew.",
+        "It blew my hat away!",
+        "My hat flew up high.",
+        "A few kids ran after it.",
+        "They threw it back to me."
       ]
     },
     {
-      "title": "The Swarm",
+      "title": "The Plant",
       "lines": [
-        "A swarm of bees came.",
-        "Mom said, Run inside!",
-        "She had to warn us.",
-        "We are safe.",
-        "The bees went back to work."
+        "I have a plant.",
+        "It grew and grew.",
+        "It is a big plant now.",
+        "I drew the plant.",
+        "Dew is on the leaf."
       ]
     }
   ],
   "dictation": {
     "sounds": [
-      "/wor/",
-      "/wer/",
-      "/w/",
-      "/m/",
-      "/d/"
+      "/ū/",
+      "/ōō/",
+      "/st/",
+      "/ch/",
+      "/fl/"
     ],
     "words": [
-      "warm",
-      "worm",
-      "word",
-      "war",
-      "warn"
+      "new",
+      "few",
+      "stew",
+      "chew",
+      "flew"
     ],
     "phrases": [
-      "a warm day",
-      "a wet worm",
-      "spell the word",
-      "warn the kids",
-      "a swarm of bees",
-      "the best in the world"
+      "a new hat",
+      "a few kids",
+      "hot stew",
+      "chew it",
+      "the bird flew",
+      "the wind blew"
     ],
     "sentences": [
-      "The worm is in the dirt.",
-      "What is that word?",
-      "Warn the kids.",
-      "It is worth a lot."
+      "We had stew.",
+      "The bird flew away.",
+      "The wind blew.",
+      "The plant grew."
     ]
   },
   "sound_cards": [
     {
-      "card": "war",
-      "sound": "/wor/",
-      "key": "warm"
+      "card": "ew",
+      "sound": "/ū/",
+      "key": "mew"
     },
     {
-      "card": "wor",
-      "sound": "/wer/",
-      "key": "worm"
+      "card": "ew",
+      "sound": "/ōō/",
+      "key": "screw"
     }
   ]
 }

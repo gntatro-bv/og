@@ -1,41 +1,41 @@
 {
   "num": 17,
   "slug": "Skill 17",
-  "skillId": "sk-floss",
-  "label": "Skill 17 · FLOSS Rule",
+  "skillId": "sk-ck",
+  "label": "Skill 17 · ck",
   "words": [
-    "hill",
-    "off",
-    "kiss",
-    "buzz",
-    "bell",
-    "cuff",
-    "jiff",
-    "puff",
-    "ruff",
-    "huff",
-    "stuff",
-    "cliff",
-    "gruff",
-    "scuff",
-    "sniff",
-    "staff",
-    "ill",
-    "dill",
-    "well",
-    "doll",
-    "fell",
-    "mill",
-    "pill",
-    "sell",
-    "tell"
+    "back",
+    "buck",
+    "hack",
+    "jock",
+    "lack",
+    "luck",
+    "muck",
+    "pick",
+    "rack",
+    "rock",
+    "sick",
+    "tack",
+    "tuck",
+    "dock",
+    "lick",
+    "neck",
+    "pack",
+    "sock",
+    "tick",
+    "nick",
+    "deck",
+    "duck",
+    "kick",
+    "lock",
+    "mock"
   ],
   "nonsense": [
-    "biff",
-    "tull",
-    "zess",
-    "puzz",
-    "vill"
+    "dack",
+    "zeck",
+    "jeck",
+    "vock",
+    "zuck"
   ],
   "red_words": [
     "I",
@@ -120,11 +120,6 @@
     "know",
     "every",
     "old",
-    "by",
-    "after",
-    "pull",
-    "sit",
-    "tell",
     "best",
     "both",
     "fast",
@@ -135,141 +130,108 @@
     "title": "Sort the Words",
     "groups": [
       [
-        "ff",
+        "ck",
         [
-          "off",
-          "puff",
-          "cliff",
-          "stuff"
+          "back",
+          "sock",
+          "duck",
+          "neck"
         ]
       ],
       [
-        "ll",
+        "k",
         [
-          "hill",
-          "bell",
-          "doll",
-          "fill"
-        ]
-      ],
-      [
-        "ss",
-        [
-          "kiss",
-          "mess",
-          "boss",
-          "miss"
-        ]
-      ],
-      [
-        "zz",
-        [
-          "buzz",
-          "fizz",
-          "jazz",
-          "fuzz"
+          "milk",
+          "desk",
+          "tusk",
+          "silk"
         ]
       ]
     ],
-    "directions": "Cut out the words. Read each one. Glue it under the letters at the end."
+    "directions": "Cut out the words. Read each one. Glue it under ck or k."
   },
   "sentences": [
-    "The bell is on the hill.",
-    "Do not fuss.",
-    "Pull the sled up the hill.",
-    "The bug can buzz.",
-    "Jill fell off the step.",
-    "Tell me after lunch.",
-    "Kiss the doll.",
-    "Toss the stick to the dog.",
-    "The pup will sniff the plant.",
-    "Sit by the hill."
+    "The duck is in the pond.",
+    "Pack a snack for lunch.",
+    "My sock is black.",
+    "Jack can kick the rock.",
+    "Lock the shed.",
+    "The chick is so little.",
+    "Every duck can swim.",
+    "Pick up the stick.",
+    "Dad has a truck.",
+    "Tick, tock, tick, tock."
   ],
   "passages": [
     {
-      "title": "Up the Hill",
+      "title": "The Duck",
       "lines": [
-        "Jill and Bill went up a hill.",
-        "The hill was big.",
-        "Bill fell.",
-        "Jill did not fuss.",
-        "She held his hand.",
-        "Then they sat at the top of the hill."
+        "A duck is in the pond.",
+        "The duck has a black neck.",
+        "The duck can quack.",
+        "Quack, quack, quack!",
+        "The duck swims back to the dock.",
+        "Every duck has a nest."
       ]
     },
     {
-      "title": "The Buzz",
+      "title": "The Snack",
       "lines": [
-        "A big bug went buzz, buzz.",
-        "It sat on the doll.",
-        "Then it sat on my cuff.",
-        "I did not fuss.",
-        "I let it sit.",
-        "Then it went off to the hill."
+        "Nick and Jack want a snack.",
+        "Nick packs a bag.",
+        "Jack has a stack of chips.",
+        "They sit on a big rock.",
+        "Crack! The chips snap.",
+        "That was a good snack!"
       ]
     },
     {
-      "title": "The Mess",
+      "title": "The Truck",
       "lines": [
-        "Russ had a mess.",
-        "The mess was on his desk.",
-        "Mom said, Fix this mess!",
-        "Russ had to toss the stuff.",
-        "Russ put the trash in the bin.",
-        "Now the desk is not a mess."
+        "Dad has an old truck.",
+        "The truck is black.",
+        "The truck got stuck in the mud.",
+        "Dad and I had to dig.",
+        "Then the truck went back on the track.",
+        "Dad was glad."
       ]
     }
   ],
   "dictation": {
     "sounds": [
-      "/f/ ff",
-      "/l/ ll",
-      "/s/ ss",
-      "/z/ zz",
-      "/ŭ/"
+      "/k/ ck",
+      "/k/ k",
+      "/ă/",
+      "/ĭ/",
+      "/ŏ/"
     ],
     "words": [
-      "hill",
-      "off",
-      "kiss",
-      "buzz",
-      "bell"
+      "duck",
+      "sock",
+      "pack",
+      "kick",
+      "neck"
     ],
     "phrases": [
-      "up the hill",
-      "a big mess",
-      "buzz and buzz",
-      "fell off",
-      "toss the stick",
-      "tell me"
+      "a black duck",
+      "pack a snack",
+      "lock the shed",
+      "kick the rock",
+      "every chick",
+      "an old truck"
     ],
     "sentences": [
-      "The bell is on the hill.",
-      "Do not fuss.",
-      "Jill fell off the step.",
-      "Toss the stick to the dog."
+      "The duck is in the pond.",
+      "Lock the shed.",
+      "Dad has a truck.",
+      "Pack a snack for lunch."
     ]
   },
   "sound_cards": [
     {
-      "card": "ff",
-      "sound": "/f/",
-      "key": "puff"
-    },
-    {
-      "card": "ll",
-      "sound": "/l/",
-      "key": "bell"
-    },
-    {
-      "card": "ss",
-      "sound": "/s/",
-      "key": "kiss"
-    },
-    {
-      "card": "zz",
-      "sound": "/z/",
-      "key": "buzz"
+      "card": "ck",
+      "sound": "/k/",
+      "key": "sock"
     }
   ]
 }

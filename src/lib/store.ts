@@ -15,6 +15,8 @@ export interface Store {
 }
 
 const KEY = 'structured-literacy:v1';
+/** A copy of the saved data from before wh /w/ was added as skill 10 (Dec 2026). */
+export const BACKUP_BEFORE_WH_KEY = 'structured-literacy:v1:backup-before-wh';
 
 /** This browser's storage, or null if the browser blocks it (some embedded pages do). */
 function browserStorage(): Storage | null {
@@ -48,7 +50,16 @@ export class BrowserStore implements Store {
     }
     if (!raw) return sampleData();
     try {
-      return migrate(JSON.parse(raw));
+      const parsed = JSON.parse(raw);
+      // Keep a copy of the old data before wh is added and every later skill moves up one.
+      if (needsWh(parsed)) {
+        try {
+          if (!this.storage?.getItem(BACKUP_BEFORE_WH_KEY)) this.storage?.setItem(BACKUP_BEFORE_WH_KEY, raw);
+        } catch {
+          // No room for the copy: carry on; the move itself keeps every pointer on its skill.
+        }
+      }
+      return migrate(parsed);
     } catch {
       return sampleData();
     }
@@ -69,6 +80,35 @@ export function looksLikeAppData(x: unknown): x is Partial<AppData> {
   return !!x && typeof x === 'object' && !Array.isArray(x) && Array.isArray((x as Partial<AppData>).skills);
 }
 
+/** Saved data from before Dec 26, 2026 has th but no wh skill. */
+export function needsWh(raw: unknown): boolean {
+  const skills = (raw as Partial<AppData> | null)?.skills;
+  return Array.isArray(skills) && skills.some((s) => s?.id === 'sk-th') && !skills.some((s) => s?.id === 'sk-wh');
+}
+
+/**
+ * Add wh /w/ as skill 10, right after th, and move every later skill up one
+ * (Garrett, Dec 26, 2026). Pointers, ticks and logged errors are saved by skill
+ * id, so a group at -all stays at -all, which is now skill 31. Returns the
+ * groups and students whose reading pointer was already past th: the app now
+ * counts wh as covered for them, though it hasn't been taught.
+ */
+export function addWhSkill(data: Pick<AppData, 'skills' | 'groups' | 'students'>): { skills: AppData['skills']; pastWh: string[] } {
+  const sorted = [...data.skills].sort((a, b) => a.position - b.position);
+  const th = sorted.findIndex((s) => s.id === 'sk-th');
+  const wh = sampleData().skills.find((s) => s.id === 'sk-wh');
+  if (th < 0 || !wh || sorted.some((s) => s.id === 'sk-wh')) return { skills: data.skills, pastWh: [] };
+  const thPos = sorted[th].position;
+  const pos = new Map(sorted.map((s) => [s.id, s.position]));
+  const past = (id: string | null | undefined) => !!id && (pos.get(id) ?? 0) > thPos;
+  const pastWh = [
+    ...data.groups.filter((g) => past(g.settings?.pointerSkillId)).map((g) => g.name),
+    ...data.students.filter((s) => s.useOwnSettings && past(s.settings?.pointerSkillId)).map((s) => s.name),
+  ];
+  const skills = [...sorted.slice(0, th + 1), wh, ...sorted.slice(th + 1)].map((s, i) => ({ ...s, position: i + 1 }));
+  return { skills, pastWh };
+}
+
 /** Fill in anything missing or damaged, so older or partial data still opens. */
 export function migrate(raw: unknown): AppData {
   const base = sampleData();
@@ -84,7 +124,8 @@ export function migrate(raw: unknown): AppData {
     // Words from the HFW list saved before skills were added get theirs.
     .map((r) => (r.skillId === undefined && /^hfw-\d+$/.test(r.id) ? { ...r, skillId: hfwSkill(r.text) ?? null } : r))
     .map((r) => (r.introSkillId === undefined ? { ...r, introSkillId: redIntroSkill(r.text) ?? null } : r));
-  const skills = list(input.skills, base.skills);
+  const added = addWhSkill({ skills: list(input.skills, base.skills), groups: list(input.groups, []), students: list(input.students, []) });
+  const skills = added.skills;
   const words = fixHfwBankWords(list(input.words, []), skills);
   const prefs = input.prefs && typeof input.prefs === 'object' ? input.prefs : ({} as Partial<AppData['prefs']>);
   return {
@@ -104,7 +145,12 @@ export function migrate(raw: unknown): AppData {
     serviceLog: list(input.serviceLog, []),
     pictures: list(input.pictures, []),
     redWords,
-    prefs: { ...base.prefs, ...prefs, handwriting: { ...base.prefs.handwriting, ...(prefs.handwriting ?? {}) } },
+    prefs: {
+      ...base.prefs,
+      ...prefs,
+      handwriting: { ...base.prefs.handwriting, ...(prefs.handwriting ?? {}) },
+      ...(added.pastWh.length ? { whAddedNotice: added.pastWh } : {}),
+    },
   };
 }
 

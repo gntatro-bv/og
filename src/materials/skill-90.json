@@ -1,30 +1,32 @@
 {
   "num": 90,
   "slug": "Skill 90",
-  "skillId": "sk-ea-long-a",
-  "label": "Skill 90 · ea /ā/",
+  "skillId": "sk-ue-long-u",
+  "label": "Skill 90 · ue /ū/",
   "words": [
-    "great",
-    "break",
-    "steak",
-    "breakfast",
-    "daybreak",
-    "greatest",
-    "greater",
-    "greatly",
-    "breaking",
-    "breakable",
-    "outbreak",
-    "steakhouse",
-    "greatness",
-    "yea"
+    "cue",
+    "hue",
+    "argue",
+    "value",
+    "rescue",
+    "statue",
+    "continue",
+    "venue",
+    "barbecue",
+    "virtue",
+    "avenue",
+    "residue",
+    "miscue",
+    "devalue",
+    "imbue",
+    "revenue"
   ],
   "nonsense": [
-    "zeak",
-    "zreak",
-    "smeak",
-    "vreak",
-    "dreast"
+    "zue",
+    "frue",
+    "snue",
+    "plue",
+    "vrue"
   ],
   "red_words": [
     "I",
@@ -230,111 +232,105 @@
     "title": "Sort the Words",
     "groups": [
       [
-        "ea as in leaf",
+        "u-e",
         [
-          "sea",
-          "leaf",
-          "team"
+          "cube",
+          "mule",
+          "cute",
+          "use"
         ]
       ],
       [
-        "ea as in head",
+        "ue",
         [
-          "head",
-          "bread",
-          "spread"
-        ]
-      ],
-      [
-        "ea as in steak",
-        [
-          "great",
-          "break",
-          "steak"
+          "cue",
+          "argue",
+          "value",
+          "rescue"
         ]
       ]
     ],
-    "directions": "Cut out the words. Read each one. Glue it under the sound ea makes."
+    "directions": "Cut out the words. Read each one. Glue it under its spelling of /ū/."
   },
   "sentences": [
-    "That is great!",
-    "Do not break the cup.",
-    "We had steak.",
-    "Eat your breakfast.",
-    "We had a great time.",
-    "Take a break.",
-    "The sun came up at daybreak.",
-    "It is the greatest day.",
-    "I will not break it.",
-    "Steak is my best meal."
+    "Do not argue.",
+    "We will rescue the cat.",
+    "The statue is big.",
+    "Wait for your cue.",
+    "What is the value of this coin?",
+    "We had a barbecue.",
+    "The sky has a blue hue.",
+    "Keep going and continue.",
+    "The dog was rescued.",
+    "We will continue to play."
   ],
   "passages": [
     {
-      "title": "Breakfast",
+      "title": "The Rescue",
       "lines": [
-        "We had a great breakfast.",
-        "We had eggs and steak.",
-        "I ate it all.",
-        "Then we took a break.",
-        "It was great!"
+        "A cat was in a tree.",
+        "We had to rescue it.",
+        "Dad used a ladder.",
+        "He saved the cat.",
+        "What a rescue!"
       ]
     },
     {
-      "title": "The Cup",
+      "title": "The Statue",
       "lines": [
-        "I have a red cup.",
-        "Do not break it!",
-        "Oops! I did break it.",
-        "Mom said, It is okay.",
-        "We will glue it."
+        "We saw a big statue.",
+        "It is in the park.",
+        "It has a lot of value.",
+        "We sat by the statue.",
+        "Then we had a barbecue."
       ]
     },
     {
-      "title": "Daybreak",
+      "title": "Do Not Argue",
       "lines": [
-        "We woke up at daybreak.",
-        "The sky was pink.",
-        "It was a great sight.",
-        "We had a big breakfast.",
-        "Then we went on a hike."
+        "My sister and I argue.",
+        "Mom said, “Do not argue!”",
+        "We stop and think.",
+        "We continue to play.",
+        "Now we are pals."
       ]
     }
   ],
   "dictation": {
     "sounds": [
-      "/ā/",
-      "/ē/",
-      "/ĕ/",
-      "/br/",
+      "/ū/",
+      "/k/",
+      "/v/",
+      "/r/",
       "/st/"
     ],
     "words": [
-      "great",
-      "break",
-      "steak",
-      "breakfast",
-      "daybreak"
+      "cue",
+      "argue",
+      "value",
+      "rescue",
+      "statue"
     ],
     "phrases": [
-      "a great day",
-      "take a break",
-      "a big steak",
-      "eat breakfast",
-      "at daybreak",
-      "the greatest"
+      "wait for your cue",
+      "do not argue",
+      "a big statue",
+      "rescue the cat",
+      "continue to play",
+      "a big barbecue"
     ],
     "sentences": [
-      "That is great!",
-      "Do not break the cup.",
-      "We had steak.",
-      "Eat your breakfast."
+      "Do not argue.",
+      "We will rescue the cat.",
+      "The statue is big.",
+      "Wait for your cue."
     ]
   },
   "sound_cards": [
     {
-      "card": "ea",
-      "sound": "/ā/",
-      "key": "steak"
+      "card": "ue",
+      "sound": "/ū/",
+      "key": "rescue"
     }
   ]
 }

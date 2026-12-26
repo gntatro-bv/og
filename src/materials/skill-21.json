@@ -1,41 +1,41 @@
 {
   "num": 21,
   "slug": "Skill 21",
-  "skillId": "sk-i_e",
-  "label": "Skill 21 · i-e",
+  "skillId": "sk-a_e",
+  "label": "Skill 21 · a-e",
   "words": [
-    "kite",
-    "bike",
-    "five",
-    "hide",
-    "time",
-    "smile",
-    "slide",
-    "bite",
-    "dime",
-    "file",
-    "life",
-    "line",
-    "mine",
-    "pipe",
-    "ripe",
-    "side",
-    "size",
-    "wife",
-    "dive",
-    "hive",
-    "like",
-    "live",
-    "rise",
-    "vibe",
-    "wive"
+    "cake",
+    "game",
+    "tape",
+    "snake",
+    "gate",
+    "cave",
+    "wave",
+    "name",
+    "pave",
+    "spade",
+    "bane",
+    "date",
+    "lake",
+    "brave",
+    "flake",
+    "case",
+    "trade",
+    "crate",
+    "same",
+    "take",
+    "craze",
+    "bale",
+    "rave",
+    "lane",
+    "graze"
   ],
   "nonsense": [
-    "bime",
-    "rike",
-    "tife",
-    "plime",
-    "drite"
+    "zade",
+    "pame",
+    "bafe",
+    "glate",
+    "trabe"
   ],
   "red_words": [
     "I",
@@ -98,9 +98,6 @@
     "say",
     "our",
     "out",
-    "eat",
-    "soon",
-    "please",
     "of",
     "his",
     "her",
@@ -129,8 +126,6 @@
     "after",
     "think",
     "let",
-    "going",
-    "walk",
     "pull",
     "sit",
     "tell",
@@ -148,107 +143,107 @@
     "title": "Sort the Words",
     "groups": [
       [
-        "short i",
+        "short a",
         [
-          "pin",
-          "kit",
-          "rid",
-          "dim"
+          "cap",
+          "tap",
+          "man",
+          "mad"
         ]
       ],
       [
-        "i-e",
+        "a-e",
         [
-          "pine",
-          "kite",
-          "ride",
-          "dime"
+          "cape",
+          "tape",
+          "mane",
+          "made"
         ]
       ]
     ],
     "directions": "Cut out the words. Read each one. Glue it under the vowel sound."
   },
   "sentences": [
-    "I like to ride my bike.",
-    "The kite can dive.",
-    "Mike has five dimes.",
-    "Please slide down the slide.",
-    "It is time to eat.",
-    "The vine has grapes.",
-    "We hike up the hill.",
-    "Nine kids hide.",
-    "Smile at me.",
-    "Stand in line."
+    "Jake made a cake.",
+    "The game is fun.",
+    "We can bake a cake.",
+    "Take the tape.",
+    "The snake is in the cave.",
+    "Kate can skate.",
+    "Save a plate for me.",
+    "Wave to the man.",
+    "Our gate is black.",
+    "Let me think."
   ],
   "passages": [
     {
-      "title": "The Kite",
+      "title": "The Cake",
       "lines": [
-        "Mike has a red kite.",
-        "He can make it rise.",
-        "The kite went up, up, up.",
-        "Then it did a dive!",
-        "Mike ran and ran.",
-        "The kite is fine."
+        "Kate and Jake bake a cake.",
+        "They mix it in a pan.",
+        "Then they take it out.",
+        "The cake is hot.",
+        "They let it sit.",
+        "Then Kate and Jake have cake!"
       ]
     },
     {
-      "title": "The Hike",
+      "title": "The Snake",
       "lines": [
-        "We will hike up a hill.",
-        "It is a big hike.",
-        "I like to hike.",
-        "We stop at the top.",
-        "We eat lunch and rest.",
-        "Then we walk back down."
+        "A snake is in the cave.",
+        "The snake is tan.",
+        "It can shake and shake.",
+        "Dave saw the snake.",
+        "Dave did not wake it.",
+        "Dave ran to the gate."
       ]
     },
     {
-      "title": "Time to Hide",
+      "title": "The Lake",
       "lines": [
-        "We play a game.",
-        "Five kids hide.",
-        "Mike hides by a pine.",
-        "I see him.",
-        "Mike is it now."
+        "We went to the lake.",
+        "We swam and swam.",
+        "Then we sat in the shade.",
+        "Mom gave us grapes.",
+        "We will come back to the lake."
       ]
     }
   ],
   "dictation": {
     "sounds": [
-      "/ī/",
-      "/ĭ/",
+      "/ā/",
+      "/ă/",
       "/k/",
-      "/d/",
+      "/t/",
       "/m/"
     ],
     "words": [
-      "kite",
-      "bike",
-      "five",
-      "hide",
-      "time"
+      "cake",
+      "game",
+      "tape",
+      "snake",
+      "gate"
     ],
     "phrases": [
-      "a red kite",
-      "five dimes",
-      "ride a bike",
-      "hide in the pines",
-      "time to eat",
-      "please smile"
+      "a big cake",
+      "take the tape",
+      "in the shade",
+      "wave to Mom",
+      "save a plate",
+      "the snake in the cave"
     ],
     "sentences": [
-      "I like to ride my bike.",
-      "Mike has five dimes.",
-      "It is time to eat.",
-      "We hike up the hill."
+      "Jake made a cake.",
+      "Take the tape.",
+      "The snake is in the cave.",
+      "Wave to the man."
     ]
   },
   "sound_cards": [
     {
-      "card": "i_e",
-      "sound": "/ī/",
-      "key": "kite"
+      "card": "a_e",
+      "sound": "/ā/",
+      "key": "ape"
     }
   ]
 }

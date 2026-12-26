@@ -1,31 +1,41 @@
 {
   "num": 32,
   "slug": "Skill 32",
-  "skillId": "sk-y-long-i",
-  "label": "Skill 32 · y /ī/",
+  "skillId": "sk-open-syllable",
+  "label": "Skill 32 · Open Syllable",
   "words": [
-    "by",
-    "my",
-    "cry",
-    "dry",
-    "fly",
-    "fry",
-    "ply",
-    "pry",
-    "shy",
-    "sky",
-    "sly",
-    "spy",
-    "sty",
-    "try",
-    "why"
+    "music",
+    "item",
+    "unit",
+    "silent",
+    "moment",
+    "motel",
+    "bacon",
+    "solo",
+    "frozen",
+    "he",
+    "me",
+    "she",
+    "we",
+    "be",
+    "go",
+    "so",
+    "no",
+    "hi",
+    "robot",
+    "hotel",
+    "pilot",
+    "tulip",
+    "basic",
+    "even",
+    "open"
   ],
   "nonsense": [
-    "gly",
-    "vry",
-    "zy",
-    "smy",
-    "bly"
+    "robid",
+    "tupin",
+    "sopet",
+    "nemid",
+    "lofun"
   ],
   "red_words": [
     "I",
@@ -173,106 +183,112 @@
     "title": "Sort the Words",
     "groups": [
       [
-        "y as in yes",
+        "closed",
         [
-          "yes",
-          "yell",
-          "yak",
-          "yum"
+          "hot",
+          "met",
+          "hit",
+          "cut"
         ]
       ],
       [
-        "y as in my",
+        "open",
         [
-          "my",
-          "by",
-          "cry",
-          "fly"
+          "go",
+          "me",
+          "hi",
+          "so"
         ]
       ]
     ],
-    "directions": "Cut out the words. Read each one. Glue it under the sound y makes."
+    "directions": "Cut out the words. Read each one. Glue it under closed or open."
   },
   "sentences": [
-    "The sky is blue.",
-    "Why did you cry?",
-    "I can fly a kite.",
-    "Try to dry the dog.",
-    "The fly is on the cake.",
-    "My cat is shy.",
-    "We will fry the fish.",
-    "I spy a bug.",
-    "Who can fly?",
-    "Do not be sly."
+    "The robot can go.",
+    "She is a pilot.",
+    "We met at the hotel.",
+    "Open the box.",
+    "The tulip is red.",
+    "He is a student.",
+    "Try the bacon.",
+    "Why is it so humid?",
+    "Today we can play music.",
+    "The pond is frozen."
   ],
   "passages": [
     {
-      "title": "The Kite",
+      "title": "The Robot",
       "lines": [
-        "I fly my kite.",
-        "It went up in the sky.",
-        "Up, up, up!",
-        "It is a small kite.",
-        "I try to hold on."
+        "Max has a robot.",
+        "The robot can go and stop.",
+        "It can play music.",
+        "It can open a box.",
+        "Max likes his robot."
       ]
     },
     {
-      "title": "The Shy Cat",
+      "title": "The Pilot",
       "lines": [
-        "My cat is shy.",
-        "She hides by the bed.",
-        "Why is she shy?",
-        "A fly went by.",
-        "The cat hid.",
-        "Shy cat!"
+        "She is a pilot.",
+        "She can fly a jet.",
+        "She went to a hotel.",
+        "Then she went home.",
+        "Why is she a pilot?",
+        "She likes to fly!"
       ]
     },
     {
-      "title": "I Spy",
+      "title": "The Tulip",
       "lines": [
-        "We play I Spy.",
-        "I spy the sky.",
-        "I spy a fly.",
-        "I spy a dry log.",
-        "What can you spy?"
+        "I have a tulip.",
+        "It is red.",
+        "It is open.",
+        "It is in the sun.",
+        "The sun is hot and humid.",
+        "I give it a drink."
       ]
     }
   ],
   "dictation": {
     "sounds": [
+      "/ō/",
+      "/ē/",
       "/ī/",
-      "/y/",
-      "/f/",
-      "/k/",
-      "/sh/"
+      "/ū/",
+      "/ā/"
     ],
     "words": [
-      "sky",
-      "fly",
-      "cry",
-      "try",
-      "why"
+      "robot",
+      "pilot",
+      "open",
+      "music",
+      "hotel"
     ],
     "phrases": [
-      "the blue sky",
-      "why cry",
-      "fly a kite",
-      "try it",
-      "a shy cat",
-      "fry the fish"
+      "a red tulip",
+      "open the box",
+      "the robot can go",
+      "she is a pilot",
+      "play music",
+      "a frozen pond"
     ],
     "sentences": [
-      "The sky is blue.",
-      "Why did you cry?",
-      "My cat is shy.",
-      "I spy a bug."
+      "The robot can go.",
+      "She is a pilot.",
+      "Open the box.",
+      "Today we can play music."
     ]
   },
   "sound_cards": [
     {
-      "card": "y",
-      "sound": "/ī/",
-      "key": "fly"
+      "card": "open",
+      "sound": "ends with a vowel, long sound",
+      "key": "go"
+    },
+    {
+      "card": "V|CV",
+      "sound": "split after the vowel",
+      "key": "ro|bot"
     }
   ]
 }

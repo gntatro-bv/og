@@ -13,7 +13,17 @@ describe('skill materials', () => {
   const data = sampleData();
   const skillOrder = [...data.skills].sort((a, b) => a.position - b.position).map((s) => s.id);
 
+  // Words Garrett placed himself in his Dec 26, 2026 note that the word checker would hold back
+  // (a g before e read hard, and the ir in vi|rus split across syllables). Listed in his report.
+  const PLACED_BY_GARRETT: Record<string, string[]> = {
+    'sk-wh': ['get'],
+    'sk-v-cv': ['virus'],
+    'sk-vowel-r-syllable': ['target', 'forget'],
+    'sk-ear': ['gear'],
+  };
+
   for (const m of MATERIALS) {
+    const placed = new Set(PLACED_BY_GARRETT[m.skillId] ?? []);
     const through = new Set(skillOrder.slice(0, skillOrder.indexOf(m.skillId) + 1));
 
     it(`${m.label}: every sentence, passage and dictation item uses only skills and red words taught by then`, () => {
@@ -28,7 +38,7 @@ describe('skill materials', () => {
         ...m.dictation.sentences,
         ...m.dictation.words,
       ];
-      for (const t of texts) expect(blockedWords(t, data, through, redOk), t).toEqual([]);
+      for (const t of texts) expect(blockedWords(t, data, through, redOk).filter((w) => !placed.has(w.toLowerCase())), t).toEqual([]);
     });
 
     it(`${m.label}: has sound cards for the quick drill`, () => {
@@ -45,7 +55,7 @@ describe('skill materials', () => {
 
     it(`${m.label}: fluency, sort and nonsense words use only skills taught by then`, () => {
       const sortWords = (m as unknown as { sort?: { groups: [string, string[]][] } }).sort?.groups.flatMap(([, ws]) => ws) ?? [];
-      for (const w of [...m.words, ...m.nonsense, ...sortWords]) {
+      for (const w of [...m.words, ...m.nonsense, ...sortWords].filter((x) => !placed.has(x))) {
         const ids = suggestSkillIds(w, data.skills);
         expect(ids.length, w).toBeGreaterThan(0);
         expect(ids.every((id) => through.has(id)), w).toBe(true);

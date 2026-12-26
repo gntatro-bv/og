@@ -54,7 +54,7 @@ export default function ImportWords({
       </div>
       <p className="hint">
         In Google Sheets or Excel, select your rows (with the header row on top), copy, and paste below. Or choose a
-        .csv file. Columns: <strong>word</strong> (needed), <strong>skill</strong> (number 1–97 or name),{' '}
+        .csv file. Columns: <strong>word</strong> (needed), <strong>skill</strong> (number 1–98 or name),{' '}
         <strong>tags</strong> (separated by commas), and any other column you like, such as <em>syllables</em> or{' '}
         <em>red word</em> (put an x). Other columns become characteristics.
       </p>
